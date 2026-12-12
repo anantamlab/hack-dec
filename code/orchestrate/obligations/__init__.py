@@ -95,7 +95,7 @@ def _numeric_params(ob) -> list[tuple[str, Decimal]]:
         if ob.incentive_per_outcome_usd:
             p.append(("incentive_per_outcome_usd", ob.incentive_per_outcome_usd))
     elif isinstance(ob, TestTerms):
-        p = [("media_per_arm_usd", ob.media_per_arm_usd)]
+        p = [("media_per_arm_usd", ob.media_per_arm_usd), ("total_media_usd", ob.total_media_usd)]
         if ob.setup_fee_usd:
             p.append(("setup_fee_usd", ob.setup_fee_usd))
         if ob.arms != 2:
@@ -153,8 +153,12 @@ def _sanity(ob) -> str:
         return "k must be >= 0 and smaller than the number of members"
     if isinstance(ob, MinConfirmedOutcomes) and ob.n < 0:
         return "n must be >= 0"
-    if isinstance(ob, TestTerms) and (ob.media_per_arm_usd < 0 or ob.setup_fee_usd < 0 or ob.arms < 2):
-        return "media_per_arm_usd and setup_fee_usd must be >= 0 and arms >= 2"
+    if isinstance(ob, TestTerms):
+        if (ob.media_per_arm_usd is None) == (ob.total_media_usd is None):
+            return ("give exactly one media price: media_per_arm_usd (a price for each arm) or total_media_usd "
+                    "(one quoted price for the whole test)")
+        if min(ob.media_per_arm_usd or 0, ob.total_media_usd or 0, ob.setup_fee_usd) < 0 or ob.arms < 2:
+            return "media prices and setup_fee_usd must be >= 0 and arms >= 2"
     if isinstance(ob, RolloutTarget) and not isinstance(ob.target, str) and ob.target < 0:
         return "target must be >= 0"
     if isinstance(ob, BoundedAudit):

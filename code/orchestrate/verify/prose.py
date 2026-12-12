@@ -1,6 +1,7 @@
 """Prose-number check: every number written in prose must be a member of the plan's bound set."""
 from __future__ import annotations
 
+import re
 from bisect import bisect_left
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -42,7 +43,12 @@ def record_numbers(rec) -> list[Decimal]:
     return out
 
 
-def value_numbers(dv) -> list[Decimal]:
+# calc operations whose operands the model supplies: their operands are not evidence
+CALC_FORMULAS = {"rate", "ratio", "per_100", "net_value", "projection_floor", "stress_test", "wilson_low", "wilson_high",
+                 "difference", "sum", "bounded_audit"}
+
+
+def value_numbers(dv, operands: bool = True) -> list[Decimal]:
     """Display value, the exact value rounded to 0, 1 and 2 decimals, and numeric operands of a D entry."""
     out: list[Decimal] = []
     if isinstance(dv.display, (int, float)) and not isinstance(dv.display, bool):
@@ -51,7 +57,7 @@ def value_numbers(dv) -> list[Decimal]:
         f = Fraction(dv.exact[0], dv.exact[1])
         x = Decimal(f.numerator) / Decimal(f.denominator)
         out += [x] + [_rnd(x, p) for p in (0, 1, 2)]
-    for v in dv.operands.values():
+    for v in (dv.operands.values() if operands else ()):
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             out.append(Decimal(str(v)))
         elif isinstance(v, str):
@@ -97,3 +103,28 @@ def _fmt(d: Decimal) -> str:
 
 def unbound_numbers(text: str, bound: BoundSet) -> list[tuple[str, Decimal, int]]:
     return [(tok, v, p) for tok, v, p in prose_numbers(text) if not bound.matches(v, p)]
+
+
+# Internal ids the client cannot read: D (ledger values), M (media observations), J (judgments),
+# O (obligations), Q (request sentences); also "M?" style placeholders. Same token boundaries as a word.
+INTERNAL_ID_RE = re.compile(r"(?<![A-Za-z0-9_\-./$])([DMJOQ])(\d{1,3}|\?)(?![A-Za-z0-9_]|\.\d)")
+_PERIOD_RE = re.compile(r"^Q[1-4]$")
+_YEAR_AFTER = re.compile(r"^\s*(?:FY\s?)?'?(?:\d{4}|\d{2})\b")
+
+
+def internal_ids(text: str, allowed: set[str]) -> list[str]:
+    """Internal id tokens written in client text. Tokens that the request, the brief or the ad copy
+    themselves use (allowed) and calendar quarters followed by a year ("Q3 2026") are words, not ids."""
+    out: list[str] = []
+    for m in INTERNAL_ID_RE.finditer(text or ""):
+        tok = m.group(0)
+        if tok in allowed:
+            continue
+        if _PERIOD_RE.match(tok) and _YEAR_AFTER.match(text[m.end():]):
+            continue
+        out.append(tok)
+    return out
+
+
+def id_tokens(texts) -> set[str]:
+    return {m.group(0) for t in texts for m in INTERNAL_ID_RE.finditer(t or "")}

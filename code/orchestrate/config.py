@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import tomllib
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -57,6 +58,10 @@ class Agent(_S):
     case_token_cap: int = 600000
     case_cost_cap_usd: float = 0.50
     max_images_per_case: int = 24
+    # internal ids (D12, M1, O2, Q3) in client text: "reject" (hard until max_label_rejections rejected
+    # submits carried them, then advisory, so a label never fails a case), "advisory" or "off" (B0)
+    internal_labels: Literal["reject", "advisory", "off"] = "reject"
+    max_label_rejections: int = 2
 
 
 class Policy(_S):

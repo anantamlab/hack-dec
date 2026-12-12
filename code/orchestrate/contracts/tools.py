@@ -48,6 +48,8 @@ class CalcArgs(_A):
     cell: CellRef | None = None
     operands: dict[str, Decimal | int | str] = Field(default_factory=dict)
     label: str = ""
+    projected: bool = Field(False, description="true when an operand is a forecast or a planned amount (projected "
+                            "outcomes, a future spend): the value gets status projected")
 
 
 class RegisterObligationsArgs(_A):

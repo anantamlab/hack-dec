@@ -1,0 +1,25 @@
+archetypes: 21 | scored cases: 500
+archetype                                n   obj(cpo/net/max)  campaigns  ab_test_pr video_segm limit_futu outcome_pe secondary_ stale_deli cheapest_e eligible_c net_value_ referenced outcome_re adlimit_ze
+BREAKDOWN_ELIGIBLE_SPLIT                  44  38/ 4/ 2  22            0          0          0          0          0          4          0          0          0          0          0          0
+BESPOKE_LONG_TAIL                         41  39/ 0/ 2  15           18          6         20          1          2          4          9          0          0          0          3          0
+MIN_EVIDENCE_COMMIT_LAST                  40  34/ 4/ 2  20            0          0          0         20          0          0          0         10          0          0          0          0
+PAST_REPORT_BENCHMARK                     38  34/ 4/ 0  19            0          0          0          0          0          0          0          0          0          0          0          0
+CREATIVE_EARNS_NEXT_DOLLARS               36  30/ 4/ 2  18            0          0          0          0          0          4         18         14          0          0          0          0
+ROOM_ALLOCATION_ACCOUNT_NOTE              34  28/ 4/ 2  17            0          0          0          0          0          9          0          0          0          0          0          0
+ADDITIONAL_SPEND_BEFORE_CUTOFF            34  28/ 4/ 2  17            0          0         34          0          0          6          0         15          0          0          0         17
+CREATIVE_CREDIT_CLAIM                     30  30/ 0/ 0  15           30          0          0          0          0          6          0          0          0          0          0          0
+GO_LIVE_COMPLETED_AB_PLUS_FOLLOWUP        30  30/ 0/ 0  15           30         20         30          0          0          4          0          0          0          0         30          0
+CONDITIONAL_FOLLOWUP_ZERO_COUNT           20  20/ 0/ 0  10            0          0          0         10          0          0          0         10          0          0          0          0
+PLACEMENT_REVIEW_CREATIVE_REQUIREMENT     20  14/ 4/ 2  10            0          0          0          0          0          2          0          0          0          0          0          0
+PEER_CREATIVE_IDEA                        19  17/ 0/ 2  10            0          0          0          0          0          0          0          0          0         17          0          0
+SHARED_CAP_ROLLOUT                        18  18/ 0/ 0   9            0          0         18          0          0          4          0          4          0          0          0          0
+REVIEW_AB_REPORT                          18  12/ 4/ 2   9           18          0          0          0          9          0          9          0          0          0          0          0
+ROLLOUT_PLUS_COMPARISON_SPEND_EFFECT      16  16/ 0/ 0   8            0          0         16          0          0          0         16         10          0          0          0          0
+TEST_COST_AND_FIT                         14  14/ 0/ 0   7            0          0         14          0          0          0         14          0          0          0          0          0
+NEXT_DOLLARS_SIMPLE                       12   6/ 4/ 2   6            0          0          0          0          0          1          0          4          0          0          6          0
+INDIVISIBLE_BLOCK_PROJECTION              10   0/ 0/10   5            0          0          0          0          0          1          0          6          0          0          5          0
+NET_VALUE_RESERVATION_ALTERNATIVES        10   0/10/ 0   5            0          0         10          0          0          2          0          0         10          0          5          0
+AUDITED_RATE_FLOOR                        10  10/ 0/ 0   5            0          0          0          0          1          0          9          0          0          0          5          0
+NET_VALUE_PRODUCT_BLOCK                    6   0/ 6/ 0   3            0          0          0          0          0          0          0          0          6          0          0          0
+edge flags per case: min/p25/med/p75/max = 1 4 5 7 13 | distribution: [(1, 14), (2, 29), (3, 28), (4, 84), (5, 112), (6, 72), (7, 48), (8, 45), (9, 29), (10, 8), (11, 21), (12, 8), (13, 2)]
+sentences per question min/med/max: 2 4 14 | chars: 325

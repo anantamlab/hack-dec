@@ -1,0 +1,2984 @@
+{
+"ab-test_01": {
+"case": "case_01",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 72.0,
+"imps": 6400,
+"n": 12,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 12.0,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 72.0,
+"imps": 6400,
+"n": 8,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 4.0,
+"all_eligible": true
+}
+}
+},
+"ab-test_107": {
+"case": "case_107",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 582.48,
+"imps": 42497,
+"n": 80,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.7,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 582.48,
+"imps": 42497,
+"n": 168,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.55,
+"all_eligible": true
+}
+}
+},
+"ab-test_112": {
+"case": "case_112",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 863.12,
+"imps": 135908,
+"n": 112,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 863.12,
+"imps": 135908,
+"n": 224,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.85,
+"all_eligible": true
+}
+}
+},
+"ab-test_123": {
+"case": "case_123",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 606.06,
+"imps": 39277,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.6,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 606.06,
+"imps": 39277,
+"n": 162,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.5,
+"all_eligible": true
+}
+}
+},
+"ab-test_126": {
+"case": "case_126",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 801.9,
+"imps": 75214,
+"n": 39,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 801.9,
+"imps": 56951,
+"n": 53,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.45,
+"all_eligible": true
+}
+}
+},
+"ab-test_127": {
+"case": "case_127",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 599.76,
+"imps": 50368,
+"n": 19,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 599.76,
+"imps": 54460,
+"n": 26,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.45,
+"all_eligible": true
+}
+}
+},
+"ab-test_128": {
+"case": "case_128",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 814.87,
+"imps": 50095,
+"n": 91,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.49,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 814.87,
+"imps": 50095,
+"n": 154,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_134": {
+"case": "case_134",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 506.16,
+"imps": 41060,
+"n": 66,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.27,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 506.16,
+"imps": 41060,
+"n": 150,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.54,
+"all_eligible": true
+}
+}
+},
+"ab-test_161": {
+"case": "case_161",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 638.85,
+"imps": 46312,
+"n": 65,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 638.85,
+"imps": 46312,
+"n": 113,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.46,
+"all_eligible": true
+}
+}
+},
+"ab-test_166": {
+"case": "case_166",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 1050.3,
+"imps": 97365,
+"n": 99,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.8,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 1050.3,
+"imps": 97365,
+"n": 225,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.54,
+"all_eligible": true
+}
+}
+},
+"ab-test_184": {
+"case": "case_184",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 734.34,
+"imps": 52137,
+"n": 72,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 16.67,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 734.34,
+"imps": 52137,
+"n": 156,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 17.36,
+"all_eligible": true
+}
+}
+},
+"ab-test_192": {
+"case": "case_192",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 685.71,
+"imps": 64839,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 685.71,
+"imps": 58936,
+"n": 51,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.67,
+"all_eligible": true
+}
+}
+},
+"ab-test_196": {
+"case": "case_196",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 673.5,
+"imps": 45088,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.85,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 673.5,
+"imps": 45088,
+"n": 132,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+}
+}
+},
+"ab-test_200": {
+"case": "case_200",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 790.32,
+"imps": 46948,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.85,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 790.32,
+"imps": 46948,
+"n": 132,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_216": {
+"case": "case_216",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 775.44,
+"imps": 64860,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.46,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 775.44,
+"imps": 51646,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.56,
+"all_eligible": true
+}
+}
+},
+"ab-test_219": {
+"case": "case_219",
+"cats": [
+"contaminated_assignment:audience_expansion",
+"arm_in_ineligible_scope",
+"different_scopes",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 880.16,
+"imps": 65041,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.73,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 880.16,
+"imps": 65041,
+"n": 192,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.89,
+"all_eligible": false
+}
+}
+},
+"ab-test_222": {
+"case": "case_222",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 742.62,
+"imps": 41467,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 742.62,
+"imps": 41467,
+"n": 138,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_228": {
+"case": "case_228",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 801.9,
+"imps": 75214,
+"n": 39,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 801.9,
+"imps": 56951,
+"n": 53,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.45,
+"all_eligible": true
+}
+}
+},
+"ab-test_241": {
+"case": "case_241",
+"cats": [
+"confound:edition_and_destination",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 558.46,
+"imps": 31402,
+"n": 68,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.56,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 558.46,
+"imps": 25901,
+"n": 92,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.88,
+"all_eligible": true
+}
+}
+},
+"ab-test_244": {
+"case": "case_244",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 484.32,
+"imps": 35401,
+"n": 72,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.45,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 484.32,
+"imps": 35401,
+"n": 156,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.84,
+"all_eligible": true
+}
+}
+},
+"ab-test_246": {
+"case": "case_246",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 473.16,
+"imps": 36415,
+"n": 42,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.7,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 473.16,
+"imps": 32013,
+"n": 31,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.96,
+"all_eligible": true
+}
+}
+},
+"ab-test_249": {
+"case": "case_249",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 593.44,
+"imps": 43178,
+"n": 28,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.13,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 593.44,
+"imps": 45672,
+"n": 38,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.54,
+"all_eligible": true
+}
+}
+},
+"ab-test_250": {
+"case": "case_250",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 291.06,
+"imps": 19584,
+"n": 33,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 18.75,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 291.06,
+"imps": 19584,
+"n": 75,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 19.09,
+"all_eligible": true
+}
+}
+},
+"ab-test_251": {
+"case": "case_251",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 596.4,
+"imps": 35724,
+"n": 98,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.79,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 596.4,
+"imps": 35724,
+"n": 161,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.77,
+"all_eligible": true
+}
+}
+},
+"ab-test_268": {
+"case": "case_268",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 419.46,
+"imps": 32470,
+"n": 64,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.16,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 419.46,
+"imps": 28952,
+"n": 47,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.2,
+"all_eligible": true
+}
+}
+},
+"ab-test_294": {
+"case": "case_294",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 621.54,
+"imps": 46485,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.57,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 621.54,
+"imps": 46485,
+"n": 162,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.66,
+"all_eligible": true
+}
+}
+},
+"ab-test_302": {
+"case": "case_302",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 896.07,
+"imps": 45805,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.32,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 896.07,
+"imps": 45805,
+"n": 147,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_305": {
+"case": "case_305",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 689.43,
+"imps": 61055,
+"n": 49,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.82,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 689.43,
+"imps": 57679,
+"n": 36,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.8,
+"all_eligible": true
+}
+}
+},
+"ab-test_317": {
+"case": "case_317",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 475.56,
+"imps": 31488,
+"n": 52,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.57,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 475.56,
+"imps": 31488,
+"n": 108,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.73,
+"all_eligible": true
+}
+}
+},
+"ab-test_318": {
+"case": "case_318",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 574.98,
+"imps": 54756,
+"n": 66,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.02,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 574.98,
+"imps": 54756,
+"n": 150,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.9,
+"all_eligible": true
+}
+}
+},
+"ab-test_32": {
+"case": "case_32",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 36.0,
+"imps": 6000,
+"n": 18,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 2.0,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 36.0,
+"imps": 6000,
+"n": 12,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 3.0,
+"all_eligible": true
+}
+}
+},
+"ab-test_337": {
+"case": "case_337",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 525.42,
+"imps": 35954,
+"n": 72,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.45,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 525.42,
+"imps": 35954,
+"n": 156,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.26,
+"all_eligible": true
+}
+}
+},
+"ab-test_347": {
+"case": "case_347",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 475.92,
+"imps": 39889,
+"n": 66,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.02,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 475.92,
+"imps": 39889,
+"n": 150,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.8,
+"all_eligible": true
+}
+}
+},
+"ab-test_355": {
+"case": "case_355",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 425.85,
+"imps": 32123,
+"n": 65,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.87,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 425.85,
+"imps": 32123,
+"n": 120,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.48,
+"all_eligible": true
+}
+}
+},
+"ab-test_376": {
+"case": "case_376",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 362.2,
+"imps": 23628,
+"n": 34,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.0,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 362.2,
+"imps": 28350,
+"n": 46,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.0,
+"all_eligible": true
+}
+}
+},
+"ab-test_378": {
+"case": "case_378",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 637.14,
+"imps": 32753,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.6,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 637.14,
+"imps": 32753,
+"n": 162,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_379": {
+"case": "case_379",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 473.16,
+"imps": 32013,
+"n": 31,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.96,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 473.16,
+"imps": 36415,
+"n": 42,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.7,
+"all_eligible": true
+}
+}
+},
+"ab-test_388": {
+"case": "case_388",
+"cats": [
+"confound:caption_language",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 509.04,
+"imps": 65278,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.81,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 509.04,
+"imps": 83940,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.46,
+"all_eligible": true
+}
+}
+},
+"ab-test_391": {
+"case": "case_391",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 664.08,
+"imps": 48383,
+"n": 82,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.38,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 664.08,
+"imps": 47400,
+"n": 110,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_393": {
+"case": "case_393",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 464.45,
+"imps": 27504,
+"n": 60,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.71,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 464.45,
+"imps": 27504,
+"n": 130,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.89,
+"all_eligible": true
+}
+}
+},
+"ab-test_394": {
+"case": "case_394",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 593.44,
+"imps": 45672,
+"n": 38,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.54,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 593.44,
+"imps": 43178,
+"n": 28,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.13,
+"all_eligible": true
+}
+}
+},
+"ab-test_397": {
+"case": "case_397",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 791.44,
+"imps": 65523,
+"n": 101,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.52,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 791.44,
+"imps": 68196,
+"n": 75,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_399": {
+"case": "case_399",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 373.4,
+"imps": 29722,
+"n": 65,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.61,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 373.4,
+"imps": 29722,
+"n": 110,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_409": {
+"case": "case_409",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 689.43,
+"imps": 61055,
+"n": 49,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.82,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 689.43,
+"imps": 57679,
+"n": 36,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.8,
+"all_eligible": true
+}
+}
+},
+"ab-test_41": {
+"case": "case_41",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 665.35,
+"imps": 54681,
+"n": 77,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.27,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 665.35,
+"imps": 54681,
+"n": 175,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.86,
+"all_eligible": true
+}
+}
+},
+"ab-test_411": {
+"case": "case_411",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 640.8,
+"imps": 122936,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 640.8,
+"imps": 122936,
+"n": 168,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+}
+}
+},
+"ab-test_412": {
+"case": "case_412",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 880.16,
+"imps": 65041,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.73,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 880.16,
+"imps": 65041,
+"n": 192,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.89,
+"all_eligible": true
+}
+}
+},
+"ab-test_415": {
+"case": "case_415",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 584.94,
+"imps": 45627,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.29,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 584.94,
+"imps": 45627,
+"n": 138,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.6,
+"all_eligible": true
+}
+}
+},
+"ab-test_424": {
+"case": "case_424",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 544.24,
+"imps": 40478,
+"n": 52,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 544.24,
+"imps": 40478,
+"n": 108,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.07,
+"all_eligible": true
+}
+}
+},
+"ab-test_427": {
+"case": "case_427",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 212.49,
+"imps": 12441,
+"n": 36,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.68,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 212.49,
+"imps": 12441,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.87,
+"all_eligible": true
+}
+}
+},
+"ab-test_435": {
+"case": "case_435",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 664.08,
+"imps": 48383,
+"n": 82,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.38,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 664.08,
+"imps": 47400,
+"n": 110,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_437": {
+"case": "case_437",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 652.88,
+"imps": 48101,
+"n": 112,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.79,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 652.88,
+"imps": 48101,
+"n": 184,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_438": {
+"case": "case_438",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 597.9,
+"imps": 46173,
+"n": 72,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 11.24,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 597.9,
+"imps": 46173,
+"n": 156,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.81,
+"all_eligible": true
+}
+}
+},
+"ab-test_449": {
+"case": "case_449",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 638.85,
+"imps": 46312,
+"n": 65,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.35,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 638.85,
+"imps": 46312,
+"n": 120,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.17,
+"all_eligible": true
+}
+}
+},
+"ab-test_454": {
+"case": "case_454",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 703.52,
+"imps": 55334,
+"n": 100,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.97,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 703.52,
+"imps": 42016,
+"n": 74,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 4.76,
+"all_eligible": true
+}
+}
+},
+"ab-test_455": {
+"case": "case_455",
+"cats": [
+"confound:caption_language",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 509.04,
+"imps": 83940,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.46,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 509.04,
+"imps": 65278,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.81,
+"all_eligible": true
+}
+}
+},
+"ab-test_456": {
+"case": "case_456",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 775.44,
+"imps": 64860,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.46,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 775.44,
+"imps": 51646,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.56,
+"all_eligible": true
+}
+}
+},
+"ab-test_457": {
+"case": "case_457",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 352.23,
+"imps": 60183,
+"n": 48,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.17,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 352.23,
+"imps": 60183,
+"n": 81,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_458": {
+"case": "case_458",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 728.28,
+"imps": 44026,
+"n": 98,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 728.28,
+"imps": 44026,
+"n": 161,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.08,
+"all_eligible": true
+}
+}
+},
+"ab-test_47": {
+"case": "case_47",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 453.12,
+"imps": 28189,
+"n": 48,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 11.24,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 453.12,
+"imps": 28189,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.75,
+"all_eligible": true
+}
+}
+},
+"ab-test_471": {
+"case": "case_471",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 981.6,
+"imps": 127649,
+"n": 112,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.74,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 981.6,
+"imps": 127649,
+"n": 184,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.2,
+"all_eligible": true
+}
+}
+},
+"ab-test_474": {
+"case": "case_474",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 642.32,
+"imps": 42176,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.61,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 642.32,
+"imps": 42176,
+"n": 176,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.53,
+"all_eligible": true
+}
+}
+},
+"ab-test_479": {
+"case": "case_479",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 1109.88,
+"imps": 71878,
+"n": 108,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.32,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 1109.88,
+"imps": 71878,
+"n": 189,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.74,
+"all_eligible": true
+}
+}
+},
+"ab-test_48": {
+"case": "case_48",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 342.36,
+"imps": 23827,
+"n": 44,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 18.75,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 342.36,
+"imps": 23827,
+"n": 100,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 19.2,
+"all_eligible": true
+}
+}
+},
+"ab-test_486": {
+"case": "case_486",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 614.18,
+"imps": 48215,
+"n": 91,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 3.66,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 614.18,
+"imps": 48215,
+"n": 189,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 4.35,
+"all_eligible": true
+}
+}
+},
+"ab-test_501": {
+"case": "case_501",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 516.84,
+"imps": 32430,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 3.66,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 516.84,
+"imps": 32430,
+"n": 162,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 3.74,
+"all_eligible": true
+}
+}
+},
+"ab-test_503": {
+"case": "case_503",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 324.68,
+"imps": 18306,
+"n": 48,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.68,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 324.68,
+"imps": 18306,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 11.46,
+"all_eligible": true
+}
+}
+},
+"ab-test_52": {
+"case": "case_52",
+"cats": [
+"other",
+"arm_in_ineligible_scope",
+"different_scopes",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 352.23,
+"imps": 60183,
+"n": 48,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.17,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 352.23,
+"imps": 60183,
+"n": 81,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.41,
+"all_eligible": false
+}
+}
+},
+"ab-test_528": {
+"case": "case_528",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 486.92,
+"imps": 41084,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.47,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 486.92,
+"imps": 41084,
+"n": 147,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.85,
+"all_eligible": true
+}
+}
+},
+"ab-test_531": {
+"case": "case_531",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 689.7,
+"imps": 34673,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.99,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 689.7,
+"imps": 34673,
+"n": 168,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 1.18,
+"all_eligible": true
+}
+}
+},
+"ab-test_536": {
+"case": "case_536",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 362.2,
+"imps": 23628,
+"n": 34,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.0,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 362.2,
+"imps": 28350,
+"n": 46,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.0,
+"all_eligible": true
+}
+}
+},
+"ab-test_539": {
+"case": "case_539",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 668.01,
+"imps": 37020,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.71,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 668.01,
+"imps": 37020,
+"n": 182,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 11.02,
+"all_eligible": true
+}
+}
+},
+"ab-test_541": {
+"case": "case_541",
+"cats": [
+"other",
+"arm_in_ineligible_scope",
+"different_scopes",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 425.85,
+"imps": 32123,
+"n": 65,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.87,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 425.85,
+"imps": 32123,
+"n": 120,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 10.48,
+"all_eligible": false
+}
+}
+},
+"ab-test_550": {
+"case": "case_550",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 864.64,
+"imps": 57641,
+"n": 91,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.49,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 864.64,
+"imps": 57641,
+"n": 154,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.36,
+"all_eligible": true
+}
+}
+},
+"ab-test_561": {
+"case": "case_561",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 641.41,
+"imps": 53365,
+"n": 98,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.29,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 641.41,
+"imps": 53365,
+"n": 161,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_565": {
+"case": "case_565",
+"cats": [
+"three_delivery_pooled_arms",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 615.9,
+"imps": 35519,
+"n": 55,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.89,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 615.9,
+"imps": 35519,
+"n": 110,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.77,
+"all_eligible": true
+}
+}
+},
+"ab-test_579": {
+"case": "case_579",
+"cats": [
+"confound:edition_and_destination",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 558.46,
+"imps": 31402,
+"n": 68,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.56,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 558.46,
+"imps": 25901,
+"n": 92,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.88,
+"all_eligible": true
+}
+}
+},
+"ab-test_58": {
+"case": "case_58",
+"cats": [
+"three_delivery_pooled_arms",
+"arm_outcome_not_confirmed",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 615.9,
+"imps": 35519,
+"n": 55,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.89,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 615.9,
+"imps": 35519,
+"n": null,
+"out_status": "pending",
+"sec_status": "confirmed",
+"rate": 8.77,
+"all_eligible": true
+}
+}
+},
+"ab-test_588": {
+"case": "case_588",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 518.14,
+"imps": 35907,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 518.14,
+"imps": 66481,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.02,
+"all_eligible": true
+}
+}
+},
+"ab-test_596": {
+"case": "case_596",
+"cats": [
+"other",
+"arm_in_ineligible_scope",
+"different_scopes",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 582.48,
+"imps": 42497,
+"n": 80,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.7,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 582.48,
+"imps": 42497,
+"n": 168,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.55,
+"all_eligible": false
+}
+}
+},
+"ab-test_612": {
+"case": "case_612",
+"cats": [
+"confound:CTA_differs",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 599.76,
+"imps": 54460,
+"n": 26,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.45,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 599.76,
+"imps": 50368,
+"n": 19,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.35,
+"all_eligible": true
+}
+}
+},
+"ab-test_613": {
+"case": "case_613",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 783.37,
+"imps": 86718,
+"n": 77,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.8,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 783.37,
+"imps": 86718,
+"n": 175,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.38,
+"all_eligible": true
+}
+}
+},
+"ab-test_627": {
+"case": "case_627",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 419.46,
+"imps": 28952,
+"n": 47,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.2,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 419.46,
+"imps": 32470,
+"n": 64,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.16,
+"all_eligible": true
+}
+}
+},
+"ab-test_632": {
+"case": "case_632",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 461.32,
+"imps": 32951,
+"n": 48,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 16.67,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 461.32,
+"imps": 32951,
+"n": 104,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 17.14,
+"all_eligible": true
+}
+}
+},
+"ab-test_638": {
+"case": "case_638",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 115.62,
+"imps": 14790,
+"n": 16,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.17,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 115.62,
+"imps": 14790,
+"n": 27,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_639": {
+"case": "case_639",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 115.62,
+"imps": 14790,
+"n": 16,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.17,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 2,
+"spend": 115.62,
+"imps": 14790,
+"n": 27,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.41,
+"all_eligible": true
+}
+}
+},
+"ab-test_640": {
+"case": "case_640",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 706.79,
+"imps": 103647,
+"n": 98,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 706.79,
+"imps": 103647,
+"n": 196,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+}
+}
+},
+"ab-test_641": {
+"case": "case_641",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 723.84,
+"imps": 117773,
+"n": 112,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.09,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 723.84,
+"imps": 117773,
+"n": 224,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.85,
+"all_eligible": true
+}
+}
+},
+"ab-test_642": {
+"case": "case_642",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 112.7,
+"imps": 6061,
+"n": 14,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.99,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 112.7,
+"imps": 6061,
+"n": 28,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_643": {
+"case": "case_643",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 112.7,
+"imps": 6061,
+"n": 14,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.99,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 112.7,
+"imps": 6061,
+"n": 28,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_71": {
+"case": "case_71",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 685.71,
+"imps": 58936,
+"n": 51,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.67,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 685.71,
+"imps": 64839,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.35,
+"all_eligible": true
+}
+}
+},
+"ab-test_77": {
+"case": "case_77",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 720.12,
+"imps": 56279,
+"n": 78,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 720.12,
+"imps": 56279,
+"n": 162,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+}
+}
+},
+"ab-test_78": {
+"case": "case_78",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 518.14,
+"imps": 35907,
+"n": 69,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.14,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 518.14,
+"imps": 66481,
+"n": 93,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.02,
+"all_eligible": true
+}
+}
+},
+"ab-test_80": {
+"case": "case_80",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 369.9,
+"imps": 20005,
+"n": 42,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.99,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 369.9,
+"imps": 20005,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 0.95,
+"all_eligible": true
+}
+}
+},
+"ab-test_85": {
+"case": "case_85",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 476.84,
+"imps": 36804,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 9.47,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 476.84,
+"imps": 36804,
+"n": 147,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_86": {
+"case": "case_86",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 791.44,
+"imps": 68196,
+"n": 75,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 7.41,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 791.44,
+"imps": 65523,
+"n": 101,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 6.52,
+"all_eligible": true
+}
+}
+},
+"ab-test_89": {
+"case": "case_89",
+"cats": [
+"clean_randomized_split_with_explicit_change",
+"arm_secondary_pending_or_missing",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 686.16,
+"imps": 81346,
+"n": 84,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 8.74,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 686.16,
+"imps": 81346,
+"n": 138,
+"out_status": "confirmed",
+"sec_status": "pending/missing",
+"rate": null,
+"all_eligible": true
+}
+}
+},
+"ab-test_93": {
+"case": "case_93",
+"cats": [
+"clean_owner_signed_pilot_audit",
+"unequal_arm_impressions_gt5pct",
+"same_scope",
+"different_ads"
+],
+"arms": {
+"arm_01": {
+"deliveries": 1,
+"spend": 703.52,
+"imps": 42016,
+"n": 74,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 4.76,
+"all_eligible": true
+},
+"arm_02": {
+"deliveries": 1,
+"spend": 703.52,
+"imps": 55334,
+"n": 100,
+"out_status": "confirmed",
+"sec_status": "confirmed",
+"rate": 5.97,
+"all_eligible": true
+}
+}
+}
+}

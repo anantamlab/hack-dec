@@ -1,0 +1,4284 @@
+{
+"case_36": [
+"net_value_without_unit_value"
+],
+"case_37": [
+"caps_below_budget"
+],
+"case_38": [
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_41": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_43": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_44": [
+"net_value_without_unit_value",
+"video_ad_in_case"
+],
+"case_46": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_47": [
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_48": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_49": [
+"has_ineligible_scope"
+],
+"case_50": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_52": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_54": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_55": [
+"adlimit_below_scope_cap",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"zero_outcomes_cpo_undefined"
+],
+"case_57": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_58": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"outcome_multi_snapshot",
+"outcome_pending",
+"scope_without_delivery",
+"volume_leader_in_ineligible_scope"
+],
+"case_59": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_60": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_61": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_62": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"caps_below_budget",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_63": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_64": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_65": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_67": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_68": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_70": [
+"eligible_cap_null",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_71": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_72": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_73": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_74": [
+"eligible_cap_null",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_75": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"stale_delivery_over_180d",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_76": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_77": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_78": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_80": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_81": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_82": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_83": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_85": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"volume_leader_in_ineligible_scope"
+],
+"case_86": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_87": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_88": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_89": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"volume_leader_in_ineligible_scope"
+],
+"case_90": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_91": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_93": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_94": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_99": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_100": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_101": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_102": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_103": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"stale_delivery_over_180d",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_106": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_107": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"video_ad_in_case"
+],
+"case_109": [
+"ad_without_media",
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"zero_outcomes_cpo_undefined"
+],
+"case_111": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_112": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_113": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_114": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_115": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_116": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_117": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_118": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_119": [
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"zero_outcomes_cpo_undefined"
+],
+"case_121": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_122": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_123": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_124": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case",
+"zero_outcomes_cpo_undefined"
+],
+"case_126": [
+"ab_test_present",
+"ad_copy_null",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_127": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_128": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"volume_leader_in_ineligible_scope"
+],
+"case_129": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_131": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_132": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_133": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_134": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_135": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_138": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_139": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_140": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_141": [
+"ad_cta_null",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_142": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_143": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_145": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_147": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_148": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"stale_delivery_over_180d"
+],
+"case_149": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_150": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_151": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_152": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_153": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_155": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_156": [
+"caps_below_budget"
+],
+"case_157": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_158": [
+"net_value_without_unit_value",
+"video_ad_in_case"
+],
+"case_160": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_161": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"scope_without_delivery",
+"secondary_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_162": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_164": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_165": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_166": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_168": [
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case",
+"zero_outcomes_cpo_undefined"
+],
+"case_169": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_170": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"secondary_measured_zero",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_171": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_172": [
+"adlimit_below_scope_cap",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"zero_outcomes_cpo_undefined"
+],
+"case_173": [
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_175": [
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_176": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_177": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_178": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_179": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_180": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_182": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_183": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_184": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_188": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_189": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_190": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_191": [
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_192": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_193": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_195": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_196": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_197": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_198": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_199": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_200": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_201": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_202": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_205": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_207": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_208": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_209": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_210": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_211": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_212": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_213": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_214": [
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_215": [
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_216": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_217": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_218": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_219": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_221": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_222": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_224": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_225": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_226": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_227": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_228": [
+"ab_test_present",
+"ad_copy_null",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_229": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_231": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_232": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_233": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_234": [
+"ad_cta_null",
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_235": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_236": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_237": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_238": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_240": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_241": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_242": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_243": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_244": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_245": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_246": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_247": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_249": [
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_250": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_251": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_253": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_254": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_255": [
+"ad_without_media",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_256": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_257": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_258": [
+"caps_below_budget",
+"secondary_measured_zero",
+"video_ad_in_case"
+],
+"case_260": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_261": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_263": [
+"ad_without_media",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_264": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_265": [
+"ad_cta_null",
+"caps_below_budget"
+],
+"case_266": [
+"caps_below_budget"
+],
+"case_267": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_268": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_270": [
+"ad_cta_null",
+"eligible_cap_zero",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_272": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_273": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_274": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_275": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_276": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_277": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_281": [
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case",
+"zero_outcomes_cpo_undefined"
+],
+"case_282": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_283": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_285": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_287": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_288": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_289": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_290": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_291": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_293": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case",
+"video_segments_present"
+],
+"case_294": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_295": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_296": [
+"net_value_without_unit_value",
+"video_ad_in_case"
+],
+"case_297": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_298": [
+"ad_cta_null",
+"eligible_cap_null",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_299": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_300": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"secondary_measured_zero",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_302": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_303": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_304": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_305": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_306": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_307": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_308": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_309": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_311": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_312": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_313": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_314": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_315": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_316": [
+"eligible_cap_zero",
+"has_ineligible_scope"
+],
+"case_317": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_318": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_319": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_320": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_322": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_323": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_325": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_326": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_327": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_328": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_329": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_330": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_331": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_332": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_333": [
+"adlimit_below_scope_cap",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_334": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_335": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_336": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_337": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_339": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_340": [
+"ad_cta_null",
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_342": [
+"ad_cta_null",
+"eligible_cap_zero",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_343": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_346": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_347": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_348": [
+"ad_cta_null",
+"eligible_cap_null",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_349": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"secondary_exact_threshold",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_350": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_351": [
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_352": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_353": [
+"caps_below_budget",
+"secondary_measured_zero",
+"video_ad_in_case"
+],
+"case_354": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_355": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"video_ad_in_case"
+],
+"case_358": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_359": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_360": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_361": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_362": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_364": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_365": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_366": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_367": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_370": [
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_371": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_372": [
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_374": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_375": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_376": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_measured_zero",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_377": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_378": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_379": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_380": [
+"cheapest_eligible_fails_or_unknown_limit",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_382": [
+"cheapest_eligible_fails_or_unknown_limit",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_exact_threshold",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_383": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_384": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_385": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_386": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"secondary_measured_zero",
+"video_ad_in_case"
+],
+"case_387": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_388": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_389": [
+"cheapest_eligible_fails_or_unknown_limit",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_exact_threshold",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_390": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_391": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_392": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_393": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_394": [
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_395": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_396": [
+"caps_below_budget"
+],
+"case_397": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_398": [
+"adlimit_below_scope_cap",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_399": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_400": [
+"adlimit_below_scope_cap",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_401": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_402": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_404": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_406": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_407": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_408": [
+"ad_cta_null",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_409": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_411": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_412": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_413": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_414": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_415": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_416": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"secondary_measured_zero",
+"video_ad_in_case"
+],
+"case_417": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_418": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_419": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_421": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_422": [
+"eligible_cap_null",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_423": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_424": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_425": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_426": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_427": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_429": [
+"future_dated_rows_present",
+"has_ineligible_scope",
+"no_eligible_passing_cell",
+"outcome_multi_snapshot",
+"secondary_floor_operator_ge",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_430": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_431": [
+"cheapest_eligible_fails_or_unknown_limit",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_432": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_433": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_missing_row",
+"secondary_small_denominator_lt20",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_434": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_435": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_436": [
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_437": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_438": [
+"ab_test_present",
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_440": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_441": [
+"caps_below_budget"
+],
+"case_442": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"video_ad_in_case",
+"video_segments_present"
+],
+"case_443": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_444": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_446": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_447": [
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_448": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_449": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"volume_leader_in_ineligible_scope"
+],
+"case_450": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_451": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_452": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_453": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_454": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_455": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_456": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_457": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"volume_leader_in_ineligible_scope"
+],
+"case_458": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_459": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_missing_row",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_460": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_461": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_462": [
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_463": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_464": [
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_465": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_466": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_467": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_468": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_469": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_470": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_471": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_472": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_473": [
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_474": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_477": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_479": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_480": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_481": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"secondary_measured_zero",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_482": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"zero_outcomes_cpo_undefined"
+],
+"case_483": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_484": [
+"has_ineligible_scope"
+],
+"case_485": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_486": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_487": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_488": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_490": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_491": [
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_492": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_494": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"volume_leader_in_ineligible_scope"
+],
+"case_495": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_497": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_498": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_499": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_500": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_501": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_502": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_503": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_505": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_507": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_510": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_512": [
+"caps_below_budget"
+],
+"case_513": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"secondary_multi_snapshot",
+"volume_leader_in_ineligible_scope"
+],
+"case_514": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"stale_delivery_over_180d"
+],
+"case_515": [
+"adlimit_below_scope_cap",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_516": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_517": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_518": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_519": [
+"eligible_cap_zero",
+"has_ineligible_scope"
+],
+"case_520": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_521": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_522": [
+"eligible_cap_null",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_523": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_525": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending",
+"secondary_measured_zero",
+"video_ad_in_case"
+],
+"case_526": [
+"caps_below_budget"
+],
+"case_528": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_529": [
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_531": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_532": [
+"net_value_without_unit_value"
+],
+"case_533": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_534": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_535": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_536": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"secondary_measured_zero",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_537": [
+"caps_below_budget"
+],
+"case_538": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_539": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_541": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_542": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"secondary_measured_zero",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_543": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_544": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_545": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_546": [
+"caps_below_budget",
+"stale_delivery_over_180d",
+"video_ad_in_case"
+],
+"case_547": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_548": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_550": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_551": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_552": [
+"caps_below_budget"
+],
+"case_553": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_554": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_555": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_556": [
+"caps_below_budget",
+"stale_delivery_over_180d",
+"video_ad_in_case"
+],
+"case_557": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"video_ad_in_case"
+],
+"case_559": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_561": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_562": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_565": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"volume_leader_in_ineligible_scope"
+],
+"case_567": [
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_568": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_569": [
+"net_value_without_unit_value",
+"video_ad_in_case"
+],
+"case_570": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_571": [
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case",
+"zero_outcomes_cpo_undefined"
+],
+"case_572": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_573": [
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_574": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_575": [
+"ad_cta_null",
+"caps_below_budget",
+"stale_delivery_over_180d"
+],
+"case_576": [
+"ad_without_media",
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field",
+"stale_delivery_over_180d"
+],
+"case_577": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_578": [
+"adlimit_below_scope_cap",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"secondary_measured_zero",
+"video_ad_in_case",
+"zero_outcomes_cpo_undefined"
+],
+"case_579": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_580": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_581": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_582": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_584": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_585": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_586": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_587": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_588": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_589": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_590": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"volume_leader_in_ineligible_scope"
+],
+"case_591": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_592": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_593": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_595": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_596": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_597": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending"
+],
+"case_598": [
+"ad_cta_null",
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version"
+],
+"case_599": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_600": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_601": [
+"ad_without_media",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"question_references_delivery",
+"referenced_delivery_is_peer",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_602": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_603": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_604": [
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_null",
+"has_ineligible_scope",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"volume_leader_in_ineligible_scope"
+],
+"case_605": [
+"caps_below_budget",
+"video_ad_in_case"
+],
+"case_606": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_607": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"outcome_missing_row",
+"question_references_delivery",
+"referenced_delivery_in_this_case_ineligible_scope",
+"secondary_unavailable_or_missing",
+"volume_leader_in_ineligible_scope"
+],
+"case_608": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_609": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_610": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_611": [
+"eligible_cap_zero",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_612": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_613": [
+"ab_test_present",
+"ad_cta_null",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_614": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_617": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version",
+"stale_delivery_over_180d"
+],
+"case_618": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_619": [
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending",
+"video_ad_in_case"
+],
+"case_620": [
+"caps_below_budget"
+],
+"case_621": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_622": [
+"adlimit_below_scope_cap",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_624": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_625": [
+"adlimit_below_scope_cap",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"tie_best_cpo_among_eligible_passing",
+"volume_leader_in_ineligible_scope"
+],
+"case_626": [
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"incentive_cost_present",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"net_value_without_unit_value",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"stale_delivery_over_180d",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_627": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"limit_future_effective",
+"limit_future_reported",
+"limit_multi_version",
+"outcome_multi_snapshot",
+"outcome_restated_visible",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_628": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"limit_future_effective",
+"limit_multi_version",
+"video_ad_in_case"
+],
+"case_629": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible",
+"limit_future_effective",
+"limit_multi_version",
+"limit_remaining_capacity_field"
+],
+"case_631": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"eligible_cap_null",
+"limit_future_effective",
+"limit_multi_version"
+],
+"case_632": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"stale_delivery_over_180d",
+"volume_leader_in_ineligible_scope"
+],
+"case_634": [
+"eligible_cap_null",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible"
+],
+"case_635": [
+"adlimit_below_scope_cap",
+"min_evidence_clause",
+"outcome_multi_snapshot",
+"outcome_pending_then_settled_visible",
+"video_ad_in_case"
+],
+"case_638": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"volume_leader_in_ineligible_scope"
+],
+"case_639": [
+"ab_arm_spans_multiple_deliveries",
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"multi_delivery_cell",
+"scope_without_delivery",
+"volume_leader_in_ineligible_scope"
+],
+"case_640": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_641": [
+"ab_test_present",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"volume_leader_in_ineligible_scope"
+],
+"case_642": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_643": [
+"ab_test_present",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"has_ineligible_scope",
+"secondary_pending",
+"video_ad_in_case",
+"volume_leader_in_ineligible_scope"
+],
+"case_01": [
+"ab_test_present",
+"ad_without_media",
+"adlimit_below_scope_cap",
+"future_dated_rows_present",
+"limit_remaining_capacity_field",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"video_segments_present"
+],
+"case_02": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_03": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_04": [
+"ad_without_media",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_05": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_06": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_07": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_08": [
+"ad_copy_null",
+"ad_cta_null",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_09": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_10": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_11": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_12": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_13": [
+"caps_below_budget",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"no_eligible_passing_cell",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_14": [
+"ad_without_media",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_15": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_16": [
+"adlimit_below_scope_cap",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_17": [
+"adlimit_zero_visible",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_18": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_19": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_20": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_21": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_22": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"volume_leader_in_ineligible_scope"
+],
+"case_23": [
+"ad_cta_null",
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_24": [
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"secondary_measured_zero",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_25": [
+"ad_copy_null",
+"ad_cta_null",
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_exact_threshold",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_26": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_27": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_28": [
+"caps_below_budget",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_29": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"eligible_cap_zero",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_floor_operator_ge",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"volume_leader_in_ineligible_scope"
+],
+"case_30": [
+"caps_below_budget",
+"cheapest_eligible_fails_or_unknown_limit",
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_31": [
+"cheapest_passing_is_ineligible_scope",
+"future_dated_rows_present",
+"has_ineligible_scope",
+"secondary_multi_snapshot",
+"secondary_pending",
+"secondary_small_denominator_lt20",
+"video_ad_in_case",
+"video_segments_present",
+"volume_leader_in_ineligible_scope"
+],
+"case_32": [
+"ab_test_present",
+"ad_cta_null",
+"budget_lt60"
+],
+"case_33": [
+"budget_lt60"
+],
+"case_34": [
+"budget_lt60",
+"budget_zero",
+"eligible_cap_zero",
+"video_ad_in_case",
+"video_segments_present"
+],
+"case_35": [
+"adlimit_below_scope_cap",
+"adlimit_zero_visible"
+],
+"case_636": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"video_ad_in_case"
+],
+"case_637": [
+"adlimit_below_scope_cap",
+"cheapest_eligible_fails_or_unknown_limit",
+"video_ad_in_case"
+]
+}

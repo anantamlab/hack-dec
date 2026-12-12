@@ -1,0 +1,137 @@
+
+=== ab_tests.sqlite (221184 bytes)
+-- ab_tests: 210 rows
+CREATE TABLE "ab_tests" (
+        comparison_id TEXT NOT NULL,
+        arm_id TEXT NOT NULL,
+        delivery_id TEXT NOT NULL,
+        assignment_method TEXT NOT NULL,
+        changed_element TEXT NOT NULL,
+        held_fixed TEXT NOT NULL,
+        reported_on TEXT NOT NULL,
+        PRIMARY KEY (comparison_id,arm_id,delivery_id)
+    )
+   cols (nulls, distinct): {'comparison_id': (0, 98), 'arm_id': (0, 2), 'delivery_id': (0, 210), 'assignment_method': (0, 195), 'changed_element': (0, 126), 'held_fixed': (0, 118), 'reported_on': (0, 66)}
+   idx/trg: None
+
+=== ad_limits.sqlite (184320 bytes)
+-- ad_limits: 792 rows
+CREATE TABLE ad_limits (
+        limit_id TEXT PRIMARY KEY NOT NULL,
+        scope_id TEXT NOT NULL,
+        ad_id TEXT NOT NULL,
+        max_spend_usd REAL CHECK (max_spend_usd >= 0),
+        remaining_capacity INTEGER CHECK (remaining_capacity >= 0),
+        effective_on TEXT NOT NULL,
+        reported_on TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        CHECK (max_spend_usd IS NOT NULL OR remaining_capacity IS NOT NULL)
+    )
+   cols (nulls, distinct): {'limit_id': (0, 792), 'scope_id': (0, 324), 'ad_id': (0, 94), 'max_spend_usd': (0, 76), 'remaining_capacity': (774, 2), 'effective_on': (0, 155), 'reported_on': (0, 141), 'reason': (0, 263)}
+   idx/trg: None
+
+=== ads.sqlite (81920 bytes)
+-- ads: 221 rows
+CREATE TABLE "ads" (
+            ad_id TEXT PRIMARY KEY NOT NULL,
+            campaign_id TEXT NOT NULL,
+            ad_copy TEXT,
+            cta TEXT,
+            media_path TEXT NOT NULL DEFAULT '',
+            ad_source TEXT NOT NULL CHECK (ad_source IN ('campaign','peer')),
+            brand TEXT NOT NULL,
+            UNIQUE (campaign_id, ad_id)
+        )
+   cols (nulls, distinct): {'ad_id': (0, 221), 'campaign_id': (0, 30), 'ad_copy': (3, 168), 'cta': (18, 19), 'media_path': (0, 81), 'ad_source': (0, 2), 'brand': (0, 40)}
+   idx/trg: None
+   idx/trg: None
+
+=== case_scopes.sqlite (217088 bytes)
+-- case_scopes: 1239 rows
+CREATE TABLE case_scopes (
+        scope_id TEXT PRIMARY KEY NOT NULL,
+        case_id TEXT,
+        country TEXT NOT NULL,
+        region TEXT,
+        audience TEXT NOT NULL,
+        platform TEXT NOT NULL,
+        channel TEXT NOT NULL,
+        device TEXT,
+        os TEXT,
+        language TEXT,
+        age_band TEXT,
+        eligible INTEGER CHECK (eligible IN (0,1)),
+        max_spend_usd REAL CHECK (max_spend_usd >= 0),
+        CHECK (case_id IS NOT NULL AND eligible IS NOT NULL
+            OR case_id IS NULL AND eligible IS NULL AND max_spend_usd IS NULL)
+    )
+   cols (nulls, distinct): {'scope_id': (0, 1239), 'case_id': (45, 537), 'country': (0, 20), 'region': (0, 63), 'audience': (0, 225), 'platform': (0, 6), 'channel': (0, 16), 'device': (0, 3), 'os': (0, 8), 'language': (2, 24), 'age_band': (0, 20), 'eligible': (45, 2), 'max_spend_usd': (593, 58)}
+   idx/trg: None
+
+=== delivery_report.sqlite (204800 bytes)
+-- delivery_report: 2155 rows
+CREATE TABLE delivery_report (
+        delivery_id TEXT PRIMARY KEY NOT NULL,
+        scope_id TEXT NOT NULL,
+        delivery_date TEXT NOT NULL,
+        impressions INTEGER NOT NULL CHECK (impressions >= 0),
+        clicks INTEGER NOT NULL CHECK (clicks >= 0),
+        interactions INTEGER CHECK (interactions >= 0),
+        video_starts INTEGER CHECK (video_starts >= 0),
+        spend_usd REAL NOT NULL CHECK (spend_usd >= 0),
+        ad_id TEXT NOT NULL
+    )
+   cols (nulls, distinct): {'delivery_id': (0, 2155), 'scope_id': (0, 1236), 'delivery_date': (0, 344), 'impressions': (0, 1976), 'clicks': (0, 1360), 'interactions': (0, 1449), 'video_starts': (1252, 758), 'spend_usd': (0, 962), 'ad_id': (0, 221)}
+   idx/trg: None
+
+=== outcome_reports.sqlite (921600 bytes)
+-- outcome_reports: 4571 rows
+CREATE TABLE outcome_reports (
+        report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        event TEXT NOT NULL,
+        stage TEXT NOT NULL CHECK (stage IN ('funnel','outcome')),
+        count INTEGER CHECK (count >= 0),
+        reported_on TEXT NOT NULL,
+        settles_on TEXT,
+        measurement_definition TEXT,
+        CHECK (settles_on IS NULL OR (count IS NULL AND settles_on >= reported_on)),
+        UNIQUE (delivery_id,event,reported_on)
+    )
+   cols (nulls, distinct): {'report_id': (0, 4571), 'delivery_id': (0, 2155), 'event': (0, 82), 'stage': (0, 2), 'count': (62, 861), 'reported_on': (0, 492), 'settles_on': (4509, 57), 'measurement_definition': (4049, 166)}
+   idx/trg: None
+   idx/trg: None
+
+=== secondary_reports.sqlite (417792 bytes)
+-- secondary_reports: 2193 rows
+CREATE TABLE secondary_reports (
+        report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        metric TEXT NOT NULL,
+        numerator INTEGER CHECK (numerator BETWEEN 0 AND denominator),
+        denominator INTEGER CHECK (denominator >= 0),
+        window_days INTEGER NOT NULL CHECK (window_days >= 0),
+        reported_on TEXT NOT NULL,
+        settles_on TEXT,
+        CHECK (numerator IS NULL OR denominator IS NOT NULL),
+        CHECK (settles_on IS NULL OR (numerator IS NULL AND settles_on >= reported_on)),
+        UNIQUE (delivery_id,metric,reported_on)
+    )
+   cols (nulls, distinct): {'report_id': (0, 2193), 'delivery_id': (0, 2096), 'metric': (0, 61), 'numerator': (77, 117), 'denominator': (0, 617), 'window_days': (0, 7), 'reported_on': (0, 431), 'settles_on': (2116, 39)}
+   idx/trg: None
+   idx/trg: None
+
+=== video_segment_metrics.sqlite (106496 bytes)
+-- video_segment_metrics: 594 rows
+CREATE TABLE video_segment_metrics (
+        segment_report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        segment_start_ms INTEGER NOT NULL CHECK (segment_start_ms >= 0),
+        segment_end_ms INTEGER NOT NULL CHECK (segment_end_ms > segment_start_ms),
+        playbacks_at_start INTEGER NOT NULL CHECK (playbacks_at_start >= 0),
+        playbacks_at_end INTEGER NOT NULL CHECK (playbacks_at_end BETWEEN 0 AND playbacks_at_start),
+        cta_clicks INTEGER CHECK (cta_clicks >= 0),
+        reported_on TEXT NOT NULL
+    )
+   cols (nulls, distinct): {'segment_report_id': (0, 594), 'delivery_id': (0, 270), 'segment_start_ms': (0, 79), 'segment_end_ms': (0, 110), 'playbacks_at_start': (0, 433), 'playbacks_at_end': (0, 411), 'cta_clicks': (0, 86), 'reported_on': (0, 60)}
+   idx/trg: None

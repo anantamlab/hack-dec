@@ -1,0 +1,1929 @@
+{
+"SCORED": {
+"case_36": [
+"net_value_math"
+],
+"case_37": [
+"account_note"
+],
+"case_38": [
+"stock_or_slot_limit"
+],
+"case_41": [],
+"case_43": [
+"min_evidence"
+],
+"case_44": [
+"net_value_math"
+],
+"case_46": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_47": [],
+"case_48": [],
+"case_49": [
+"breakdown_agg"
+],
+"case_50": [
+"test_deadline"
+],
+"case_52": [
+"creative_detail",
+"stock_or_slot_limit"
+],
+"case_54": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_55": [
+"account_note",
+"propose_test"
+],
+"case_57": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_58": [
+"pending_evidence"
+],
+"case_59": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_60": [],
+"case_61": [
+"threshold_equality"
+],
+"case_62": [],
+"case_63": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_64": [
+"threshold_equality"
+],
+"case_65": [],
+"case_67": [],
+"case_68": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_70": [
+"min_evidence"
+],
+"case_71": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_72": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_73": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_74": [
+"min_evidence"
+],
+"case_75": [],
+"case_76": [
+"audited_rate"
+],
+"case_77": [],
+"case_78": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_80": [],
+"case_81": [
+"min_evidence",
+"net_value_math"
+],
+"case_82": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_83": [
+"account_note",
+"propose_test"
+],
+"case_85": [
+"completed_ab",
+"propose_test"
+],
+"case_86": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_87": [
+"min_evidence"
+],
+"case_88": [
+"creative_detail"
+],
+"case_89": [
+"completed_ab",
+"propose_test"
+],
+"case_90": [
+"breakdown_agg"
+],
+"case_91": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_93": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_94": [
+"breakdown_agg"
+],
+"case_99": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_100": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_101": [],
+"case_102": [
+"min_evidence"
+],
+"case_103": [
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit",
+"test_deadline"
+],
+"case_106": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_107": [],
+"case_109": [
+"account_note",
+"propose_test"
+],
+"case_111": [],
+"case_112": [],
+"case_113": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_114": [
+"min_evidence"
+],
+"case_115": [],
+"case_116": [],
+"case_117": [
+"breakdown_agg"
+],
+"case_118": [
+"min_evidence"
+],
+"case_119": [
+"account_note",
+"propose_test"
+],
+"case_121": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_122": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_123": [],
+"case_124": [
+"account_note",
+"propose_test"
+],
+"case_126": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_127": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stale_report",
+"stock_or_slot_limit"
+],
+"case_128": [
+"completed_ab",
+"propose_test"
+],
+"case_129": [
+"min_evidence"
+],
+"case_131": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_132": [
+"threshold_equality"
+],
+"case_133": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_134": [],
+"case_135": [],
+"case_138": [
+"test_deadline",
+"test_pricing"
+],
+"case_139": [
+"min_evidence"
+],
+"case_140": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_141": [],
+"case_142": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_143": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_145": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_147": [],
+"case_148": [],
+"case_149": [
+"min_evidence"
+],
+"case_150": [
+"account_note",
+"net_value_math"
+],
+"case_151": [
+"net_value_math"
+],
+"case_152": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_153": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_155": [],
+"case_156": [
+"account_note"
+],
+"case_157": [
+"creative_detail",
+"threshold_equality"
+],
+"case_158": [
+"net_value_math"
+],
+"case_160": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_161": [
+"completed_ab",
+"propose_test"
+],
+"case_162": [
+"creative_detail",
+"stock_or_slot_limit"
+],
+"case_164": [],
+"case_165": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_166": [],
+"case_168": [
+"account_note",
+"propose_test"
+],
+"case_169": [
+"breakdown_agg"
+],
+"case_170": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_171": [
+"threshold_equality"
+],
+"case_172": [
+"account_note",
+"propose_test"
+],
+"case_173": [
+"breakdown_agg"
+],
+"case_175": [
+"breakdown_agg"
+],
+"case_176": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_177": [
+"min_evidence",
+"net_value_math"
+],
+"case_178": [
+"breakdown_agg"
+],
+"case_179": [],
+"case_180": [
+"net_value_math"
+],
+"case_182": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_183": [
+"breakdown_agg",
+"net_value_math"
+],
+"case_184": [],
+"case_188": [
+"creative_detail"
+],
+"case_189": [
+"audited_rate",
+"pending_evidence"
+],
+"case_190": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_191": [],
+"case_192": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_193": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_195": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_196": [
+"completed_ab",
+"propose_test"
+],
+"case_197": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_198": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_199": [],
+"case_200": [
+"completed_ab",
+"propose_test"
+],
+"case_201": [
+"account_note"
+],
+"case_202": [],
+"case_205": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_207": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_208": [
+"breakdown_agg"
+],
+"case_209": [
+"audited_rate",
+"stock_or_slot_limit",
+"zero_cap_reopen"
+],
+"case_210": [
+"account_note",
+"propose_test"
+],
+"case_211": [
+"breakdown_agg",
+"net_value_math"
+],
+"case_212": [
+"account_note",
+"net_value_math"
+],
+"case_213": [
+"breakdown_agg"
+],
+"case_214": [
+"breakdown_agg"
+],
+"case_215": [
+"breakdown_agg"
+],
+"case_216": [
+"completed_ab",
+"creative_detail",
+"new_creative_brief",
+"propose_test"
+],
+"case_217": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_218": [],
+"case_219": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_221": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_222": [
+"completed_ab",
+"net_value_math",
+"propose_test"
+],
+"case_224": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_225": [
+"min_evidence"
+],
+"case_226": [],
+"case_227": [
+"min_evidence",
+"net_value_math"
+],
+"case_228": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_229": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_231": [],
+"case_232": [
+"account_note",
+"propose_test"
+],
+"case_233": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_234": [
+"breakdown_agg"
+],
+"case_235": [
+"account_note",
+"propose_test"
+],
+"case_236": [
+"creative_detail",
+"stock_or_slot_limit"
+],
+"case_237": [
+"creative_detail",
+"test_pricing"
+],
+"case_238": [
+"min_evidence"
+],
+"case_240": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_241": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_242": [
+"creative_detail",
+"threshold_equality"
+],
+"case_243": [
+"net_value_math"
+],
+"case_244": [],
+"case_245": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_246": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_247": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_249": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"zero_cap_reopen"
+],
+"case_250": [],
+"case_251": [
+"completed_ab",
+"propose_test"
+],
+"case_253": [
+"min_evidence"
+],
+"case_254": [
+"min_evidence"
+],
+"case_255": [
+"breakdown_agg"
+],
+"case_256": [
+"account_note"
+],
+"case_257": [
+"threshold_equality"
+],
+"case_258": [
+"account_note"
+],
+"case_260": [
+"account_note",
+"propose_test"
+],
+"case_261": [
+"account_note"
+],
+"case_263": [
+"account_note",
+"propose_test"
+],
+"case_264": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_265": [
+"account_note"
+],
+"case_266": [
+"account_note"
+],
+"case_267": [
+"stock_or_slot_limit",
+"threshold_equality"
+],
+"case_268": [
+"completed_ab",
+"creative_detail",
+"new_creative_brief",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_270": [
+"breakdown_agg"
+],
+"case_272": [],
+"case_273": [
+"ineligible_leader",
+"net_value_math",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_274": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_275": [
+"new_creative_brief"
+],
+"case_276": [
+"threshold_equality"
+],
+"case_277": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_281": [
+"account_note",
+"propose_test"
+],
+"case_282": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_283": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_285": [
+"ineligible_leader",
+"net_value_math",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_287": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_288": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_289": [
+"breakdown_agg"
+],
+"case_290": [],
+"case_291": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_293": [
+"breakdown_agg",
+"pending_evidence",
+"projection"
+],
+"case_294": [],
+"case_295": [
+"breakdown_agg"
+],
+"case_296": [
+"net_value_math"
+],
+"case_297": [
+"breakdown_agg"
+],
+"case_298": [
+"min_evidence"
+],
+"case_299": [],
+"case_300": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_302": [
+"completed_ab",
+"propose_test"
+],
+"case_303": [
+"stock_or_slot_limit"
+],
+"case_304": [
+"threshold_equality"
+],
+"case_305": [
+"completed_ab",
+"creative_detail",
+"pending_evidence",
+"propose_test"
+],
+"case_306": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_307": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_308": [
+"block_alternative",
+"ineligible_leader",
+"projection",
+"stale_report"
+],
+"case_309": [],
+"case_311": [
+"min_evidence"
+],
+"case_312": [],
+"case_313": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_314": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_315": [
+"min_evidence"
+],
+"case_316": [
+"breakdown_agg"
+],
+"case_317": [],
+"case_318": [],
+"case_319": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_320": [
+"creative_detail",
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_322": [],
+"case_323": [],
+"case_325": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_326": [
+"creative_detail",
+"threshold_equality"
+],
+"case_327": [
+"min_evidence"
+],
+"case_328": [
+"creative_detail",
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_329": [
+"test_deadline"
+],
+"case_330": [
+"account_note"
+],
+"case_331": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_332": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_333": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_334": [
+"account_note"
+],
+"case_335": [],
+"case_336": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_337": [],
+"case_339": [],
+"case_340": [
+"breakdown_agg"
+],
+"case_342": [
+"breakdown_agg"
+],
+"case_343": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_346": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_347": [],
+"case_348": [
+"min_evidence"
+],
+"case_349": [
+"audited_rate"
+],
+"case_350": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_351": [
+"breakdown_agg"
+],
+"case_352": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_353": [
+"account_note"
+],
+"case_354": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_355": [
+"creative_detail"
+],
+"case_358": [
+"audited_rate",
+"ranking_per_dollar"
+],
+"case_359": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_360": [
+"stock_or_slot_limit"
+],
+"case_361": [],
+"case_362": [
+"breakdown_agg"
+],
+"case_364": [
+"ineligible_leader",
+"net_value_math",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_365": [],
+"case_366": [
+"account_note",
+"propose_test"
+],
+"case_367": [],
+"case_370": [],
+"case_371": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_372": [
+"breakdown_agg"
+],
+"case_374": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_375": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_376": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_377": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_378": [],
+"case_379": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_380": [
+"audited_rate"
+],
+"case_382": [
+"audited_rate"
+],
+"case_383": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_384": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_385": [],
+"case_386": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"propose_test",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_387": [
+"breakdown_agg"
+],
+"case_388": [
+"completed_ab",
+"creative_detail",
+"language",
+"propose_test"
+],
+"case_389": [
+"audited_rate"
+],
+"case_390": [
+"min_evidence"
+],
+"case_391": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stale_report"
+],
+"case_392": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_393": [],
+"case_394": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"zero_cap_reopen"
+],
+"case_395": [],
+"case_396": [
+"account_note"
+],
+"case_397": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_398": [],
+"case_399": [
+"completed_ab",
+"net_value_math",
+"propose_test"
+],
+"case_400": [],
+"case_401": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_402": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_404": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_406": [
+"account_note",
+"propose_test"
+],
+"case_407": [
+"threshold_equality"
+],
+"case_408": [],
+"case_409": [
+"completed_ab",
+"creative_detail",
+"pending_evidence",
+"propose_test"
+],
+"case_411": [],
+"case_412": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_413": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_414": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_415": [
+"completed_ab",
+"propose_test"
+],
+"case_416": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"propose_test",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_417": [],
+"case_418": [
+"min_evidence"
+],
+"case_419": [
+"account_note"
+],
+"case_421": [
+"min_evidence"
+],
+"case_422": [
+"min_evidence"
+],
+"case_423": [],
+"case_424": [],
+"case_425": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_426": [],
+"case_427": [],
+"case_429": [
+"audited_rate"
+],
+"case_430": [
+"account_note"
+],
+"case_431": [
+"audited_rate",
+"ranking_per_dollar"
+],
+"case_432": [
+"account_note",
+"propose_test"
+],
+"case_433": [
+"stock_or_slot_limit"
+],
+"case_434": [
+"breakdown_agg"
+],
+"case_435": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stale_report"
+],
+"case_436": [],
+"case_437": [
+"completed_ab",
+"propose_test"
+],
+"case_438": [],
+"case_440": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_441": [
+"account_note"
+],
+"case_442": [
+"breakdown_agg",
+"pending_evidence",
+"projection",
+"stock_or_slot_limit"
+],
+"case_443": [],
+"case_444": [
+"account_note"
+],
+"case_446": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_447": [
+"breakdown_agg"
+],
+"case_448": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_449": [
+"completed_ab",
+"propose_test"
+],
+"case_450": [
+"breakdown_agg"
+],
+"case_451": [
+"threshold_equality"
+],
+"case_452": [
+"creative_detail",
+"threshold_equality"
+],
+"case_453": [],
+"case_454": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_455": [
+"completed_ab",
+"creative_detail",
+"language",
+"propose_test"
+],
+"case_456": [
+"completed_ab",
+"creative_detail",
+"new_creative_brief",
+"propose_test"
+],
+"case_457": [
+"creative_detail",
+"stock_or_slot_limit"
+],
+"case_458": [
+"completed_ab",
+"net_value_math",
+"propose_test"
+],
+"case_459": [
+"creative_detail",
+"stock_or_slot_limit"
+],
+"case_460": [
+"breakdown_agg",
+"net_value_math"
+],
+"case_461": [],
+"case_462": [],
+"case_463": [
+"account_note"
+],
+"case_464": [
+"breakdown_agg"
+],
+"case_465": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_466": [],
+"case_467": [],
+"case_468": [
+"net_value_math"
+],
+"case_469": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_470": [
+"block_alternative",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_471": [
+"completed_ab",
+"propose_test"
+],
+"case_472": [
+"account_note",
+"net_value_math"
+],
+"case_473": [],
+"case_474": [
+"completed_ab",
+"net_value_math",
+"propose_test"
+],
+"case_477": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_479": [
+"completed_ab",
+"propose_test"
+],
+"case_480": [],
+"case_481": [],
+"case_482": [
+"account_note",
+"propose_test"
+],
+"case_483": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_484": [
+"breakdown_agg"
+],
+"case_485": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_486": [],
+"case_487": [
+"min_evidence"
+],
+"case_488": [],
+"case_490": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_491": [
+"breakdown_agg"
+],
+"case_492": [
+"net_value_math"
+],
+"case_494": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_495": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_497": [],
+"case_498": [
+"min_evidence"
+],
+"case_499": [],
+"case_500": [
+"completed_ab",
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_501": [],
+"case_502": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_503": [],
+"case_505": [
+"account_note"
+],
+"case_507": [],
+"case_510": [],
+"case_512": [
+"account_note"
+],
+"case_513": [
+"stock_or_slot_limit",
+"zero_cap_reopen"
+],
+"case_514": [],
+"case_515": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_516": [
+"threshold_equality"
+],
+"case_517": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_518": [
+"block_alternative",
+"net_value_math",
+"projection",
+"ranking_per_dollar",
+"stale_report"
+],
+"case_519": [
+"breakdown_agg"
+],
+"case_520": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_521": [],
+"case_522": [
+"min_evidence"
+],
+"case_523": [
+"draft_awaiting",
+"pending_evidence",
+"shared_cap",
+"stock_or_slot_limit"
+],
+"case_525": [
+"account_note",
+"propose_test"
+],
+"case_526": [
+"account_note"
+],
+"case_528": [
+"completed_ab",
+"propose_test"
+],
+"case_529": [
+"account_note"
+],
+"case_531": [],
+"case_532": [
+"net_value_math"
+],
+"case_533": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_534": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_535": [
+"min_evidence"
+],
+"case_536": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_537": [
+"account_note"
+],
+"case_538": [
+"breakdown_agg"
+],
+"case_539": [],
+"case_541": [
+"creative_detail"
+],
+"case_542": [],
+"case_543": [
+"breakdown_agg"
+],
+"case_544": [],
+"case_545": [
+"min_evidence"
+],
+"case_546": [
+"account_note"
+],
+"case_547": [
+"breakdown_agg",
+"net_value_math"
+],
+"case_548": [],
+"case_550": [
+"completed_ab",
+"propose_test"
+],
+"case_551": [],
+"case_552": [
+"account_note"
+],
+"case_553": [],
+"case_554": [],
+"case_555": [
+"min_evidence"
+],
+"case_556": [
+"account_note"
+],
+"case_557": [
+"net_value_math"
+],
+"case_559": [
+"min_evidence",
+"net_value_math"
+],
+"case_561": [
+"completed_ab",
+"propose_test"
+],
+"case_562": [],
+"case_565": [
+"pending_evidence"
+],
+"case_567": [],
+"case_568": [
+"min_evidence"
+],
+"case_569": [
+"net_value_math"
+],
+"case_570": [
+"creative_detail"
+],
+"case_571": [
+"account_note",
+"propose_test"
+],
+"case_572": [
+"threshold_equality"
+],
+"case_573": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_574": [],
+"case_575": [
+"account_note"
+],
+"case_576": [],
+"case_577": [
+"net_value_math"
+],
+"case_578": [
+"account_note",
+"propose_test"
+],
+"case_579": [
+"completed_ab",
+"creative_detail",
+"propose_test"
+],
+"case_580": [],
+"case_581": [
+"threshold_equality"
+],
+"case_582": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_584": [
+"account_note"
+],
+"case_585": [
+"account_note"
+],
+"case_586": [
+"block_alternative",
+"projection",
+"stale_report"
+],
+"case_587": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_588": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_589": [
+"net_value_math"
+],
+"case_590": [],
+"case_591": [
+"account_note",
+"net_value_math"
+],
+"case_592": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_593": [
+"breakdown_agg"
+],
+"case_595": [
+"creative_detail",
+"threshold_equality"
+],
+"case_596": [],
+"case_597": [
+"min_evidence"
+],
+"case_598": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_599": [
+"threshold_equality"
+],
+"case_600": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_601": [
+"peer_benchmark",
+"ref_extract"
+],
+"case_602": [
+"breakdown_agg"
+],
+"case_603": [
+"breakdown_agg"
+],
+"case_604": [
+"test_deadline"
+],
+"case_605": [
+"account_note"
+],
+"case_606": [
+"ineligible_leader",
+"net_value_math",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_607": [
+"ineligible_leader",
+"peer_benchmark",
+"ref_extract",
+"stale_report"
+],
+"case_608": [
+"breakdown_agg"
+],
+"case_609": [
+"min_evidence"
+],
+"case_610": [
+"threshold_equality"
+],
+"case_611": [
+"breakdown_agg"
+],
+"case_612": [
+"completed_ab",
+"creative_detail",
+"propose_test",
+"stale_report",
+"stock_or_slot_limit"
+],
+"case_613": [],
+"case_614": [],
+"case_617": [],
+"case_618": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_619": [
+"min_evidence"
+],
+"case_620": [
+"account_note"
+],
+"case_621": [
+"min_evidence"
+],
+"case_622": [],
+"case_624": [
+"breakdown_agg"
+],
+"case_625": [
+"creative_detail"
+],
+"case_626": [
+"block_alternative",
+"ineligible_leader",
+"net_value_math",
+"projection",
+"stale_report"
+],
+"case_627": [
+"completed_ab",
+"creative_detail",
+"new_creative_brief",
+"propose_test",
+"stock_or_slot_limit"
+],
+"case_628": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_629": [],
+"case_631": [
+"draft_awaiting",
+"pending_evidence",
+"propose_test"
+],
+"case_632": [],
+"case_634": [
+"min_evidence"
+],
+"case_635": [
+"min_evidence"
+],
+"case_638": [
+"stale_report",
+"test_deadline"
+],
+"case_639": [
+"creative_detail",
+"stale_report"
+],
+"case_640": [
+"language"
+],
+"case_641": [
+"language"
+],
+"case_642": [
+"language",
+"pending_evidence",
+"stress_what_if"
+],
+"case_643": [
+"language",
+"pending_evidence",
+"stress_what_if"
+]
+},
+"SAMPLE": {
+"case_01": [
+"completed_ab",
+"creative_detail",
+"pending_evidence",
+"propose_test"
+],
+"case_02": [
+"breakdown_agg"
+],
+"case_03": [
+"ineligible_leader",
+"stock_or_slot_limit",
+"stress_what_if"
+],
+"case_04": [
+"pending_evidence",
+"zero_cap_reopen"
+],
+"case_05": [
+"ranking_per_dollar",
+"stock_or_slot_limit"
+],
+"case_06": [
+"stock_or_slot_limit"
+],
+"case_07": [
+"breakdown_agg",
+"stale_report"
+],
+"case_08": [
+"stock_or_slot_limit",
+"stress_what_if"
+],
+"case_09": [
+"creative_detail"
+],
+"case_10": [
+"threshold_equality"
+],
+"case_11": [
+"ineligible_leader",
+"new_creative_brief",
+"stress_what_if"
+],
+"case_12": [
+"net_value_math",
+"ranking_per_dollar",
+"stock_or_slot_limit"
+],
+"case_13": [
+"pending_evidence",
+"test_deadline"
+],
+"case_14": [
+"ineligible_leader",
+"stock_or_slot_limit"
+],
+"case_15": [
+"ineligible_leader",
+"pending_evidence",
+"stale_report",
+"stock_or_slot_limit"
+],
+"case_16": [
+"ranking_per_dollar",
+"stock_or_slot_limit"
+],
+"case_17": [
+"creative_detail",
+"stock_or_slot_limit",
+"zero_cap_reopen"
+],
+"case_18": [],
+"case_19": [
+"pending_evidence",
+"stock_or_slot_limit",
+"zero_cap_reopen"
+],
+"case_20": [],
+"case_21": [
+"stress_what_if"
+],
+"case_22": [
+"ineligible_leader",
+"ranking_per_dollar"
+],
+"case_23": [
+"stock_or_slot_limit",
+"zero_cap_reopen"
+],
+"case_24": [
+"completed_ab",
+"pending_evidence"
+],
+"case_25": [
+"stress_what_if",
+"threshold_equality"
+],
+"case_26": [
+"pending_evidence",
+"stock_or_slot_limit"
+],
+"case_27": [
+"net_value_math",
+"stale_report",
+"stress_what_if"
+],
+"case_28": [
+"stress_what_if"
+],
+"case_29": [
+"ineligible_leader",
+"stale_report",
+"zero_cap_reopen"
+],
+"case_30": [
+"breakdown_agg"
+],
+"case_31": [],
+"case_32": [
+"completed_ab",
+"propose_test"
+],
+"case_33": [
+"net_value_math",
+"peer_benchmark",
+"propose_test"
+],
+"case_34": [
+"creative_detail",
+"propose_test"
+],
+"case_35": [
+"stale_report",
+"zero_cap_reopen"
+],
+"case_636": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+],
+"case_637": [
+"propose_test",
+"stock_or_slot_limit",
+"test_pricing"
+]
+}
+}

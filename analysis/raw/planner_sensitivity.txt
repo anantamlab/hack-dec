@@ -1,0 +1,13 @@
+scored cases analysed: 438 of 500
+baseline: zero allocation: 1 | partial (<budget): 112 | full: 325
+baseline alloc rows/case: Counter({1: 352, 2: 85, 0: 1})
+zero-allocation cases: ['case_429']
+no_asof_filter(leak: latest snapshots)           changes   33/438  e.g. ['case_58', 'case_65', 'case_85', 'case_87']
+ignore_eligibility                               changes  306/438  e.g. ['case_37', 'case_41', 'case_46', 'case_47']
+ignore_secondary_limit                           changes   73/438  e.g. ['case_50', 'case_60', 'case_76', 'case_85']
+treat_pending_secondary_as_pass                  changes   10/438  e.g. ['case_85', 'case_89', 'case_128', 'case_189']
+ignore_ad_limits                                 changes  108/438  e.g. ['case_50', 'case_55', 'case_62', 'case_82']
+ad_limits_effective_only(ignore reported_on)     changes    0/438  e.g. []
+ad_limits_all_versions_latest(leak)              changes   70/438  e.g. ['case_50', 'case_62', 'case_82', 'case_88']
+null_scope_cap=>0 (unfundable)                   changes   61/438  e.g. ['case_38', 'case_70', 'case_74', 'case_109']
+ignore_min_evidence_clause                       changes    0/438  e.g. []

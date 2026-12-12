@@ -1,0 +1,35 @@
+## outcome_reports: snapshots per (delivery,event)
+Counter({1: 4235, 2: 165, 3: 2})
+## stage x (count null) x (settles_on null): [{'stage': 'funnel', 'cnull': 0, 'snull': 1, 'n': 2289}, {'stage': 'outcome', 'cnull': 0, 'snull': 1, 'n': 2220}, {'stage': 'outcome', 'cnull': 1, 'snull': 0, 'n': 62}]
+## events per stage (top):
+   {'stage': 'funnel', 'event': 'guide_form_submitted', 'n': 125, 'd': 125}
+   {'stage': 'funnel', 'event': 'outbound_click', 'n': 89, 'd': 89}
+   {'stage': 'outcome', 'event': 'first_fulfilled_attributed_app_order', 'n': 89, 'd': 81}
+   {'stage': 'outcome', 'event': 'first_paid_delivered_eligible_app_order', 'n': 87, 'd': 81}
+   {'stage': 'outcome', 'event': 'net_fulfilled_featured_apple_unit', 'n': 84, 'd': 80}
+   {'stage': 'outcome', 'event': 'confirmed_eligible_kit_request', 'n': 82, 'd': 72}
+   {'stage': 'funnel', 'event': 'featured_units_ordered', 'n': 80, 'd': 80}
+   {'stage': 'outcome', 'event': 'first_verified_assigned_workflow_after_install', 'n': 80, 'd': 72}
+   {'stage': 'outcome', 'event': 'fulfilled_paid_featured_tiramisu_drink_order', 'n': 80, 'd': 76}
+   {'stage': 'outcome', 'event': 'retained_eligible_coastal_collection_order', 'n': 80, 'd': 76}
+   {'stage': 'outcome', 'event': 'retained_eligible_playset_order', 'n': 80, 'd': 76}
+   {'stage': 'outcome', 'event': 'confirmed_eligible_gift_claim', 'n': 78, 'd': 74}
+   {'stage': 'outcome', 'event': 'four_distinct_lines_active_and_ports_complete', 'n': 78, 'd': 70}
+   {'stage': 'funnel', 'event': 'attributed_new_install', 'n': 77, 'd': 77}
+distinct funnel events: 41  outcome events: 41
+## outcome events per delivery:  Counter({(1, 1): 1999, (2, 1): 114, (1, 0): 22, (2, 0): 20})
+## secondary snapshots per (delivery,metric): Counter({1: 2040, 2: 75, 3: 1})
+## secondary metrics per delivery: Counter({1: 2076, 2: 20})
+## secondary window_days: [{'window_days': 2, 'n': 3}, {'window_days': 3, 'n': 1660}, {'window_days': 4, 'n': 6}, {'window_days': 5, 'n': 6}, {'window_days': 6, 'n': 10}, {'window_days': 7, 'n': 502}, {'window_days': 8, 'n': 6}]
+## secondary: num null/den zero: [{'nn': 0, 'dz': 0, 'sn': 1, 'n': 2116}, {'nn': 1, 'dz': 0, 'sn': 0, 'n': 77}]
+## secondary num==den? 8  num=0: 95
+## outcome zero counts: 40  null: 62
+## measurement_definition non-null by stage: [{'stage': 'funnel', 'measurement_definition is null isnull': 0, 'n': 2289}, {'stage': 'outcome', 'measurement_definition is null isnull': 0, 'n': 2282}]
+## delivery nulls: interactions null: 0 video_starts null: 1252 zero spend: 0 zero impr: 0 clicks>impr: 0 inter<clicks: 0 video_starts>impr: 0
+## spend dist: [{'mn': 36.0, 'mx': 4187.54, 'av': 516.6475174013921}]
+## ad has video media (mp4) vs video_starts non-null: [{'mp4': 0, 'vs': 0, 'n': 1252}, {'mp4': 1, 'vs': 1, 'n': 903}]
+## (delivery,event) multi-snapshot examples:
+   {'delivery_id': 'delivery_1000', 'event': 'verified_first_sandbox_campaign_published', 'n': 2} [('outcome-report_2056', 140, '2026-08-20', None), ('outcome-report_2059', 70, '2026-08-28', None)]
+   {'delivery_id': 'delivery_1003', 'event': 'fulfilled_featured_multipack_order', 'n': 2} [('outcome-report_2065', None, '2026-12-13', '2026-12-15'), ('outcome-report_2066', 22, '2026-12-16', None)]
+   {'delivery_id': 'delivery_1005', 'event': 'retained_order_with_featured_creme_bar', 'n': 2} [('outcome-report_2070', None, '2026-05-02', '2026-05-10'), ('outcome-report_2071', 22, '2026-05-13', None)]
+   {'delivery_id': 'delivery_1010', 'event': 'unique_confirmed_ai_factory_guide_download', 'n': 2} [('outcome-report_2082', None, '2026-08-16', '2026-08-23'), ('outcome-report_2083', 0, '2026-08-24', None)]

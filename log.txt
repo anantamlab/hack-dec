@@ -1,0 +1,43 @@
+## 2026-12-12T18:19:35+05:30 SESSION START
+
+tool=Claude Code (Claude Agent SDK, via T3 Code)
+model=claude-sonnet-5-5
+Repo Root: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26
+Branch: main (cloned from interviewstreet/hackerrank-orchestrate-december26, HEAD 44cc3a7)
+Worktree: main
+Parent Agent: none
+
+
+## 2026-12-12T18:45:00+05:30 Phase 1: Comprehensive Dataset Analysis and Edge-Case Discovery
+
+User Prompt:
+Phase 1: Comprehensive Dataset Analysis and Edge-Case Discovery for HackerRank Orchestrate December 2026 ("Are the Campaigns Working?"). Clone https://github.com/interviewstreet/hackerrank-orchestrate-december26 and read README.md, problem_statement.md, AGENTS.md, SUBMISSION.md, agent_trace_instructions.md and dataset/output_json.md. Keep an append-only log.txt from the start. Analyse the dataset inventory with an ER diagram and verified joins, the 500 scored and 37 sample requests, metrics and temporal evidence, budget and constraints, creative and comparison evidence with real image and video inspection, and an exhaustive edge-case set that separates observed cases, synthetic scenarios and unresolved ambiguities. Reconstruct all 37 sample plans independently. Method: Inspect, Hypothesize, Query, Verify, Correct, Document. Deliverables under analysis/: dataset_analysis.md, schema_map.md, request_taxonomy.md, metric_catalog.md, constraint_catalog.md, edge_cases.md, analysis_scripts/. Keep datasets immutable. Prevent temporal leakage, evaluation leakage and case-specific overfitting. Do not implement architecture, tools, agent, evaluator or AutoResearch. Do not generate scored predictions or fabricate findings. Verify all deliverables and report coverage, unresolved ambiguities, critical risks and required human decisions, and conclude with evidence-backed requirements for the architecture and evaluation harness.
+
+Agent Response Summary:
+Cloned the repository and read the required documents. Profiled all 8 SQLite stores, 4 CSV files, 30 briefs and 88 media files read-only. Verified joins, snapshot and limit visibility rules and metric formulas. Reconstructed all 37 sample plans (37 of 37 allocations, 270 of 270 secondary values, 752 of 752 citations). Wrote the six deliverables and 26 numbered analysis scripts with a README. Re-derived the numbers written from memory and corrected four wrong ones. Main findings: eligibility traps change 306 of 438 simple scored allocations, future-dated evidence leaks into 64 scored cases, constraints live in free text, and six scored clause families have no sample. Listed 12 unresolved ambiguities, 10 critical risks and 7 human decisions, plus requirements R1 to R12 for the architecture and H1 to H10 for the evaluation harness. Did not implement any agent, evaluator or scored prediction.
+
+Actions:
+- Cloned interviewstreet/hackerrank-orchestrate-december26 (HEAD 44cc3a7) and read the required documents.
+- Wrote read-only scripts under analysis/analysis_scripts/ (00 to 25 plus helpers and a README) and stored raw outputs under analysis/raw/.
+- Inspected sample images and video frames (Starbucks, JBL, Amul, New Balance) with ffmpeg, cv2 and PIL.
+- Wrote analysis/schema_map.md, metric_catalog.md, constraint_catalog.md, edge_cases.md, request_taxonomy.md and dataset_analysis.md.
+- Verified: git status shows only analysis/ and log.txt as untracked, with no change under dataset/; no placeholder text in the deliverables.
+- Did not modify dataset/, code/, or any starter file. Nothing was committed or pushed.
+
+Context:
+tool=Claude Code (Claude Agent SDK, via T3 Code)
+model=claude-sonnet-5-5
+Branch: main
+Worktree: main
+Parent Agent: none
+Files: analysis/*.md, analysis/analysis_scripts/*, analysis/raw/*, log.txt
+Open questions: NULL scope cap on eligible scopes, meaning of remaining_capacity, shared cap against per-ad limits, tie-break rule, role of the brief's Testing allowance, usable age of evidence, what the evaluator rewards.
+
+## 2026-12-12T19:05:29+05:30 SESSION START
+
+tool=Claude Code (Claude Agent SDK, via T3 Code)
+model=claude-fable-5-2
+Repo Root: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26
+Branch: main (HEAD 44cc3a7)
+Worktree: main
+Parent Agent: none

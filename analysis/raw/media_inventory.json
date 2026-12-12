@@ -1,0 +1,794 @@
+{
+"media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 396607
+},
+"media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 366430
+},
+"media/amul/nashik-scooping-parlour-1931441694681199.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 43232
+},
+"media/amul/parbhani-parlour-1705825387657865.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 60292
+},
+"media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg": {
+"kind": "image",
+"size": [
+1080,
+1920
+],
+"fmt": "JPEG",
+"bytes": 77247
+},
+"media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg": {
+"kind": "image",
+"size": [
+1080,
+1920
+],
+"fmt": "JPEG",
+"bytes": 77587
+},
+"media/apple/android-trade-in-1059952120380116.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 15238
+},
+"media/apple/iphone-trade-in-1446205074020714.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 15217
+},
+"media/att/bring-your-phone-still-1448495016928983.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 31201
+},
+"media/att/bring-your-phone-video-1001434886017838.mp4": {
+"kind": "video",
+"duration_s": 12.01,
+"w": 360,
+"h": 360,
+"fps": "30/1",
+"audio": true,
+"bytes": 224529
+},
+"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+"kind": "video",
+"duration_s": 30.02,
+"w": 360,
+"h": 640,
+"fps": "25/1",
+"audio": true,
+"bytes": 953376
+},
+"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 640,
+"h": 360,
+"fps": "2997/100",
+"audio": true,
+"bytes": 523062
+},
+"media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 43953
+},
+"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+"kind": "video",
+"duration_s": 13.14,
+"w": 360,
+"h": 450,
+"fps": "30/1",
+"audio": true,
+"bytes": 509367
+},
+"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 40986
+},
+"media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 640,
+"fps": "25/1",
+"audio": true,
+"bytes": 429478
+},
+"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+"kind": "video",
+"duration_s": 6.06,
+"w": 360,
+"h": 640,
+"fps": "25/1",
+"audio": true,
+"bytes": 189048
+},
+"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+"kind": "video",
+"duration_s": 10.01,
+"w": 360,
+"h": 640,
+"fps": "25/1",
+"audio": true,
+"bytes": 200522
+},
+"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 34507
+},
+"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 35060
+},
+"media/chagee/tiramisu-teas-1-1714832280077078-03.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 37917
+},
+"media/chagee/tiramisu-teas-2-1891550318706123-01.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 34507
+},
+"media/chagee/tiramisu-teas-2-1891550318706123-02.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 35060
+},
+"media/chagee/tiramisu-teas-2-1891550318706123-03.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 37917
+},
+"media/cursor/demo-first-review-1533986461599660.mp4": {
+"kind": "video",
+"duration_s": 26.37,
+"w": 360,
+"h": 360,
+"fps": "2997/125",
+"audio": true,
+"bytes": 464381
+},
+"media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+"kind": "video",
+"duration_s": 27.86,
+"w": 360,
+"h": 640,
+"fps": "2997/125",
+"audio": true,
+"bytes": 705324
+},
+"media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+"kind": "video",
+"duration_s": 49.63,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 1734667
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 26259
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 25499
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 24195
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 26224
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 26504
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 19445
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 21824
+},
+"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 20382
+},
+"media/draftkings/battle-royale-app-1697032385453118.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 28951
+},
+"media/draftkings/football-season-app-1321092556798997.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 27870
+},
+"media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg": {
+"kind": "image",
+"size": [
+1080,
+1440
+],
+"fmt": "JPEG",
+"bytes": 183713
+},
+"media/flipkart/apparel-first-order-2747340085716616.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 15465
+},
+"media/flipkart/pet-accessory-first-order-4829636330599991.jpg": {
+"kind": "image",
+"size": [
+600,
+396
+],
+"fmt": "JPEG",
+"bytes": 26143
+},
+"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 54739
+},
+"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 25198
+},
+"media/github/automate-release-notes-1123269653856922.mp4": {
+"kind": "video",
+"duration_s": 11.97,
+"w": 360,
+"h": 360,
+"fps": "30/1",
+"audio": true,
+"bytes": 206824
+},
+"media/github/one-patch-every-repo-1029248403561261.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 369800
+},
+"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg": {
+"kind": "image",
+"size": [
+720,
+1280
+],
+"fmt": "JPEG",
+"bytes": 159145
+},
+"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg": {
+"kind": "image",
+"size": [
+640,
+1136
+],
+"fmt": "JPEG",
+"bytes": 21573
+},
+"media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 776461
+},
+"media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+"kind": "video",
+"duration_s": 6.06,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 380378
+},
+"media/ikea/free-kit-family-context-1336231831609815.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 26369
+},
+"media/ikea/wall-anchoring-dresser-1642332730796213.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 26081
+},
+"media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 26081
+},
+"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 23759
+},
+"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+"kind": "video",
+"duration_s": 43.07,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 2994973
+},
+"media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+"kind": "video",
+"duration_s": 53.94,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 3775385
+},
+"media/lindt/christmas-gifts-delivered-1155160400293009.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 51600
+},
+"media/linkedin/designed-to-work-1117316390974202.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 31184
+},
+"media/linkedin/views-without-conversions-1132163459198338.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 30936
+},
+"media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "30/1",
+"audio": true,
+"bytes": 253247
+},
+"media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+"kind": "video",
+"duration_s": 34.63,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 1507262
+},
+"media/meesho/first-order-offer-953573607005202.jpg": {
+"kind": "image",
+"size": [
+512,
+386
+],
+"fmt": "JPEG",
+"bytes": 22965
+},
+"media/meesho/returning-shopper-offer-1452758810354364.jpg": {
+"kind": "image",
+"size": [
+512,
+452
+],
+"fmt": "JPEG",
+"bytes": 21278
+},
+"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 27962
+},
+"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 20313
+},
+"media/nike/air-monarch-work-3422506447952881.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 17124
+},
+"media/nvidia/ai-factory-build-1713723466935127.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 49800
+},
+"media/nvidia/ai-factory-roi-1124811817134233.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 56290
+},
+"media/postman/api-platform-finserv-guide-4126846444292440.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 42200
+},
+"media/postman/api-platform-guide-908447204974668.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 41351
+},
+"media/puma/app-early-access-1829335934289583.jpg": {
+"kind": "image",
+"size": [
+600,
+314
+],
+"fmt": "JPEG",
+"bytes": 28906
+},
+"media/puma/app-exclusive-drops-1080446293931056.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 21194
+},
+"media/ramp/ai-cost-ownership-2699190287187759.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 22547
+},
+"media/ramp/ai-spend-visibility-29895819873336825.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 23492
+},
+"media/red-bull/festive-plans-1-1141689365129194.mp4": {
+"kind": "video",
+"duration_s": 6.02,
+"w": 360,
+"h": 640,
+"fps": "25/1",
+"audio": true,
+"bytes": 646494
+},
+"media/red-bull/festive-plans-2-4732549503647523.mp4": {
+"kind": "video",
+"duration_s": 6.02,
+"w": 360,
+"h": 450,
+"fps": "25/1",
+"audio": true,
+"bytes": 523867
+},
+"media/renault/discover-kangoo-28046608111677272.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 14596
+},
+"media/renault/kangoo-electric-test-drive-958576530566999.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 23901
+},
+"media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 371425
+},
+"media/samsung/fold8-quick-share-2640137879781161.mp4": {
+"kind": "video",
+"duration_s": 15.02,
+"w": 360,
+"h": 450,
+"fps": "2997/125",
+"audio": true,
+"bytes": 397702
+},
+"media/square/merchant-payment-setup-1430259711995845.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 25428
+},
+"media/square/stored-card-invoice-workflow-1035355455972728.jpg": {
+"kind": "image",
+"size": [
+480,
+600
+],
+"fmt": "JPEG",
+"bytes": 34345
+},
+"media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+"kind": "video",
+"duration_s": 10.01,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 227914
+},
+"media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+"kind": "video",
+"duration_s": 10.01,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 259367
+},
+"media/stripe/get-paid-without-code-956203527035969.mp4": {
+"kind": "video",
+"duration_s": 25.92,
+"w": 360,
+"h": 640,
+"fps": "30/1",
+"audio": true,
+"bytes": 456849
+},
+"media/stripe/share-a-payment-link-1683921193299585.mp4": {
+"kind": "video",
+"duration_s": 46.31,
+"w": 360,
+"h": 640,
+"fps": "2997/125",
+"audio": true,
+"bytes": 1441001
+},
+"media/target/airpods-max-product-still-1136690552479592.jpg": {
+"kind": "image",
+"size": [
+600,
+600
+],
+"fmt": "JPEG",
+"bytes": 12123
+},
+"media/target/airpods-max-sound-waves-3648227128660176.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 11723
+},
+"media/target/apple-holiday-assortment-1332346628909092.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 18440
+},
+"media/target/apple-watch-series-12-1413050974101019.jpg": {
+"kind": "image",
+"size": [
+338,
+600
+],
+"fmt": "JPEG",
+"bytes": 21990
+}
+}

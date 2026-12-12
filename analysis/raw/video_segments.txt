@@ -1,0 +1,13 @@
+SAMPLE   25 cta_clicks_zero_measured  
+SAMPLE  222 deliveries_with_segments  
+SAMPLE  220 segments_n=2  
+SAMPLE    2 segments_n=4  
+SAMPLE  110 segments_on_ineligible_scope  
+SCORED   48 deliveries_with_segments  []
+SCORED   24 first_segment_not_at_0ms  ['delivery_1978', 'delivery_1979', 'delivery_2016']
+SCORED    2 segments_n=2  ['delivery_103', 'delivery_104', 'delivery_106']
+SCORED   42 segments_n=3  ['delivery_1531', 'delivery_1532', 'delivery_1689']
+SCORED    4 segments_n=4  ['delivery_03', 'delivery_2097', 'delivery_2100']
+segment len ms dist: [(1000, 22), (3300, 16), (3462, 16), (2680, 16), (1580, 16), (2669, 16), (4733, 12), (550, 12)]
+deliveries w/ video ads but no segments: 633
+non-1000ms-aligned boundaries: 566 of 594

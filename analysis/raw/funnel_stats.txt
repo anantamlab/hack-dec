@@ -1,0 +1,14 @@
+CTR clicks/impressions: n=2155 min=0.006258 p10=0.01718 med=0.0289 p90=0.04806 max=0.09538
+interactions/clicks: n=2155 min=1.031 p10=1.11 med=1.244 p90=1.416 max=2.352
+CPC spend/clicks: n=2155 min=0.08635 p10=0.2318 med=0.4269 p90=0.7143 max=1.671
+spend_usd: n=2155 min=36 p10=63 med=447.1 p90=1119 max=4188
+impressions: n=2155 min=2903 p10=5296 med=3.517e+04 p90=9.805e+04 max=4.968e+05
+video_starts/impressions (video): n=903 min=0.04788 p10=0.1085 med=0.2255 p90=0.3453 max=0.5833
+outcome/funnel conversion: n=2093 min=0.01932 p10=0.114 med=0.2778 p90=0.625 max=0.9677
+secondary denominator provenance: {'denominator == some funnel count': 1250, 'neither (own reviewed cohort)': 863, 'denominator == outcome count': 3} of 2116
+secondary rate % (settled): n=2116 min=0 p10=3.448 med=7.258 p90=18 max=100
+secondary denominators: n=2116 min=6 p10=21 med=309 p90=840 max=2227
+scored: median eligible historical spend per case / budget = 8.58771352785146
+sample: same = 2.958791208791209
+cases whose success_event never appears in outcome rows: 0 [] | secondary_metric never appears: 0 []
+deliveries with 2 secondary metrics: 20

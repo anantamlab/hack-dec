@@ -1,0 +1,24 @@
+comparisons: 98 (sample 2, scored 96)
+  SAMPLE    2 clean_randomized_split_with_explicit_change
+  SAMPLE    2 same_scope
+  SAMPLE    2 different_ads
+  SCORED   96 different_ads
+  SCORED   92 same_scope
+  SCORED   54 clean_randomized_split_with_explicit_change
+  SCORED   26 unequal_arm_impressions_gt5pct
+  SCORED   18 clean_owner_signed_pilot_audit
+  SCORED   11 arm_secondary_pending_or_missing
+  SCORED    8 three_delivery_pooled_arms
+  SCORED    8 confound:CTA_differs
+  SCORED    4 arm_in_ineligible_scope
+  SCORED    4 different_scopes
+  SCORED    3 other
+  SCORED    2 confound:edition_and_destination
+  SCORED    2 confound:caption_language
+  SCORED    1 contaminated_assignment:audience_expansion
+  SCORED    1 arm_outcome_not_confirmed
+ab-test_01 case_01 ['clean_randomized_split_with_explicit_change', 'same_scope', 'different_ads'] {"arm_01": {"deliveries": 1, "spend": 72.0, "imps": 6400, "n": 12, "out_status": "confirmed", "sec_status": "confirmed", "rate": 12.0, "all_eligible": true}, "arm_02": {"deliveries": 1, "spend": 72.0, "imps": 6400, "n": 8, "out_status": "confirmed", "sec_status": "confirmed", "rate": 4.0, "all_eligible": true}}
+ab-test_249 case_249 ['confound:CTA_differs', 'unequal_arm_impressions_gt5pct', 'same_scope', 'different_ads'] {"arm_01": {"deliveries": 1, "spend": 593.44, "imps": 43178, "n": 28, "out_status": "confirmed", "sec_status": "confirmed", "rate": 5.13, "all_eligible": true}, "arm_02": {"deliveries": 1, "spend": 593.44, "imps": 45672, "n": 38, "out_status": "confirmed", "sec_status": "confirmed", "rate": 6.54, "all_eligible": true}}
+ab-test_412 case_412 ['three_delivery_pooled_arms', 'same_scope', 'different_ads'] {"arm_01": {"deliveries": 1, "spend": 880.16, "imps": 65041, "n": 104, "out_status": "confirmed", "sec_status": "confirmed", "rate": 8.73, "all_eligible": true}, "arm_02": {"deliveries": 2, "spend": 880.16, "imps": 65041, "n": 192, "out_status": "confirmed", "sec_status": "confirmed", "rate": 8.89, "all_eligible": true}}
+ab-test_219 case_219 ['contaminated_assignment:audience_expansion', 'arm_in_ineligible_scope', 'different_scopes', 'different_ads'] {"arm_01": {"deliveries": 1, "spend": 880.16, "imps": 65041, "n": 104, "out_status": "confirmed", "sec_status": "confirmed", "rate": 8.73, "all_eligible": true}, "arm_02": {"deliveries": 2, "spend": 880.16, "imps": 65041, "n": 192, "out_status": "confirmed", "sec_status": "confirmed", "rate": 8.89, "all_eligible": false}}
+cases with >1 comparison: []

@@ -1,0 +1,166 @@
+28	funnel	Tracked starts of the next step in the peer exercise.
+20	funnel	Dashboard placeholder. The signed qualifying outcome report controls the decision.
+19	funnel	Session denominator for this dashboard. The final day is incomplete.
+7	funnel	Paid outbound clicks. Reporting window N-12-03 through N-12-09.
+4	funnel	Attributed new Copilot app installations.
+4	funnel	Paid outbound clicks. Reporting window N-09-10 through N-09-16.
+4	funnel	Paid outbound clicks. Reporting window N-10-08 through N-10-14.
+3	funnel	Eligible first delivery attempts for the PDF linked in this ad.
+3	funnel	One eligible Kangoo E-Tech electric test drive booking per business with a participating dealer.
+3	funnel	Paid outbound clicks. Reporting window N-11-04 through N-11-10.
+3	funnel	Paid outbound clicks. Reporting window N-09-02 through N-09-08.
+3	funnel	Paid outbound clicks. Reporting window N-07-01 through N-07-07.
+3	funnel	Paid outbound clicks. Reporting window N-04-09 through N-04-15.
+3	funnel	Paid outbound clicks. Reporting window N-11-26 through N-12-02.
+3	funnel	Paid outbound clicks. Reporting window N-03-11 through N-03-17.
+3	funnel	Paid outbound clicks. Reporting window N-06-18 through N-06-24.
+3	funnel	Paid outbound clicks. Reporting window N-08-12 through N-08-18.
+3	funnel	Paid outbound clicks. Reporting window N-05-20 through N-05-26.
+3	funnel	Paid outbound clicks. Reporting window N-10-01 through N-10-07.
+2	funnel	Provisional browser-session completions. Previews and migrated drafts may appear more than once.
+2	funnel	Paid outbound clicks. Reporting window N-03-25 through N-03-31.
+2	funnel	Paid outbound clicks. Reporting window N-02-26 through N-03-04.
+2	funnel	Paid outbound clicks. Reporting window N-02-05 through N-02-11.
+2	funnel	Paid outbound clicks. Reporting window N-09-23 through N-09-29.
+2	funnel	Engaged sessions. The final day is a partial export. Reporting window N-11-12 through N-11-18.
+2	funnel	Paid outbound clicks. Reporting window N-12-31 through N-01-06.
+2	funnel	Paid outbound clicks. Reporting window N-01-22 through N-01-28.
+2	funnel	Paid outbound clicks. Reporting window N-04-22 through N-04-28.
+2	funnel	Paid outbound clicks. Reporting window N-04-30 through N-05-06.
+2	funnel	Paid outbound clicks. Reporting window N-07-09 through N-07-15.
+2	funnel	Paid outbound clicks. Reporting window N-01-14 through N-01-20.
+2	funnel	Paid outbound clicks. Reporting window N-10-29 through N-11-04.
+2	funnel	Paid outbound clicks. Reporting window N-06-04 through N-06-10.
+2	funnel	Paid outbound clicks. Reporting window N-05-06 through N-05-12.
+2	funnel	Paid outbound clicks. Reporting window N-08-06 through N-08-12.
+2	funnel	Paid outbound clicks. Reporting window N-10-22 through N-10-28.
+2	funnel	Paid outbound clicks. Reporting window N-11-12 through N-11-18.
+1	funnel	Denominator for the old dashboard engagement rate. The export covers one complete day and only the first six hours of the following day.
+1	funnel	Numerator for the old dashboard engagement rate. A session counted after N seconds on the page.
+1	funnel	Planning deck labels this result as ad_97 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_51 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_11 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_124 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_85 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_107 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_01 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_34 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_55 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_23 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_21 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_108 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_47 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_05 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_68 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_46 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_86 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_93 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_50 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_118 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_09 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_98 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_92 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_54 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_28 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_64 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_29 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_33 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_41 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_117 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_123 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_67 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Planning deck labels this result as ad_63 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.
+1	funnel	Paid outbound clicks. Reporting window N-03-04 through N-03-10.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-09-03 through N-09-16.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-10-28 through N-11-10.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-12-10 through N-12-16.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-01-01 through N-01-07.
+1	funnel	Paid outbound clicks. Reporting window N-04-01 through N-04-07.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-03-04 through N-03-17.
+1	funnel	Paid outbound clicks pooled across the outreach and retail placements. Reporting window N-06-18 through N-06-24.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-05-28 through N-06-03.
+1	funnel	Paid outbound clicks. Reporting window N-07-22 through N-07-28.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-11-19 through N-12-02.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-09-02 through N-09-08.
+1	funnel	Paid outbound clicks. Reporting window N-12-24 through N-12-30.
+1	funnel	Paid outbound clicks. Reporting window N-05-14 through N-05-20.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-04-15 through N-04-21.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-02-05 through N-02-11.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-10-01 through N-10-14.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-10-08 through N-10-14.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-07-16 through N-07-22.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-08-12 through N-08-18.
+1	funnel	Paid outbound clicks. Reporting window N-05-28 through N-06-03.
+1	funnel	Paid outbound clicks. Reporting window N-12-10 through N-12-16.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-06-24 through N-07-07.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-05-14 through N-05-20.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-05-13 through N-05-26.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-04-01 through N-04-07.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-09-10 through N-09-16.
+1	funnel	Paid outbound clicks. Reporting window N-01-15 through N-01-21.
+1	funnel	Paid outbound clicks. Reporting window N-07-16 through N-07-22.
+1	funnel	All counted interactions, including clicks and reactions. Reporting window N-11-26 through N-12-09.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-12-24 through N-12-30.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-04-09 through N-04-15.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-07-22 through N-07-28.
+1	funnel	Paid outbound clicks. Reporting window N-01-01 through N-01-07.
+1	funnel	Paid outbound clicks. Reporting window N-04-15 through N-04-21.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-03-04 through N-03-10.
+1	funnel	Engaged sessions. The final day is a partial export. Reporting window N-10-01 through N-10-07.
+60	outcome	Qualification review still open for this cohort.
+60	outcome	Final unique qualifying outcomes after reconciliation.
+60	outcome	Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+4	outcome	A paid eligible AeroClip order remained after the return window.
+4	outcome	A first assigned workflow completed after an attributed new install and verified against the exercise output.
+4	outcome	Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.
+3	outcome	First successfully delivered intended PDF per eligible person within N hours of the assigned ad click.
+3	outcome	One eligible business attended its booked test drive in the featured trim.
+2	outcome	One paid Garmin unit fulfilled before the promised date.
+2	outcome	A first fulfilled order within N hours of the attributed new app install.
+2	outcome	A paid chocolate gift order fulfilled within the advertised deadline.
+2	outcome	A verified completion of the messaging feature demo.
+2	outcome	An eligible buyer attended a booked Ranger test drive.
+2	outcome	A company submitted an eligible E-Transit quote enquiry.
+2	outcome	A paid delivered app order from an existing shopper.
+2	outcome	The first paid app order was delivered to an eligible new shopper.
+2	outcome	A campaign-linked footwear purchase at a participating store.
+2	outcome	One fulfilled paid pickup order including a featured mint drink.
+2	outcome	A merchant's first invoice payment was verified.
+2	outcome	A merchant received its first verified payment.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include duplicate order, canceled pickup, or featured drink swapped out.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include duplicate line event, incomplete port, or fewer than four distinct active lines.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include one channel never confirms, or repeated runs by the same workspace.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include item returned, unfulfilled, or order tied to a different SKU.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include duplicate claim ID or a claim submitted after the local cutoff.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include wrong SKU, returned pair, or unavailable size.
+2	outcome	Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort. Signed review replacing the cumulative snapshot. Exclusions include request rejected for unsupported dresser model or duplicate household.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include wrong assigned workflow, failed verification, or duplicate maintainer.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include wrong trim, duplicate business, or no attendance at a rescheduled slot.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include playset returned or wrong SKU fulfilled.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include line returned, SKU excluded, or pickup missed its promise.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include duplicate company, unsupported provider, or demo no-show.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include incompatible device, canceled order, or returned case.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include existing advertiser, repeat org, or no verified sandbox publish.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include substitution removes the last featured bar, or eligible item is returned.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include repeat grocery customer, unserviceable ZIP, or unfulfilled first order.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include wrong PDF edition, failed delivery, or repeat download.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include live-mode event, wrong assigned link, or retry counted twice.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include existing install, repeat customer, or refunded first order.
+2	outcome	Signed review replacing the cumulative snapshot. Exclusions include draft with no URL, duplicate project, or failed required workflow.
+2	outcome	New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.
+2	outcome	Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.
+2	outcome	Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.
+2	outcome	Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.
+2	outcome	Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.
+2	outcome	Square campaign outcome. A merchant received its first verified payment.
+2	outcome	Google Pixel campaign outcome. A verified completion of the messaging feature demo.
+2	outcome	Dunkin’ campaign outcome. A first fulfilled order within N hours of the attributed new app install.
+2	outcome	Operational dashboard export. Rolling N-day request submissions at refresh time. Includes repeated household submissions and pending model checks.
+2	outcome	First verified campaign publication per eligible marketer. Migration reconciliation pending.
+2	outcome	Reconciled unique qualifying sandbox publications after draft migration and deduplication.
+1	outcome	Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.
+1	outcome	Counts paid orders with a fulfilled pickup record. Cancelled pickups were never credited here. The cancellation review covers the full paid pickup cohort.
+1	outcome	Signed return reconciliation. Seven of the N originally credited orders were returned and removed from the retained-order total.

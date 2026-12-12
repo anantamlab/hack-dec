@@ -1,0 +1,53 @@
+
+## delivery_report
+   ('SAMPLE', 'rows') 526
+   ('SCORED', 'rows') 1584
+   ('peer', 'rows') 45
+
+## outcome_reports
+   ('SAMPLE', 'rows') 1052
+   ('SAMPLE', 'settles_on NULL') 1052
+   ('SCORED', 'reported_on == as_of') 100
+   ('SCORED', 'reported_on > as_of') 54
+   ('SCORED', 'rows') 3429
+   ('SCORED', 'settles_on > as_of') 32
+   ('SCORED', 'settles_on NULL') 3367
+   ('peer', 'rows') 90
+
+## secondary_reports
+   ('SAMPLE', 'reported_on == as_of') 67
+   ('SAMPLE', 'reported_on > as_of') 60
+   ('SAMPLE', 'rows') 587
+   ('SAMPLE', 'settles_on > as_of') 65
+   ('SAMPLE', 'settles_on NULL') 522
+   ('SCORED', 'reported_on == as_of') 3
+   ('SCORED', 'reported_on > as_of') 11
+   ('SCORED', 'rows') 1578
+   ('SCORED', 'settles_on > as_of') 12
+   ('SCORED', 'settles_on NULL') 1566
+   ('peer', 'rows') 28
+
+## video_segment_metrics
+   ('SAMPLE', 'rows') 448
+   ('SCORED', 'rows') 146
+
+## ab_tests
+   ('SAMPLE', 'reported_on == as_of') 2
+   ('SAMPLE', 'rows') 4
+   ('SCORED', 'reported_on == as_of') 36
+   ('SCORED', 'rows') 206
+
+## ad_limits
+   ('SAMPLE', 'effective_on == as_of') 10
+   ('SAMPLE', 'reported_on == as_of') 10
+   ('SAMPLE', 'rows') 10
+   ('SCORED', 'effective_on < as_of') 598
+   ('SCORED', 'effective_on > as_of') 184
+   ('SCORED', 'reported_on < as_of') 598
+   ('SCORED', 'reported_on == as_of') 68
+   ('SCORED', 'reported_on > as_of') 116
+   ('SCORED', 'rows') 782
+
+as_of - delivery_date days [SAMPLE] min=5 p10=11 med=12 p90=13 max=14
+
+as_of - delivery_date days [SCORED] min=6 p10=11 med=18 p90=161 max=344

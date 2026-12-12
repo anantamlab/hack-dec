@@ -1,0 +1,33 @@
+## orphan / coverage checks
+delivery.ad_id not in ads: 0
+delivery.scope_id not in scopes: 0
+ads with no delivery: 0
+scopes with no delivery: 3
+outcome.delivery not in delivery: 0
+delivery with no outcome rows: 0
+secondary.delivery not in delivery: 0
+delivery with no secondary rows: 59
+ab.delivery not in delivery: 0
+video.delivery not in delivery: 0
+ad_limits.scope not in scopes: 0
+ad_limits.ad not in ads: 0
+ad_limits (scope,ad) w/o delivery: 0
+ad_limits (scope,ad) dup pairs: 194
+(scope,ad) pairs w/ >1 delivery: 10
+scopes shared by >1 ad: 637
+ad appears in >1 scope: 195
+ads.media_path empty: 8
+ads peer: 14
+ads campaign: 207
+
+## requests vs scopes
+scored_and_sample case_ids: []
+scope case_ids: 537 scored covered: 500 sample covered: 37 other: 0
+scored w/o scopes: [] sample w/o scopes: []
+scope rows case_id NULL (peer/archive): 45
+client-scope deliveries total: 2110 ad.campaign != request.campaign: 0 Counter()
+sample of mismatches: []
+ad_source x scope-has-case: Counter({('campaign', 0): 2110, ('peer', 1): 45})
+
+## keys: delivery id formats
+[{'min(delivery_id)': 'delivery_01', 'max(delivery_id)': 'delivery_999'}]

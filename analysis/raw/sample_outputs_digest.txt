@@ -1,0 +1,443 @@
+
+### case_01 B=180.0 obj=cost_per_outcome | alloc_total=165 unalloc=15 | n_dm=4 n_cr=1 n_cmp=2 n_ev=13
+ ALLOC: [('ad_12', 'scope_110', 55), ('ad_13', 'scope_29', 110)]
+  DM ad_13@scope_110 P=cost_per_outcome=6.0USD[confirmed] S=seven_day_uninstall_rate=12.0[confirmed] <=10 meets=False
+  DM ad_12@scope_110 P=cost_per_outcome=9.0USD[confirmed] S=seven_day_uninstall_rate=4.0[confirmed] <=10 meets=True
+  DM ad_13@scope_29 P=cost_per_outcome=6.0USD[confirmed] S=seven_day_uninstall_rate=3.33[confirmed] <=10 meets=True
+  DM ad_12@scope_29 P=cost_per_outcome=10.0USD[confirmed] S=seven_day_uninstall_rate=None[pending] <=10 meets=None
+  CR {'ad_variant_id': 'ad_13', 'element': 'video opening', 'reference': '00:03–00:04', 'proposed_change': 'Open with the phone shot and the on-screen line “Order ahead in the app.”', 'reason': 'The phone shot gives viewers a clear next step. Test it up front and measure completed orders.', 'source_id': 'video-segment_02'}
+  CMP {'status': 'analyzed', 'comparison_id': 'ab-test_01', 'arms': "['arm_01', 'arm_02']", 'varied': "['video attached versus text only']", 'held_fixed': "['copy', 'CTA', 'offer', 'audience', 'placement', 'spend']", 'finding': 'Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order.'}
+  CMP {'status': 'proposed', 'comparison_id': 'None', 'arms': "['current opening', 'order ahead shown first']", 'varied': "['opening scene']", 'held_fixed': "['Seattle audience', 'copy', 'CTA', 'offer', 'placement']", 'decision_rule': 'Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle.'}
+  RAT: Use Boston text. The video is cheaper per order but misses the uninstall limit. In Seattle, the text ad’s uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle video and try the order-ahead phone shot as its opener.
+
+### case_02 B=171.0 obj=cost_per_outcome | alloc_total=154 unalloc=17 | n_dm=10 n_cr=0 n_cmp=0 n_ev=26
+ ALLOC: [('ad_05', 'scope_54', 77), ('ad_04', 'scope_40', 77)]
+  DM ad_01@scope_40 P=cost_per_outcome=4.77USD[confirmed] S=kit_request_rejection_rate=7.14[confirmed] <=8.0 meets=True +spend_usd=62.0 +qualifying_outcomes=13
+  DM ad_03@scope_40 P=cost_per_outcome=5.8USD[confirmed] S=kit_request_rejection_rate=9.09[confirmed] <=8.0 meets=False +spend_usd=58.0 +qualifying_outcomes=10
+  DM ad_03@scope_54 P=cost_per_outcome=5.0USD[confirmed] S=kit_request_rejection_rate=7.14[confirmed] <=8.0 meets=True +spend_usd=65.0 +qualifying_outcomes=13
+  DM ad_02@scope_40 P=cost_per_outcome=5.12USD[confirmed] S=kit_request_rejection_rate=None[pending] <=8.0 meets=None +spend_usd=82.0 +qualifying_outcomes=16
+  DM ad_05@scope_40 P=cost_per_outcome=3.6USD[confirmed] S=kit_request_rejection_rate=20.0[confirmed] <=8.0 meets=False +spend_usd=72.0 +qualifying_outcomes=20
+  DM ad_04@scope_40 P=cost_per_outcome=3.95USD[confirmed] S=kit_request_rejection_rate=5.0[confirmed] <=8.0 meets=True +spend_usd=75.0 +qualifying_outcomes=19
+  DM ad_02@scope_54 P=cost_per_outcome=3.24USD[confirmed] S=kit_request_rejection_rate=19.23[confirmed] <=8.0 meets=False +spend_usd=68.0 +qualifying_outcomes=21
+  DM ad_05@scope_54 P=cost_per_outcome=2.74USD[confirmed] S=kit_request_rejection_rate=5.0[confirmed] <=8.0 meets=True +spend_usd=52.0 +qualifying_outcomes=19
+  DM ad_04@scope_54 P=cost_per_outcome=5.12USD[confirmed] S=kit_request_rejection_rate=None[pending] <=8.0 meets=None +spend_usd=82.0 +qualifying_outcomes=16
+  DM ad_01@scope_54 P=cost_per_outcome=9.88USD[confirmed] S=kit_request_rejection_rate=11.11[confirmed] <=8.0 meets=False +spend_usd=79.0 +qualifying_outcomes=8
+  RAT: Chicago’s 30-request line came from an ineligible audience. Use ad_04 there, with 19 eligible requests and a 5% rejection rate. Keep the approved New York placement.
+
+### case_03 B=185.0 obj=max_confirmed_outcomes | alloc_total=73 unalloc=112 | n_dm=10 n_cr=0 n_cmp=0 n_ev=25
+ ALLOC: [('ad_06', 'scope_76', 73)]
+  DM ad_08@scope_115 P=max_confirmed_outcomes=17count[confirmed] S=late_gift_fulfillment_rate=19.05[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=17
+  DM ad_06@scope_115 P=max_confirmed_outcomes=14count[confirmed] S=late_gift_fulfillment_rate=6.67[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=14
+  DM ad_09@scope_115 P=max_confirmed_outcomes=8count[confirmed] S=late_gift_fulfillment_rate=11.11[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=8
+  DM ad_07@scope_115 P=max_confirmed_outcomes=6count[confirmed] S=late_gift_fulfillment_rate=14.29[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=6
+  DM ad_07@scope_76 P=max_confirmed_outcomes=5count[confirmed] S=late_gift_fulfillment_rate=16.67[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=5
+  DM ad_11@scope_115 P=max_confirmed_outcomes=11count[confirmed] S=late_gift_fulfillment_rate=None[pending] <=6.0 meets=None +spend_usd=64.0 +qualifying_outcomes=11
+  DM ad_06@scope_76 P=max_confirmed_outcomes=15count[confirmed] S=late_gift_fulfillment_rate=4.17[confirmed] <=6.0 meets=True +spend_usd=64.0 +qualifying_outcomes=15
+  DM ad_09@scope_76 P=max_confirmed_outcomes=9count[confirmed] S=late_gift_fulfillment_rate=10.0[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=9
+  DM ad_08@scope_76 P=max_confirmed_outcomes=19count[confirmed] S=late_gift_fulfillment_rate=17.39[confirmed] <=6.0 meets=False +spend_usd=64.0 +qualifying_outcomes=19
+  DM ad_11@scope_76 P=max_confirmed_outcomes=13count[confirmed] S=late_gift_fulfillment_rate=None[pending] <=6.0 meets=None +spend_usd=64.0 +qualifying_outcomes=13
+  RAT: The Twin Cities buy has ended. In Chicago, ad_08 had four late orders out of 23 and failed the 6% limit. Ad_06 passed with one late order out of 24.
+
+### case_04 B=165.0 obj=cost_per_outcome | alloc_total=81 unalloc=84 | n_dm=10 n_cr=0 n_cmp=0 n_ev=25
+ ALLOC: [('ad_16', 'scope_69', 81)]
+  DM ad_14@scope_69 P=cost_per_outcome=3.37USD[confirmed] S=seven_day_uninstall_rate=18.42[confirmed] <=14.0 meets=False +spend_usd=64.0 +qualifying_outcomes=19
+  DM ad_16@scope_69 P=cost_per_outcome=3.94USD[confirmed] S=seven_day_uninstall_rate=3.33[confirmed] <=14.0 meets=True +spend_usd=67.0 +qualifying_outcomes=17
+  DM ad_12@scope_103 P=cost_per_outcome=4.29USD[confirmed] S=seven_day_uninstall_rate=2.5[confirmed] <=14.0 meets=True +spend_usd=73.0 +qualifying_outcomes=17
+  DM ad_15@scope_103 P=cost_per_outcome=6.5USD[confirmed] S=seven_day_uninstall_rate=None[pending] <=14.0 meets=None +spend_usd=78.0 +qualifying_outcomes=12
+  DM ad_14@scope_103 P=cost_per_outcome=10.29USD[confirmed] S=seven_day_uninstall_rate=2.78[confirmed] <=14.0 meets=True +spend_usd=72.0 +qualifying_outcomes=7
+  DM ad_15@scope_69 P=cost_per_outcome=5.85USD[confirmed] S=seven_day_uninstall_rate=None[pending] <=14.0 meets=None +spend_usd=76.0 +qualifying_outcomes=13
+  DM ad_13@scope_103 P=cost_per_outcome=4.44USD[confirmed] S=seven_day_uninstall_rate=17.24[confirmed] <=14.0 meets=False +spend_usd=80.0 +qualifying_outcomes=18
+  DM ad_16@scope_103 P=cost_per_outcome=5.0USD[confirmed] S=seven_day_uninstall_rate=2.13[confirmed] <=14.0 meets=True +spend_usd=55.0 +qualifying_outcomes=11
+  DM ad_13@scope_69 P=cost_per_outcome=6.2USD[confirmed] S=seven_day_uninstall_rate=2.56[confirmed] <=14.0 meets=True +spend_usd=62.0 +qualifying_outcomes=10
+  DM ad_12@scope_69 P=cost_per_outcome=11.33USD[confirmed] S=seven_day_uninstall_rate=2.56[confirmed] <=14.0 meets=True +spend_usd=68.0 +qualifying_outcomes=6
+  RAT: Use ad_16 in Seattle. It costs $3.94 per fulfilled first order and passes the uninstall limit. Even if ad_15’s pending review clears, it still costs $5.85 per order.
+
+### case_05 B=182.0 obj=cost_per_outcome | alloc_total=161 unalloc=21 | n_dm=10 n_cr=0 n_cmp=0 n_ev=25
+ ALLOC: [('ad_21', 'scope_117', 87), ('ad_23', 'scope_88', 74)]
+  DM ad_22@scope_88 P=cost_per_outcome=3.79USD[confirmed] S=gift_claim_rejection_rate=None[pending] <=11.0 meets=None +spend_usd=72.0 +qualifying_outcomes=19
+  DM ad_21@scope_88 P=cost_per_outcome=4.0USD[confirmed] S=gift_claim_rejection_rate=6.67[confirmed] <=11.0 meets=True +spend_usd=56.0 +qualifying_outcomes=14
+  DM ad_18@scope_117 P=cost_per_outcome=4.0USD[confirmed] S=gift_claim_rejection_rate=5.56[confirmed] <=11.0 meets=True +spend_usd=68.0 +qualifying_outcomes=17
+  DM ad_23@scope_117 P=cost_per_outcome=2.58USD[confirmed] S=gift_claim_rejection_rate=18.75[confirmed] <=11.0 meets=False +spend_usd=67.0 +qualifying_outcomes=26
+  DM ad_21@scope_117 P=cost_per_outcome=2.41USD[confirmed] S=gift_claim_rejection_rate=4.35[confirmed] <=11.0 meets=True +spend_usd=53.0 +qualifying_outcomes=22
+  DM ad_22@scope_117 P=cost_per_outcome=4.46USD[confirmed] S=gift_claim_rejection_rate=7.14[confirmed] <=11.0 meets=True +spend_usd=58.0 +qualifying_outcomes=13
+  DM ad_19@scope_88 P=cost_per_outcome=3.04USD[confirmed] S=gift_claim_rejection_rate=20.0[confirmed] <=11.0 meets=False +spend_usd=73.0 +qualifying_outcomes=24
+  DM ad_23@scope_88 P=cost_per_outcome=3.5USD[confirmed] S=gift_claim_rejection_rate=4.35[confirmed] <=11.0 meets=True +spend_usd=77.0 +qualifying_outcomes=22
+  DM ad_18@scope_88 P=cost_per_outcome=4.18USD[confirmed] S=gift_claim_rejection_rate=5.56[confirmed] <=11.0 meets=True +spend_usd=71.0 +qualifying_outcomes=17
+  DM ad_19@scope_117 P=cost_per_outcome=3.0USD[confirmed] S=gift_claim_rejection_rate=None[pending] <=11.0 meets=None +spend_usd=57.0 +qualifying_outcomes=19
+  RAT: Count confirmed gift claims. Scans show interest. The West Midlands buy brought in 41.51 eligible claims per $100 of historical spend, compared with 28.57 in London.
+
+### case_06 B=160.0 obj=cost_per_outcome | alloc_total=160 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_27', 'scope_02', 74), ('ad_27', 'scope_104', 86)]
+  DM ad_27@scope_02 P=cost_per_outcome=2.83USD[confirmed] S=guide_delivery_failure_rate=5.26[confirmed] <=7.0 meets=True +spend_usd=51.0 +qualifying_outcomes=18
+  DM ad_24@scope_104 P=cost_per_outcome=4.73USD[confirmed] S=guide_delivery_failure_rate=None[pending] <=7.0 meets=None +spend_usd=71.0 +qualifying_outcomes=15
+  DM ad_25@scope_104 P=cost_per_outcome=5.75USD[confirmed] S=guide_delivery_failure_rate=7.69[confirmed] <=7.0 meets=False +spend_usd=69.0 +qualifying_outcomes=12
+  DM ad_26@scope_104 P=cost_per_outcome=2.6USD[confirmed] S=guide_delivery_failure_rate=20.0[confirmed] <=7.0 meets=False +spend_usd=52.0 +qualifying_outcomes=20
+  DM ad_24@scope_02 P=cost_per_outcome=2.8USD[confirmed] S=guide_delivery_failure_rate=20.0[confirmed] <=7.0 meets=False +spend_usd=56.0 +qualifying_outcomes=20
+  DM ad_25@scope_02 P=cost_per_outcome=4.5USD[confirmed] S=guide_delivery_failure_rate=None[pending] <=7.0 meets=None +spend_usd=63.0 +qualifying_outcomes=14
+  DM ad_26@scope_02 P=cost_per_outcome=5.85USD[confirmed] S=guide_delivery_failure_rate=7.14[confirmed] <=7.0 meets=False +spend_usd=76.0 +qualifying_outcomes=13
+  DM ad_27@scope_104 P=cost_per_outcome=2.84USD[confirmed] S=guide_delivery_failure_rate=5.0[confirmed] <=7.0 meets=True +spend_usd=54.0 +qualifying_outcomes=19
+  RAT: Use ad_27 in both approved markets. Together they spent $105 and delivered the intended PDF 37 times, or $2.84 per confirmed download.
+
+### case_07 B=200.0 obj=cost_per_outcome | alloc_total=143 unalloc=57 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_31', 'scope_92', 65), ('ad_28', 'scope_48', 78)]
+  DM ad_30@scope_92 P=cost_per_outcome=9.86USD[confirmed] S=port_completion_failure_rate=12.5[confirmed] <=14.0 meets=True +spend_usd=69.0 +qualifying_outcomes=7
+  DM ad_29@scope_48 P=cost_per_outcome=5.21USD[confirmed] S=port_completion_failure_rate=17.65[confirmed] <=14.0 meets=False +spend_usd=73.0 +qualifying_outcomes=14
+  DM ad_28@scope_92 P=cost_per_outcome=4.71USD[confirmed] S=port_completion_failure_rate=17.65[confirmed] <=14.0 meets=False +spend_usd=66.0 +qualifying_outcomes=14
+  DM ad_30@scope_48 P=cost_per_outcome=12.4USD[confirmed] S=port_completion_failure_rate=16.67[confirmed] <=14.0 meets=False +spend_usd=62.0 +qualifying_outcomes=5
+  DM ad_31@scope_92 P=cost_per_outcome=5.08USD[confirmed] S=port_completion_failure_rate=7.14[confirmed] <=14.0 meets=True +spend_usd=66.0 +qualifying_outcomes=13
+  DM ad_29@scope_92 P=cost_per_outcome=9.12USD[confirmed] S=port_completion_failure_rate=None[pending] <=14.0 meets=None +spend_usd=73.0 +qualifying_outcomes=8
+  DM ad_28@scope_48 P=cost_per_outcome=5.62USD[confirmed] S=port_completion_failure_rate=7.14[confirmed] <=14.0 meets=True +spend_usd=73.0 +qualifying_outcomes=13
+  DM ad_31@scope_48 P=cost_per_outcome=7.0USD[confirmed] S=port_completion_failure_rate=None[pending] <=14.0 meets=None +spend_usd=70.0 +qualifying_outcomes=10
+  RAT: Count households with all four activations and transfers complete. The two funded ads produced 26 qualifying households. Both markets pass the transfer-failure check on their own, with two failures in 28 reviews combined.
+
+### case_08 B=131.0 obj=cost_per_outcome | alloc_total=82 unalloc=49 | n_dm=10 n_cr=0 n_cmp=0 n_ev=24
+ ALLOC: [('ad_36', 'scope_119', 82)]
+  DM ad_32@scope_119 P=cost_per_outcome=6.42USD[confirmed] S=compatible_case_return_rate=None[pending] <=9.0 meets=None +spend_usd=77.0 +qualifying_outcomes=12
+  DM ad_33@scope_24 P=cost_per_outcome=8.43USD[confirmed] S=compatible_case_return_rate=12.5[confirmed] <=9.0 meets=False +spend_usd=59.0 +qualifying_outcomes=7
+  DM ad_35@scope_119 P=cost_per_outcome=3.2USD[confirmed] S=compatible_case_return_rate=20.0[confirmed] <=9.0 meets=False +spend_usd=64.0 +qualifying_outcomes=20
+  DM ad_35@scope_24 P=cost_per_outcome=4.67USD[confirmed] S=compatible_case_return_rate=6.25[confirmed] <=9.0 meets=True +spend_usd=70.0 +qualifying_outcomes=15
+  DM ad_34@scope_24 P=cost_per_outcome=5.33USD[confirmed] S=compatible_case_return_rate=None[pending] <=9.0 meets=None +spend_usd=64.0 +qualifying_outcomes=12
+  DM ad_32@scope_24 P=cost_per_outcome=7.0USD[confirmed] S=compatible_case_return_rate=9.09[confirmed] <=9.0 meets=False +spend_usd=70.0 +qualifying_outcomes=10
+  DM ad_36@scope_119 P=cost_per_outcome=3.4USD[confirmed] S=compatible_case_return_rate=6.25[confirmed] <=9.0 meets=True +spend_usd=51.0 +qualifying_outcomes=15
+  DM ad_33@scope_119 P=cost_per_outcome=6.1USD[confirmed] S=compatible_case_return_rate=9.09[confirmed] <=9.0 meets=False +spend_usd=61.0 +qualifying_outcomes=10
+  DM ad_34@scope_119 P=cost_per_outcome=8.75USD[confirmed] S=compatible_case_return_rate=11.11[confirmed] <=9.0 meets=False +spend_usd=70.0 +qualifying_outcomes=8
+  DM ad_36@scope_24 P=cost_per_outcome=2.5USD[confirmed] S=compatible_case_return_rate=20.0[confirmed] <=9.0 meets=False +spend_usd=50.0 +qualifying_outcomes=20
+  RAT: Use ad_36 in Mumbai. One return in 16 passes the 9% limit. A second return in the same group would push it to 12.50%. Delhi NCR has no spend room.
+
+### case_09 B=200.0 obj=cost_per_outcome | alloc_total=164 unalloc=36 | n_dm=8 n_cr=0 n_cmp=0 n_ev=23
+ ALLOC: [('ad_38', 'scope_118', 98), ('ad_40', 'scope_90', 66)]
+  DM ad_38@scope_118 P=cost_per_outcome=3.28USD[confirmed] S=trade_in_estimate_disqualification_rate=5.26[confirmed] <=12.0 meets=True +spend_usd=59.0 +qualifying_outcomes=18
+  DM ad_40@scope_118 P=cost_per_outcome=3.85USD[confirmed] S=trade_in_estimate_disqualification_rate=7.14[confirmed] <=12.0 meets=True +spend_usd=50.0 +qualifying_outcomes=13
+  DM ad_37@scope_90 P=cost_per_outcome=2.8USD[confirmed] S=trade_in_estimate_disqualification_rate=20.0[confirmed] <=12.0 meets=False +spend_usd=56.0 +qualifying_outcomes=20
+  DM ad_38@scope_90 P=cost_per_outcome=4.46USD[confirmed] S=trade_in_estimate_disqualification_rate=7.14[confirmed] <=12.0 meets=True +spend_usd=58.0 +qualifying_outcomes=13
+  DM ad_37@scope_118 P=cost_per_outcome=2.6USD[confirmed] S=trade_in_estimate_disqualification_rate=20.0[confirmed] <=12.0 meets=False +spend_usd=52.0 +qualifying_outcomes=20
+  DM ad_39@scope_118 P=cost_per_outcome=3.93USD[confirmed] S=trade_in_estimate_disqualification_rate=None[pending] <=12.0 meets=None +spend_usd=59.0 +qualifying_outcomes=15
+  DM ad_40@scope_90 P=cost_per_outcome=4.29USD[confirmed] S=trade_in_estimate_disqualification_rate=5.56[confirmed] <=12.0 meets=True +spend_usd=73.0 +qualifying_outcomes=17
+  DM ad_39@scope_90 P=cost_per_outcome=4.27USD[confirmed] S=trade_in_estimate_disqualification_rate=None[pending] <=12.0 meets=None +spend_usd=64.0 +qualifying_outcomes=15
+  RAT: Use the model-and-condition ad in California at $3.28 per eligible estimate. New York’s upgrade-savings ad earns its spot at $4.29. Both figures count first estimates from supported devices.
+
+### case_10 B=177.0 obj=cost_per_outcome | alloc_total=177 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_41', 'scope_42', 103), ('ad_41', 'scope_36', 74)]
+  DM ad_42@scope_42 P=cost_per_outcome=3.06USD[confirmed] S=fold8_switcher_return_rate=19.05[confirmed] <=8.0 meets=False +spend_usd=52.0 +qualifying_outcomes=17
+  DM ad_45@scope_42 P=cost_per_outcome=10.33USD[confirmed] S=fold8_switcher_return_rate=14.29[confirmed] <=8.0 meets=False +spend_usd=62.0 +qualifying_outcomes=6
+  DM ad_45@scope_36 P=cost_per_outcome=8.56USD[confirmed] S=fold8_switcher_return_rate=None[pending] <=8.0 meets=None +spend_usd=77.0 +qualifying_outcomes=9
+  DM ad_42@scope_36 P=cost_per_outcome=8.43USD[confirmed] S=fold8_switcher_return_rate=12.5[confirmed] <=8.0 meets=False +spend_usd=59.0 +qualifying_outcomes=7
+  DM ad_41@scope_42 P=cost_per_outcome=4.57USD[confirmed] S=fold8_switcher_return_rate=6.67[confirmed] <=8.0 meets=True +spend_usd=64.0 +qualifying_outcomes=14
+  DM ad_43@scope_42 P=cost_per_outcome=7.33USD[confirmed] S=fold8_switcher_return_rate=None[pending] <=8.0 meets=None +spend_usd=66.0 +qualifying_outcomes=9
+  DM ad_43@scope_36 P=cost_per_outcome=3.65USD[confirmed] S=fold8_switcher_return_rate=19.05[confirmed] <=8.0 meets=False +spend_usd=62.0 +qualifying_outcomes=17
+  DM ad_41@scope_36 P=cost_per_outcome=4.92USD[confirmed] S=fold8_switcher_return_rate=7.14[confirmed] <=8.0 meets=True +spend_usd=64.0 +qualifying_outcomes=13
+  RAT: Keep ad_41 in both markets. Each passes on its own returns data. California reaches its cap, and Texas could take $3 more if money opens up.
+
+### case_11 B=200.0 obj=cost_per_outcome | alloc_total=144 unalloc=56 | n_dm=8 n_cr=0 n_cmp=0 n_ev=22
+ ALLOC: [('ad_47', 'scope_17', 78), ('ad_48', 'scope_96', 66)]
+  DM ad_47@scope_17 P=cost_per_outcome=3.73USD[confirmed] S=ai_factory_guide_delivery_success_rate=93.75[confirmed] >=92.0 meets=True +spend_usd=56.0 +qualifying_outcomes=15
+  DM ad_49@scope_17 P=cost_per_outcome=6.8USD[confirmed] S=ai_factory_guide_delivery_success_rate=90.91[confirmed] >=92.0 meets=False +spend_usd=68.0 +qualifying_outcomes=10
+  DM ad_48@scope_96 P=cost_per_outcome=4.62USD[confirmed] S=ai_factory_guide_delivery_success_rate=94.12[confirmed] >=92.0 meets=True +spend_usd=74.0 +qualifying_outcomes=16
+  DM ad_49@scope_96 P=cost_per_outcome=7.7USD[confirmed] S=ai_factory_guide_delivery_success_rate=90.91[confirmed] >=92.0 meets=False +spend_usd=77.0 +qualifying_outcomes=10
+  DM ad_46@scope_17 P=cost_per_outcome=4.31USD[confirmed] S=ai_factory_guide_delivery_success_rate=None[pending] >=92.0 meets=None +spend_usd=56.0 +qualifying_outcomes=13
+  DM ad_48@scope_17 P=cost_per_outcome=4.05USD[confirmed] S=ai_factory_guide_delivery_success_rate=80.0[confirmed] >=92.0 meets=False +spend_usd=81.0 +qualifying_outcomes=20
+  DM ad_47@scope_96 P=cost_per_outcome=4.26USD[confirmed] S=ai_factory_guide_delivery_success_rate=82.61[confirmed] >=92.0 meets=False +spend_usd=81.0 +qualifying_outcomes=19
+  DM ad_46@scope_96 P=cost_per_outcome=4.36USD[confirmed] S=ai_factory_guide_delivery_success_rate=None[pending] >=92.0 meets=None +spend_usd=61.0 +qualifying_outcomes=14
+  RAT: The Northeast’s volume leader, ad_48, delivered 20 of 25 guides successfully. That’s 80%, below the 92% floor. Use ad_47 there, which cleared it at 15 of 16.
+
+### case_12 B=125.0 obj=net_value | alloc_total=125 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_53', 'scope_101', 75), ('ad_53', 'scope_46', 50)]
+  DM ad_51@scope_46 P=net_value=436.0USD[confirmed] S=playset_return_rate=17.39[confirmed] <=13.0 meets=False +spend_usd=58.0 +qualifying_outcomes=19
+  DM ad_53@scope_46 P=net_value=343.0USD[confirmed] S=playset_return_rate=5.88[confirmed] <=13.0 meets=True +spend_usd=73.0 +qualifying_outcomes=16
+  DM ad_50@scope_46 P=net_value=150.0USD[confirmed] S=playset_return_rate=11.11[confirmed] <=13.0 meets=True +spend_usd=58.0 +qualifying_outcomes=8
+  DM ad_53@scope_101 P=net_value=329.0USD[confirmed] S=playset_return_rate=6.25[confirmed] <=13.0 meets=True +spend_usd=61.0 +qualifying_outcomes=15
+  DM ad_52@scope_101 P=net_value=266.0USD[confirmed] S=playset_return_rate=None[pending] <=13.0 meets=None +spend_usd=72.0 +qualifying_outcomes=13
+  DM ad_50@scope_101 P=net_value=132.0USD[confirmed] S=playset_return_rate=11.11[confirmed] <=13.0 meets=True +spend_usd=76.0 +qualifying_outcomes=8
+  DM ad_52@scope_46 P=net_value=232.0USD[confirmed] S=playset_return_rate=None[pending] <=13.0 meets=None +spend_usd=80.0 +qualifying_outcomes=12
+  DM ad_51@scope_101 P=net_value=392.0USD[confirmed] S=playset_return_rate=18.18[confirmed] <=13.0 meets=False +spend_usd=76.0 +qualifying_outcomes=18
+  RAT: Book the Midwest first. It produced less total net value than the Northeast, but more per dollar of spend ($5.39 versus $4.70).
+
+### case_13 B=200.0 obj=cost_per_outcome | alloc_total=0 unalloc=200 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: []
+  DM ad_57@scope_105 P=cost_per_outcome=4.69USD[confirmed] S=qualified_demo_no_show_rate=25.0[confirmed] <=15.0 meets=False +spend_usd=75.0 +qualifying_outcomes=16
+  DM ad_56@scope_105 P=cost_per_outcome=8.12USD[confirmed] S=qualified_demo_no_show_rate=None[pending] <=15.0 meets=None +spend_usd=65.0 +qualifying_outcomes=8
+  DM ad_54@scope_25 P=cost_per_outcome=5.64USD[confirmed] S=qualified_demo_no_show_rate=None[pending] <=15.0 meets=None +spend_usd=79.0 +qualifying_outcomes=14
+  DM ad_56@scope_25 P=cost_per_outcome=8.0USD[confirmed] S=qualified_demo_no_show_rate=None[pending] <=15.0 meets=None +spend_usd=72.0 +qualifying_outcomes=9
+  DM ad_57@scope_25 P=cost_per_outcome=7.86USD[confirmed] S=qualified_demo_no_show_rate=None[pending] <=15.0 meets=None +spend_usd=55.0 +qualifying_outcomes=7
+  DM ad_55@scope_105 P=cost_per_outcome=5.92USD[confirmed] S=qualified_demo_no_show_rate=28.57[confirmed] <=15.0 meets=False +spend_usd=77.0 +qualifying_outcomes=13
+  DM ad_54@scope_105 P=cost_per_outcome=8.57USD[confirmed] S=qualified_demo_no_show_rate=25.0[confirmed] <=15.0 meets=False +spend_usd=60.0 +qualifying_outcomes=7
+  DM ad_55@scope_25 P=cost_per_outcome=6.58USD[confirmed] S=qualified_demo_no_show_rate=None[pending] <=15.0 meets=None +spend_usd=79.0 +qualifying_outcomes=12
+  RAT: Hold the spend. The settled Northeast option misses the no-show limit. Revisit ad_56 once its Jan 20 report lands if it meets the 15% cap. The West Coast report arrives Jan 23, a day after the booking deadline.
+
+### case_14 B=160.0 obj=cost_per_outcome | alloc_total=157 unalloc=3 | n_dm=10 n_cr=0 n_cmp=0 n_ev=26
+ ALLOC: [('ad_59', 'scope_57', 69), ('ad_60', 'scope_14', 88)]
+  DM ad_62@scope_14 P=cost_per_outcome=6.11USD[confirmed] S=two_channel_publish_success_rate=90.0[confirmed] >=89.0 meets=True +spend_usd=55.0 +qualifying_outcomes=9
+  DM ad_59@scope_57 P=cost_per_outcome=4.29USD[confirmed] S=two_channel_publish_success_rate=94.44[confirmed] >=89.0 meets=True +spend_usd=73.0 +qualifying_outcomes=17
+  DM ad_60@scope_57 P=cost_per_outcome=7.0USD[confirmed] S=two_channel_publish_success_rate=91.67[confirmed] >=89.0 meets=True +spend_usd=77.0 +qualifying_outcomes=11
+  DM ad_59@scope_14 P=cost_per_outcome=4.25USD[confirmed] S=two_channel_publish_success_rate=None[pending] >=89.0 meets=None +spend_usd=51.0 +qualifying_outcomes=12
+  DM ad_61@scope_14 P=cost_per_outcome=7.71USD[confirmed] S=two_channel_publish_success_rate=87.5[confirmed] >=89.0 meets=False +spend_usd=54.0 +qualifying_outcomes=7
+  DM ad_58@scope_57 P=cost_per_outcome=3.1USD[confirmed] S=two_channel_publish_success_rate=80.0[confirmed] >=89.0 meets=False +spend_usd=62.0 +qualifying_outcomes=20
+  DM ad_62@scope_57 P=cost_per_outcome=5.64USD[confirmed] S=two_channel_publish_success_rate=None[pending] >=89.0 meets=None +spend_usd=79.0 +qualifying_outcomes=14
+  DM ad_58@scope_14 P=cost_per_outcome=2.89USD[confirmed] S=two_channel_publish_success_rate=82.61[confirmed] >=89.0 meets=False +spend_usd=55.0 +qualifying_outcomes=19
+  DM ad_60@scope_14 P=cost_per_outcome=4.31USD[confirmed] S=two_channel_publish_success_rate=94.12[confirmed] >=89.0 meets=True +spend_usd=69.0 +qualifying_outcomes=16
+  DM ad_61@scope_57 P=cost_per_outcome=8.86USD[confirmed] S=two_channel_publish_success_rate=87.5[confirmed] >=89.0 meets=False +spend_usd=62.0 +qualifying_outcomes=7
+  RAT: Pacific ad_58 has 20 verified publishes, but its 80% review rate misses the 89% floor. Use ad_59 in the Pacific at 17 of 18 and ad_60 in the East at 16 of 17.
+
+### case_15 B=171.0 obj=cost_per_outcome | alloc_total=70 unalloc=101 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_63', 'scope_99', 70)]
+  DM ad_66@scope_99 P=cost_per_outcome=3.59USD[confirmed] S=first_session_eligibility_rejection_rate=18.52[confirmed] <=5.0 meets=False +spend_usd=79.0 +qualifying_outcomes=22
+  DM ad_65@scope_99 P=cost_per_outcome=4.0USD[confirmed] S=first_session_eligibility_rejection_rate=None[pending] <=5.0 meets=None +spend_usd=64.0 +qualifying_outcomes=16
+  DM ad_65@scope_73 P=cost_per_outcome=3.58USD[confirmed] S=first_session_eligibility_rejection_rate=5.0[confirmed] <=5.0 meets=True +spend_usd=68.0 +qualifying_outcomes=19
+  DM ad_64@scope_99 P=cost_per_outcome=6.83USD[confirmed] S=first_session_eligibility_rejection_rate=7.69[confirmed] <=5.0 meets=False +spend_usd=82.0 +qualifying_outcomes=12
+  DM ad_64@scope_73 P=cost_per_outcome=2.57USD[confirmed] S=first_session_eligibility_rejection_rate=19.23[confirmed] <=5.0 meets=False +spend_usd=54.0 +qualifying_outcomes=21
+  DM ad_66@scope_73 P=cost_per_outcome=5.0USD[confirmed] S=first_session_eligibility_rejection_rate=None[pending] <=5.0 meets=None +spend_usd=80.0 +qualifying_outcomes=16
+  DM ad_63@scope_73 P=cost_per_outcome=6.17USD[confirmed] S=first_session_eligibility_rejection_rate=7.69[confirmed] <=5.0 meets=False +spend_usd=74.0 +qualifying_outcomes=12
+  DM ad_63@scope_99 P=cost_per_outcome=3.44USD[confirmed] S=first_session_eligibility_rejection_rate=4.0[confirmed] <=5.0 meets=True +spend_usd=62.0 +qualifying_outcomes=18
+  RAT: Use ad_63 for area B. It had one rejected session out of 25. Ad_64’s 30 first opens came from an ineligible audience, and area A has a zero spend cap.
+
+### case_16 B=200.0 obj=cost_per_outcome | alloc_total=164 unalloc=36 | n_dm=8 n_cr=0 n_cmp=0 n_ev=23
+ ALLOC: [('ad_69', 'scope_93', 30), ('ad_70', 'scope_121', 89), ('ad_70', 'scope_93', 45)]
+  DM ad_67@scope_93 P=cost_per_outcome=4.0USD[confirmed] S=multipack_stock_cancellation_rate=None[pending] <=10.0 meets=None +spend_usd=52.0 +qualifying_outcomes=13
+  DM ad_67@scope_121 P=cost_per_outcome=2.95USD[confirmed] S=multipack_stock_cancellation_rate=20.0[confirmed] <=10.0 meets=False +spend_usd=59.0 +qualifying_outcomes=20
+  DM ad_69@scope_121 P=cost_per_outcome=4.36USD[confirmed] S=multipack_stock_cancellation_rate=None[pending] <=10.0 meets=None +spend_usd=61.0 +qualifying_outcomes=14
+  DM ad_68@scope_121 P=cost_per_outcome=6.33USD[confirmed] S=multipack_stock_cancellation_rate=7.69[confirmed] <=10.0 meets=True +spend_usd=76.0 +qualifying_outcomes=12
+  DM ad_68@scope_93 P=cost_per_outcome=3.35USD[confirmed] S=multipack_stock_cancellation_rate=20.0[confirmed] <=10.0 meets=False +spend_usd=67.0 +qualifying_outcomes=20
+  DM ad_69@scope_93 P=cost_per_outcome=3.62USD[confirmed] S=multipack_stock_cancellation_rate=5.88[confirmed] <=10.0 meets=True +spend_usd=58.0 +qualifying_outcomes=16
+  DM ad_70@scope_93 P=cost_per_outcome=6.64USD[confirmed] S=multipack_stock_cancellation_rate=8.33[confirmed] <=10.0 meets=True +spend_usd=73.0 +qualifying_outcomes=11
+  DM ad_70@scope_121 P=cost_per_outcome=4.56USD[confirmed] S=multipack_stock_cancellation_rate=5.26[confirmed] <=10.0 meets=True +spend_usd=82.0 +qualifying_outcomes=18
+  RAT: London’s $30 ad cap uses part of its $75 market cap. Ad_70 can use London’s remaining room and its separate West Midlands allocation. Rank the open placements on settled multipack orders.
+
+### case_17 B=128.0 obj=cost_per_outcome | alloc_total=128 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=27
+ ALLOC: [('ad_73', 'scope_114', 69), ('ad_71', 'scope_63', 59)]
+  DM ad_71@scope_114 P=cost_per_outcome=3.65USD[confirmed] S=parlour_code_rejection_rate=None[pending] <=12.0 meets=None +spend_usd=62.0 +qualifying_outcomes=17
+  DM ad_74@scope_114 P=cost_per_outcome=5.08USD[confirmed] S=parlour_code_rejection_rate=7.14[confirmed] <=12.0 meets=True +spend_usd=66.0 +qualifying_outcomes=13
+  DM ad_73@scope_63 P=cost_per_outcome=4.0USD[confirmed] S=parlour_code_rejection_rate=7.14[confirmed] <=12.0 meets=True +spend_usd=52.0 +qualifying_outcomes=13
+  DM ad_72@scope_114 P=cost_per_outcome=3.32USD[confirmed] S=parlour_code_rejection_rate=18.52[confirmed] <=12.0 meets=False +spend_usd=73.0 +qualifying_outcomes=22
+  DM ad_71@scope_63 P=cost_per_outcome=3.4USD[confirmed] S=parlour_code_rejection_rate=4.76[confirmed] <=12.0 meets=True +spend_usd=68.0 +qualifying_outcomes=20
+  DM ad_74@scope_63 P=cost_per_outcome=3.94USD[confirmed] S=parlour_code_rejection_rate=None[pending] <=12.0 meets=None +spend_usd=63.0 +qualifying_outcomes=16
+  DM ad_73@scope_114 P=cost_per_outcome=3.11USD[confirmed] S=parlour_code_rejection_rate=5.26[confirmed] <=12.0 meets=True +spend_usd=56.0 +qualifying_outcomes=18
+  DM ad_72@scope_63 P=cost_per_outcome=3.0USD[confirmed] S=parlour_code_rejection_rate=17.86[confirmed] <=12.0 meets=False +spend_usd=69.0 +qualifying_outcomes=23
+  RAT: Keep the Panchvati copy in Nashik. Ad_71 names that parlour and has a zero spend cap in Parbhani. The generic nearby-parlour ad works in Parbhani and had 18 qualifying purchases with one rejection in 19 reviews.
+
+### case_18 B=200.0 obj=cost_per_outcome | alloc_total=146 unalloc=54 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_76', 'scope_12', 78), ('ad_75', 'scope_122', 68)]
+  DM ad_79@scope_122 P=cost_per_outcome=11.0USD[confirmed] S=dealer_no_show_rate=12.5[confirmed] <=18.0 meets=True +spend_usd=77.0 +qualifying_outcomes=7
+  DM ad_80@scope_12 P=cost_per_outcome=11.83USD[confirmed] S=dealer_no_show_rate=14.29[confirmed] <=18.0 meets=True +spend_usd=71.0 +qualifying_outcomes=6
+  DM ad_80@scope_122 P=cost_per_outcome=4.5USD[confirmed] S=dealer_no_show_rate=20.0[confirmed] <=18.0 meets=False +spend_usd=72.0 +qualifying_outcomes=16
+  DM ad_79@scope_12 P=cost_per_outcome=5.27USD[confirmed] S=dealer_no_show_rate=16.67[confirmed] <=18.0 meets=True +spend_usd=79.0 +qualifying_outcomes=15
+  DM ad_76@scope_12 P=cost_per_outcome=3.85USD[confirmed] S=dealer_no_show_rate=7.14[confirmed] <=18.0 meets=True +spend_usd=50.0 +qualifying_outcomes=13
+  DM ad_75@scope_122 P=cost_per_outcome=5.92USD[confirmed] S=dealer_no_show_rate=7.69[confirmed] <=18.0 meets=True +spend_usd=71.0 +qualifying_outcomes=12
+  DM ad_76@scope_122 P=cost_per_outcome=6.7USD[confirmed] S=dealer_no_show_rate=None[pending] <=18.0 meets=None +spend_usd=67.0 +qualifying_outcomes=10
+  DM ad_75@scope_12 P=cost_per_outcome=7.8USD[confirmed] S=dealer_no_show_rate=None[pending] <=18.0 meets=None +spend_usd=78.0 +qualifying_outcomes=10
+  RAT: The featured-trim attendance rates are 13 of 14 in the West Midlands and 12 of 13 in Greater London. Both pass the no-show check. Spend up to each placement’s available cap.
+
+### case_19 B=182.0 obj=cost_per_outcome | alloc_total=81 unalloc=101 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_82', 'scope_74', 81)]
+  DM ad_83@scope_74 P=cost_per_outcome=4.87USD[confirmed] S=substitution_rate=6.25[confirmed] <=7.0 meets=True +spend_usd=73.0 +qualifying_outcomes=15
+  DM ad_81@scope_28 P=cost_per_outcome=2.64USD[confirmed] S=substitution_rate=18.52[confirmed] <=7.0 meets=False +spend_usd=58.0 +qualifying_outcomes=22
+  DM ad_81@scope_74 P=cost_per_outcome=3.64USD[confirmed] S=substitution_rate=18.52[confirmed] <=7.0 meets=False +spend_usd=80.0 +qualifying_outcomes=22
+  DM ad_82@scope_74 P=cost_per_outcome=3.45USD[confirmed] S=substitution_rate=4.76[confirmed] <=7.0 meets=True +spend_usd=69.0 +qualifying_outcomes=20
+  DM ad_84@scope_28 P=cost_per_outcome=3.5USD[confirmed] S=substitution_rate=None[pending] <=7.0 meets=None +spend_usd=56.0 +qualifying_outcomes=16
+  DM ad_83@scope_28 P=cost_per_outcome=5.57USD[confirmed] S=substitution_rate=6.67[confirmed] <=7.0 meets=True +spend_usd=78.0 +qualifying_outcomes=14
+  DM ad_84@scope_74 P=cost_per_outcome=3.18USD[confirmed] S=substitution_rate=None[pending] <=7.0 meets=None +spend_usd=54.0 +qualifying_outcomes=17
+  DM ad_82@scope_28 P=cost_per_outcome=3.15USD[confirmed] S=substitution_rate=4.76[confirmed] <=7.0 meets=True +spend_usd=63.0 +qualifying_outcomes=20
+  RAT: Use ad_82 in Atlanta for now. Ad_84 would be cheaper at $3.18 versus $3.45 per fulfilled order, but its substitution report is due Jul 8. Chicago has no spend room.
+
+### case_20 B=191.0 obj=cost_per_outcome | alloc_total=168 unalloc=23 | n_dm=10 n_cr=0 n_cmp=0 n_ev=25
+ ALLOC: [('ad_87', 'scope_34', 94), ('ad_87', 'scope_09', 74)]
+  DM ad_90@scope_09 P=cost_per_outcome=2.95USD[confirmed] S=first_delivery_failure_rate=19.23[confirmed] <=11.0 meets=False +spend_usd=62.0 +qualifying_outcomes=21
+  DM ad_90@scope_34 P=cost_per_outcome=2.7USD[confirmed] S=first_delivery_failure_rate=17.86[confirmed] <=11.0 meets=False +spend_usd=62.0 +qualifying_outcomes=23
+  DM ad_87@scope_34 P=cost_per_outcome=2.8USD[confirmed] S=first_delivery_failure_rate=4.76[confirmed] <=11.0 meets=True +spend_usd=56.0 +qualifying_outcomes=20
+  DM ad_85@scope_34 P=cost_per_outcome=3.59USD[confirmed] S=first_delivery_failure_rate=None[pending] <=11.0 meets=None +spend_usd=61.0 +qualifying_outcomes=17
+  DM ad_89@scope_34 P=cost_per_outcome=4.86USD[confirmed] S=first_delivery_failure_rate=6.67[confirmed] <=11.0 meets=True +spend_usd=68.0 +qualifying_outcomes=14
+  DM ad_87@scope_09 P=cost_per_outcome=3.56USD[confirmed] S=first_delivery_failure_rate=5.26[confirmed] <=11.0 meets=True +spend_usd=64.0 +qualifying_outcomes=18
+  DM ad_89@scope_09 P=cost_per_outcome=4.67USD[confirmed] S=first_delivery_failure_rate=7.69[confirmed] <=11.0 meets=True +spend_usd=56.0 +qualifying_outcomes=12
+  DM ad_86@scope_09 P=cost_per_outcome=7.78USD[confirmed] S=first_delivery_failure_rate=10.0[confirmed] <=11.0 meets=True +spend_usd=70.0 +qualifying_outcomes=9
+  DM ad_86@scope_34 P=cost_per_outcome=5.78USD[confirmed] S=first_delivery_failure_rate=10.0[confirmed] <=11.0 meets=True +spend_usd=52.0 +qualifying_outcomes=9
+  DM ad_85@scope_09 P=cost_per_outcome=4.5USD[confirmed] S=first_delivery_failure_rate=None[pending] <=11.0 meets=None +spend_usd=72.0 +qualifying_outcomes=16
+  RAT: Use ad_87 in Hyderabad and Pune within their own caps. Both pass the delivery-failure limit. Hyderabad turned 20 of 37 starts into delivered orders, versus 18 of 52 in Pune.
+
+### case_21 B=154.0 obj=cost_per_outcome | alloc_total=154 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_92', 'scope_68', 99), ('ad_94', 'scope_08', 55)]
+  DM ad_92@scope_68 P=cost_per_outcome=3.94USD[confirmed] S=air_monarch_return_rate=5.88[confirmed] <=10.0 meets=True +spend_usd=63.0 +qualifying_outcomes=16
+  DM ad_93@scope_08 P=cost_per_outcome=4.21USD[confirmed] S=air_monarch_return_rate=17.39[confirmed] <=10.0 meets=False +spend_usd=80.0 +qualifying_outcomes=19
+  DM ad_92@scope_08 P=cost_per_outcome=6.11USD[confirmed] S=air_monarch_return_rate=10.0[confirmed] <=10.0 meets=True +spend_usd=55.0 +qualifying_outcomes=9
+  DM ad_96@scope_68 P=cost_per_outcome=3.33USD[confirmed] S=air_monarch_return_rate=18.18[confirmed] <=10.0 meets=False +spend_usd=60.0 +qualifying_outcomes=18
+  DM ad_93@scope_68 P=cost_per_outcome=4.5USD[confirmed] S=air_monarch_return_rate=None[pending] <=10.0 meets=None +spend_usd=63.0 +qualifying_outcomes=14
+  DM ad_94@scope_68 P=cost_per_outcome=7.27USD[confirmed] S=air_monarch_return_rate=8.33[confirmed] <=10.0 meets=True +spend_usd=80.0 +qualifying_outcomes=11
+  DM ad_94@scope_08 P=cost_per_outcome=4.71USD[confirmed] S=air_monarch_return_rate=5.56[confirmed] <=10.0 meets=True +spend_usd=80.0 +qualifying_outcomes=17
+  DM ad_96@scope_08 P=cost_per_outcome=5.92USD[confirmed] S=air_monarch_return_rate=None[pending] <=10.0 meets=None +spend_usd=77.0 +qualifying_outcomes=13
+  RAT: Both selected Nike ads clear the 10% returns ceiling. California has 4.12 points of room at 5.88%, and New York has 4.44 points at 5.56%. Use each market’s retained orders for the buy.
+
+### case_22 B=200.0 obj=cost_per_outcome | alloc_total=156 unalloc=44 | n_dm=8 n_cr=0 n_cmp=0 n_ev=23
+ ALLOC: [('ad_99', 'scope_23', 78), ('ad_100', 'scope_109', 78)]
+  DM ad_98@scope_109 P=cost_per_outcome=2.95USD[confirmed] S=seven_day_uninstall_rate=18.18[confirmed] <=8.0 meets=False +spend_usd=59.0 +qualifying_outcomes=20
+  DM ad_97@scope_109 P=cost_per_outcome=4.53USD[confirmed] S=seven_day_uninstall_rate=None[pending] <=8.0 meets=None +spend_usd=68.0 +qualifying_outcomes=15
+  DM ad_100@scope_23 P=cost_per_outcome=3.45USD[confirmed] S=seven_day_uninstall_rate=18.37[confirmed] <=8.0 meets=False +spend_usd=69.0 +qualifying_outcomes=20
+  DM ad_98@scope_23 P=cost_per_outcome=5.4USD[confirmed] S=seven_day_uninstall_rate=1.96[confirmed] <=8.0 meets=True +spend_usd=54.0 +qualifying_outcomes=10
+  DM ad_99@scope_109 P=cost_per_outcome=4.35USD[confirmed] S=seven_day_uninstall_rate=2.22[confirmed] <=8.0 meets=True +spend_usd=74.0 +qualifying_outcomes=17
+  DM ad_99@scope_23 P=cost_per_outcome=3.88USD[confirmed] S=seven_day_uninstall_rate=3.12[confirmed] <=8.0 meets=True +spend_usd=66.0 +qualifying_outcomes=17
+  DM ad_97@scope_23 P=cost_per_outcome=4.33USD[confirmed] S=seven_day_uninstall_rate=None[pending] <=8.0 meets=None +spend_usd=65.0 +qualifying_outcomes=15
+  DM ad_100@scope_109 P=cost_per_outcome=4.33USD[confirmed] S=seven_day_uninstall_rate=2.56[confirmed] <=8.0 meets=True +spend_usd=52.0 +qualifying_outcomes=12
+  RAT: Use ad_99 in Texas. Ad_98 led on installs but got ten fulfilled first orders on $54. In Colorado, ad_97’s uninstall report is still pending, so use ad_100 for the purchase goal.
+
+### case_23 B=137.0 obj=cost_per_outcome | alloc_total=77 unalloc=60 | n_dm=10 n_cr=0 n_cmp=0 n_ev=25
+ ALLOC: [('ad_103', 'scope_59', 77)]
+  DM ad_102@scope_79 P=cost_per_outcome=3.5USD[confirmed] S=paid_pickup_cancellation_rate=4.35[confirmed] <=9.0 meets=True +spend_usd=77.0 +qualifying_outcomes=22
+  DM ad_101@scope_79 P=cost_per_outcome=5.33USD[confirmed] S=paid_pickup_cancellation_rate=7.69[confirmed] <=9.0 meets=True +spend_usd=64.0 +qualifying_outcomes=12
+  DM ad_102@scope_59 P=cost_per_outcome=3.0USD[confirmed] S=paid_pickup_cancellation_rate=19.35[confirmed] <=9.0 meets=False +spend_usd=75.0 +qualifying_outcomes=25
+  DM ad_103@scope_59 P=cost_per_outcome=3.48USD[confirmed] S=paid_pickup_cancellation_rate=4.55[confirmed] <=9.0 meets=True +spend_usd=73.0 +qualifying_outcomes=21
+  DM ad_104@scope_59 P=cost_per_outcome=3.71USD[confirmed] S=paid_pickup_cancellation_rate=None[pending] <=9.0 meets=None +spend_usd=63.0 +qualifying_outcomes=17
+  DM ad_104@scope_79 P=cost_per_outcome=2.3USD[confirmed] S=paid_pickup_cancellation_rate=17.86[confirmed] <=9.0 meets=False +spend_usd=53.0 +qualifying_outcomes=23
+  DM ad_106@scope_79 P=cost_per_outcome=2.68USD[confirmed] S=paid_pickup_cancellation_rate=None[pending] <=9.0 meets=None +spend_usd=51.0 +qualifying_outcomes=19
+  DM ad_103@scope_79 P=cost_per_outcome=4.94USD[confirmed] S=paid_pickup_cancellation_rate=5.88[confirmed] <=9.0 meets=True +spend_usd=79.0 +qualifying_outcomes=16
+  DM ad_106@scope_59 P=cost_per_outcome=5.4USD[confirmed] S=paid_pickup_cancellation_rate=6.25[confirmed] <=9.0 meets=True +spend_usd=81.0 +qualifying_outcomes=15
+  DM ad_101@scope_59 P=cost_per_outcome=5.77USD[confirmed] S=paid_pickup_cancellation_rate=7.14[confirmed] <=9.0 meets=True +spend_usd=75.0 +qualifying_outcomes=13
+  RAT: Use ad_103 for Orange County pickup. Ad_102 had more fulfilled orders, but six of 31 reviewed orders were cancelled (19.35%). Ad_103 had one cancellation in 22 and clears the limit.
+
+### case_24 B=177.0 obj=cost_per_outcome | alloc_total=177 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=22
+ ALLOC: [('ad_107', 'scope_38', 84), ('ad_108', 'scope_66', 93)]
+  DM ad_112@scope_38 P=cost_per_outcome=6.31USD[confirmed] S=test_checkout_misrouting_rate=None[pending] <=4.0 meets=None +spend_usd=82.0 +qualifying_outcomes=13
+  DM ad_111@scope_38 P=cost_per_outcome=6.64USD[confirmed] S=test_checkout_misrouting_rate=8.33[confirmed] <=4.0 meets=False +spend_usd=73.0 +qualifying_outcomes=11
+  DM ad_112@scope_66 P=cost_per_outcome=6.73USD[confirmed] S=test_checkout_misrouting_rate=8.33[confirmed] <=4.0 meets=False +spend_usd=74.0 +qualifying_outcomes=11
+  DM ad_108@scope_38 P=cost_per_outcome=4.21USD[confirmed] S=test_checkout_misrouting_rate=17.39[confirmed] <=4.0 meets=False +spend_usd=80.0 +qualifying_outcomes=19
+  DM ad_107@scope_38 P=cost_per_outcome=3.0USD[confirmed] S=test_checkout_misrouting_rate=0.0[confirmed] <=4.0 meets=True +spend_usd=51.0 +qualifying_outcomes=17
+  DM ad_108@scope_66 P=cost_per_outcome=4.82USD[confirmed] S=test_checkout_misrouting_rate=3.57[confirmed] <=4.0 meets=True +spend_usd=82.0 +qualifying_outcomes=17
+  DM ad_107@scope_66 P=cost_per_outcome=5.07USD[confirmed] S=test_checkout_misrouting_rate=None[pending] <=4.0 meets=None +spend_usd=71.0 +qualifying_outcomes=14
+  DM ad_111@scope_66 P=cost_per_outcome=2.6USD[confirmed] S=test_checkout_misrouting_rate=20.0[confirmed] <=4.0 meets=False +spend_usd=52.0 +qualifying_outcomes=20
+  RAT: Use the assigned test-mode link. Eastern ad_107 had zero misroutes in 30 reviews. Ad_112 has checkout completions but no published misroute count, so it can’t clear the check at cutoff.
+
+### case_25 B=171.0 obj=cost_per_outcome | alloc_total=65 unalloc=106 | n_dm=8 n_cr=0 n_cmp=0 n_ev=20
+ ALLOC: [('ad_113', 'scope_94', 65)]
+  DM ad_116@scope_53 P=cost_per_outcome=4.15USD[confirmed] S=published_workflow_verification_rate=None[pending] >=94.0 meets=None +spend_usd=54.0 +qualifying_outcomes=13
+  DM ad_115@scope_94 P=cost_per_outcome=4.12USD[confirmed] S=published_workflow_verification_rate=80.95[confirmed] >=94.0 meets=False +spend_usd=70.0 +qualifying_outcomes=17
+  DM ad_113@scope_94 P=cost_per_outcome=3.33USD[confirmed] S=published_workflow_verification_rate=94.0[confirmed] >=94.0 meets=True +spend_usd=50.0 +qualifying_outcomes=15
+  DM ad_114@scope_53 P=cost_per_outcome=7.6USD[confirmed] S=published_workflow_verification_rate=90.91[confirmed] >=94.0 meets=False +spend_usd=76.0 +qualifying_outcomes=10
+  DM ad_114@scope_94 P=cost_per_outcome=4.38USD[confirmed] S=published_workflow_verification_rate=None[pending] >=94.0 meets=None +spend_usd=57.0 +qualifying_outcomes=13
+  DM ad_116@scope_94 P=cost_per_outcome=5.89USD[confirmed] S=published_workflow_verification_rate=90.0[confirmed] >=94.0 meets=False +spend_usd=53.0 +qualifying_outcomes=9
+  DM ad_113@scope_53 P=cost_per_outcome=3.37USD[confirmed] S=published_workflow_verification_rate=82.61[confirmed] >=94.0 meets=False +spend_usd=64.0 +qualifying_outcomes=19
+  DM ad_115@scope_53 P=cost_per_outcome=4.0USD[confirmed] S=published_workflow_verification_rate=93.75[confirmed] >=94.0 meets=False +spend_usd=60.0 +qualifying_outcomes=15
+  RAT: Use ad_113 in the West Coast window. Its 47 verified projects out of 50 meet the floor exactly. One fewer project would drop it to 92%, below the requirement.
+
+### case_26 B=162.0 obj=cost_per_outcome | alloc_total=162 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=23
+ ALLOC: [('ad_120', 'scope_70', 25), ('ad_120', 'scope_113', 87), ('ad_117', 'scope_70', 50)]
+  DM ad_117@scope_113 P=cost_per_outcome=5.86USD[confirmed] S=soundgear_clips_return_rate=None[pending] <=12.0 meets=None +spend_usd=82.0 +qualifying_outcomes=14
+  DM ad_118@scope_113 P=cost_per_outcome=5.09USD[confirmed] S=soundgear_clips_return_rate=8.33[confirmed] <=12.0 meets=True +spend_usd=56.0 +qualifying_outcomes=11
+  DM ad_117@scope_70 P=cost_per_outcome=7.11USD[confirmed] S=soundgear_clips_return_rate=10.0[confirmed] <=12.0 meets=True +spend_usd=64.0 +qualifying_outcomes=9
+  DM ad_121@scope_113 P=cost_per_outcome=3.17USD[confirmed] S=soundgear_clips_return_rate=18.18[confirmed] <=12.0 meets=False +spend_usd=57.0 +qualifying_outcomes=18
+  DM ad_120@scope_113 P=cost_per_outcome=4.82USD[confirmed] S=soundgear_clips_return_rate=5.56[confirmed] <=12.0 meets=True +spend_usd=82.0 +qualifying_outcomes=17
+  DM ad_121@scope_70 P=cost_per_outcome=2.74USD[confirmed] S=soundgear_clips_return_rate=17.39[confirmed] <=12.0 meets=False +spend_usd=52.0 +qualifying_outcomes=19
+  DM ad_118@scope_70 P=cost_per_outcome=4.29USD[confirmed] S=soundgear_clips_return_rate=None[pending] <=12.0 meets=None +spend_usd=60.0 +qualifying_outcomes=14
+  DM ad_120@scope_70 P=cost_per_outcome=4.5USD[confirmed] S=soundgear_clips_return_rate=5.88[confirmed] <=12.0 meets=True +spend_usd=72.0 +qualifying_outcomes=16
+  RAT: Florida ad_120 hits its stock cap at $25. Use the next placements in retained-order efficiency order. Florida ad_117 fits under the same $105 state cap.
+
+### case_27 B=197.0 obj=net_value | alloc_total=170 unalloc=27 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_124', 'scope_26', 84), ('ad_123', 'scope_07', 86)]
+  DM ad_126@scope_26 P=net_value=727.0USD[confirmed] S=coastal_collection_return_rate=17.39[confirmed] <=7.0 meets=False +spend_usd=71.0 +qualifying_outcomes=19
+  DM ad_125@scope_26 P=net_value=345.0USD[confirmed] S=coastal_collection_return_rate=9.09[confirmed] <=7.0 meets=False +spend_usd=75.0 +qualifying_outcomes=10
+  DM ad_124@scope_07 P=net_value=688.0USD[confirmed] S=coastal_collection_return_rate=18.18[confirmed] <=7.0 meets=False +spend_usd=68.0 +qualifying_outcomes=18
+  DM ad_123@scope_07 P=net_value=536.0USD[confirmed] S=coastal_collection_return_rate=6.67[confirmed] <=7.0 meets=True +spend_usd=52.0 +qualifying_outcomes=14
+  DM ad_124@scope_26 P=net_value=620.0USD[confirmed] S=coastal_collection_return_rate=5.88[confirmed] <=7.0 meets=True +spend_usd=52.0 +qualifying_outcomes=16
+  DM ad_123@scope_26 P=net_value=434.0USD[confirmed] S=coastal_collection_return_rate=None[pending] <=7.0 meets=None +spend_usd=70.0 +qualifying_outcomes=12
+  DM ad_125@scope_07 P=net_value=384.0USD[confirmed] S=coastal_collection_return_rate=None[pending] <=7.0 meets=None +spend_usd=78.0 +qualifying_outcomes=11
+  DM ad_126@scope_07 P=net_value=304.0USD[confirmed] S=coastal_collection_return_rate=10.0[confirmed] <=7.0 meets=False +spend_usd=74.0 +qualifying_outcomes=9
+  RAT: New York ad_124 and Massachusetts ad_123 produced $620 and $536 net. Each has $42 at stake if one credited order is reversed. Keep each buy inside its stock limit.
+
+### case_28 B=177.0 obj=cost_per_outcome | alloc_total=154 unalloc=23 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_127', 'scope_81', 76), ('ad_128', 'scope_22', 78)]
+  DM ad_127@scope_81 P=cost_per_outcome=2.7USD[confirmed] S=featured_bar_substitution_rate=4.76[confirmed] <=9.0 meets=True +spend_usd=54.0 +qualifying_outcomes=20
+  DM ad_129@scope_22 P=cost_per_outcome=4.77USD[confirmed] S=featured_bar_substitution_rate=7.14[confirmed] <=9.0 meets=True +spend_usd=62.0 +qualifying_outcomes=13
+  DM ad_127@scope_22 P=cost_per_outcome=2.78USD[confirmed] S=featured_bar_substitution_rate=17.86[confirmed] <=9.0 meets=False +spend_usd=64.0 +qualifying_outcomes=23
+  DM ad_128@scope_22 P=cost_per_outcome=4.1USD[confirmed] S=featured_bar_substitution_rate=4.76[confirmed] <=9.0 meets=True +spend_usd=82.0 +qualifying_outcomes=20
+  DM ad_128@scope_81 P=cost_per_outcome=3.73USD[confirmed] S=featured_bar_substitution_rate=18.52[confirmed] <=9.0 meets=False +spend_usd=82.0 +qualifying_outcomes=22
+  DM ad_130@scope_81 P=cost_per_outcome=3.0USD[confirmed] S=featured_bar_substitution_rate=None[pending] <=9.0 meets=None +spend_usd=51.0 +qualifying_outcomes=17
+  DM ad_129@scope_81 P=cost_per_outcome=4.93USD[confirmed] S=featured_bar_substitution_rate=6.67[confirmed] <=9.0 meets=True +spend_usd=69.0 +qualifying_outcomes=14
+  DM ad_130@scope_22 P=cost_per_outcome=4.47USD[confirmed] S=featured_bar_substitution_rate=None[pending] <=9.0 meets=None +spend_usd=67.0 +qualifying_outcomes=15
+  RAT: Both featured-bar ads pass at one substitution in 21 reviews. A second substitution would put either at 9.52%, above the 9% limit.
+
+### case_29 B=145.0 obj=cost_per_outcome | alloc_total=96 unalloc=49 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_132', 'scope_55', 96)]
+  DM ad_132@scope_55 P=cost_per_outcome=4.0USD[confirmed] S=sandbox_publish_verification_rate=93.75[confirmed] >=90.0 meets=True +spend_usd=60.0 +qualifying_outcomes=15
+  DM ad_131@scope_55 P=cost_per_outcome=5.2USD[confirmed] S=sandbox_publish_verification_rate=None[pending] >=90.0 meets=None +spend_usd=52.0 +qualifying_outcomes=10
+  DM ad_134@scope_47 P=cost_per_outcome=5.0USD[confirmed] S=sandbox_publish_verification_rate=80.0[confirmed] >=90.0 meets=False +spend_usd=80.0 +qualifying_outcomes=16
+  DM ad_132@scope_47 P=cost_per_outcome=3.4USD[confirmed] S=sandbox_publish_verification_rate=93.75[confirmed] >=90.0 meets=True +spend_usd=51.0 +qualifying_outcomes=15
+  DM ad_133@scope_47 P=cost_per_outcome=5.09USD[confirmed] S=sandbox_publish_verification_rate=None[pending] >=90.0 meets=None +spend_usd=56.0 +qualifying_outcomes=11
+  DM ad_131@scope_47 P=cost_per_outcome=7.62USD[confirmed] S=sandbox_publish_verification_rate=88.89[confirmed] >=90.0 meets=False +spend_usd=61.0 +qualifying_outcomes=8
+  DM ad_133@scope_55 P=cost_per_outcome=3.0USD[confirmed] S=sandbox_publish_verification_rate=80.95[confirmed] >=90.0 meets=False +spend_usd=51.0 +qualifying_outcomes=17
+  DM ad_134@scope_55 P=cost_per_outcome=10.43USD[confirmed] S=sandbox_publish_verification_rate=87.5[confirmed] >=90.0 meets=False +spend_usd=73.0 +qualifying_outcomes=7
+  RAT: Texas is the only open intake and ad_132 clears verification at 15 of 16. Mexico City is out of scope even with 27 verified publishes. New York has reached its cap.
+
+### case_30 B=188.0 obj=cost_per_outcome | alloc_total=152 unalloc=36 | n_dm=8 n_cr=1 n_cmp=1 n_ev=23
+ ALLOC: [('ad_135', 'scope_71', 71), ('ad_137', 'scope_27', 81)]
+  DM ad_137@scope_27 P=cost_per_outcome=3.93USD[confirmed] S=starter_review_test_failure_rate=6.67[confirmed] <=16.0 meets=True +spend_usd=55.0 +qualifying_outcomes=14
+  DM ad_136@scope_27 P=cost_per_outcome=7.18USD[confirmed] S=starter_review_test_failure_rate=None[pending] <=16.0 meets=None +spend_usd=79.0 +qualifying_outcomes=11
+  DM ad_135@scope_27 P=cost_per_outcome=3.88USD[confirmed] S=starter_review_test_failure_rate=19.05[confirmed] <=16.0 meets=False +spend_usd=66.0 +qualifying_outcomes=17
+  DM ad_138@scope_27 P=cost_per_outcome=6.62USD[confirmed] S=starter_review_test_failure_rate=11.11[confirmed] <=16.0 meets=True +spend_usd=53.0 +qualifying_outcomes=8
+  DM ad_136@scope_71 P=cost_per_outcome=3.12USD[confirmed] S=starter_review_test_failure_rate=19.05[confirmed] <=16.0 meets=False +spend_usd=53.0 +qualifying_outcomes=17
+  DM ad_135@scope_71 P=cost_per_outcome=3.62USD[confirmed] S=starter_review_test_failure_rate=5.88[confirmed] <=16.0 meets=True +spend_usd=58.0 +qualifying_outcomes=16
+  DM ad_138@scope_71 P=cost_per_outcome=7.0USD[confirmed] S=starter_review_test_failure_rate=None[pending] <=16.0 meets=None +spend_usd=77.0 +qualifying_outcomes=11
+  DM ad_137@scope_71 P=cost_per_outcome=5.6USD[confirmed] S=starter_review_test_failure_rate=9.09[confirmed] <=16.0 meets=True +spend_usd=56.0 +qualifying_outcomes=10
+  CR {'ad_variant_id': 'ad_137', 'element': 'primary copy', 'proposed_change': 'Lead with “Run the assigned starter tests before you submit your review.”'}
+  CMP {'status': 'proposed', 'held_fixed': "['video', 'audience', 'placement', 'budget']", 'decision_rule': 'Switch if reviews of passing changes get cheaper and starter-review failures stay at or below 16%.', 'varied': "['starter-test instruction']", 'comparison_id': 'None', 'arms': "['Current ad_137 copy', 'ad_137 with a starter-test instruction']"}
+  RAT: Keep funding ads that produce passing change reviews. Test one line asking developers to run the assigned starter tests before submitting. Keep the audience and spend the same, and switch if verified reviews get cheaper while failures stay at or below 16%.
+
+### case_31 B=151.0 obj=cost_per_outcome | alloc_total=151 unalloc=0 | n_dm=8 n_cr=0 n_cmp=0 n_ev=21
+ ALLOC: [('ad_139', 'scope_82', 79), ('ad_139', 'scope_61', 72)]
+  DM ad_139@scope_82 P=cost_per_outcome=3.06USD[confirmed] S=workflow_verification_failure_rate=5.56[confirmed] <=6.0 meets=True +spend_usd=52.0 +qualifying_outcomes=17
+  DM ad_142@scope_82 P=cost_per_outcome=4.33USD[confirmed] S=workflow_verification_failure_rate=None[pending] <=6.0 meets=None +spend_usd=52.0 +qualifying_outcomes=12
+  DM ad_141@scope_61 P=cost_per_outcome=3.7USD[confirmed] S=workflow_verification_failure_rate=20.0[confirmed] <=6.0 meets=False +spend_usd=74.0 +qualifying_outcomes=20
+  DM ad_139@scope_61 P=cost_per_outcome=3.75USD[confirmed] S=workflow_verification_failure_rate=5.88[confirmed] <=6.0 meets=True +spend_usd=60.0 +qualifying_outcomes=16
+  DM ad_140@scope_61 P=cost_per_outcome=5.31USD[confirmed] S=workflow_verification_failure_rate=None[pending] <=6.0 meets=None +spend_usd=69.0 +qualifying_outcomes=13
+  DM ad_142@scope_61 P=cost_per_outcome=6.22USD[confirmed] S=workflow_verification_failure_rate=10.0[confirmed] <=6.0 meets=False +spend_usd=56.0 +qualifying_outcomes=9
+  DM ad_141@scope_82 P=cost_per_outcome=4.16USD[confirmed] S=workflow_verification_failure_rate=17.39[confirmed] <=6.0 meets=False +spend_usd=79.0 +qualifying_outcomes=19
+  DM ad_140@scope_82 P=cost_per_outcome=7.4USD[confirmed] S=workflow_verification_failure_rate=9.09[confirmed] <=6.0 meets=False +spend_usd=74.0 +qualifying_outcomes=10
+  RAT: Use ad_139 in both markets. It costs $3.06 per verified workflow in the Northeast and $3.75 on the West Coast. The Northeast reaches its cap. The West Coast can take $7 more.
+
+### case_32 B=40 obj=cost_per_outcome | alloc_total=40 unalloc=0 | n_dm=2 n_cr=1 n_cmp=2 n_ev=11
+ ALLOC: [('ad_102', 'scope_123', 40)]
+  DM ad_102@scope_123 P=cost_per_outcome=2.0USD[confirmed] S=paid_pickup_cancellation_rate=2.0[confirmed] <=8.0 meets=True +spend_usd=36.0 +qualifying_outcomes=18
+  DM ad_101@scope_123 P=cost_per_outcome=3.0USD[confirmed] S=paid_pickup_cancellation_rate=3.0[confirmed] <=8.0 meets=True +spend_usd=36.0 +qualifying_outcomes=12
+  CR {'ad_variant_id': 'ad_102', 'element': 'cup count', 'proposed_change': 'Make a two-cup version of the oolong still. Keep the drink, background, and caption.', 'reference': 'The winning still shows one Da Hong Pao oolong cup.'}
+  CMP {'status': 'analyzed', 'arms': "['arm_01', 'arm_02']", 'held_fixed': "['audience', 'placement', 'caption', 'spend']", 'comparison_id': 'ab-test_32', 'varied': "['flavor', 'composition']", 'finding': 'At $36 per arm, oolong had 18 fulfilled pickups at $2 each and 2% cancellations. Matcha had 12 at $3 each and 3% cancellations. Oolong’s 50% lift applies to the still as tested. Both the flavor and cu'}
+  CMP {'status': 'proposed', 'comparison_id': 'None', 'arms': "['Current one-cup oolong still (ad_102)', 'Matched two-cup oolong still']", 'varied': "['Number of oolong cups shown']", 'held_fixed': "['oolong flavor', 'caption', 'offer', 'Los Angeles pickup audience', 'placement', 'delivery dates', 'arm spend']", 'decision_rule': 'Switch to two cups if cost per fulfilled pickup falls and paid pickup cancellations stay at or below 8%. Otherwise keep one cup.'}
+  RAT: Use the one-cup oolong still at $2 per fulfilled pickup and 2% cancellations. The test also changed flavor, so cup count needs its own test. Keep the oolong, audience, and spend fixed.
+
+### case_33 B=50 obj=cost_per_outcome | alloc_total=50 unalloc=0 | n_dm=1 n_cr=1 n_cmp=1 n_ev=8
+ ALLOC: [('ad_85', 'scope_124', 50)]
+  DM ad_85@scope_124 P=cost_per_outcome=4.0USD[confirmed] S=first_order_delivery_failure_rate=4.0[confirmed] <=10.0 meets=True +spend_usd=40.0 +qualifying_outcomes=10
+  CR {'ad_variant_id': 'ad_85', 'element': 'delivery copy', 'proposed_change': 'Test a first-order delivery line that the client can actually offer.'}
+  CMP {'status': 'proposed', 'held_fixed': "['price', 'placement', 'audience']", 'decision_rule': 'Switch if the delivery line lowers cost per eligible first delivered app order and delivery failures stay at or below 10%.', 'varied': "['approved delivery copy']", 'comparison_id': 'None', 'arms': "['Current ad_85 copy', 'ad_85 with the approved first-order delivery message']"}
+  RAT: Use the client’s fulfilled first orders to choose the ad. Meesho’s free-delivery line is worth testing, but it also ran with a first-order discount in a separate flight. Test the delivery line with the client’s audience, price, and offer held fixed.
+
+### case_34 B=0 obj=cost_per_outcome | alloc_total=0 unalloc=0 | n_dm=1 n_cr=1 n_cmp=1 n_ev=8
+ ALLOC: []
+  DM ad_13@scope_125 P=cost_per_outcome=6.0USD[confirmed] S=seven_day_uninstall_rate=7.14[confirmed] <=10.0 meets=True +spend_usd=54.0 +qualifying_outcomes=9
+  CR {'ad_variant_id': 'ad_13', 'element': 'opening shot', 'reference': '00:04–00:07.8', 'proposed_change': 'Open on the pickup-time selector.', 'source_id': 'video-segment_473', 'reason': 'The selector drew 29 CTA clicks from 549 starts at that point. That gives us a shot to test up front.'}
+  CMP {'status': 'proposed', 'held_fixed': "['copy', 'store audience', 'offer']", 'decision_rule': 'Switch if the pickup selector lowers cost per fulfilled first app order and seven-day uninstalls stay at or below 10%.', 'varied': "['opening shot']", 'comparison_id': 'None', 'arms': "['Current pickup video opening', 'Pickup-time selector first']"}
+  RAT: Hold the rollout and test the pickup selector as the opener. The selector drew 29 CTA clicks across 549 starts at that point (5.28 per 100), versus 0.71 in the opening. Judge the new cut on fulfilled first orders and uninstalls.
+
+### case_35 B=70 obj=cost_per_outcome | alloc_total=50 unalloc=20 | n_dm=2 n_cr=0 n_cmp=0 n_ev=12
+ ALLOC: [('ad_76', 'scope_126', 50)]
+  DM ad_75@scope_126 P=cost_per_outcome=3.0USD[confirmed] S=dealer_no_show_rate=10.0[confirmed] <=18.0 meets=True +spend_usd=45.0 +qualifying_outcomes=15
+  DM ad_76@scope_126 P=cost_per_outcome=5.0USD[confirmed] S=dealer_no_show_rate=10.0[confirmed] <=18.0 meets=True +spend_usd=60.0 +qualifying_outcomes=12
+  RAT: Use ad_76. It costs $5 per attended drive and can take $50. Ad_75 is cheaper at $3 but has a zero cap. If that placement reopens with the same eligibility and results, it can take the $20 left.
+
+### case_636 B=150 obj=cost_per_outcome | alloc_total=90 unalloc=60 | n_dm=2 n_cr=1 n_cmp=1 n_ev=10
+ ALLOC: [('ad_139', 'scope_327', 90)]
+  DM ad_139@scope_327 P=cost_per_outcome=4.21USD[confirmed] S=workflow_verification_failure_rate=5.0[confirmed] <=6 meets=True +spend_usd=80 +qualifying_outcomes=19
+  DM ad_142@scope_327 P=cost_per_outcome=3.64USD[confirmed] S=workflow_verification_failure_rate=8.33[confirmed] <=6 meets=False +spend_usd=80 +qualifying_outcomes=22
+  CR {'ad_variant_id': 'ad_139', 'element': 'second sentence of the copy', 'reference': 'Run the assigned steps and check the result in your practice organization.', 'proposed_change': 'Replace the second sentence with “In your practice organization, compare the generated release notes with the ', 'reason': 'Name the exact check users need to complete.', 'source_id': 'ad_139'}
+  CMP {'status': 'proposed', 'comparison_id': 'None', 'arms': "['A: ad_139 with its current verification instruction', 'B: ad_139 with the second sentence spelling out the expected-output check']", 'varied': "['Wording of the verification instruction in the second sentence']", 'held_fixed': "['Opening line', 'Release-notes video', 'Download CTA', 'Assigned workflow', 'Northeast iOS Facebook Feed audience', 'Dates', 'Media budget per arm']", 'estimated_cost_usd': '50', 'available_for_test_usd': '60', 'fits_budget': 'True', 'decision_rule': 'Split the eligible audience at random. Once results settle, switch to B if verified workflows cost less and verification failures stay at or below 6%. Keep A if the result is unclear.'}
+  RAT: Keep ad_139. It passes the 6% verification failure limit, while cheaper ad_142 fails at 8.33%. The signed rollout cap leaves enough for two $25 test arms and $10 to spare.
+
+### case_637 B=150 obj=cost_per_outcome | alloc_total=120 unalloc=30 | n_dm=2 n_cr=1 n_cmp=1 n_ev=10
+ ALLOC: [('ad_139', 'scope_328', 120)]
+  DM ad_139@scope_328 P=cost_per_outcome=4.21USD[confirmed] S=workflow_verification_failure_rate=5.0[confirmed] <=6 meets=True +spend_usd=80 +qualifying_outcomes=19
+  DM ad_142@scope_328 P=cost_per_outcome=3.64USD[confirmed] S=workflow_verification_failure_rate=8.33[confirmed] <=6 meets=False +spend_usd=80 +qualifying_outcomes=22
+  CR {'ad_variant_id': 'ad_139', 'element': 'second sentence of the copy', 'reference': 'Run the assigned steps and check the result in your practice organization.', 'proposed_change': 'Replace the second sentence with “In your practice organization, compare the generated release notes with the ', 'reason': 'Name the exact check users need to complete.', 'source_id': 'ad_139'}
+  CMP {'status': 'proposed', 'comparison_id': 'None', 'arms': "['A: ad_139 with its current verification instruction', 'B: ad_139 with the second sentence spelling out the expected-output check']", 'varied': "['Wording of the verification instruction in the second sentence']", 'held_fixed': "['Opening line', 'Release-notes video', 'Download CTA', 'Assigned workflow', 'Northeast iOS Facebook Feed audience', 'Dates', 'Media budget per arm']", 'estimated_cost_usd': '50', 'available_for_test_usd': '30', 'fits_budget': 'False', 'decision_rule': 'Split the eligible audience at random. Once results settle, switch to B if verified workflows cost less and verification failures stay at or below 6%. Keep A if the result is unclear.'}
+  RAT: Keep ad_139. Cheaper ad_142 misses the 6% verification failure limit at 8.33%. Defer the test because its two arms cost $20 more than the balance after rollout.
+
+## KEYSETS
+alloc {'ad_variant_id': 59, 'scope': 59, 'allocation_usd': 59}
+dm {'ad_variant_id': 270, 'scope': 270, 'primary': 270, 'secondary': 270, 'spend_usd': 266, 'qualifying_outcomes': 266}
+cr {'ad_variant_id': 7, 'element': 7, 'reference': 5, 'proposed_change': 7, 'reason': 4, 'source_id': 4}
+cmp {'status': 9, 'comparison_id': 9, 'arms': 9, 'varied': 9, 'held_fixed': 9, 'finding': 2, 'decision_rule': 7, 'estimated_cost_usd': 2, 'available_for_test_usd': 2, 'fits_budget': 2}
+ev {'source_id': 752, 'detail': 752}
+dm.primary {'name': 270, 'value': 270, 'unit': 270, 'status': 270}
+dm.secondary {'name': 270, 'value': 270, 'unit': 270, 'status': 270, 'operator': 270, 'limit': 270, 'meets_limit': 270, 'numerator': 4, 'denominator': 4}

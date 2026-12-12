@@ -166,7 +166,7 @@ def _comparison(c: ComparisonItem, test_results: Mapping, obligations: list[Regi
             if k not in tr:
                 raise AssemblyError("TEST_RESULT_MISSING", f"{c.test_terms_id} lacks {k}")
             out[k] = _plain(tr[k])
-        if "fits_deadline" in tr:
+        if tr.get("fits_deadline") is not None:  # None (deadline set, timing terms missing) = unknown: omit, like result_date
             out["fits_deadline"] = _plain(tr["fits_deadline"])
         if tr.get("delivery_days") is not None:
             out["delivery_days"] = _plain(tr["delivery_days"])

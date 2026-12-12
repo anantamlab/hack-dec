@@ -290,6 +290,20 @@ def test_test_terms_and_arm_results():
     assert validate_row(row) == []
 
 
+def test_unknown_deadline_fit_is_omitted():
+    """A registered result deadline without timing terms gives fits_deadline None: omit it (the CSV
+    contract allows only true/false), as result_date is omitted when unknown."""
+    w = next(w for w in WORKED if w["case_id"] == "case_01")
+    sb, draft, metrics, tr = worked_case(w)
+    tr = dict(tr, O9={"estimated_cost_usd": Decimal("48"), "available_for_test_usd": Decimal("27"), "fits_budget": False,
+                      "delivery_days": None, "result_date": None, "fits_deadline": None})
+    c0 = draft.comparisons[0].model_copy(update={"test_terms_id": "O9"})
+    row = build_row(sb, draft.model_copy(update={"comparisons": [c0] + draft.comparisons[1:]}), metrics, Ledger(), [], tr)
+    c = json.loads(row.comparisons_json)[0]
+    assert "fits_deadline" not in c and "result_date" not in c and c["fits_budget"] is False
+    assert validate_row(row) == []
+
+
 def _row(**kw):
     base = dict(case_id="case_x", allocations_json="[]", unallocated_budget_usd="10", decision_metrics_json="[]",
                 creative_recommendations_json="[]", comparisons_json="[]", evidence_refs_json="[]", rationale="ok")

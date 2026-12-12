@@ -33,6 +33,7 @@ A clause that binds but fits no type: record a judgment of kind binding_unrepres
 - A proposed test stays inside the clearances in force: both arms keep every element that an in-force limit text or a request clause fixes or requires; vary only an element they leave free.
 - Test timing: when the request asks whether a review date or deadline supports the test and gives no other date for the result, set result_deadline from decision_deadline (span source request.decision_deadline, text = its ISO date).
 - For a language comparison check both the copy language and the audience language setting.
+- When you explain a breakdown or why one scope beats another, name the delivery dimension that differs (device, OS, region, language, channel, audience, age) and its values; a scope id alone explains nothing.
 
 # Output (submit_plan)
 - allocations: one entry per funded cell, positive dollars (whole dollars unless a price has cents).

@@ -41,6 +41,19 @@ def _q(text: str | None) -> str:
     return "null" if text is None else '"' + " ".join(text.split()) + '"'
 
 
+SCOPE_DIMENSIONS = ("country", "region", "audience", "platform", "channel", "device", "os", "language", "age_band")
+
+
+def differing_dimensions(scopes) -> dict[str, dict[str, str]]:
+    """Delivery dimensions whose values differ between the given scopes: {dimension: {scope_id: value}}."""
+    out: dict[str, dict[str, str]] = {}
+    for k in SCOPE_DIMENSIONS:
+        vals = {s.scope_id: getattr(s, k) for s in scopes}
+        if len(set(vals.values())) > 1:
+            out[k] = {sid: ("none" if v is None else v) for sid, v in vals.items()}
+    return out
+
+
 def build_dossier(sb: Sandbox, metrics: dict[tuple[str, str], CellMetrics],
                   legality: dict[tuple[str, str], str] | None = None,
                   media_info: dict[str, list[dict]] | None = None,
@@ -68,6 +81,10 @@ def build_dossier(sb: Sandbox, metrics: dict[tuple[str, str], CellMetrics],
         cap = "no cap recorded (no ceiling)" if s.max_spend_usd is None else _money(s.max_spend_usd)
         w(f"{s.scope_id} | {s.country}/{s.region} | audience {_q(s.audience)} | {s.platform}/{s.channel} | "
           f"{s.device}/{s.os} | lang {s.language} | age {s.age_band} | eligible {'YES' if s.eligible else 'NO'} | scope cap {cap}")
+    differ = differing_dimensions(client_scopes)
+    if differ:
+        w("Delivery dimensions that differ between these scopes: " + "; ".join(
+            f"{k} (" + ", ".join(f"{sid} {v}" for sid, v in sorted(vals.items())) + ")" for k, vals in differ.items()))
 
     ads = {a.ad_id: a for a in sb.ads}
     deliv_by_cell: dict[tuple[str, str], list] = defaultdict(list)
@@ -93,7 +110,8 @@ def build_dossier(sb: Sandbox, metrics: dict[tuple[str, str], CellMetrics],
         sid, aid = cell
         surfaced.update(cell)
         m = metrics.get(cell)
-        w(f"### {sid} x {aid}")
+        dims = ", ".join(str(vals[sid]) for vals in differ.values() if sid in vals)
+        w(f"### {sid} x {aid}" + (f" ({dims})" if dims else ""))
         for d in sorted(deliv_by_cell[cell], key=lambda d: (d.delivery_date, d.delivery_id)):
             surfaced.add(d.delivery_id)
             vs = f" video_starts {d.video_starts}" if d.video_starts is not None else ""

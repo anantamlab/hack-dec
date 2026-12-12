@@ -4,6 +4,7 @@
 - Never sends `temperature` (the provider rejects values other than 1).
 - One retry loop: 4 attempts, bounded exponential backoff with full jitter, on 429, 5xx,
   time-outs and connection errors only. Other 4xx raise `LLMRequestError` at once.
+- A client-side cap on requests in flight (default 12; the provider limit is about 15).
 - A per-provider circuit breaker: N consecutive transient failures -> fail fast for a cool-down.
 - Usage -> `Usage` incl. cached, reasoning and image tokens; cost from the configured prices
   unless the provider gives a cost.
@@ -235,7 +236,7 @@ class OpenAICompatClient:
                  max_attempts: int = 4, backoff_base_s: float = 1.0, backoff_max_s: float = 20.0,
                  breaker: CircuitBreaker | None = None,
                  sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
-                 max_connections: int = 32) -> None:
+                 max_connections: int = 32, max_in_flight: int = 12) -> None:
         self.settings = settings
         self.provider = settings.provider
         self.model = settings.model
@@ -246,6 +247,9 @@ class OpenAICompatClient:
         self.backoff_max_s = backoff_max_s
         self.breaker = breaker or breaker_for(f"{settings.provider}|{settings.base_url}")
         self._sleep = sleep
+        self.max_in_flight = max_in_flight
+        self._sem: asyncio.Semaphore | None = None
+        self._sem_loop: asyncio.AbstractEventLoop | None = None
         key = api_key if api_key is not None else os.environ.get(settings.api_key_env, "")
         self._http = httpx.AsyncClient(
             base_url=settings.base_url.rstrip("/") + "/",
@@ -274,6 +278,14 @@ class OpenAICompatClient:
         if retry_after is not None:
             d = max(d, min(retry_after, self.backoff_max_s))
         return d
+
+    def _in_flight(self) -> asyncio.Semaphore:
+        """Client-side cap on requests in flight (INV-12: SubQ returns 429 'Concurrent requests
+        limit exceeded' above about 15 per key). One semaphore per event loop."""
+        loop = asyncio.get_running_loop()
+        if self._sem is None or self._sem_loop is not loop:
+            self._sem, self._sem_loop = asyncio.Semaphore(self.max_in_flight), loop
+        return self._sem
 
     async def complete(self, request: ChatRequest, cache_salt: str = "") -> ChatResponse:
         t0 = time.perf_counter()
@@ -307,7 +319,8 @@ class OpenAICompatClient:
                 raise LLMUnavailableError(f"{self.provider}: circuit open after repeated failures",
                                           last.status if last else None)
             try:
-                r = await self._http.post("chat/completions", json=body)
+                async with self._in_flight():
+                    r = await self._http.post("chat/completions", json=body)
                 if r.status_code in RETRY_STATUSES:
                     raise _Transient(f"HTTP {r.status_code}: {_error_message(r)}", r.status_code,
                                      _retry_after(r))

@@ -310,3 +310,23 @@ def test_assistant_tool_call_round_trip_in_key(tmp_path):
     b = Message(role="assistant", tool_calls=[ToolCall(id="1", name="get_brief", arguments={"x": 1},
                                                        raw_arguments='{"x":1}')])
     assert cache.key(ChatRequest(messages=[a]), "m") != cache.key(ChatRequest(messages=[b]), "m")
+
+
+def test_in_flight_cap():
+    state = {"now": 0, "peak": 0}
+
+    class T(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            state["now"] += 1
+            state["peak"] = max(state["peak"], state["now"])
+            await asyncio.sleep(0.01)
+            state["now"] -= 1
+            return httpx.Response(200, json=reply("ok"))
+
+    c = OpenAICompatClient(SETTINGS, UsageMeter(), api_key="k", transport=T(), max_in_flight=3,
+                           breaker=CircuitBreaker(threshold=100))
+
+    async def many():
+        await asyncio.gather(*(c.complete(ChatRequest(messages=[user(str(i))])) for i in range(12)))
+    run(many())
+    assert state["peak"] == 3

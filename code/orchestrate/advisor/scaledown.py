@@ -50,14 +50,23 @@ def _digest(obj: Any) -> str:
                                      ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-def decisions_payload(request_text: str) -> dict[str, Any]:
-    return {"model": DECISIONS_MODEL, "state": request_text,
-            "questions": {k: {"type": "noul", "instructions": v} for k, v in FACETS.items()}}
+def decisions_payloads(request_text: str, batch: int = 0) -> list[dict[str, Any]]:
+    """One payload per batch of facet questions (batch <= 0: all questions in one call).
+
+    Measured (INV-12): one call with 11 questions took about 8 s; latency grows with the
+    number of questions, so batches are sent in parallel.
+    """
+    keys = list(FACETS)
+    n = batch if batch > 0 else len(keys)
+    return [{"model": DECISIONS_MODEL, "state": request_text,
+             "questions": {k: {"type": "noul", "instructions": FACETS[k]} for k in keys[i:i + n]}}
+            for i in range(0, len(keys), n)]
 
 
-def toolcall_payload(request_text: str, tools: list[ToolSpec]) -> dict[str, Any]:
+def toolcall_payload(request_text: str, tools: list[ToolSpec], case_id: str | None = None) -> dict[str, Any]:
+    head = f"Case id: {case_id}\n" if case_id else ""
     return {"model": TOOLCALL_MODEL,
-            "messages": [{"role": "user", "content": TOOLCALL_INSTRUCTION + request_text}],
+            "messages": [{"role": "user", "content": TOOLCALL_INSTRUCTION + head + request_text}],
             "tools": [{"type": "function", "function": {"name": t.name, "description": t.description,
                                                         "parameters": t.parameters}}
                       for t in tools[:MAX_TOOLS]]}
@@ -70,8 +79,10 @@ def _empty(error: str | None, latency_s: float = 0.0) -> dict[str, Any]:
 
 class Advisor:
     def __init__(self, settings: AdvisorSettings, meter: UsageMeter, cache: ResponseCache | None = None,
-                 *, api_key: str | None = None, transport: httpx.AsyncBaseTransport | None = None) -> None:
+                 *, api_key: str | None = None, transport: httpx.AsyncBaseTransport | None = None,
+                 facet_batch: int = 3) -> None:
         self.settings = settings
+        self.facet_batch = facet_batch
         self.meter = meter
         self.cache = cache
         self._key = api_key if api_key is not None else os.environ.get(settings.api_key_env, "")
@@ -105,12 +116,29 @@ class Advisor:
             return j
         raise RuntimeError(f"{path}: retries exhausted")  # pragma: no cover
 
-    async def _facets(self, case_id: str | None, text: str) -> tuple[dict[str, float], Usage]:
+    async def _facets(self, case_id: str | None, text: str, errors: list[str]) -> tuple[dict[str, float], Usage]:
+        """Batches in parallel; facets of the batches that answered; raises only if all failed."""
+        res = await asyncio.gather(*(self._decide(case_id, p) for p in decisions_payloads(text, self.facet_batch)),
+                                   return_exceptions=True)
+        ok = [r for r in res if not isinstance(r, BaseException)]
+        bad = [r for r in res if isinstance(r, BaseException)]
+        if not ok:
+            raise bad[0]
+        facets: dict[str, float] = {}
+        for f, _ in ok:
+            facets.update(f)
+        usage = Usage(input_tokens=sum(u.input_tokens for _, u in ok), output_tokens=sum(u.output_tokens for _, u in ok),
+                      cost_usd=round(sum(u.cost_usd for _, u in ok), 10))
+        if bad:
+            errors.append(f"decisions: {len(bad)}/{len(res)} batches failed: {bad[0]}"[:300])
+        return dict(sorted(facets.items(), key=lambda kv: list(FACETS).index(kv[0]))), usage
+
+    async def _decide(self, case_id: str | None, payload: dict[str, Any]) -> tuple[dict[str, float], Usage]:
         t0 = time.perf_counter()
         try:
-            j = await self._post("v1/scaledown", decisions_payload(text))
+            j = await self._post("v1/scaledown", payload)
             answers = j.get("answers") or {}
-            facets = {k: round(float(answers[k]["noul"]), 4) for k in FACETS
+            facets = {k: round(float(answers[k]["noul"]), 4) for k in payload["questions"]
                       if isinstance(answers.get(k), dict) and isinstance(answers[k].get("noul"), (int, float))}
             if not facets:
                 raise ValueError("decisions: no facet answers in reply")
@@ -126,7 +154,7 @@ class Advisor:
     async def _tool(self, case_id: str | None, text: str, tools: list[ToolSpec]) -> tuple[dict | None, Usage]:
         t0 = time.perf_counter()
         try:
-            j = await self._post("v1/chat/completions", toolcall_payload(text, tools))
+            j = await self._post("v1/chat/completions", toolcall_payload(text, tools, case_id))
             calls = (((j.get("choices") or [{}])[0].get("message") or {}).get("tool_calls")) or []
             u = j.get("usage") or {}
             inp = int(u.get("prompt_tokens") or 0)
@@ -157,8 +185,8 @@ class Advisor:
                 return _empty("advisor disabled")
             if not self._key:
                 return _empty(f"advisor key missing (env {self.settings.api_key_env})")
-            key = _digest({"v": PROMPT_VERSION, "decisions": decisions_payload(request_text),
-                           "toolcall": toolcall_payload(request_text, tools) if tools else None})
+            key = _digest({"v": PROMPT_VERSION, "decisions": decisions_payloads(request_text, self.facet_batch),
+                           "toolcall": toolcall_payload(request_text, tools, case_id) if tools else None})
             if self.cache is not None:
                 hit = self.cache.get_json(key)
                 if hit is not None:
@@ -166,11 +194,12 @@ class Advisor:
                         self.meter.record(PROVIDER, model, "advisor", case_id, Usage(), 0.0, cached=True)
                     return {**hit, "usage": Usage(), "latency_s": round(time.perf_counter() - t0, 3),
                             "cached": True}
-            jobs = [self._facets(case_id, request_text)]
+            errors: list[str] = []
+            jobs = [self._facets(case_id, request_text, errors)]
             if tools:
                 jobs.append(self._tool(case_id, request_text, tools))
             res = await asyncio.gather(*jobs, return_exceptions=True)
-            errors = [f"{type(r).__name__}: {r}"[:300] for r in res if isinstance(r, BaseException)]
+            errors += [f"{type(r).__name__}: {r}"[:300] for r in res if isinstance(r, BaseException)]
             facets, u1 = res[0] if not isinstance(res[0], BaseException) else ({}, Usage())
             suggestion, u2 = (res[1] if len(res) > 1 and not isinstance(res[1], BaseException) else (None, Usage()))
             usage = Usage(input_tokens=u1.input_tokens + u2.input_tokens,

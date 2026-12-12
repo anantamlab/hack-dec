@@ -50,14 +50,17 @@ def test_advise_success_and_payloads():
     out = asyncio.run(make(ok_handler(calls), meter=meter).advise("case_01", TEXT, TOOLS))
     assert out["error"] is None and out["facets"]["proposed_test"] == 0.9 and set(out["facets"]) == set(FACETS)
     assert out["suggested_tool"] == {"name": "get_brief", "arguments": {"campaign_id": "campaign_03"}}
-    assert out["usage"].cost_usd == pytest.approx(4.5e-05 + 200 * 0.05 / 1e6)
+    dec = [c[1] for c in calls if c[0] == "/v1/scaledown"]
+    assert len(dec) == 4 and sum(len(d["questions"]) for d in dec) == len(FACETS)  # batches of 3, in parallel
+    assert out["usage"].cost_usd == pytest.approx(4 * 4.5e-05 + 200 * 0.05 / 1e6)
     paths = {c[0]: c[1] for c in calls}
-    assert paths["/v1/scaledown"]["model"] == "classify-1"
-    assert all(q["type"] == "noul" for q in paths["/v1/scaledown"]["questions"].values())
+    assert all(d["model"] == "classify-1" and d["state"] == TEXT for d in dec)
+    assert all(q["type"] == "noul" for d in dec for q in d["questions"].values())
+    assert "case_01" in paths["/v1/chat/completions"]["messages"][0]["content"]
     assert paths["/v1/chat/completions"]["model"] == "toolcall" and "response_format" not in paths["/v1/chat/completions"]
     assert all(c[2] == "k" for c in calls)
     pm = meter.per_model()
-    assert pm["scaledown/classify-1"]["calls"] == 1 and pm["scaledown/toolcall"]["input_tokens"] == 200
+    assert pm["scaledown/classify-1"]["calls"] == 4 and pm["scaledown/toolcall"]["input_tokens"] == 200
 
 
 def test_timeout_fails_open():
@@ -73,7 +76,7 @@ def test_timeout_fails_open():
     adv = Advisor(AdvisorSettings(timeout_s=0.2), meter, api_key="k", transport=SlowTransport())
     out = asyncio.run(adv.advise("c", TEXT, TOOLS))
     assert out["facets"] == {} and out["suggested_tool"] is None and "timeout" in out["error"]
-    assert meter.totals()["errors"] == 2
+    assert meter.totals()["errors"] == 5  # 4 decision batches + toolcall
 
 
 def test_http_500_fails_open():
@@ -93,6 +96,21 @@ def test_partial_failure_keeps_other_result():
         return httpx.Response(503, text="busy")
     out = asyncio.run(make(h).advise("c", TEXT, TOOLS))
     assert out["facets"] and out["suggested_tool"] is None and "503" in out["error"]
+
+
+def test_one_failed_decision_batch_keeps_others():
+    n = [0]
+
+    def h(req):
+        if req.url.path == "/v1/scaledown":
+            n[0] += 1
+            if "shared_cap" in json.loads(req.content)["questions"]:
+                return httpx.Response(400, text="bad batch")
+            return httpx.Response(200, json=decisions_reply())
+        return httpx.Response(200, json=toolcall_reply())
+    out = asyncio.run(make(h).advise("c", TEXT, TOOLS))
+    assert len(out["facets"]) == len(FACETS) - 3 and "shared_cap" not in out["facets"]
+    assert "1/4 batches failed" in out["error"] and out["suggested_tool"]
 
 
 def test_unknown_tool_name_dropped():
@@ -119,7 +137,7 @@ def test_cache_by_payload(tmp_path):
     adv = make(ok_handler(calls), cache=cache, meter=meter)
     a = asyncio.run(adv.advise("c", TEXT, TOOLS))
     b = asyncio.run(adv.advise("c", TEXT, TOOLS))
-    assert len(calls) == 2 and b["cached"] and b["facets"] == a["facets"] and b["suggested_tool"] == a["suggested_tool"]
+    assert len(calls) == 5 and b["cached"] and b["facets"] == a["facets"] and b["suggested_tool"] == a["suggested_tool"]
     assert meter.totals()["cached_calls"] == 2
     asyncio.run(adv.advise("c", TEXT + " More.", TOOLS))
-    assert len(calls) == 4
+    assert len(calls) == 10

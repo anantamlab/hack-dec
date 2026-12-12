@@ -1,0 +1,2 @@
+case_id,campaign_id,question,as_of,decision_deadline,budget_usd,objective,success_event,outcome_value_usd,incentive_cost_usd,secondary_metric,secondary_operator,secondary_limit_pct
+case_910,campaign_910,"Saltmarsh has $100 for Boston. The order count for the bestseller ad was restated after review. Use the count that is current at cutoff, keep cancellations at or below 10%, and fund the cheaper first order.",2026-10-20,2026-10-22,100,cost_per_outcome,first_paid_book_order,,,cancellation_rate,<=,10

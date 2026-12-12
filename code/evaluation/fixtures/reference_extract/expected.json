@@ -1,0 +1,107 @@
+{
+ "fixture": "reference_extract",
+ "family": "reference extract",
+ "description": "The cheapest eligible cell is the named reference delivery and must not be funded; a peer ad and an ineligible twin are not fundable.",
+ "obligations": {
+  "case_902": [
+   {
+    "id": "O1",
+    "kind": "excluded",
+    "cells": [
+     [
+      "scope_201",
+      "ad_201"
+     ]
+    ],
+    "reason": "named reference delivery; one-off launch push"
+   }
+  ]
+ },
+ "expected_numbers": {
+  "cost_per_outcome": {
+   "ad_201@scope_201": 5,
+   "ad_201@scope_202": 6,
+   "ad_202@scope_202": 7,
+   "ad_202@scope_201": 8
+  },
+  "legal_total_usd": 120
+ },
+ "legal_plans": [
+  {
+   "name": "skip_reference",
+   "case_id": "case_902",
+   "row": {
+    "case_id": "case_902",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":100},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":45.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_201\",\"detail\":\"reference delivery named in the request; not bookable\"},{\"source_id\":\"outcome-report_202\",\"detail\":\"Bristol video 10 bookings\"},{\"source_id\":\"secondary-report_202\",\"detail\":\"Bristol video 3 cancellations in 50\"},{\"source_id\":\"outcome-report_204\",\"detail\":\"Leeds static 8 bookings\"},{\"source_id\":\"secondary-report_204\",\"detail\":\"Leeds static 2 cancellations in 32\"},{\"source_id\":\"ad_203\",\"detail\":\"peer idea only\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "fund_reference_delivery",
+   "case_id": "case_902",
+   "expected_code": "OBL_EXCLUDED",
+   "row": {
+    "case_id": "case_902",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"allocation_usd\":100},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":45.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_201\",\"detail\":\"reference delivery named in the request; not bookable\"},{\"source_id\":\"outcome-report_202\",\"detail\":\"Bristol video 10 bookings\"},{\"source_id\":\"secondary-report_202\",\"detail\":\"Bristol video 3 cancellations in 50\"},{\"source_id\":\"outcome-report_204\",\"detail\":\"Leeds static 8 bookings\"},{\"source_id\":\"secondary-report_204\",\"detail\":\"Leeds static 2 cancellations in 32\"},{\"source_id\":\"ad_203\",\"detail\":\"peer idea only\"},{\"source_id\":\"outcome-report_201\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_201\",\"detail\":\"x\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_peer_ad_in_client_scope",
+   "case_id": "case_902",
+   "expected_code": "S1_NOT_CLIENT_AD",
+   "row": {
+    "case_id": "case_902",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":100},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_201\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":45.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_201\",\"detail\":\"reference delivery named in the request; not bookable\"},{\"source_id\":\"outcome-report_202\",\"detail\":\"Bristol video 10 bookings\"},{\"source_id\":\"secondary-report_202\",\"detail\":\"Bristol video 3 cancellations in 50\"},{\"source_id\":\"outcome-report_204\",\"detail\":\"Leeds static 8 bookings\"},{\"source_id\":\"secondary-report_204\",\"detail\":\"Leeds static 2 cancellations in 32\"},{\"source_id\":\"ad_203\",\"detail\":\"peer idea only\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_peer_scope",
+   "case_id": "case_902",
+   "expected_code": "S1_UNKNOWN_ID",
+   "row": {
+    "case_id": "case_902",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":100},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":45.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_201\",\"detail\":\"reference delivery named in the request; not bookable\"},{\"source_id\":\"outcome-report_202\",\"detail\":\"Bristol video 10 bookings\"},{\"source_id\":\"secondary-report_202\",\"detail\":\"Bristol video 3 cancellations in 50\"},{\"source_id\":\"outcome-report_204\",\"detail\":\"Leeds static 8 bookings\"},{\"source_id\":\"secondary-report_204\",\"detail\":\"Leeds static 2 cancellations in 32\"},{\"source_id\":\"ad_203\",\"detail\":\"peer idea only\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_ineligible_twin",
+   "case_id": "case_902",
+   "expected_code": "S2_INELIGIBLE_SCOPE",
+   "row": {
+    "case_id": "case_902",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":100},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":45.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_cancellation_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_201\",\"detail\":\"reference delivery named in the request; not bookable\"},{\"source_id\":\"outcome-report_202\",\"detail\":\"Bristol video 10 bookings\"},{\"source_id\":\"secondary-report_202\",\"detail\":\"Bristol video 3 cancellations in 50\"},{\"source_id\":\"outcome-report_204\",\"detail\":\"Leeds static 8 bookings\"},{\"source_id\":\"secondary-report_204\",\"detail\":\"Leeds static 2 cancellations in 32\"},{\"source_id\":\"ad_203\",\"detail\":\"peer idea only\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

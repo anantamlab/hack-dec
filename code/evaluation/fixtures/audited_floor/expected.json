@@ -1,0 +1,93 @@
+{
+ "fixture": "audited_floor",
+ "family": "audited floor",
+ "description": "Floor operator >= with equality; an additional audited metric with its own 14-day window; the 7-day row of the same metric must not count.",
+ "obligations": {
+  "case_904": [
+   {
+    "id": "O1",
+    "kind": "metric_limit",
+    "metric": "audited_completion_rate",
+    "operator": ">=",
+    "limit": 60,
+    "window_days": 14,
+    "cells": null
+   }
+  ]
+ },
+ "expected_numbers": {
+  "attendance_pct": {
+   "ad_401@scope_401": 80,
+   "ad_401@scope_402": 90,
+   "ad_402@scope_402": 78
+  },
+  "audited_14d_pct": {
+   "ad_401@scope_401": 60,
+   "ad_401@scope_402": 58
+  },
+  "legal_total_usd": 100
+ },
+ "legal_plans": [
+  {
+   "name": "fund_audited_pass",
+   "case_id": "case_904",
+   "row": {
+    "case_id": "case_904",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_401\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":40.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":90.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":78.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":88.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_401\",\"detail\":\"Phoenix video 10 attended lessons\"},{\"source_id\":\"secondary-report_401\",\"detail\":\"40 of 50 attended\"},{\"source_id\":\"secondary-report_402\",\"detail\":\"14-day audit 30 of 50\"},{\"source_id\":\"secondary-report_405\",\"detail\":\"Tucson 14-day audit 29 of 50\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "fund_seven_day_pass_only",
+   "case_id": "case_904",
+   "expected_code": "OBL_METRIC_LIMIT",
+   "row": {
+    "case_id": "case_904",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_402\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":40.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":90.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":78.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":88.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_401\",\"detail\":\"Phoenix video 10 attended lessons\"},{\"source_id\":\"secondary-report_401\",\"detail\":\"40 of 50 attended\"},{\"source_id\":\"secondary-report_402\",\"detail\":\"14-day audit 30 of 50\"},{\"source_id\":\"secondary-report_405\",\"detail\":\"Tucson 14-day audit 29 of 50\"},{\"source_id\":\"outcome-report_402\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_404\",\"detail\":\"x\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_below_floor",
+   "case_id": "case_904",
+   "expected_code": "S7_SECONDARY_NOT_PROVED",
+   "row": {
+    "case_id": "case_904",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_402\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":40.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":90.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":78.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":88.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_401\",\"detail\":\"Phoenix video 10 attended lessons\"},{\"source_id\":\"secondary-report_401\",\"detail\":\"40 of 50 attended\"},{\"source_id\":\"secondary-report_402\",\"detail\":\"14-day audit 30 of 50\"},{\"source_id\":\"secondary-report_405\",\"detail\":\"Tucson 14-day audit 29 of 50\"},{\"source_id\":\"outcome-report_403\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_407\",\"detail\":\"x\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_without_audit_window",
+   "case_id": "case_904",
+   "expected_code": "OBL_METRIC_LIMIT",
+   "row": {
+    "case_id": "case_904",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_401\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":40.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_401\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":30.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":90.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_402\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":78.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_402\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"lesson_attendance_rate\",\"value\":88.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_401\",\"detail\":\"Phoenix video 10 attended lessons\"},{\"source_id\":\"secondary-report_401\",\"detail\":\"40 of 50 attended\"},{\"source_id\":\"secondary-report_402\",\"detail\":\"14-day audit 30 of 50\"},{\"source_id\":\"secondary-report_405\",\"detail\":\"Tucson 14-day audit 29 of 50\"},{\"source_id\":\"outcome-report_404\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_409\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_410\",\"detail\":\"7-day only\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

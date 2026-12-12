@@ -1,0 +1,65 @@
+{
+ "fixture": "superseded_citation",
+ "family": "superseded report cited as current",
+ "description": "A restated count supersedes the cumulative snapshot; a later restatement is after cutoff.",
+ "obligations": {
+  "case_910": []
+ },
+ "expected_numbers": {
+  "current_outcome_report": "outcome-report_1002",
+  "superseded_outcome_report": "outcome-report_1001",
+  "future_outcome_report": "outcome-report_1003",
+  "cost_per_outcome": {
+   "ad_1001@scope_1001": 1,
+   "ad_1002@scope_1001": 2
+  }
+ },
+ "legal_plans": [
+  {
+   "name": "cites_current",
+   "case_id": "case_910",
+   "row": {
+    "case_id": "case_910",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":96.0,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":5.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1002\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":60.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1002\",\"detail\":\"restated 96 orders (current)\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"5 cancellations in 96\"},{\"source_id\":\"outcome-report_1004\",\"detail\":\"30 orders\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"2 cancellations in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "superseded_cited_as_current",
+   "case_id": "case_910",
+   "expected_code": "CITATION_MISSING_REQUIRED",
+   "row": {
+    "case_id": "case_910",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":96.0,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":0.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":5.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1002\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":60.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1001\",\"detail\":\"216 orders\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"5 cancellations in 96\"},{\"source_id\":\"outcome-report_1004\",\"detail\":\"30 orders\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"2 cancellations in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "future_restatement_cited",
+   "case_id": "case_910",
+   "expected_code": "CITATION_NOT_VISIBLE",
+   "row": {
+    "case_id": "case_910",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1001\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":96.0,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":5.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1002\",\"scope\":{\"scope_id\":\"scope_1001\"},\"spend_usd\":60.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1003\",\"detail\":\"90 orders\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"5 cancellations in 96\"},{\"source_id\":\"outcome-report_1004\",\"detail\":\"30 orders\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"2 cancellations in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "fixture": "bounded_audit",
+ "obligations": {
+  "case_971": [
+   {
+    "id": "O1",
+    "kind": "bounded_audit",
+    "report_id": "secondary-report_701",
+    "delivery_id": "delivery_701",
+    "metric": "refill_error_rate",
+    "denominator": 100,
+    "adjudicated": 98,
+    "known": 0,
+    "unresolved": 2,
+    "max_added": 1
+   }
+  ],
+  "case_972": [
+   {
+    "id": "O1",
+    "kind": "bounded_audit",
+    "report_id": "secondary-report_703",
+    "delivery_id": "delivery_703",
+    "metric": "refill_error_rate",
+    "denominator": 100,
+    "adjudicated": 98,
+    "known": 1,
+    "unresolved": 2,
+    "max_added": 1
+   }
+  ]
+ },
+ "legal_plans": [
+  {
+   "name": "fund_audited_zero_slack",
+   "case_id": "case_971",
+   "row": {
+    "case_id": "case_971",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_701\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_701\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_702\",\"scope\":{\"scope_id\":\"scope_701\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":1.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_971\",\"detail\":\"audit terms\"},{\"source_id\":\"outcome-report_701\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"pending report, fixed denominator 100\"},{\"source_id\":\"outcome-report_702\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_702\",\"detail\":\"1 error in 100\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_settled_alternative",
+   "case_id": "case_972",
+   "row": {
+    "case_id": "case_972",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_702\",\"scope\":{\"scope_id\":\"scope_702\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_702\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_702\",\"scope\":{\"scope_id\":\"scope_702\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":1.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_972\",\"detail\":\"audit terms\"},{\"source_id\":\"outcome-report_703\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_703\",\"detail\":\"pending report, fixed denominator 100\"},{\"source_id\":\"outcome-report_704\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_704\",\"detail\":\"1 error in 100\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "fund_pending_without_audit_clause",
+   "case_id": "case_971",
+   "expected_code": "S7_SECONDARY_NOT_PROVED",
+   "use_obligations": false,
+   "row": {
+    "case_id": "case_971",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_701\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_701\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_702\",\"scope\":{\"scope_id\":\"scope_701\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":1.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_971\",\"detail\":\"audit terms\"},{\"source_id\":\"outcome-report_701\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"pending report, fixed denominator 100\"},{\"source_id\":\"outcome-report_702\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_702\",\"detail\":\"1 error in 100\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_audit_fail_by_one",
+   "case_id": "case_972",
+   "expected_code": "S7_SECONDARY_NOT_PROVED",
+   "row": {
+    "case_id": "case_972",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_702\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_701\",\"scope\":{\"scope_id\":\"scope_702\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_702\",\"scope\":{\"scope_id\":\"scope_702\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"refill_error_rate\",\"value\":1.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_972\",\"detail\":\"audit terms\"},{\"source_id\":\"outcome-report_703\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_703\",\"detail\":\"pending report, fixed denominator 100\"},{\"source_id\":\"outcome-report_704\",\"detail\":\"10 refills\"},{\"source_id\":\"secondary-report_704\",\"detail\":\"1 error in 100\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "expected_numbers": {
+  "case_971": {
+   "best_case_pct": 0,
+   "worst_case_pct": 2,
+   "tolerated_additional": 2,
+   "passes": true,
+   "zero_slack": true
+  },
+  "case_972": {
+   "best_case_pct": 1,
+   "worst_case_pct": 3,
+   "tolerated_additional": 1,
+   "passes": false,
+   "zero_slack": false
+  }
+ },
+ "family": "bounded pending audit",
+ "description": "Worst case (known + unresolved * max_added) / denominator against the limit: 0 known passes with zero slack at 2%, 1 known fails by one."
+}

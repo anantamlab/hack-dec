@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from orchestrate.contracts.sandbox import Delivery
-from orchestrate.gateway import Dataset, _snapshot_roles, limit_classes, split_sentences
+from orchestrate.gateway import Dataset, _snapshot_roles, is_operational_export, limit_classes, split_sentences
 
 DS = Path(__file__).resolve().parents[2] / "dataset"
 
@@ -70,6 +70,10 @@ def test_snapshot_roles_follow_reported_on_not_report_id(ds, all_requests):
             for r in rows:
                 groups[key(r)].append(r)
             for grp in groups.values():
+                ops = [r for r in grp if is_operational_export(getattr(r, "measurement_definition", None))]
+                if ops and len(ops) < len(grp):  # authority before date: an operational export never displaces a settled row
+                    assert all(r.snapshot == "superseded" for r in ops)
+                    grp = [r for r in grp if r not in ops]
                 last = max(r.reported_on for r in grp)
                 assert [r for r in grp if r.snapshot == "current"] == [r for r in grp if r.reported_on == last]
                 assert all(r.snapshot == "superseded" for r in grp if r.reported_on != last)

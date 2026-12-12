@@ -29,6 +29,7 @@ A clause that binds but fits no type: record a judgment of kind binding_unrepres
 - A completed comparison (ab-test) that bears on the decision: report it as `analyzed` with its recorded id and arm ids, explain what changed, how both metrics moved per arm, pending parts, and whether it changes your recommendation. Give a creative element credit only when the comparison isolates it (randomized, one change, audience/placement/offer fixed); otherwise compare the full ads and say so.
 - A proposed test: status `proposed`, comparison_id null, short arm names, what changes, what stays fixed, and a decision_rule naming the primary and secondary results that would change the plan. When the request gives test prices, register TestTerms and set `test_terms_id`; code adds the cost, the money left after your rollout and the fit. The test never changes unallocated budget.
 - For a language comparison check both the copy language and the audience language setting.
+- When you explain a breakdown or why one scope beats another, name the delivery dimension that differs (device, OS, region, language, channel, audience, age) and its values; a scope id alone explains nothing.
 
 # Output (submit_plan)
 - allocations: one entry per funded cell, positive dollars (whole dollars unless a price has cents).

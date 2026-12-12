@@ -121,14 +121,34 @@ def canonical_digest(payload: Any) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def _snapshot_roles(rows: list[dict], key_fields: tuple[str, ...], value_fields: tuple[str, ...]) -> dict[str, str]:
+# A count whose own measurement definition says it is an operational export (a dashboard refresh or a
+# rolling raw tally that still includes duplicates or unchecked events) is not a settled report of the
+# success event. It never displaces a settled row of the same series, whatever its date.
+_OPERATIONAL_RE = re.compile(r"\b(?:operational|dashboard)\b[^.]*\bexport\b|\bat refresh time\b", re.I)
+
+
+def is_operational_export(definition: str | None) -> bool:
+    return bool(definition) and bool(_OPERATIONAL_RE.search(definition))
+
+
+def _snapshot_roles(rows: list[dict], key_fields: tuple[str, ...], value_fields: tuple[str, ...],
+                    authority_field: str | None = None) -> dict[str, str]:
     """Role per report_id: latest `reported_on` per key is current; earlier is superseded; several rows
-    on the latest date with different values are all contested. Never ordered by report_id."""
+    on the latest date with different values are all contested. Never ordered by report_id.
+    With `authority_field`, operational-export rows rank below settled rows: when a key has a settled
+    row, its operational rows are superseded and the latest settled row is current."""
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
         groups[tuple(r[k] for k in key_fields)].append(r)
     roles: dict[str, str] = {}
     for grp in groups.values():
+        if authority_field:
+            settled = [r for r in grp if not is_operational_export(r.get(authority_field))]
+            if settled and len(settled) < len(grp):
+                for r in grp:
+                    if r not in settled:
+                        roles[r["report_id"]] = "superseded"
+                grp = settled
         last = max(r["reported_on"] for r in grp)
         latest = [r for r in grp if r["reported_on"] == last]
         distinct = {tuple(r[v] for v in value_fields) for r in latest}
@@ -314,7 +334,8 @@ class Dataset:
         secs = visible(self.sec_by_del)
         abs_ = visible(self.ab_by_del)
         segs = visible(self.seg_by_del)
-        out_roles = _snapshot_roles(outs, ("delivery_id", "event"), ("count", "settles_on", "stage", "measurement_definition"))
+        out_roles = _snapshot_roles(outs, ("delivery_id", "event"), ("count", "settles_on", "stage", "measurement_definition"),
+                                   authority_field="measurement_definition")
         sec_roles = _snapshot_roles(secs, ("delivery_id", "metric"), ("numerator", "denominator", "window_days", "settles_on"))
 
         lims = []

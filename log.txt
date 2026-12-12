@@ -623,3 +623,126 @@ Context:
 tool=Claude Code (Claude Agent SDK, via T3 Code)
 model=claude-fable-5-2
 Branch architecture-v3-owner-feedback, worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/arch-v3-owner-feedback, parent agent none. Open questions for the owner: approval of v3.1 and of the execution plan; name and key of the primary model (OD-1) and the ScaleDown key (OD-2); whether log.txt stays tracked in the project repository; whether the three tracked .pyc files are removed from tracking; realignment of the submission checkout with anantamlab/main before implementation; the GitHub copy of log.txt differs from the local append-only copy (both kept).
+
+## 2026-12-12T21:05:49+05:30 SESSION START
+
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Repo Root: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: none
+
+## 2026-12-12T16:19:24+05:30 Track C media and run (subagent)
+User Prompt: (summary) Phase 3 integrator asked for Track C: evidence ledger, media service (pillow + PyAV), output assembler/serializer and run orchestrator per code/CONTRACTS.md, tests first, PR into phase3/integration.
+Agent Response Summary: Delivered orchestrate/ledger, orchestrate/media, orchestrate/assemble, orchestrate/runner with 77 new tests (97 total pass). Media 88/88 files open; displayed-frame invariant exact; window sampling inside windows. Assembler re-serialises 37/37 worked plans; CSV round trip valid. Runner: timeout, exceptions, resume, stale digests, cancellation, atomic checkpoints. No contract file changed; deviations listed in PR #3.
+Actions: Created branch phase3/track-c-media-run from phase3/integration (b7bc984); 3 commits (385471c, abeb1ed, ce5c7f4 head); lci push --remote anantamlab (2/2 jobs green); opened https://github.com/anantamlab/hack-dec/pull/3 (not merged).
+Context: tool=Claude Code (T3 Code), model=claude-opus-5-5, worktree=C:/Users/arsat/.t3/worktrees/hack-dec/t3-294b113d-e5e3a9e8161bb79e/hackerrank-orchestrate-december26, branch=phase3/track-c-media-run, parent agent=Phase 3 integrator
+
+## 2026-12-12T16:20:30+05:30 Track B model path (subagent)
+
+User Prompt:
+(Summary, from the Phase 3 integrator.) Build Track B: OpenAI-compatible SubQ client with retries, breaker, usage and cost; usage meter; diskcache response cache; live probe and CLI probe command; ScaleDown advisor (facets + tool suggestion, fail open); concurrency experiment INV-12; tests first; push with lci; open a PR into phase3/integration.
+
+Agent Response Summary:
+Delivered orchestrate/llm (openai_compat, usage, cache, probe), orchestrate/advisor/scaledown.py, orchestrate/commands.py (cmd_probe only). 36 offline tests and 1 live test pass. Live probe passes all 9 capabilities (cost about $0.0007). INV-12: SubQ returns 429 above about 15 requests in flight per key; added a client in-flight cap of 12. Decisions facets now go in parallel batches of 3 (advisor about 5 s per case). PR 4 opened, not merged.
+
+Actions:
+- Created branch phase3/track-b-model from phase3/integration (b7bc984).
+- Wrote tests code/tests/test_b_llm.py, test_b_advisor.py, test_b_probe.py, test_b_live.py.
+- Ran live probe and architecture/investigation/inv_12_concurrency.py (total spend below $0.01).
+- Commits 7497ed9, 56f47b3, 8495c26; lci push --remote anantamlab passed (2 jobs); PR https://github.com/anantamlab/hack-dec/pull/4.
+
+Context:
+tool=Claude Code (T3 Code), model=claude-opus-5-5, worktree=C:/Users/arsat/.t3/worktrees/hack-dec/t3-e9e8779c-41aad1d674eb1954/hackerrank-orchestrate-december26, branch=phase3/track-b-model, parent agent=Phase 3 integrator
+
+## 2026-12-12T16:25:35+05:30 Track D legality (subagent)
+
+User Prompt:
+(summary, from the Phase 3 integrator) Build Track D: obligation register with grounding (orchestrate/obligations) and the legality verifier verify() (orchestrate/verify), with tests first: 37 worked plans, a list of mutations with exact codes, legal alternatives, grounding cases, bounded-audit fixture. Push with lci, open a PR into phase3/integration, do not merge.
+
+Agent Response Summary:
+Delivered Register/ground and verify per CONTRACTS.md section 3 Track D. The 37 worked plans pass every hard check except prose numbers; the residue is 12 derived numbers in 9 plans (per-$100 rates, margins, ratios, stress test, lift, difference), which calc D values bind in a run. All 15 mutations give their exact code. Legal alternatives, the cents plan and the bounded-audit fixtures behave as specified. 87 tests pass; lci passed; PR #5 opened.
+
+Actions:
+- Added code/orchestrate/obligations/{__init__,text}.py, code/orchestrate/verify/{__init__,_index,prose}.py.
+- Added code/tests/_d_fixtures.py (own sqlite loader, exact metrics, ledger stub, worked-plan conversion), tests/test_d_verify.py, tests/test_d_obligations.py.
+- Commits 386a50e, 2ca9022, 694c752; lci push --remote anantamlab (2 jobs, success); gh pr create -> https://github.com/anantamlab/hack-dec/pull/5.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/.t3/worktrees/hack-dec/t3-a0bc9045-9bbf13abe99f8bed/hackerrank-orchestrate-december26
+branch=phase3/track-d-legality
+parent agent=Phase 3 integrator
+open questions: metrics key type for solver.max_total (tuple vs CellRef); CITATION_NOT_VISIBLE decided by id form only.
+
+## 2026-12-12T16:25:50+05:30 Track A core data (subagent)
+
+User Prompt:
+(summary) Phase 3 integrator asked this subagent to build Track A: evidence gateway (Dataset, requests, sandbox, sentence split, Sandbox helpers), exact metrics (cell_metrics, pooled_metrics, meets_limit, display), recipes (wilson_interval, bounded_audit, plan_test, projection_floor) and the allocation solver (legal_cell_bounds, solve, max_total), tests first, on branch phase3/track-a-core, push with lci, PR into phase3/integration.
+
+Agent Response Summary:
+Built all Track A modules per CONTRACTS.md section 3. cell_metrics reproduces 270/270 sample decision-metric entries; the only root cause of mismatch was rounding: worked plans round half-even (11/11 exact ties), so display defaults to half-even on the exact rational (deviation from the contract text "half-up"; flagged to the integrator). 0 rows after as_of in all 537 sandboxes (structural check only). Priority fill reproduces 37/37 worked allocations. CP-SAT equals brute force on synthetic fixtures. 47 tests pass. PR opened, not merged.
+
+Actions:
+- Added code/orchestrate/gateway/__init__.py, code/orchestrate/calc/{metrics,stats,testplan,projection}.py, code/orchestrate/solver/__init__.py.
+- Added Sandbox helper methods in code/orchestrate/contracts/sandbox.py (no field change).
+- Added tests code/tests/test_a_gateway.py, test_a_metrics.py, test_a_recipes.py, test_a_solver.py.
+- Commits 369ebe6, 8cc4fac, d609370; lci push to anantamlab green twice; PR https://github.com/anantamlab/hack-dec/pull/6.
+
+Context:
+tool=Claude Code (T3 Code)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/.t3/worktrees/hack-dec/t3-7c1dd364-13e495bcd282fd83/hackerrank-orchestrate-december26
+branch=phase3/track-a-core
+parent agent=Phase 3 integrator
+open question: update the contracts/metrics.py docstring to half-even rounding.
+
+## 2026-12-12T22:22:09+05:30 Track E evaluator (subagent)
+
+User Prompt:
+[Summary of the Phase 3 integrator request] Build Track E: an independent evaluator in code/evaluation/ (no import of gateway, calc, verify, solver or obligations). Deliver harness.py (evaluate_rows with all mechanical checks), worked-plan regression and allocation-match metric, mutations.py, synthetic fixtures with expected.json, probes.py, semantic.py (model-graded rubric, live test marked), report.py and a CLI. Tests first in code/tests/test_eval_*.py. Do not change dataset/ or the contracts. Push with lci to anantamlab, open a PR into phase3/integration, do not merge.
+
+Agent Response Summary:
+Built the evaluator and its tests on branch phase3/track-e-evaluator. Worked plans: 37/37 pass hard checks, allocation match exact 37/37, oracle gap 0. Non-live suite: 98 passed. lci passed 2/2 jobs. Opened PR 7. The live semantic smoke test did not complete: the provider returned HTTP 429 (concurrent request limit) on every try. One earlier try returned HTTP 200 with empty content at max_tokens 4000, so the default is now 16000.
+
+Actions:
+- Added code/evaluation/{data,codes,harness,mutations,report,probes,semantic}.py and fixtures/{builder,build_fixtures}.py plus 11 generated fixture folders.
+- Added tests: test_eval_harness, test_eval_mutations, test_eval_fixtures, test_eval_probes, test_eval_semantic, test_eval_report.
+- .gitattributes: *.sqlite binary; fixture CSV files eol=lf.
+- Fixed tests that depended on CRLF in dataset/sample_output.csv (lci isolated checkout has LF).
+- lci push --remote anantamlab: ok, lci status success on ec7a18e.
+- PR https://github.com/anantamlab/hack-dec/pull/7 (base phase3/integration), not merged.
+
+Context:
+tool=Claude Code (T3 Code)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/.t3/worktrees/hack-dec/t3-b741edc7-97b6da4eb436c4f8/hackerrank-orchestrate-december26
+branch=phase3/track-e-evaluator
+parent agent=Phase 3 integrator
+open question: live semantic call blocked by provider rate limit (HTTP 429)
+
+## 2026-12-12T23:36:52+05:30 Phase 3 integration, baseline B0 and contingency run (integrator)
+
+User Prompt:
+Phase 3 brief (model/API configuration, PR #2 and repository hygiene, tooling, contract freeze and independent evaluation harness, parallel baseline tracks in worktrees, integration and measurement, complete baseline run with a contingency set, Git ownership and final report). Keys for SubQ Savant and ScaleDown were pasted: [REDACTED]. Mid-turn the user added backup keys: "use muse ember v1.1 : [REDACTED] or deepseek v4.1 flash: [REDACTED] (tokenrouter) if necessary".
+
+Agent Response Summary:
+Integrated tracks A-E (PRs #3-#7), wrote the dossier, prompts, 8-tool layer, agent loop, run pipeline and commands, froze the evaluator as harness-v1 before any sample run, and ran the baselines. subq-savant-1.4 returned HTTP 429 for every request; on the 37 worked examples muse-ember-1.1 beat subq-savant-latest (36 pass/0 fail, p50 46 s vs 35 pass/1 missing, p50 139 s). Full run b0-full-muse-01: 500/500 accepted; evaluator 438 pass, 61 pass with warnings, 1 fail (case_642: evaluator has no request-text obligations for scored cases). Contingency set frozen (tag baseline-b0) and integrated PR #8 opened into main.
+
+Actions:
+- Merged PRs #3 (C), #4 (B), #6 (A), #5 (D), #7 (E) after diff, independence and secret checks; tests 99 -> 358 passing.
+- Tagged harness-v1 before the first sample run; pushed every change with lci push --remote anantamlab.
+- Stored the backup keys only in ~/.hack-dec/secrets.env (MUSE_API_KEY, TOKENROUTER_API_KEY); probed both providers (Muse passes; TokenRouter paid model HTTP 403 insufficient quota).
+- Root-caused and fixed: forced tool_choice unsupported (19 cases), bounded-audit result missing for the assembler (2 cases), usage.json overwritten by resume sessions, prompt citation and deliverable gaps (b0.3).
+- Pruned 8 declared but unused dependencies; wrote code/README.md and code/DEPENDENCIES.md.
+- output.csv (sha256 e69edcca...660d) placed at the repository root (ignored by Git); run archived to ~/.hack-dec/contingency/b0-full-muse-01.zip; secret scan 0 hits.
+- PR https://github.com/anantamlab/hack-dec/pull/8 (phase3/integration -> main), not merged.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+branch=phase3/integration
+worktree=main checkout
+open questions: confirm Muse Ember as the submitted primary; Muse Ember prices unverified; chat_transcript.zip must keep keys redacted

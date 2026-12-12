@@ -38,8 +38,25 @@ TOOL_DESCRIPTIONS = {
 
 
 def tool_specs() -> list[ToolSpec]:
-    return [ToolSpec(name=n, description=TOOL_DESCRIPTIONS[n], parameters=_clean_schema(m.model_json_schema()))
-            for n, m in TOOL_ARG_MODELS.items()]
+    specs = [ToolSpec(name=n, description=TOOL_DESCRIPTIONS[n], parameters=_clean_schema(m.model_json_schema()))
+             for n, m in TOOL_ARG_MODELS.items()]
+    for s in specs:
+        if s.name == "submit_plan":
+            _require_status_keys(s.parameters)
+    return specs
+
+
+# Keys of a comparison that the verifier requires by status (analyzed -> finding, proposed ->
+# decision_rule). They stay nullable in the contract, but the schema lists them as required: with
+# optional keys the model can drop `finding` and resubmit the same draft until corrections run out
+# (replay probe, track-c EXPERIMENTS.md H3: 2/24 resampled corrections carried the key, 24/24 when required).
+_COMPARISON_STATUS_KEYS = ("finding", "decision_rule")
+
+
+def _require_status_keys(schema: dict) -> None:
+    item = schema["properties"]["plan"]["properties"]["comparisons"]["items"]
+    req = item.setdefault("required", [])
+    req += [k for k in _COMPARISON_STATUS_KEYS if k in item["properties"] and k not in req]
 
 
 def _clean_schema(s: dict) -> dict:

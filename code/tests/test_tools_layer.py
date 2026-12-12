@@ -12,6 +12,19 @@ def test_tool_specs_inline_refs():
         assert "$ref" not in json.dumps(s.parameters), s.name
 
 
+def test_submit_schema_requires_comparison_status_keys():
+    """finding / decision_rule are listed as required (nullable) so the model cannot drop them."""
+    from orchestrate.contracts.plan import ComparisonItem
+    sub = next(s for s in tool_specs() if s.name == "submit_plan")
+    item = sub.parameters["properties"]["plan"]["properties"]["comparisons"]["items"]
+    assert {"finding", "decision_rule"} <= set(item["required"])
+    assert {"type": "null"} in item["properties"]["finding"]["anyOf"]
+    # the contract itself is unchanged: a comparison without the keys still validates (the verifier rejects it)
+    c = ComparisonItem(status="analyzed", comparison_id="ab-test_01", arms=["a", "b"], varied=[], held_fixed=[])
+    assert c.finding is None and c.decision_rule is None
+    assert len(set(item["required"])) == len(item["required"])
+
+
 def test_bad_arguments_return_typed_errors():
     st = CaseState(sb=None, metrics={}, ledger=None, register=None, media=None, settings=None)
     t = CaseTools(st)

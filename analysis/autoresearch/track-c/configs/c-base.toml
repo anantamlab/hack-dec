@@ -1,0 +1,11 @@
+# Track C experiment config: abl-on (B0 setting: muse-ember-1.1, advisor on) + paths.
+[primary]
+base_url = "https://api.meta.ai/v1"
+api_key_env = "MUSE_API_KEY"
+model = "muse-ember-1.1"
+
+[advisor]
+enabled = true
+
+[paths]
+runs = "C:/Users/arsat/OneDrive/Desktop/hack-dec/track-c-runs/runs"

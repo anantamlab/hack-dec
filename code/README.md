@@ -102,7 +102,12 @@ The evaluator was frozen as tag `harness-v1` before the first agent run.
 | Run | Model | Result | Time | Tokens | Cost |
 | --- | --- | --- | --- | --- | --- |
 | 37 worked examples (`b0-samples-muse-02`) | `muse-ember-1.1` | 36 pass, 1 pass with warning (objective gap), 0 fail; 36/37 allocations equal to the worked plans | 173 s wall at concurrency 10 | 3.65M in, 0.22M out | see `evaluation/usage_report.md` |
+| 500 scored requests (`b0-full-muse-01`, submitted `output.csv`) | `muse-ember-1.1` | 500/500 accepted by the verifier; evaluator: 438 pass, 61 pass with warnings, 1 fail (see below) | 1716 s wall at concurrency 12, plus 2 resume sessions; p50 39 s per case | 42.1M in (38.4M cached), 2.6M out; 2914 model calls | about $2.07 at the placeholder price table (`evaluation/usage_report.md`) |
 
+- **The one evaluator fail (`case_642`, `S7_SECONDARY_NOT_PROVED`):** the evaluator applies request-text obligations only to its fixtures. The request authorizes a bounded audit: 0 known events of 100, 2 unresolved, so the worst case is 2% against a limit of <= 2%, with zero slack. The agent registered that audit, and the verifier checked it before it accepted the plan.
+- **Run sessions:** the run used three sessions; see `evaluation/contingency_b0.json`.
+  - Two resumes reran only the failed cases, after two general fixes (forced `tool_choice` on providers that accept only `auto`; bounded-audit results for the assembler).
+  - Accepted cases were not run again.
 - **Why Muse Ember:** the planned primary, `subq-savant-1.4`, returned HTTP 429 "Concurrent requests limit exceeded" for every request during the run window.
   - `subq-savant-latest` works but needs about 9 minutes per case.
   - The model choice is one config file (`configs/*.toml`); the code is the same for every OpenAI-compatible provider.

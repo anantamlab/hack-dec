@@ -17,3 +17,9 @@ runs/
 code/runs/
 output.partial.csv
 .ci-venv/
+
+# Submission files (generated; kept out of version control per SUBMISSION.md)
+/output.csv
+/code.zip
+/chat_transcript.zip
+/agent-trace.zip

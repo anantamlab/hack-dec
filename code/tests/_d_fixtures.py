@@ -209,7 +209,7 @@ def pooled(sb: Sandbox, delivery_ids: list[str], scope_id=None, ad_id=None) -> C
     spend = sum((d.spend_usd for d in dels), Decimal(0))
     count, pend, miss, srcs = 0, False, False, []
     num = den = 0
-    spend_, sp, sm, ssrc = 0, False, False, []
+    sp, sm, ssrc = False, False, []
     for d in dels:
         o = [r for r in sb.outcomes if r.delivery_id == d.delivery_id and r.event == req.success_event
              and r.stage == "outcome" and r.snapshot == "current"]

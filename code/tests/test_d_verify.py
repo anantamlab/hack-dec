@@ -12,7 +12,7 @@ from orchestrate.contracts.obligations import (
     RolloutTarget, Span,
 )
 from orchestrate.contracts.plan import (
-    AllocationItem, ComparisonItem, CoverageItem, EvidenceRef, NoticeAnswer, OutputRow, PlanDraft, ReportedCell,
+    AllocationItem, CoverageItem, EvidenceRef, NoticeAnswer, OutputRow, PlanDraft, ReportedCell,
 )
 from orchestrate.contracts.sandbox import (
     Ad, Brief, Delivery, LimitRow, OutcomeRow, RequestRow, Sandbox, Scope, SecondaryRow,

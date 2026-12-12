@@ -32,7 +32,7 @@ from decimal import Decimal
 from pydantic import TypeAdapter
 
 from orchestrate.contracts.obligations import (
-    AtMostK, BoundedAudit, CellRef, Deliverable, GroupCap, IndivisibleBlock, LinearAllocationConstraint,
+    AtMostK, BoundedAudit, CellRef, GroupCap, IndivisibleBlock, LinearAllocationConstraint,
     MinConfirmedOutcomes, Obligation, RegisteredObligation, RolloutTarget, TestTerms, UnitEconomics,
 )
 from orchestrate.contracts.sandbox import Sandbox

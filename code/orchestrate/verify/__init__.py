@@ -162,6 +162,8 @@ class _Verifier:
                        f"shared by every ad in the scope.", expected=f"<= {_money(sc.max_spend_usd)}",
                        observed=_money(tot), evidence=[sid])
         for c in self.funded:
+            if not ix.is_client_cell(*c):
+                continue  # already S1/S2; no further noise for a cell that cannot be funded
             p = self.alloc_path[c]
             lim = ix.in_force_limit(*c)
             if lim is not None:

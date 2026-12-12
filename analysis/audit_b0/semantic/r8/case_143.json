@@ -1,0 +1,84 @@
+{
+  "case_id": "case_143",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize expected qualifying outcomes = sum_i x_i / CPO_i (equivalently minimize blended CPO for a fixed spend) over eligible cells whose secondary meets the limit; fill legal cells cheapest first because the question asks how many dollars can go",
+    "binding_constraints": [
+      "ad limits 82/63",
+      "shared cap 145 = budget"
+    ],
+    "feasible_space": "x1 <= 82 (ad-limit_498; ad-limit_500 effective 2026-02-08 not in force), x2 <= 63 (ad-limit_499), x1+x2 <= 145 shared cap, budget 145.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_113",
+        "scope_id": "scope_1385",
+        "amount_usd": 82
+      },
+      {
+        "ad_id": "ad_114",
+        "scope_id": "scope_1386",
+        "amount_usd": 63
+      }
+    ],
+    "optimal_value": 20.19,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "dollar amount (145)",
+      "proposed workflow-check timing test (awaiting approval)"
+    ],
+    "key_evidence": [
+      "ad-limit_498",
+      "ad-limit_499",
+      "ad-limit_500",
+      "outcome-report_4998",
+      "outcome-report_5000",
+      "secondary-report_2392",
+      "secondary-report_2393"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_113",
+        "scope_id": "scope_1385",
+        "amount_usd": 82
+      },
+      {
+        "ad_id": "ad_114",
+        "scope_id": "scope_1386",
+        "amount_usd": 63
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 20.19
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (D1, D3, D4, D6) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_143 rationale"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}

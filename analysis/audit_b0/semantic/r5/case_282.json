@@ -1,0 +1,80 @@
+{
+  "case_id": "case_282",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "max floor(150*outcomes/904.12)*(contribution-0.65)-150, one reservation, leave unallocated if <=0",
+    "binding_constraints": [
+      "signed review outcome-report_2133 dated 05-16 > as_of -> use 196",
+      "ad-limit_747 next-cycle $8.25 not approved and dated after as_of",
+      "ad_33 $6.00 (ad-limit_746), ad_34 $9.40 (ad-limit_748)"
+    ],
+    "feasible_space": "{none, ad_33 $150, ad_34 $150}",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_471",
+        "amount_usd": 150
+      }
+    ],
+    "optimal_value": 68.75,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "net value both options",
+      "return check"
+    ],
+    "key_evidence": [
+      "delivery_1031",
+      "delivery_1032",
+      "outcome-report_2130",
+      "outcome-report_2132",
+      "secondary-report_1100",
+      "secondary-report_1101",
+      "ad-limit_746",
+      "ad-limit_748"
+    ],
+    "computation_notes": "ad_34: floor(25.55)=25*8.75=218.75-150=68.75; ad_33: floor(32.52)=32*5.35=171.2-150=21.2."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_471",
+        "amount_usd": 150
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 68.75
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "Projected net values (ad_34 68.75, ad_33 21.2) are correct but carry status 'confirmed'; they are request-formula projections and should be 'projected'.",
+      "evidence": [
+        "ad-limit_746",
+        "ad-limit_748",
+        "outcome-report_2130",
+        "outcome-report_2132"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "The calc tool stamps derived values with the status of their inputs ('confirmed'), so request-formula projections (projected net value) are emitted as confirmed forecasts; submit validation does not check forecast status."
+}

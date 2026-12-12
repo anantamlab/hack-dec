@@ -1,0 +1,77 @@
+{
+  "case_id": "case_234",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "min spend/verified_first_published_working_project; failure <=10%",
+    "binding_constraints": [
+      "scope_787 cap 0",
+      "scope_788 cap 145",
+      "scope_789 ineligible"
+    ],
+    "feasible_space": "ad_113/ad_114 in scope_788 sum<=145",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_114",
+        "scope_id": "scope_788",
+        "amount_usd": 145
+      }
+    ],
+    "optimal_value": 5.25,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "breakdown: device/OS (desktop web vs mobile iOS) flips ad ranking"
+    ],
+    "key_evidence": [
+      "delivery_1524",
+      "delivery_1525",
+      "outcome-report_3205",
+      "outcome-report_3207",
+      "secondary-report_1593",
+      "secondary-report_1594"
+    ],
+    "computation_notes": "ad_114@788 1207.7/230=$5.25 30/450=6.67%; ad_113@788 $12.08 70/890=7.87%."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_114",
+        "scope_id": "scope_788",
+        "amount_usd": 145
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 5.25
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "deliverables",
+      "detail": "'The breakdown that matters is scope by ad' does not name device/OS (desktop web scope_788 vs mobile iOS scope_787, where ad ranking flips: ad_113 $6.36 on iOS vs ad_114 $5.25 on desktop). Video timestamps 00:02.8/00:10.3/00:14.0 verified on frames. Allocation unaffected.",
+      "evidence": [
+        "scope_787",
+        "scope_788",
+        "delivery_1522",
+        "delivery_1525"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Evidence packet and agent reasoning are keyed by scope_id x ad; scope dimensions appear only in a header table and no derived field names which delivery dimension differs between sibling scopes, so 'which breakdown matters' is answered with 'scope' instead of the varying dimension (device/OS)."
+}

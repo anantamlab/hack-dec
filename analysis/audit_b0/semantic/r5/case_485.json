@@ -1,0 +1,68 @@
+{
+  "case_id": "case_485",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "min spend/unique_confirmed_ai_factory_guide_download; failed_guide_delivery_rate <= 8%",
+    "binding_constraints": [
+      "only scope_1315 eligible cap $120",
+      "delivery_2286 is in ineligible scope_1314 and has only outbound_click (no download outcome, no secondary) -> not a usable benchmark"
+    ],
+    "feasible_space": "ad_46/ad_47 in scope_1315, sum <= 120",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_46",
+        "scope_id": "scope_1315",
+        "amount_usd": 120
+      }
+    ],
+    "optimal_value": 4.8,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "benchmark verdict: delivery_2286 not usable (clicks only, ineligible scope, different window)",
+      "ad_46 CPA 383.76/80=$4.80, fail 6/147=4.08%"
+    ],
+    "key_evidence": [
+      "scope_1315",
+      "delivery_2283",
+      "delivery_2284",
+      "delivery_2286",
+      "outcome-report_4795",
+      "outcome-report_4797",
+      "outcome-report_4801",
+      "secondary-report_2305",
+      "secondary-report_2306"
+    ],
+    "computation_notes": "ad_47@1315: 383.76/64=$6.00, 12/196=6.12%."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_46",
+        "scope_id": "scope_1315",
+        "amount_usd": 120
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 4.8
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

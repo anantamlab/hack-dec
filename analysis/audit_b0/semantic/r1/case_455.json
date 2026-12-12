@@ -1,0 +1,72 @@
+{
+  "case_id": "case_455",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "signed handoff ad-limit_921/922 (effective 11-18): Telugu body copy required in Hyderabad",
+      "scope_1301 cap/limit 120",
+      "scope_1302 ineligible"
+    ],
+    "feasible_space": "cells: ad_217/scope_1301 <= 120 (ad_216 English excluded)",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_217",
+        "scope_id": "scope_1301",
+        "amount_usd": 120
+      }
+    ],
+    "optimal_value": 16.266,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can go live today (ad_217) with copy line cited",
+      "both arms of ab-test_455 with primary and secondary and what changed (caption language)",
+      "one follow-up A/B on ad_217 holding approved cue, audience, placement, offer, destination, CTA"
+    ],
+    "key_evidence": [
+      "delivery_2265",
+      "delivery_2266",
+      "outcome-report_5268",
+      "outcome-report_5269",
+      "secondary-report_2290",
+      "secondary-report_2291",
+      "ad-limit_921",
+      "ad-limit_922",
+      "ab-test_455"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_217",
+        "scope_id": "scope_1301",
+        "amount_usd": 120
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 16.266
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "nits": [
+    "Client-facing text cites internal ledger handles (D#/O#/Q#/M#/J#) that are not source ids; the values also appear elsewhere in the row, so this is a nit, not counted. The analyzed comparison 'finding' text says 'CPO in D12' instead of numbers, but arm_results carry 93/69 outcomes, $5.47/$7.38 and 7.46%/7.81%."
+  ],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

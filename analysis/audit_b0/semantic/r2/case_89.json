@@ -1,0 +1,22 @@
+{
+  "case_id": "case_89", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / retained_eligible_stack_case_order over cells with a confirmed eligible_case_return_rate <= 10%",
+    "binding_constraints": ["budget 150, scope_154 cap 150; scope_155 ineligible", "ad_153 return rate pending at as_of (secondary-report_655, settles 2026-05-19, after decision deadline 2026-05-18); secondary-report_656 (2026-05-20) invisible", "no request clause authorizes a bounded check on pending evidence"],
+    "feasible_space": "one confirmed cell: ad_33/154 0..150 (CPO 8.17, 54/618 = 8.74%)",
+    "optimal_allocations": [{"ad_id": "ad_33", "scope_id": "scope_154", "amount_usd": 150}],
+    "optimal_value": 8.17, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["A/B review: ab-test_89 isolates the added opening line; control 84/686.16 = $8.17, 8.74%; treatment 138/686.16 = $4.97, return pending", "answer: the edit cannot be applied before the next flight because its secondary is unsettled"],
+    "key_evidence": ["ab-test_89", "outcome-report_1184", "outcome-report_1186", "secondary-report_654", "secondary-report_655", "secondary-report_656", "scope_154", "scope_155"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_33", "scope_id": "scope_154", "amount_usd": 150}], "unallocated_usd": 0, "objective_value": 8.17},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "pass",
+    "comparison_validity": "pass", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

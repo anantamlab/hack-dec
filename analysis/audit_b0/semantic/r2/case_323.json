@@ -1,0 +1,25 @@
+{
+  "case_id": "case_323", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / confirmed_eligible_kit_request using the latest signed seven-day reconciliation per delivery (operational dashboard excluded), secondary kit_eligibility_rejection_rate <= 12%",
+    "binding_constraints": ["budget 120, scope_490 cap 120; scope_491 (Toronto) ineligible", "request: latest signed seven-day reconciliation replaces earlier signed snapshots; operational dashboard only explains demand", "ad_01: outcome-report_2200 (13) replaces outcome-report_2197 (23); outcome-report_5211 (27, operational) not qualifying"],
+    "feasible_space": "ad_05/490 (17 -> CPO 6.58, 10/104 = 9.62%), ad_01/490 (13 -> CPO 8.60, 12/129 = 9.30%), sum <= 120",
+    "optimal_allocations": [{"ad_id": "ad_05", "scope_id": "scope_490", "amount_usd": 120}],
+    "optimal_value": 6.58, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["which creative gets the money (ad_05)", "which counts support the plan: signed 17 (outcome-report_2199) and signed 13 (outcome-report_2200); dashboard 27 is demand only"],
+    "key_evidence": ["outcome-report_2197", "outcome-report_2199", "outcome-report_2200", "outcome-report_5211", "secondary-report_1130", "secondary-report_1131", "scope_490", "scope_491"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_05", "scope_id": "scope_490", "amount_usd": 120}], "unallocated_usd": 0, "objective_value": 6.58},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "fail", "creative_interpretation": "pass",
+    "comparison_validity": "n/a", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [
+    {"class": "minor_defect", "dimension": "metric_accuracy", "detail": "decision_metrics for ad_01/scope_490 reports qualifying_outcomes 27 and cost_per_outcome 4.14 with status 'confirmed', taken from the operational dashboard outcome-report_5211. The correct signed value is 13 -> 8.60 (outcome-report_2200); it appears only as a side 'forecast' entry. Rationale and evidence_refs state the right counts, and the allocation is right, but the metric table shows the rejected ad as cheaper and confirmed.", "evidence": ["outcome-report_2200", "outcome-report_5211"]}
+  ],
+  "overall": "minor_defect", "confidence": "high",
+  "root_cause": "Snapshot selection in the evidence layer takes the latest reported_on row without checking measurement_definition compatibility (operational dashboard marked current, signed review marked 'superseded'); the agent's later 'incompatible' judgment changes the decision but does not propagate into the reported metric values."
+}

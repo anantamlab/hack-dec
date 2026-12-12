@@ -1,0 +1,10 @@
+{
+ "cases": 37,
+ "by_verdict": {
+  "pass": 36,
+  "pass_with_warnings": 1
+ },
+ "by_code": {
+  "OBJECTIVE_GAP": 1
+ }
+}

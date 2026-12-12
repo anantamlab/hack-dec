@@ -1,0 +1,68 @@
+{
+  "case_id": "case_199",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "max net = 26*outcomes_per_$*x - x, linear; late <=8%",
+    "binding_constraints": [
+      "scope_419 cap 125",
+      "signed review outcome-report_1948 (160, 12-15) replaces 260 for ad_50"
+    ],
+    "feasible_space": "ad_50/ad_51 in scope_419 <=125",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_51",
+        "scope_id": "scope_419",
+        "amount_usd": 125
+      }
+    ],
+    "optimal_value": 589.7,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "explain disagreement: placed orders and early snapshot vs signed retained review (exclusions: returns, wrong SKU)"
+    ],
+    "key_evidence": [
+      "delivery_952",
+      "delivery_953",
+      "outcome-report_1944",
+      "outcome-report_1945",
+      "outcome-report_1948",
+      "outcome-report_1946",
+      "outcome-report_1947",
+      "secondary-report_1021",
+      "secondary-report_1022"
+    ],
+    "computation_notes": "ad_51 200/909.5 -> net 4.717/$ -> 589.7; ad_50 (160) 3.574/$ -> 446.8."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_51",
+        "scope_id": "scope_419",
+        "amount_usd": 125
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 589.7
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": "",
+  "review_notes": "Disagreement explained (funnel orders placed vs retained; signed review replaced snapshot for ad_50)."
+}

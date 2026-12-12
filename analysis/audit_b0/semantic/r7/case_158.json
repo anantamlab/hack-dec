@@ -1,0 +1,74 @@
+{
+  "case_id": "case_158",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "net = units(155) * contribution - 155, units = 155 * hist_outcomes/hist_spend (whole units: floor); contribution 22 (ad_123), 25 (ad_124), already net of returns/offer credit",
+    "binding_constraints": [
+      "one $155 block, scope_1387 cap 155",
+      "return rate <= 8% (5.13%, 4.17% both pass)"
+    ],
+    "feasible_space": "choose lead product: ad_123 34 x 22 - 155 = 593 (597.52 unrounded); ad_124 27 x 25 - 155 = 520 (529.09); linear -> all to ad_123",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_1387",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 593.0,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "which product leads",
+      "value calculation using signed contribution"
+    ],
+    "key_evidence": [
+      "outcome-report_5002",
+      "outcome-report_5004",
+      "secondary-report_2394",
+      "secondary-report_2395",
+      "delivery_2383",
+      "delivery_2384"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_1387",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 593.0
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "The projected net at $155 (593 / 520) is labelled status 'confirmed', not 'projected'. The rationale cites internal ids ('compare D7 with D8', 'D18 ... D17') instead of the numbers. The values and the choice are correct.",
+      "evidence": [
+        "outcome-report_5002",
+        "outcome-report_5004"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "calc net_value drops 'projected' status even when the outcome operand is a projected value id (D9/D10); prose-number binding pushes D-ids into the rationale."
+}

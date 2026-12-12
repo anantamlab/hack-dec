@@ -1,0 +1,69 @@
+{
+  "case_id": "case_123",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "minimize cost_per_outcome = spend / confirmed outcomes; with a fixed budget, maximize sum_i x_i * n_i / s_i over legal cells (linear, greedy by n_i/s_i)",
+    "binding_constraints": [
+      "budget $135",
+      "scope_217 cap $135",
+      "scope_218 ineligible",
+      "paid_pickup_cancellation_rate <= 8%"
+    ],
+    "feasible_space": "x(ad_102)+x(ad_176) <= 135 in scope_217",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_176",
+        "scope_id": "scope_217",
+        "amount_usd": 135
+      }
+    ],
+    "optimal_value": 3.741,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can be claimed (bundle only: opening line + CTA changed together)",
+      "where to repeat (Los Angeles scope only; Orange County ineligible)",
+      "both arms with both metrics"
+    ],
+    "key_evidence": [
+      "ab-test_123",
+      "outcome-report_1376",
+      "outcome-report_1378",
+      "secondary-report_755",
+      "secondary-report_756",
+      "scope_218"
+    ],
+    "optimal_value_note": "CPO $3.741; 36.09 expected orders"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_176",
+        "scope_id": "scope_217",
+        "amount_usd": 135
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 3.741,
+    "objective_value_note": "CPO $3.74"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

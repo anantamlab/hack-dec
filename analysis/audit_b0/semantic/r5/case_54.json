@@ -1,0 +1,69 @@
+{
+  "case_id": "case_54",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "max floor(block/1453.08*outcomes) over one signed block in scope_336; return <=10%",
+    "binding_constraints": [
+      "ad_41 signed $150 (ad-limit_713 supersedes 714 $156)",
+      "ad_42 signed $71 (ad-limit_715)",
+      "one block, budget 160, scope cap 160"
+    ],
+    "feasible_space": "{none, ad_41 $150, ad_42 $71}",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_41",
+        "scope_id": "scope_336",
+        "amount_usd": 150
+      }
+    ],
+    "optimal_value": 11,
+    "optimality": "proved",
+    "expected_unallocated_usd": 10,
+    "required_deliverables": [
+      "chosen block + projection 11",
+      "use signed review 108 (outcome-report_1654, 03-18 <= as_of)",
+      "return 90/1180=7.63%"
+    ],
+    "key_evidence": [
+      "delivery_825",
+      "delivery_826",
+      "outcome-report_1654",
+      "outcome-report_1653",
+      "secondary-report_894",
+      "secondary-report_895",
+      "ad-limit_713",
+      "ad-limit_715"
+    ],
+    "computation_notes": "ad_41: 150/1453.08*108=11.15->11; ad_42: 71/1453.08*156=7.62->7."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_41",
+        "scope_id": "scope_336",
+        "amount_usd": 150
+      }
+    ],
+    "unallocated_usd": 10,
+    "objective_value": 11
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

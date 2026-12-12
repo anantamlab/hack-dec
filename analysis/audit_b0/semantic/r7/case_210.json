@@ -1,0 +1,78 @@
+{
+  "case_id": "case_210",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell; pending cells unsupported",
+    "binding_constraints": [
+      "budget 125",
+      "only scope_427 eligible",
+      "ad-limit_90 ad_136 <= 62",
+      "ad_135 primary pending (outcome-report_1975 null, settles 2026-10-10); outcome-report_1976 (2026-10-13) future; outcome-report_1979 dashboard 0 is a placeholder",
+      "account note: follow-up test for ad_135 only if settled count is zero"
+    ],
+    "feasible_space": "single supported cell ad_136@scope_427 [0,62]",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_136",
+        "scope_id": "scope_427",
+        "amount_usd": 62
+      }
+    ],
+    "optimal_value": 4.885,
+    "optimality": "proved",
+    "expected_unallocated_usd": 63,
+    "required_deliverables": [
+      "what can be committed now ($62)",
+      "test decision: no follow-up test for ad_135 now (condition not met), revisit after settlement"
+    ],
+    "key_evidence": [
+      "outcome-report_1974",
+      "outcome-report_1975",
+      "outcome-report_1976",
+      "outcome-report_1979",
+      "secondary-report_1033",
+      "secondary-report_1034",
+      "ad-limit_90"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_136",
+        "scope_id": "scope_427",
+        "amount_usd": 62
+      }
+    ],
+    "unallocated_usd": 63,
+    "objective_value": 4.885
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "deliverables",
+      "detail": "The rationale and judgment correctly say there is no follow-up test while ad_135 is pending (not a settled zero). But creative_recommendations still tells the client to 'Revise the next creative video' for ad_135 and to verify it 'once ad_135's cohort settles'. That does not keep the account note's settled-zero condition and partly contradicts the 'hold' answer. Allocation and comparisons_json are not affected.",
+      "evidence": [
+        "outcome-report_1975",
+        "outcome-report_1979"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Obligation extraction turned the conditional question into an unconditional Deliverable(kind=creative_brief, 'recommend whether to revise the next creative ... with a creative recommendation'). The binding deliverable pushed a revision recommendation into creative_recommendations even though the gating judgment (O3) found the condition unmet. Side effect: register_obligations rejected 7 attempts to quote the numeric cap of ad-limit_90, because span verification only accepts verbatim text, not numeric columns."
+}

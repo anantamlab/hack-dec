@@ -1,0 +1,67 @@
+{
+  "case_id": "case_337",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "minimise blended CPO = sum(a_i) / sum(a_i * o_i / s_i) over funded cells i (o_i = latest visible confirmed success_event count, s_i = historical delivery spend), subject to fundable cells only, and spend every legal supported dollar cheapest-first",
+    "binding_constraints": [
+      "scope_144 cap $140; scope_145 Canada ineligible",
+      "failed delivery <= 8%",
+      "ab-test_337 randomized, single change (added opening line)"
+    ],
+    "feasible_space": "ad_24 and ad_149 on scope_144, sum <= 140",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_149",
+        "scope_id": "scope_144",
+        "amount_usd": 140
+      }
+    ],
+    "optimal_value": 3.37,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can be claimed: element credit for the opening line, limited to the tested US LinkedIn setting",
+      "where to repeat: scope_144 only; Canada ineligible; FinServ needs its own test",
+      "both arms with both metrics: 72 vs 156 downloads, CPO 7.30 vs 3.37, failed delivery 7.45% vs 7.26%"
+    ],
+    "key_evidence": [
+      "ab-test_337",
+      "outcome-report_1154",
+      "outcome-report_1156",
+      "secondary-report_639",
+      "secondary-report_640",
+      "delivery_549",
+      "delivery_550"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_149",
+        "scope_id": "scope_144",
+        "amount_usd": 140
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 3.37
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

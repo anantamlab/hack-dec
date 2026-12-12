@@ -1,0 +1,65 @@
+{
+  "case_id": "case_103",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "scope_1116 ineligible",
+      "placement sign-off ad-limit_647/644 (eff 2026-01-14): artwork must use provider and model, CTA Request a demo",
+      "ad_55 cap 108 (ad-limit_644)"
+    ],
+    "feasible_space": "one cell ad_55/scope_1115 in [0,108]; ad_54 fails CTA (Learn More) and artwork (team/project/key)",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_1115",
+        "amount_usd": 108
+      }
+    ],
+    "optimal_value": 8.21,
+    "optimality": "proved",
+    "expected_unallocated_usd": 22,
+    "required_deliverables": [
+      "name the eligible ad (ad_55)",
+      "what stays in artwork: 'Trace changes by provider and model.' + Request a demo"
+    ],
+    "key_evidence": [
+      "ad-limit_644",
+      "ad-limit_647",
+      "outcome-report_4221",
+      "secondary-report_2072",
+      "delivery_2009",
+      "scope_1115"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_1115",
+        "amount_usd": 108
+      }
+    ],
+    "unallocated_usd": 22,
+    "objective_value": 8.21
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

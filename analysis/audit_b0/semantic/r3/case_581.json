@@ -1,0 +1,88 @@
+{
+  "case_id": "case_581",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "minimise blended CPO = sum(a_i) / sum(a_i * o_i / s_i) over funded cells i (o_i = latest visible confirmed success_event count, s_i = historical delivery spend), subject to fundable cells only, and spend every legal supported dollar cheapest-first",
+    "binding_constraints": [
+      "placement approval: shipped creative uses festive get-together multipack video (request text)",
+      "scope_1344 cap $145; scope_1345 ineligible (ad_70)",
+      "stock cancellation <= 8%"
+    ],
+    "feasible_space": "ad_67 and ad_68 on scope_1344, sum <= 145; both CPO 609.76/136 = 4.48 (tie); ad_67 cancel 5.0% vs ad_68 6.0%. Both videos (festive-plans-1 9:16, festive-plans-2 4:5) show the same festive party montage 0-4 s and a two-can sleigh end card 4.5-6 s",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_67",
+        "scope_id": "scope_1344",
+        "amount_usd": 145
+      }
+    ],
+    "optimal_value": 4.48,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "fundable existing ad (ad_67 preferred; ad_68 ties on CPO)",
+      "what to keep visible: festive montage from frame 0, end card 'Red Bull gives you wiiings.', festive copy line",
+      "answer: should retailer availability appear before the festive montage (no evidence supports a retailer-first cut; keep montage first, retailer cue in caption)"
+    ],
+    "key_evidence": [
+      "outcome-report_4883",
+      "outcome-report_4885",
+      "secondary-report_2341",
+      "secondary-report_2342",
+      "ad_67",
+      "ad_68",
+      "media/red-bull/festive-plans-1-1141689365129194.mp4 and festive-plans-2-4732549503647523.mp4 (frames viewed)"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_67",
+        "scope_id": "scope_1344",
+        "amount_usd": 145
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 4.48
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "ambiguous",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "ambiguous",
+      "dimension": "creative_interpretation",
+      "detail": "The plan calls ad_68 'non-compliant with the placement requirement'. Its video carries the same festive get-together montage as ad_67; only its caption ('Picking up drinks for the weekend?') is not festive. Reading 1 (the clause is about the video only): ad_68 is compliant, so the choice is a CPO tie broken by ad_67's lower cancellation (5.0% vs 6.0%). Reading 2 ('shipped creative' means copy plus video): ad_68 fails. Both readings fund ad_67 with $145, so this does not decide the outcome.",
+      "evidence": [
+        "ad_68",
+        "festive-plans-2 frames 0-4 s",
+        "secondary-report_2341",
+        "secondary-report_2342"
+      ]
+    },
+    {
+      "class": "minor_defect",
+      "dimension": "deliverables",
+      "detail": "The answer to 'Should retailer availability appear before the festive montage?' is framed as yes: 'keep the retailer-availability copy visible before the festive montage'. It also says to keep the montage unedited from the opening frames, so the action it recommends (no retailer card inserted into the video, retailer cue in the caption) matches the evidence. The direct yes/no answer is muddled and gives no evidence basis (there are no segment or A/B rows). The allocation does not change.",
+      "evidence": [
+        "ad_67",
+        "festive-plans-1 frames 0.0-4.0 s"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Obligation pre-commitment: at register_obligations the model wrote the deliverable as 'including retailer availability copy before the festive montage', so it fixed the answer before it looked at any evidence. Later text then justified that framing. For ad_68 the model saw that its video was the festive montage (judgment J2 note) and still marked it non_compliant because of the caption, reading an ambiguous clause in the strict way without saying it was ambiguous."
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "case_584", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / retained_eligible_fold8_switcher_order per cell, filling each approved market's room where delivery-level results support it (account note), subject to eligible_fold8_return_rate <= 10%",
+    "binding_constraints": ["budget 160", "scope_1033 cap 80 shared by ad_41/ad_42 (ad-limit_456/457 80 each)", "scope_1034 cap 35", "planning deck outcome-report_3962 misattributes 154 to ad_41; delivery-level ad_41=88 (outcome-report_3957), ad_42 CA=154 (outcome-report_3959)"],
+    "feasible_space": "cells ad_41/1033, ad_42/1033 (sum<=80), ad_42/1034 (<=35); all pass returns (7.06%, 6.25%, 7.25%)",
+    "optimal_allocations": [{"ad_id": "ad_42", "scope_id": "scope_1033", "amount_usd": 80}, {"ad_id": "ad_42", "scope_id": "scope_1034", "amount_usd": 35}],
+    "optimal_value": 7.72, "optimality": "proved",
+    "expected_unallocated_usd": 45,
+    "required_deliverables": ["which version (ad_42, not the deck's ad_41)", "where and how much per market", "unallocated 45 explained by caps"],
+    "key_evidence": ["outcome-report_3957", "outcome-report_3959", "outcome-report_3961", "outcome-report_3962", "secondary-report_1951", "secondary-report_1952", "secondary-report_1953", "ad-limit_456", "ad-limit_457", "scope_1033", "scope_1034"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_42", "scope_id": "scope_1033", "amount_usd": 80}, {"ad_id": "ad_42", "scope_id": "scope_1034", "amount_usd": 35}], "unallocated_usd": 45, "objective_value": 7.72},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "n/a",
+    "comparison_validity": "n/a", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

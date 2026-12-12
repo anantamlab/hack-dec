@@ -1,0 +1,66 @@
+{
+  "case_id": "case_380",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "current audit secondary-report_2514 98/120 = 81.67% fails >= 85% for ad_23 (secondary-report_2515 superseded)",
+      "signed review outcome-report_2306 = 56 for ad_21",
+      "scope_521 cap 135; scope_522 ineligible"
+    ],
+    "feasible_space": "cells: ad_21/scope_521 <= 135; ad_23 excluded",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_21",
+        "scope_id": "scope_521",
+        "amount_usd": 135
+      }
+    ],
+    "optimal_value": 14.031,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "lowest-cost eligible cut (ad_21) or leave open"
+    ],
+    "key_evidence": [
+      "delivery_1107",
+      "delivery_1108",
+      "outcome-report_2306",
+      "outcome-report_2305",
+      "secondary-report_2513",
+      "secondary-report_2514",
+      "secondary-report_2515"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_21",
+        "scope_id": "scope_521",
+        "amount_usd": 135
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 14.031
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "nits": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

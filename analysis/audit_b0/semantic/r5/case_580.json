@@ -1,0 +1,74 @@
+{
+  "case_id": "case_580",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "min spend/fulfilled_eligible_first_grocery_order; substitution <=10%",
+    "binding_constraints": [
+      "scope_634 cap 160",
+      "ad_81 substitution 121/1100=11.0% fails"
+    ],
+    "feasible_space": "ad_82@scope_634 <=160",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_82",
+        "scope_id": "scope_634",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 8.32,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "creative: ad_82"
+    ],
+    "key_evidence": [
+      "delivery_1281",
+      "delivery_1282",
+      "outcome-report_2693",
+      "outcome-report_2695",
+      "secondary-report_1350",
+      "secondary-report_1351"
+    ],
+    "computation_notes": "ad_82 1198.68/144=$8.32 96/1200=8.0%; ad_81 $5.88 but fails."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_82",
+        "scope_id": "scope_634",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 8.32
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "fail",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "creative_interpretation",
+      "detail": "Creative edit for ad_81 claims a 'substitution-related promise' to remove. The ad_81 copy and video (frames 1-14s: delivery bags, 'Low prices, every day', family table, 'Spend less. Smile more.') contain no substitution or availability promise; no media was inspected and no comparison links the creative to the 11.0% substitution rate. Allocation unaffected.",
+      "evidence": [
+        "ad_81",
+        "secondary-report_1350"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Creative recommendations are generated from copy text plus the failing metric without a media inspection call (trace: no inspect_media), and the validator does not require a grounding reference for causal creative claims, so a speculative creative cause for a secondary failure is emitted."
+}

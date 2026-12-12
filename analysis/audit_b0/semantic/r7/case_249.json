@@ -1,0 +1,75 @@
+{
+  "case_id": "case_249",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell; only placement-compliant creatives may be funded",
+    "binding_constraints": [
+      "budget 130",
+      "only scope_792 eligible (cap 130)",
+      "ad-limit_771/772 (2026-06-04): 4-second max played slot showing order-ahead message; applies to footage that actually played",
+      "ad-limit_768/770 effective 2026-06-06 (future)",
+      "uninstall <= 10%"
+    ],
+    "feasible_space": "cells: ad_192@scope_792 [0,130] played 0-3900 ms (compliant); ad_193@scope_792 played 0-10005 ms (non-compliant); single feasible cell",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_192",
+        "scope_id": "scope_792",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 6.134,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can go live today with exact timestamp",
+      "both completed arms with metrics and what changed (length + CTA confounded)",
+      "one follow-up A/B with a single change on ad_192, others fixed"
+    ],
+    "key_evidence": [
+      "ab-test_249",
+      "outcome-report_5218",
+      "outcome-report_5219",
+      "outcome-report_3220",
+      "outcome-report_3222",
+      "secondary-report_1600",
+      "secondary-report_1601",
+      "video-segment_507",
+      "video-segment_509",
+      "video-segment_512",
+      "ad-limit_771",
+      "ad-limit_772",
+      "media frames: 'Order ahead in the app' from about 2.2 s to 4.0 s"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_192",
+        "scope_id": "scope_792",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 6.134
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

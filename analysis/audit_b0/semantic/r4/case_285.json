@@ -1,0 +1,67 @@
+{
+  "case_id": "case_285",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "maximize net_value = sum_i x_i * (n_i * v_i / s_i) - sum_i x_i (linear per cell; fund full cap when n_i*v_i/s_i > 1); v=$42 per retained order",
+    "binding_constraints": [
+      "budget $155",
+      "scope_1213 cap $155 (only eligible scope)",
+      "coastal_collection_return_rate <= 8%"
+    ],
+    "feasible_space": "x(ad_123)+x(ad_124) <= 155 in scope_1213",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_1213",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 1357.47,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "benchmark verdict for delivery_2147 (not usable: ineligible scope_1212, outbound clicks only)",
+      "where to spend"
+    ],
+    "key_evidence": [
+      "delivery_2147",
+      "outcome-report_4509",
+      "outcome-report_4503",
+      "outcome-report_4505",
+      "secondary-report_2188",
+      "secondary-report_2189"
+    ],
+    "optimal_value_note": "net $1357.47 (ad_124 alternative $1039.06)"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_1213",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 1357.47,
+    "objective_value_note": "net $1357.47"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

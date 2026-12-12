@@ -1,0 +1,85 @@
+{
+  "case_id": "case_519",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "scope_984 cap 140",
+      "scope_985 cap 0",
+      "scope_987 ineligible"
+    ],
+    "feasible_space": "cells: ad_24/scope_984 <= 140, ad_25/scope_986 <= 140; budget 140",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_24",
+        "scope_id": "scope_984",
+        "amount_usd": 140
+      }
+    ],
+    "optimal_value": 51.307,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "where (ad_24 US mobile scope_984)",
+      "which breakdown matters: scope-level country x device; pooling by ad (ad_24 $3.30 vs ad_25 $3.22) or by headline cost (ineligible CA desktop $2.99, zero-cap US desktop) misleads"
+    ],
+    "key_evidence": [
+      "delivery_1814",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817",
+      "outcome-report_3811",
+      "outcome-report_3813",
+      "outcome-report_3815",
+      "outcome-report_3817",
+      "secondary-report_1883",
+      "scope_985",
+      "scope_987"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_24",
+        "scope_id": "scope_984",
+        "amount_usd": 140
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 51.307
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "fail",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "fail"
+  },
+  "findings": [
+    {
+      "class": "decision_error",
+      "dimension": "deliverables (which breakdown matters)",
+      "detail": "The row answers 'which breakdown matters' with 'the intended-guide breakdown' and states that scope_986/ad_25's 108 downloads 'are not credited as intended-guide efficiency' because the FinServ guide was shown to generic platform leads. The request credits a download when 'the guide advertised to them' is delivered, and outcome-report_3815 already counts unique_confirmed_intended_guide_download for the FinServ guide; nothing makes those outcomes non-creditable. The real breakdown is scope-level country x device (pooled by ad, ad_25 looks cheaper at $3.22 vs $3.30; desktop US has a $0 cap; CA desktop is ineligible). The row mentions the cap and ineligibility only in passing. Allocation unaffected (regret 0).",
+      "evidence": [
+        "outcome-report_3815",
+        "delivery_1816",
+        "scope_985",
+        "scope_987"
+      ]
+    }
+  ],
+  "nits": [
+    "Client-facing text cites internal ledger handles (D#/O#/Q#/M#/J#) that are not source ids; the values also appear elsewhere in the row, so this is a nit, not counted."
+  ],
+  "overall": "decision_error",
+  "confidence": "medium",
+  "root_cause": "The agent recorded a 'definition_compatibility: incompatible' judgment for scope_986/ad_25 from a creative-audience fit heuristic (FinServ guide vs generic audience), then used it to answer the breakdown question. General mechanism: a soft creative-fit judgment is promoted into an outcome-crediting rule that the request's success_event definition does not contain."
+}

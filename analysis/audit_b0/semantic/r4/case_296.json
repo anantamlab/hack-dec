@@ -1,0 +1,64 @@
+{
+  "case_id": "case_296",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "maximize net_value = sum_i x_i * (n_i * v_i / s_i) - sum_i x_i (linear per cell; fund full cap when n_i*v_i/s_i > 1); v(ad_123)=$18, v(ad_124)=$25 effective 2026-06-16 <= as_of",
+    "binding_constraints": [
+      "one $155 block",
+      "scope_1402 cap $155",
+      "coastal_collection_return_rate <= 8%"
+    ],
+    "feasible_space": "one $155 block to ad_123 or ad_124",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_124",
+        "scope_id": "scope_1402",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 527.52,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "lead product"
+    ],
+    "key_evidence": [
+      "outcome-report_5040",
+      "outcome-report_5042",
+      "secondary-report_2413",
+      "secondary-report_2414"
+    ],
+    "optimal_value_note": "net $527.52 (ad_123 alternative $459.27)"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_124",
+        "scope_id": "scope_1402",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 527.52,
+    "objective_value_note": "net $527.52 exact (row floors to $520)"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

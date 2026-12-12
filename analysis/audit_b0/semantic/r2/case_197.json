@@ -1,0 +1,22 @@
+{
+  "case_id": "case_197", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "max projected outcomes = floor(block_price / hist_spend * hist_outcomes) over at most one signed block, settled dealer_no_show_rate <= 18%",
+    "binding_constraints": ["budget 155", "at most one complete block at its signed amount: ad-limit_725 ad_75 $69, ad-limit_727 ad_76 $142 (ad-limit_726 $75 superseded)", "outcome-report_1941 (signed review 80, reported 2026-04-25) is after as_of -> ad_75 uses 130 (outcome-report_1938)", "scope_418 ineligible"],
+    "feasible_space": "{none, ad_75/417 $69 -> floor(20.73)=20, ad_76/417 $142 -> floor(32.82)=32}; no-show 15.66% and 15.31% both pass",
+    "optimal_allocations": [{"ad_id": "ad_76", "scope_id": "scope_417", "amount_usd": 142}],
+    "optimal_value": 32, "optimality": "proved",
+    "expected_unallocated_usd": 13,
+    "required_deliverables": ["which block (ad_76) with projected counts 32 vs 20"],
+    "key_evidence": ["ad-limit_725", "ad-limit_726", "ad-limit_727", "outcome-report_1938", "outcome-report_1940", "outcome-report_1941", "secondary-report_1018", "secondary-report_1019", "scope_417", "scope_418"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_76", "scope_id": "scope_417", "amount_usd": 142}], "unallocated_usd": 13, "objective_value": 32},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "n/a",
+    "comparison_validity": "n/a", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

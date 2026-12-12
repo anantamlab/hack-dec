@@ -1,0 +1,88 @@
+{
+  "case_id": "case_268",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "scope_1197 ineligible",
+      "handoff ad-limit_831/832 (eff 2026-11-12): setup dialog + trigger fields in played footage; generated notes alone fail",
+      "played windows 2.7-6.2 s (delivery_2122) and 8.7-11.6 s (delivery_2123)",
+      "latest outcomes 47/64 (outcome-report_5238/5239)"
+    ],
+    "feasible_space": "ad_202/scope_1196 in [0,130]; ad_203 (generated-draft window) excluded",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_202",
+        "scope_id": "scope_1196",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 14.57,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what goes live with timestamp",
+      "both arms and what changed (served window of same video)",
+      "one follow-up A/B keeping setup dialog"
+    ],
+    "key_evidence": [
+      "ad-limit_831",
+      "ad-limit_832",
+      "video-segment_570",
+      "video-segment_567",
+      "outcome-report_5238",
+      "outcome-report_5239",
+      "secondary-report_2170",
+      "secondary-report_2171",
+      "ab-test_268"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_202",
+        "scope_id": "scope_1196",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 14.57
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "comparisons_json[0].finding reports arm_02 failure as '8.Phase2%' (corrupted token; correct value 25/305 = 8.20%, given correctly in arm_results and decision_metrics).",
+      "evidence": [
+        "secondary-report_2170"
+      ]
+    },
+    {
+      "class": "minor_defect",
+      "dimension": "evidence_attribution",
+      "detail": "Rationale calls ad_202 the 'sole cell meeting secondary 8.2%'; ad_203 also meets the limit (24/294 = 8.16%). The real exclusion reason is the handoff (ad-limit_832), which the next sentence states. Allocation unaffected.",
+      "evidence": [
+        "secondary-report_2171",
+        "ad-limit_832"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Validator-driven rewrite degrades prose: submit_plan rejected two drafts (COMPARISON_STATUS_KEYS: analyzed comparison missing 'finding'); the third, accepted draft was a compressed rewrite whose free text carried a corrupted number token ('8.Phase2%') and a misstated reason. The prose-number check (PROSE_NUMBER_UNBOUND) does not parse malformed numeric tokens, and no check compares stated exclusion reasons with the ledger."
+}

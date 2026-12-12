@@ -1,0 +1,67 @@
+{
+  "case_id": "case_93",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "scope_1109 ineligible",
+      "handoff ad-limit_903/904 (eff 2026-11-05): dark device hero only, silver render not approved",
+      "latest outcomes 74/100 (outcome-report_5262/5263)"
+    ],
+    "feasible_space": "ad_214/scope_1108 in [0,155]; ad_215 (silver render) excluded",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_214",
+        "scope_id": "scope_1108",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 16.3,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what goes live (ad_214, dark hero)",
+      "both arms and what changed (finish only)",
+      "one follow-up single-change A/B on ad_214"
+    ],
+    "key_evidence": [
+      "ad-limit_903",
+      "ad-limit_904",
+      "outcome-report_5262",
+      "outcome-report_5263",
+      "secondary-report_2062",
+      "secondary-report_2063",
+      "ab-test_93"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_214",
+        "scope_id": "scope_1108",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 16.3
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

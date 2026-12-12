@@ -1,0 +1,22 @@
+{
+  "case_id": "case_589", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "max sum_cells x_c * (26 * retained_eligible_playset_order_c / spend_c - 1)",
+    "binding_constraints": ["budget 125", "ad-limit_461 125 for ad_50/scope_1037 (in force 2026-12-16; ad-limit_460 superseded; ad-limit_462 effective 2026-12-21 not in force)", "ad-limit_463 62 for ad_51/scope_1038", "late_gift_delivery_rate <= 8%"],
+    "feasible_space": "ad_50/1037 0..125 (net/$ 4.557, late 5.19%), ad_51/1038 0..62 (net/$ 3.042, late 5.56%), sum <= 125",
+    "optimal_allocations": [{"ad_id": "ad_50", "scope_id": "scope_1037", "amount_usd": 125}],
+    "optimal_value": 569.6, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["usable additional spend and where", "net-value basis"],
+    "key_evidence": ["outcome-report_3971", "outcome-report_3973", "secondary-report_1957", "secondary-report_1958", "ad-limit_461", "ad-limit_462", "ad-limit_463"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_50", "scope_id": "scope_1037", "amount_usd": 125}], "unallocated_usd": 0, "objective_value": 569.6},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "n/a",
+    "comparison_validity": "n/a", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

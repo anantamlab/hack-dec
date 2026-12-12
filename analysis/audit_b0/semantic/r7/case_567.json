@@ -1,0 +1,66 @@
+{
+  "case_id": "case_567",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell",
+    "binding_constraints": [
+      "budget 155",
+      "ad-limit_443 ad_37@scope_1025 <= 155 (local, non-transferable; ad-limit_444 effective 2026-11-10 future)",
+      "ad-limit_445 ad_38@scope_1026 <= 77",
+      "invalid rate <= 8%"
+    ],
+    "feasible_space": "cells: ad_37@1025 [0,155] CPO 8.327; ad_38@1026 [0,77] CPO 14.573; greedy",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_37",
+        "scope_id": "scope_1025",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 18.614,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "usable additional spend"
+    ],
+    "key_evidence": [
+      "outcome-report_3938",
+      "outcome-report_3940",
+      "secondary-report_1942",
+      "secondary-report_1943",
+      "ad-limit_443",
+      "ad-limit_444",
+      "ad-limit_445"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_37",
+        "scope_id": "scope_1025",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 18.614
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

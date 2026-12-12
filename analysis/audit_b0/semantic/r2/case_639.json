@@ -1,0 +1,22 @@
+{
+  "case_id": "case_639", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / verified_eligible_in_store_purchase over compliant cells, secondary invalid_campaign_code_rate <= 10%",
+    "binding_constraints": ["budget 150, scope_1455 cap 150", "scope_1456 and scope_1457 ineligible", "request: creative must show the correct Panchvati location or no other store address; storefront image must run in full; no alternate artwork, crop or text-only version", "image media/amul/nashik-scooping-parlour-1931441694681199.jpg prints 'PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136' -> ad_71 and ad_188 both non-compliant"],
+    "feasible_space": "empty: no compliant ad in an eligible scope",
+    "optimal_allocations": [],
+    "optimal_value": null, "optimality": "proved",
+    "expected_unallocated_usd": 150,
+    "required_deliverables": ["what can go live (nothing) with the image detail", "what ab-test_639 isolated: copy language English -> Marathi; arm_01 ad_71 16/115.62 = $7.23, 10/109 = 9.17%; arm_02 ad_188 pooled 2473+2475 27/115.62 = $4.28, 9/107 = 8.41%"],
+    "key_evidence": ["ad_71", "ad_188", "ab-test_639", "outcome-report_5180", "outcome-report_5182", "outcome-report_5186", "secondary-report_2483", "secondary-report_2484", "secondary-report_2486", "scope_1455", "scope_1456", "scope_1457"]
+  },
+  "submitted": {"allocations": [], "unallocated_usd": 150, "objective_value": null},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "pass",
+    "comparison_validity": "pass", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

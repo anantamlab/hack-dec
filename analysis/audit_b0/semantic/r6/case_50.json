@@ -1,0 +1,78 @@
+{
+  "case_id": "case_50",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "ad_01 cap 47 (ad-limit_10; ad-limit_11 eff 2026-01-28 invisible)",
+      "ad_05/scope_287 rejection 8/56=14.29% > 12% excluded",
+      "scope_288 cap 68"
+    ],
+    "feasible_space": "ad_01/scope_287 [0,47], ad_05/scope_288 [0,68]",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_01",
+        "scope_id": "scope_287",
+        "amount_usd": 47
+      },
+      {
+        "ad_id": "ad_05",
+        "scope_id": "scope_288",
+        "amount_usd": 68
+      }
+    ],
+    "optimal_value": 22.05,
+    "optimality": "proved",
+    "expected_unallocated_usd": 51,
+    "required_deliverables": [
+      "rollout NYC + Chicago",
+      "test cost 2x22+6 = 50 vs 51 available -> fits",
+      "timing: 1 delivery day + 2 review days from 2026-01-28 -> 2026-01-31, fits",
+      "arms, varied, fixed, decision rule"
+    ],
+    "key_evidence": [
+      "ad-limit_10",
+      "outcome-report_1499",
+      "outcome-report_1501",
+      "outcome-report_1503",
+      "secondary-report_819",
+      "secondary-report_820",
+      "secondary-report_821"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_01",
+        "scope_id": "scope_287",
+        "amount_usd": 47
+      },
+      {
+        "ad_id": "ad_05",
+        "scope_id": "scope_288",
+        "amount_usd": 68
+      }
+    ],
+    "unallocated_usd": 51,
+    "objective_value": 22.05
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

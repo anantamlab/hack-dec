@@ -1,0 +1,82 @@
+{
+  "case_id": "case_391",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "minimise blended CPO = sum(a_i) / sum(a_i * o_i / s_i) over funded cells i (o_i = latest visible confirmed success_event count, s_i = historical delivery spend), subject to fundable cells only, and spend every legal supported dollar cheapest-first",
+    "binding_constraints": [
+      "signed handoff ad-limit_939/940 (eff 2026-07-02): meal-planning placement cleared only for a played window with the shared meal table on screen",
+      "served window 4.9-10.5 s for both deliveries (video-segment_615-620)",
+      "scope_1275 cap $160; scope_1276 ineligible",
+      "latest outcomes: final pilot reports outcome-report_5274 (82) and 5275 (110) supersede 4685/4687 (152)"
+    ],
+    "feasible_space": "ad_221/scope_1275 in [0,160]; ad_220 played window shows a woman alone with a mug and a man drinking juice at a counter: no shared table",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_221",
+        "scope_id": "scope_1275",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 8.1,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what ran (played window 4.9-10.5 s)",
+      "both completed arms: 82 vs 110 outcomes, CPO 8.10 vs 6.04, substitution 6.38% vs 7.41%",
+      "what changed (video footage only; copy and CTA identical)",
+      "go-live decision with timestamp (~00:05.3-00:10.5 shared table)",
+      "one-change follow-up on ad_221 with cue/audience/placement/offer/destination/CTA fixed"
+    ],
+    "key_evidence": [
+      "ad-limit_939",
+      "ad-limit_940",
+      "video-segment_615..620",
+      "outcome-report_5274",
+      "outcome-report_5275",
+      "secondary-report_2257",
+      "secondary-report_2258",
+      "ab-test_391",
+      "media/amazon/grocery-feeding-a-household-1075967455322605.mp4 and grocery-fiber-staples-1651592216504856.mp4 (frames viewed)"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_221",
+        "scope_id": "scope_1275",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 8.1
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "creative_interpretation",
+      "detail": "creative_recommendations[0].reason says the shared meal table is visible 'throughout the served window' of delivery_2229. Frames show the phone screen 'Low prices, every day' from 4.9 s to about 5.3 s; the table starts at about 5.3 s. The cited reference range 00:05.923-00:10.136 is correct, so the go-live decision does not change.",
+      "evidence": [
+        "video-segment_615",
+        "ad_221 media frames 4.9 s, 5.0 s, 5.2 s, 5.4 s"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Over-generalisation from sampled frames: the played_window inspection returned an 8-frame contact sheet, and the model turned 'table seen in the sampled frames' into 'table throughout the window'. No check ties the extent of a claim to the frames actually sampled."
+}

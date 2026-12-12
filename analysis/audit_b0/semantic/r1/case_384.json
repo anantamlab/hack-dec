@@ -1,0 +1,82 @@
+{
+  "case_id": "case_384",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "scope_1271 cap 125",
+      "scope_1272 ineligible"
+    ],
+    "feasible_space": "cells: ad_92/scope_1271, ad_93/scope_1271 sharing cap 125",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_92",
+        "scope_id": "scope_1271",
+        "amount_usd": 125
+      }
+    ],
+    "optimal_value": 26.491,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "benchmark verdict on New Balance delivery_2225",
+      "client spend",
+      "one peer-inspired idea with the cited peer detail"
+    ],
+    "key_evidence": [
+      "delivery_2222",
+      "delivery_2223",
+      "delivery_2225",
+      "outcome-report_4670",
+      "outcome-report_4672",
+      "outcome-report_4676",
+      "outcome-report_4677",
+      "secondary-report_2251",
+      "secondary-report_2252",
+      "ad_95"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_92",
+        "scope_id": "scope_1271",
+        "amount_usd": 125
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 26.491
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "justified",
+      "dimension": "comparison_validity (peer benchmark)",
+      "detail": "Peer delivery_2225 matches audience, placement, region and click window (outcome-report_4676 vs outcome-report_4675), so a loose click-engagement reference (CTR 3.02%) was possible; but its goal (verified in-store discounted sale, outcome-report_4677) differs from retained Monarch orders, and the problem statement allows peer benchmarks only when goal, audience and window are comparable. The row's 'cannot set an engagement target' follows the stricter, stated rule. Peer idea cites 'Up to 40% off select styles' (verified) and conditions it on a real Nike offer.",
+      "evidence": [
+        "delivery_2225",
+        "outcome-report_4676",
+        "outcome-report_4677",
+        "ad_95"
+      ]
+    }
+  ],
+  "nits": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

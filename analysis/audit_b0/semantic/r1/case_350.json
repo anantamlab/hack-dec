@@ -1,0 +1,67 @@
+{
+  "case_id": "case_350",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "scope_1249 only eligible scope, cap 160",
+      "delivery_2195 is in ineligible scope_1248 and has only outbound clicks"
+    ],
+    "feasible_space": "cells: ad_81/scope_1249, ad_82/scope_1249 sharing cap 160",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_81",
+        "scope_id": "scope_1249",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 45.473,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "benchmark verdict for delivery_2195 (not usable: clicks only, ineligible scope, different window)",
+      "where to spend"
+    ],
+    "key_evidence": [
+      "delivery_2192",
+      "delivery_2193",
+      "delivery_2195",
+      "outcome-report_4606",
+      "outcome-report_4608",
+      "outcome-report_4612",
+      "secondary-report_2227",
+      "secondary-report_2228"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_81",
+        "scope_id": "scope_1249",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 45.473
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "nits": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

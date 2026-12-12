@@ -1,0 +1,66 @@
+{
+  "case_id": "case_528",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "min spend/fulfilled_first_app_order_from_new_install; uninstall <=10%",
+    "binding_constraints": [
+      "scope_211 Colorado cap 130",
+      "ab-test_528 isolates added opening line (randomized; media, offer, body copy, CTA, spend held fixed)"
+    ],
+    "feasible_space": "ad_97/ad_174 in scope_211 <=130",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_174",
+        "scope_id": "scope_211",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 3.31,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "A/B analysis both arms both metrics",
+      "yes apply edit (added opening line)"
+    ],
+    "key_evidence": [
+      "ab-test_528",
+      "delivery_651",
+      "delivery_652",
+      "outcome-report_1358",
+      "outcome-report_1360",
+      "secondary-report_745",
+      "secondary-report_746"
+    ],
+    "computation_notes": "arm_02 ad_174 486.92/147=$3.31 70/791=8.85%; arm_01 ad_97 486.92/84=$5.80 63/665=9.47%."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_174",
+        "scope_id": "scope_211",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 3.31
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

@@ -1,0 +1,91 @@
+{
+ "samples_agree": 37,
+ "samples": 37,
+ "verdicts": {
+  "correct": 500
+ },
+ "parse_status": {
+  "full": 500
+ },
+ "confidence": {
+  "high": 464,
+  "medium": 36
+ },
+ "clean_cases": 496,
+ "text_defect_cases": {
+  "case_323": [
+   "ad_01|scope_490 primary cost_per_outcome 4.14 vs 8.6023",
+   "ad_01|scope_490 outcomes 27 vs 13"
+  ]
+ },
+ "by_archetype": {
+  "ADDITIONAL_SPEND_BEFORE_CUTOFF": {
+   "correct": 34
+  },
+  "AUDITED_RATE_FLOOR": {
+   "correct": 10
+  },
+  "BESPOKE_LONG_TAIL": {
+   "correct": 41
+  },
+  "BREAKDOWN_ELIGIBLE_SPLIT": {
+   "correct": 44
+  },
+  "CONDITIONAL_FOLLOWUP_ZERO_COUNT": {
+   "correct": 20
+  },
+  "CREATIVE_CREDIT_CLAIM": {
+   "correct": 30
+  },
+  "CREATIVE_EARNS_NEXT_DOLLARS": {
+   "correct": 36
+  },
+  "GO_LIVE_COMPLETED_AB_PLUS_FOLLOWUP": {
+   "correct": 30
+  },
+  "INDIVISIBLE_BLOCK_PROJECTION": {
+   "correct": 10
+  },
+  "MIN_EVIDENCE_COMMIT_LAST": {
+   "correct": 40
+  },
+  "NET_VALUE_PRODUCT_BLOCK": {
+   "correct": 6
+  },
+  "NET_VALUE_RESERVATION_ALTERNATIVES": {
+   "correct": 10
+  },
+  "NEXT_DOLLARS_SIMPLE": {
+   "correct": 12
+  },
+  "PAST_REPORT_BENCHMARK": {
+   "correct": 38
+  },
+  "PEER_CREATIVE_IDEA": {
+   "correct": 19
+  },
+  "PLACEMENT_REVIEW_CREATIVE_REQUIREMENT": {
+   "correct": 20
+  },
+  "REVIEW_AB_REPORT": {
+   "correct": 18
+  },
+  "ROLLOUT_PLUS_COMPARISON_SPEND_EFFECT": {
+   "correct": 16
+  },
+  "ROOM_ALLOCATION_ACCOUNT_NOTE": {
+   "correct": 34
+  },
+  "SHARED_CAP_ROLLOUT": {
+   "correct": 18
+  },
+  "TEST_COST_AND_FIT": {
+   "correct": 14
+  }
+ },
+ "null_cap_alt_reading": {
+  "cases": 69,
+  "submission_optimal_under_alt": 2
+ },
+ "text_defect_cases_holdout_count": 3
+}

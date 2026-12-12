@@ -1,0 +1,88 @@
+{
+  "case_id": "case_392",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "shared cap ad_24+ad_25 = 125 (eff 2026-02-17)",
+      "ad_24 cap 80 (ad-limit_566; 568 eff 2026-02-22 not in force)",
+      "ad_25 cap 60 (ad-limit_567)",
+      "test awaiting approval"
+    ],
+    "feasible_space": "a24 in [0,80], a25 in [0,60], a24+a25 <= 125; ad_24 CPO 5.695 < ad_25 8.136",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_24",
+        "scope_id": "scope_1421",
+        "amount_usd": 80
+      },
+      {
+        "ad_id": "ad_25",
+        "scope_id": "scope_1422",
+        "amount_usd": 45
+      }
+    ],
+    "optimal_value": 19.58,
+    "optimality": "proved",
+    "expected_unallocated_usd": 15,
+    "required_deliverables": [
+      "dollars for next week (125)",
+      "proposed comparison for finance-specific examples with fixed elements and decision rule"
+    ],
+    "key_evidence": [
+      "outcome-report_5088",
+      "outcome-report_5090",
+      "secondary-report_2437",
+      "secondary-report_2438",
+      "ad-limit_566",
+      "ad-limit_567"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_24",
+        "scope_id": "scope_1421",
+        "amount_usd": 80
+      },
+      {
+        "ad_id": "ad_25",
+        "scope_id": "scope_1422",
+        "amount_usd": 45
+      }
+    ],
+    "unallocated_usd": 15,
+    "objective_value": 19.58
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "fail",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "comparison_validity",
+      "detail": "Proposed arms are the existing ad_24 (US scope_1421, caption 'Teams building the same API twice?...', general PDF) and ad_25 (CA scope_1422, caption 'Building APIs in financial services? Get the FinServ edition...', FinServ PDF). held_fixed lists 'audience' and 'offer', but those ads differ in market, caption and advertised guide. The creative note calls the cover title 'the isolable change', which holds only for the image. The test still answers the draft question and has arms, varied, decision rule; allocation unaffected.",
+      "evidence": [
+        "ad_24",
+        "ad_25",
+        "scope_1421",
+        "scope_1422"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Template held_fixed list: after image inspection (M1/M2) showed near-identical covers, the agent named the two existing funded ads as test arms and filled held_fixed with a generic list (audience, placement, offer, CTA) without checking the arms' captions, markets and advertised PDF. submit_plan validates keys only, not that held_fixed is consistent with the arms' attributes."
+}

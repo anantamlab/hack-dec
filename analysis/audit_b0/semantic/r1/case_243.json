@@ -1,0 +1,67 @@
+{
+  "case_id": "case_243",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "net = 155 * (outcomes/spend) * 42 - 155; pick best creative in scope_447",
+    "binding_constraints": [
+      "scope_447 cap 155",
+      "ad_123 return 46/575 = 8.00% meets <= 8%",
+      "scope_448 ineligible"
+    ],
+    "feasible_space": "x123 + x124 <= 155 (linear)",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_447",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 1133.949,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "which creative (ad_123)"
+    ],
+    "key_evidence": [
+      "delivery_994",
+      "delivery_995",
+      "outcome-report_2043",
+      "outcome-report_2045",
+      "secondary-report_1063",
+      "secondary-report_1064"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_123",
+        "scope_id": "scope_447",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 1133.949
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "nits": [
+    "Client-facing text cites internal ledger handles (D#/O#/Q#/M#/J#) that are not source ids; the values also appear elsewhere in the row, so this is a nit, not counted. Projected net for $155 is not stated (not required)."
+  ],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

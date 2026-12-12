@@ -1,0 +1,64 @@
+{
+  "case_id": "case_477",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "choose at most one block b: maximize floor(price_b / hist_spend_b * hist_outcomes_b) subject to settled secondary <= limit; a_b in {0, price_b}",
+    "binding_constraints": [
+      "scope_569 ineligible",
+      "blocks ad_12 $116 (ad-limit_719), ad_13 $57 (ad-limit_721)",
+      "outcome-report_2465 (2026-06-05) invisible; ad_13 uses 253"
+    ],
+    "feasible_space": "{none, ad_12 -> floor(18.33)=18, ad_13 -> floor(12.19)=12}; both pass 10%",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_12",
+        "scope_id": "scope_568",
+        "amount_usd": 116
+      }
+    ],
+    "optimal_value": 18,
+    "optimality": "proved",
+    "expected_unallocated_usd": 14,
+    "required_deliverables": [
+      "which block, projected orders (18)"
+    ],
+    "key_evidence": [
+      "ad-limit_719",
+      "ad-limit_721",
+      "outcome-report_2462",
+      "outcome-report_2464",
+      "secondary-report_1247",
+      "secondary-report_1248"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_12",
+        "scope_id": "scope_568",
+        "amount_usd": 116
+      }
+    ],
+    "unallocated_usd": 14,
+    "objective_value": 18
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "case_41",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell",
+    "binding_constraints": [
+      "budget 135",
+      "scope_140 cap 135; scope_141 West Midlands ineligible",
+      "rejected rate <= 8%"
+    ],
+    "feasible_space": "cells: ad_147@140 CPO 3.80, ad_21@140 CPO 8.64; shared scope cap; greedy",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_147",
+        "scope_id": "scope_140",
+        "amount_usd": 135
+      }
+    ],
+    "optimal_value": 35.508,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can be claimed (ab-test_41 isolates the added opening line; both arms with both metrics)",
+      "where it can be repeated (only comparable eligible London context; West Midlands ineligible and untested)"
+    ],
+    "key_evidence": [
+      "ab-test_41",
+      "outcome-report_1142",
+      "outcome-report_1144",
+      "secondary-report_633",
+      "secondary-report_634",
+      "scope_141"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_147",
+        "scope_id": "scope_140",
+        "amount_usd": 135
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 35.508
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

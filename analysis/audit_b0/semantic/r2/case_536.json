@@ -1,0 +1,25 @@
+{
+  "case_id": "case_536", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / first_completed_assigned_test_mode_checkout (final 2026-10-23 snapshot), secondary live_mode_misrouting_rate <= 2%",
+    "binding_constraints": ["budget 140, scope_1333 cap 140; scope_1334 ineligible", "signed handoff ad-limit_849/850 (effective 2026-10-22): readable purple Payment Links title card; checkout capture cannot fill the slot; ad-limit_845/847 (checkout rule) superseded; ad-limit_846/848 effective 2026-10-24 invisible", "ad_204 played 20.7-24.5s (video-segment_585..587) = purple card 'Start selling in minutes with payment links' -> pass; ad_205 played 21.0-25.8s (video-segment_588..590) = checkout capture -> fail"],
+    "feasible_space": "one legal cell: ad_204/scope_1333 0..140",
+    "optimal_allocations": [{"ad_id": "ad_204", "scope_id": "scope_1333", "amount_usd": 140}],
+    "optimal_value": 10.65, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["go-live decision with timestamp", "both arms of ab-test_536: ad_204 34/362.2=$10.65, 0/275; ad_205 46/362.2=$7.87, 0/220", "what changed: asset/played footage and CTA (Learn More vs Sign Up) -> no single-element credit", "single-change follow-up on ad_204 keeping the purple title card"],
+    "key_evidence": ["ad-limit_849", "ad-limit_850", "outcome-report_5244", "outcome-report_5245", "secondary-report_2326", "secondary-report_2327", "ab-test_536", "video-segment_585", "video-segment_588"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_204", "scope_id": "scope_1333", "amount_usd": 140}], "unallocated_usd": 0, "objective_value": 10.65},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "pass",
+    "comparison_validity": "pass", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [
+    {"class": "minor_defect", "dimension": "creative_interpretation", "detail": "The CTA-test creative recommendation uses ad_variant_id null although it edits the existing ad_204 (null is reserved for a new idea with no base variant).", "evidence": ["ad_204"]}
+  ],
+  "overall": "minor_defect", "confidence": "high",
+  "root_cause": "Not traced (format-level defect only)."
+}

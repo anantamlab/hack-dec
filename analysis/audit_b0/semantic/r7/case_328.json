@@ -1,0 +1,90 @@
+{
+  "case_id": "case_328",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell",
+    "binding_constraints": [
+      "budget 150",
+      "ad-limit_542 ad_117@scope_1409 <= 90 (ad-limit_544 effective 2026-07-18 future)",
+      "ad-limit_543 ad_118@scope_1410 <= 85; scope_1410 cap 130",
+      "return rate <= 10% (ad_121 14.94% fails)"
+    ],
+    "feasible_space": "cells: ad_117@1409 [0,90] CPO 3.797; ad_118@1410 [0,85] CPO 5.569; greedy",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_117",
+        "scope_id": "scope_1409",
+        "amount_usd": 90
+      },
+      {
+        "ad_id": "ad_118",
+        "scope_id": "scope_1410",
+        "amount_usd": 60
+      }
+    ],
+    "optimal_value": 34.479,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "rollout allocation",
+      "comparison awaiting approval does not affect today's spend",
+      "proposed ear-fit-first-shot comparison"
+    ],
+    "key_evidence": [
+      "outcome-report_5062",
+      "outcome-report_5064",
+      "outcome-report_5066",
+      "secondary-report_2424",
+      "secondary-report_2425",
+      "secondary-report_2426",
+      "ad-limit_542",
+      "ad-limit_543",
+      "ad-limit_544"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_117",
+        "scope_id": "scope_1409",
+        "amount_usd": 90
+      },
+      {
+        "ad_id": "ad_118",
+        "scope_id": "scope_1410",
+        "amount_usd": 60
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 34.479
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "creative_interpretation",
+      "detail": "The output says 'Replace the opening car interior' for ad_117. The getaway video opens on an airport walk and a hug (0-2.5 s). The car interior appears only at about 3 s. 'No ear fit in the first shot' is still true (ear close-ups appear at about 10.5 s and 18 s), so the test idea is unchanged. The proposed comparison also does not name its base ad or market (the two creative recommendations suggest ad_117 and ad_118 edits).",
+      "evidence": [
+        "ad_117",
+        "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "First-shot claims rest on sparse frame samples: the overview mode's first frame is at 2.67 s and a times probe at 1.0/3.0 s; the agent labelled the earliest distinctive sampled scene (car, 3 s) as the 'opening' instead of sampling from 0 ms."
+}

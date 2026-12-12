@@ -1,0 +1,277 @@
+{
+ "arms": {
+  "abl_on": [
+   {
+    "correct": 0.9747,
+    "corrections": 0.4304,
+    "model_calls": 5.7975,
+    "wasted_calls": 0.7089,
+    "limit_cap_rejected": 0.4051,
+    "no_segments": 0.1646,
+    "ob_rejected": 0.6456,
+    "input_tokens": 89436.9494,
+    "cached_tokens": 83862.7848,
+    "output_tokens": 5506.6329,
+    "primary_cost": 0.0041,
+    "total_cost": 0.0046,
+    "latency_s": 44.6199,
+    "pre_model_s": 11.3521,
+    "tool_calls": 10.8608,
+    "retrieved_ids": 9.962,
+    "cited_ids": 11.2785,
+    "n": 79,
+    "accepted": 79,
+    "latency_p50": 43.5,
+    "latency_p95": 65.758,
+    "pre_model_p50": 10.311,
+    "samples_correct": "35/37",
+    "dev_equal_b0": "42/42",
+    "hv2_verdicts": {
+     "pass_with_warnings": 58,
+     "pass": 21
+    },
+    "hv2_codes": {
+     "INTERNAL_LABEL_IN_TEXT": 54,
+     "ORACLE_UNVERIFIED": 2,
+     "BREAKDOWN_NO_DIMENSION": 2,
+     "METRIC_UNVERIFIED": 4,
+     "FORECAST_STATUS_CONFIRMED": 4
+    },
+    "hints_shown": 47,
+    "advisor_errors_runs": 14
+   },
+   {
+    "correct": 1.0,
+    "corrections": 0.4684,
+    "model_calls": 5.8354,
+    "wasted_calls": 0.6709,
+    "limit_cap_rejected": 0.2278,
+    "no_segments": 0.0506,
+    "ob_rejected": 0.519,
+    "input_tokens": 89506.4304,
+    "cached_tokens": 83567.443,
+    "output_tokens": 5535.9494,
+    "primary_cost": 0.0042,
+    "total_cost": 0.0046,
+    "latency_s": 34.1672,
+    "pre_model_s": 4.2088,
+    "tool_calls": 10.3038,
+    "retrieved_ids": 9.6962,
+    "cited_ids": 10.8734,
+    "n": 79,
+    "accepted": 79,
+    "latency_p50": 33.5,
+    "latency_p95": 52.184,
+    "pre_model_p50": 3.547,
+    "samples_correct": "37/37",
+    "dev_equal_b0": "42/42",
+    "hv2_verdicts": {
+     "pass_with_warnings": 59,
+     "pass": 20
+    },
+    "hv2_codes": {
+     "INTERNAL_LABEL_IN_TEXT": 57,
+     "FORECAST_STATUS_CONFIRMED": 3,
+     "BREAKDOWN_NO_DIMENSION": 1,
+     "METRIC_UNVERIFIED": 4
+    },
+    "hints_shown": 53,
+    "advisor_errors_runs": 0
+   }
+  ],
+  "abl_off": [
+   {
+    "correct": 0.9873,
+    "corrections": 0.519,
+    "model_calls": 5.3671,
+    "wasted_calls": 0.6076,
+    "limit_cap_rejected": 0.1392,
+    "no_segments": 0.1139,
+    "ob_rejected": 0.3418,
+    "input_tokens": 82130.8354,
+    "cached_tokens": 76648.1013,
+    "output_tokens": 5301.1013,
+    "primary_cost": 0.004,
+    "total_cost": 0.004,
+    "latency_s": 30.7897,
+    "pre_model_s": 0.2818,
+    "tool_calls": 10.0506,
+    "retrieved_ids": 8.6329,
+    "cited_ids": 11.0506,
+    "n": 79,
+    "accepted": 79,
+    "latency_p50": 29.5,
+    "latency_p95": 53.856,
+    "pre_model_p50": 0.078,
+    "samples_correct": "36/37",
+    "dev_equal_b0": "42/42",
+    "hv2_verdicts": {
+     "pass": 17,
+     "pass_with_warnings": 62
+    },
+    "hv2_codes": {
+     "INTERNAL_LABEL_IN_TEXT": 60,
+     "ORACLE_UNVERIFIED": 1,
+     "BREAKDOWN_NO_DIMENSION": 2,
+     "METRIC_UNVERIFIED": 4,
+     "FORECAST_STATUS_CONFIRMED": 2,
+     "CITATION_SUPERSEDED": 1
+    },
+    "hints_shown": 0,
+    "advisor_errors_runs": 0
+   },
+   {
+    "correct": 1.0,
+    "corrections": 0.5316,
+    "model_calls": 5.7468,
+    "wasted_calls": 0.9241,
+    "limit_cap_rejected": 0.6076,
+    "no_segments": 0.0759,
+    "ob_rejected": 0.8354,
+    "input_tokens": 86772.1139,
+    "cached_tokens": 81431.3924,
+    "output_tokens": 5490.8101,
+    "primary_cost": 0.0041,
+    "total_cost": 0.0041,
+    "latency_s": 31.4914,
+    "pre_model_s": 0.1171,
+    "tool_calls": 9.9494,
+    "retrieved_ids": 8.8228,
+    "cited_ids": 10.7595,
+    "n": 79,
+    "accepted": 79,
+    "latency_p50": 30.11,
+    "latency_p95": 48.915,
+    "pre_model_p50": 0.047,
+    "samples_correct": "37/37",
+    "dev_equal_b0": "42/42",
+    "hv2_verdicts": {
+     "pass": 19,
+     "pass_with_warnings": 60
+    },
+    "hv2_codes": {
+     "INTERNAL_LABEL_IN_TEXT": 58,
+     "BREAKDOWN_NO_DIMENSION": 1,
+     "METRIC_UNVERIFIED": 4,
+     "FORECAST_STATUS_CONFIRMED": 3
+    },
+    "hints_shown": 0,
+    "advisor_errors_runs": 0
+   }
+  ]
+ },
+ "agreement": {
+  "abl_on rep1 vs rep2": 0.9747,
+  "abl_off rep1 vs rep2": 0.9873,
+  "abl_on vs abl_off (rep1)": 0.9873
+ },
+ "pairs": {
+  "abl_on - abl_off": {
+   "cases": 79,
+   "metrics": {
+    "correct": {
+     "diff": -0.00633,
+     "p": 1.0,
+     "noise": -0.01899,
+     "p_noise": 0.2507
+    },
+    "corrections": {
+     "diff": -0.07595,
+     "p": 0.1882,
+     "noise": -0.02532,
+     "p_noise": 0.7257
+    },
+    "model_calls": {
+     "diff": 0.25949,
+     "p": 0.237,
+     "noise": -0.20886,
+     "p_noise": 0.3281
+    },
+    "wasted_calls": {
+     "diff": -0.07595,
+     "p": 0.3737,
+     "noise": -0.13924,
+     "p_noise": 0.2472
+    },
+    "limit_cap_rejected": {
+     "diff": -0.05696,
+     "p": 0.6841,
+     "noise": -0.14557,
+     "p_noise": 0.3115
+    },
+    "no_segments": {
+     "diff": 0.01266,
+     "p": 0.8648,
+     "noise": 0.07595,
+     "p_noise": 0.0178
+    },
+    "ob_rejected": {
+     "diff": -0.00633,
+     "p": 1.0,
+     "noise": -0.18354,
+     "p_noise": 0.2402
+    },
+    "input_tokens": {
+     "diff": 5020.21519,
+     "p": 0.162,
+     "noise": -2355.37975,
+     "p_noise": 0.4859
+    },
+    "cached_tokens": {
+     "diff": 4675.36709,
+     "p": 0.1546,
+     "noise": -2243.97468,
+     "p_noise": 0.4617
+    },
+    "output_tokens": {
+     "diff": 125.33544,
+     "p": 0.5105,
+     "noise": -109.51266,
+     "p_noise": 0.5795
+    },
+    "primary_cost": {
+     "diff": 0.00014,
+     "p": 0.3551,
+     "noise": -9e-05,
+     "p_noise": 0.5913
+    },
+    "total_cost": {
+     "diff": 0.00058,
+     "p": 0.0002,
+     "noise": -0.0001,
+     "p_noise": 0.5299
+    },
+    "latency_s": {
+     "diff": 8.25297,
+     "p": 0.0002,
+     "noise": 4.87551,
+     "p_noise": 0.0002
+    },
+    "pre_model_s": {
+     "diff": 7.58101,
+     "p": 0.0002,
+     "noise": 3.65397,
+     "p_noise": 0.0002
+    },
+    "tool_calls": {
+     "diff": 0.58228,
+     "p": 0.0668,
+     "noise": 0.32911,
+     "p_noise": 0.2769
+    },
+    "retrieved_ids": {
+     "diff": 1.10127,
+     "p": 0.0862,
+     "noise": 0.03797,
+     "p_noise": 0.9596
+    },
+    "cited_ids": {
+     "diff": 0.17089,
+     "p": 0.5169,
+     "noise": 0.3481,
+     "p_noise": 0.1804
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "cases": 37,
+ "by_verdict": {
+  "pass_with_warnings": 31,
+  "pass": 6
+ },
+ "by_code": {
+  "INTERNAL_LABEL_IN_TEXT": 31,
+  "ORACLE_UNVERIFIED": 1
+ }
+}

@@ -1,0 +1,10 @@
+# Backup primary (owner-provided key, MUSE_API_KEY). Endpoint verified by GET /models (200).
+# Prices not verified: cost figures from this config are placeholders until measured.
+[primary]
+base_url = "https://api.meta.ai/v1"
+api_key_env = "MUSE_API_KEY"
+model = "muse-ember-1.1"
+
+[advisor]
+enabled = true
+cache = false

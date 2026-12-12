@@ -10,7 +10,6 @@ from decimal import Decimal
 
 from ..contracts.metrics import CellMetrics, DerivedValue
 from ..contracts.sandbox import Sandbox
-from ..gateway import is_operational_export
 
 
 def _money(x) -> str:
@@ -123,10 +122,7 @@ def build_dossier(sb: Sandbox, metrics: dict[tuple[str, str], CellMetrics],
                 cnt = "PENDING (null)" if o.count is None else str(o.count)
                 st = f" settles_on {o.settles_on}" if o.settles_on else ""
                 df = f" definition {_q(o.measurement_definition)}" if o.measurement_definition else ""
-                role = o.snapshot
-                if role == "superseded" and is_operational_export(o.measurement_definition):
-                    role = "superseded: operational export, not a settled count"
-                w(f"  - {o.report_id} [{role}] {o.stage} {o.event} = {cnt} reported {o.reported_on}{st}{df}")
+                w(f"  - {o.report_id} [{o.snapshot}] {o.stage} {o.event} = {cnt} reported {o.reported_on}{st}{df}")
             for s in sorted(secs_by_del[d.delivery_id], key=lambda s: (s.metric, s.reported_on)):
                 surfaced.add(s.report_id)
                 val = "PENDING (null)" if s.numerator is None else f"{s.numerator}/{s.denominator}"

@@ -1,0 +1,4 @@
+# subq-savant-1.4 returned HTTP 429 "Concurrent requests limit exceeded" for every request from
+# 2026-12-12 22:00 +05:30 (also single requests; no local user of the key). subq-savant-latest answers.
+[primary]
+model = "subq-savant-latest"

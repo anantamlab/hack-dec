@@ -283,6 +283,7 @@ class CaseTools:
         imgs: list[ImagePart] = []
         frames_meta: list[dict] = []
         window = None
+        fallback = ""
         if a.delivery_id:
             segs = [g for g in sb.segments if g.delivery_id == a.delivery_id]
             if segs:
@@ -307,7 +308,11 @@ class CaseTools:
             else:
                 win = window if a.mode == "played_window" else None
                 if a.mode == "played_window" and not window:
-                    raise ToolError("NO_SEGMENTS", f"no segment rows for {a.delivery_id}; use mode overview or times")
+                    # B0 traces: this error cost a second inspect_media turn in 27 of 28 cases. Answer with the
+                    # whole-video overview instead, recorded as mode overview, and say so.
+                    fallback = (f"no segment rows for {a.delivery_id}, so no played window: frames sampled over the "
+                                "whole video (mode overview)")
+                    a = a.model_copy(update={"mode": "overview"})
                 frs = media.sample(ref.path, win, 8)
                 for fr in frs:
                     frames_meta.append({"displayed_from_ms": fr["pts_ms"], "displayed_to_ms": fr["next_pts_ms"]})
@@ -321,7 +326,7 @@ class CaseTools:
         mid = self.st.ledger.add_observation(obs)
         self.st.ledger.surface([a.ad_id], by=call_id)
         return {"ok": True, "observation_id": mid, "frames": frames_meta, "played_window_ms": window,
-                "note": "The images follow in the next message. Describe only what is visible."}, imgs
+                "note": (fallback + ". " if fallback else "") + "The images follow in the next message. Describe only what is visible."}, imgs
 
     # ------------------------------------------------------------------ calc
     def _t_calc(self, a, call_id):

@@ -32,7 +32,8 @@ def build_services(settings, run_dir: Path):
     if settings.advisor.enabled:
         try:
             from .advisor.scaledown import Advisor
-            advisor = Advisor(settings.advisor, meter)
+            adv_cache = ResponseCache(settings.runs_dir() / "advisor_cache") if settings.advisor.cache else None
+            advisor = Advisor(settings.advisor, meter, adv_cache)
         except Exception:  # noqa: BLE001  advisory path is optional
             advisor = None
     media = MediaService(root, settings.runs_dir() / "media_cache")

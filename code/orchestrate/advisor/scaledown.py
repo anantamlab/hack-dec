@@ -2,7 +2,9 @@
 
 Hints only. The primary model may accept, change or ignore them. Every failure fails open:
 `advise` never raises. If one endpoint fails, the result of the other is kept and `error` names
-the failure. Answers are cached by the digest of the full submitted payload.
+the failure. Answers are cached by the digest of the full submitted payload (the request text
+when Toolcall is off). Facet batches that answer within `deadline_s` are kept; later ones are
+cancelled and named in `error`.
 """
 from __future__ import annotations
 
@@ -20,26 +22,37 @@ from orchestrate.contracts.llm import ToolSpec, Usage
 from orchestrate.llm.cache import ResponseCache
 from orchestrate.llm.usage import UsageMeter
 
-PROMPT_VERSION = "advisor/1"
+PROMPT_VERSION = "advisor/2"
 PROVIDER = "scaledown"
 DECISIONS_MODEL = "classify-1"
 TOOLCALL_MODEL = "toolcall"
 MAX_TOOLS = 64
 
 # label -> yes/no question (Decisions API `noul`). Labels are stable keys for the agent prompt.
+# Dropped after the B0 ablation (heuristic truth, 158 case-runs): allocation_split (true for every
+# request), test_cost_timing, block_reservation and creative_brief (precision or recall too low).
 FACETS: dict[str, str] = {
-    "allocation_split": "Does the request ask to split or allocate a budget across ads, markets or audiences?",
     "comparison_review": "Does the request ask to use or review a completed A/B comparison or test result?",
     "proposed_test": "Does the request ask to propose or design a new A/B test?",
-    "test_cost_timing": "Does the request give prices, costs, durations or timing for a proposed test?",
     "creative_element": "Does the request ask about a creative element such as a video timestamp, opening shot, image, frame or ad copy?",
     "peer_reference": "Does the request name a peer, copied, reference or source delivery whose records must be found?",
     "shared_cap": "Does the request state a spending cap shared by several ads, markets or a group?",
-    "block_reservation": "Does the request state an indivisible block, slot or reservation that must be booked whole or not at all?",
     "minimum_evidence": "Does the request state a minimum count of outcomes or evidence before an ad can be funded?",
     "net_value": "Does the request ask for net value, profit or contribution after costs or incentives?",
-    "creative_brief": "Does the request ask for a new creative brief or a draft creative idea?",
 }
+
+# Minimum score at which a facet is shown to the agent: the lowest threshold with precision >= 0.7
+# in the B0 ablation (analysis/autoresearch/track-d/facet_thresholds.py).
+FACET_THRESHOLDS: dict[str, float] = {
+    "comparison_review": 0.7, "proposed_test": 0.6, "creative_element": 0.8, "peer_reference": 0.6,
+    "shared_cap": 0.7, "minimum_evidence": 0.8, "net_value": 0.7,
+}
+
+
+def shown_facets(facets: dict[str, float] | None) -> dict[str, float]:
+    """Facets at or above their threshold (unknown labels are never shown)."""
+    return {k: v for k, v in (facets or {}).items()
+            if k in FACET_THRESHOLDS and v is not None and v >= FACET_THRESHOLDS[k]}
 
 TOOLCALL_INSTRUCTION = ("You plan the first step of a marketing budget investigation. "
                         "Choose the single most useful first tool call for this request.\n\nRequest:\n")
@@ -117,9 +130,18 @@ class Advisor:
         raise RuntimeError(f"{path}: retries exhausted")  # pragma: no cover
 
     async def _facets(self, case_id: str | None, text: str, errors: list[str]) -> tuple[dict[str, float], Usage]:
-        """Batches in parallel; facets of the batches that answered; raises only if all failed."""
-        res = await asyncio.gather(*(self._decide(case_id, p) for p in decisions_payloads(text, self.facet_batch)),
-                                   return_exceptions=True)
+        """Batches in parallel; facets of the batches that answered by the deadline; raises only if all failed."""
+        tasks = [asyncio.ensure_future(self._decide(case_id, p)) for p in decisions_payloads(text, self.facet_batch)]
+        dl = self.settings.deadline_s
+        _, pending = await asyncio.wait(tasks, timeout=dl if dl and dl > 0 else None)
+        for t in pending:
+            t.cancel()
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
+            for _ in pending:
+                self.meter.record_error(PROVIDER, DECISIONS_MODEL, "advisor", case_id, f"deadline {dl} s", dl)
+        res = [TimeoutError(f"decisions: deadline {dl} s") if t in pending
+               else (t.exception() if t.exception() is not None else t.result()) for t in tasks]
         ok = [r for r in res if not isinstance(r, BaseException)]
         bad = [r for r in res if isinstance(r, BaseException)]
         if not ok:
@@ -197,7 +219,9 @@ class Advisor:
             errors: list[str] = []
             jobs = [self._facets(case_id, request_text, errors)]
             if tools:
-                jobs.append(self._tool(case_id, request_text, tools))
+                dl = self.settings.deadline_s
+                jobs.append(asyncio.wait_for(self._tool(case_id, request_text, tools), dl) if dl and dl > 0
+                            else self._tool(case_id, request_text, tools))
             res = await asyncio.gather(*jobs, return_exceptions=True)
             errors += [f"{type(r).__name__}: {r}"[:300] for r in res if isinstance(r, BaseException)]
             facets, u1 = res[0] if not isinstance(res[0], BaseException) else ({}, Usage())

@@ -45,6 +45,9 @@ class Advisor(_S):
     api_key_env: str = "SCALEDOWN_API_KEY"
     timeout_s: float = 20
     price_input_per_m: float = 0.05
+    deadline_s: float = 2.0  # the first model call waits at most this long; later facet batches are dropped
+    toolcall: bool = False  # the Toolcall suggestion was never shown to the agent (B0 ablation): not requested
+    cache: bool = True  # answers cached by request text under <runs>/advisor_cache (resume, reruns)
 
 
 class Agent(_S):

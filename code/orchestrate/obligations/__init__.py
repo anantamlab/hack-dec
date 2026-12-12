@@ -199,10 +199,33 @@ def _pairing_problem(ob, spans) -> str:
     return ""
 
 
+def _restated_ad_limit(sb: Sandbox, ob) -> str:
+    """A one-cell GroupCap that quotes that cell's in-force ad limit and is not stricter than it.
+
+    The solver and the verifier already apply every in-force ad limit, so such an item adds no
+    constraint. B0 traces: the model retried these items up to 6 times (the limit value is a field,
+    not a quote of the limit's reason text). The item stays rejected; the reason ends the retries.
+    """
+    if not isinstance(ob, GroupCap) or len(ob.members) != 1:
+        return ""
+    m = ob.members[0]
+    lim = sb.in_force_limit(m.scope_id, m.ad_id)
+    if lim is None or lim.max_spend_usd is None or ob.cap_usd < lim.max_spend_usd:
+        return ""
+    if not any(sp.source.split(".", 1)[0] == lim.limit_id for sp in ob.spans):
+        return ""
+    return (f"REDUNDANT_AD_LIMIT: {lim.limit_id} is the in-force ad limit of {m.scope_id}|{m.ad_id} "
+            f"(max {lim.max_spend_usd}); solve_allocation and submit_plan already apply it. Do not register it; "
+            "register an obligation from a limit only for a further or stricter rule in its reason text")
+
+
 def ground(sb: Sandbox, ob) -> tuple[bool, str]:
     """Grounding check of one obligation. Returns (ok, reason); the reason tells the model what to fix."""
     if isinstance(ob, dict):
         ob = _OB_ADAPTER.validate_python(ob)
+    redundant = _restated_ad_limit(sb, ob)
+    if redundant:
+        return False, redundant
     problems: list[str] = []
     for i, sp in enumerate(ob.spans):
         if not normalize(sp.text):

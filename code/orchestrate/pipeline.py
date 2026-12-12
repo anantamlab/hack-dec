@@ -6,7 +6,6 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from . import config as C
 from .agent.prompts import PROMPT_VERSION
 
 
@@ -25,9 +24,9 @@ def build_services(settings, run_dir: Path):
     from .llm.openai_compat import OpenAICompatClient
     from .llm.usage import UsageMeter
     from .media import MediaService
-    root = C.dataset_dir(settings)
+    root = settings.dataset_dir()
     meter = UsageMeter()
-    cache = ResponseCache(C.runs_dir(settings) / "cache") if getattr(settings.run, "response_cache", False) else None  # off: a replay would repeat a failure
+    cache = ResponseCache(settings.runs_dir() / "cache") if getattr(settings.run, "response_cache", False) else None  # off: a replay would repeat a failure
     client = OpenAICompatClient(settings.primary, meter, cache)
     advisor = None
     if settings.advisor.enabled:
@@ -36,7 +35,7 @@ def build_services(settings, run_dir: Path):
             advisor = Advisor(settings.advisor, meter)
         except Exception:  # noqa: BLE001  advisory path is optional
             advisor = None
-    media = MediaService(root, C.runs_dir(settings) / "media_cache")
+    media = MediaService(root, settings.runs_dir() / "media_cache")
     return Dataset(root), meter, client, advisor, media
 
 
@@ -48,7 +47,7 @@ async def run(settings, requests_csv: Path, run_id: str, case_ids: list[str] | N
     from .obligations import Register
     from .runner import CaseResult, IncompleteRunError, collect_rows, run_cases
 
-    run_dir = C.runs_dir(settings) / run_id
+    run_dir = settings.runs_dir() / run_id
     dataset, meter, client, advisor, media = build_services(settings, run_dir)
     rows = dataset.requests(requests_csv)
     by_id = {r.case_id: r for r in rows}

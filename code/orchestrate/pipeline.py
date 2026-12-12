@@ -1,0 +1,102 @@
+"""Run glue: dataset -> per-case agent -> runner checkpoints -> output CSV (request order kept)."""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+from . import config as C
+from .agent.prompts import PROMPT_VERSION
+
+
+def config_digest(settings) -> str:
+    """Digest of every setting that changes model behaviour. Secrets are names only, never values."""
+    d = settings.model_dump(mode="json")
+    d.pop("paths", None)
+    d.get("run", {}).pop("concurrency", None)
+    d["prompt_version"] = PROMPT_VERSION
+    return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def build_services(settings, run_dir: Path):
+    from .gateway import Dataset
+    from .llm.cache import ResponseCache
+    from .llm.openai_compat import OpenAICompatClient
+    from .llm.usage import UsageMeter
+    from .media import MediaService
+    root = C.dataset_dir(settings)
+    meter = UsageMeter()
+    cache = ResponseCache(C.runs_dir(settings) / "cache") if getattr(settings.run, "response_cache", False) else None  # off: a replay would repeat a failure
+    client = OpenAICompatClient(settings.primary, meter, cache)
+    advisor = None
+    if settings.advisor.enabled:
+        try:
+            from .advisor.scaledown import Advisor
+            advisor = Advisor(settings.advisor, meter)
+        except Exception:  # noqa: BLE001  advisory path is optional
+            advisor = None
+    media = MediaService(root, C.runs_dir(settings) / "media_cache")
+    return Dataset(root), meter, client, advisor, media
+
+
+async def run(settings, requests_csv: Path, run_id: str, case_ids: list[str] | None, output: Path,
+              concurrency: int, partial: bool) -> dict:
+    from .agent.loop import solve_case
+    from .assemble import validate_csv, write_csv
+    from .ledger import Ledger
+    from .obligations import Register
+    from .runner import CaseResult, IncompleteRunError, collect_rows, run_cases
+
+    run_dir = C.runs_dir(settings) / run_id
+    dataset, meter, client, advisor, media = build_services(settings, run_dir)
+    rows = dataset.requests(requests_csv)
+    by_id = {r.case_id: r for r in rows}
+    order = [r.case_id for r in rows] if not case_ids else [c for c in case_ids if c in by_id]
+    unknown = sorted(set(case_ids or []) - set(by_id))
+    if unknown:
+        raise SystemExit(f"unknown case ids: {unknown}")
+    digest = config_digest(settings)
+    sandboxes: dict[str, object] = {}
+
+    def sandbox(cid: str):
+        if cid not in sandboxes:
+            sandboxes[cid] = dataset.sandbox(by_id[cid])
+        return sandboxes[cid]
+
+    async def solve(ctx) -> CaseResult:
+        sb = sandbox(ctx.case_id)
+        out = await solve_case(sb, settings=settings, client=client, advisor=advisor, media=media,
+                               ledger_cls=Ledger, register_cls=Register, trace_sink=ctx.trace, meter=meter)
+        detail = {k: v for k, v in asdict(out).items() if k not in ("row",)}
+        ctx.checkpoint({"turns": out.turns, "status": out.status})
+        return CaseResult(case_id=ctx.case_id, status=out.status, config_digest=digest, sandbox_digest=sb.digest,
+                          row=out.row, error=out.reason, detail=detail)
+
+    summary = await run_cases(order, solve, run_dir, concurrency, settings.agent.case_timeout_s,
+                              config_digest=digest, sandbox_digest=lambda c: sandbox(c).digest, meter=meter,
+                              run_meta={"requests_csv": str(requests_csv), "prompt_version": PROMPT_VERSION,
+                                        "model": settings.primary.model, "partial": partial})
+    result = {"summary": summary.to_dict(), "output": None, "problems": []}
+    try:
+        out_rows = collect_rows(run_dir, order)
+    except IncompleteRunError as e:
+        result["missing"] = e.missing
+        if not partial:
+            return result  # a complete CSV only when every case is accepted; never a code-made row
+        out_rows = [r for r in _accepted_rows(run_dir, order)]
+        output = output.with_name("output.partial.csv")
+    write_csv(out_rows, output)
+    write_csv(out_rows, run_dir / output.name)
+    result["output"] = str(output)
+    result["problems"] = validate_csv(output, [r.case_id for r in out_rows])
+    return result
+
+
+def _accepted_rows(run_dir: Path, order: list[str]):
+    from .contracts.plan import OutputRow
+    from .runner import load_case
+    for cid in order:
+        rec = load_case(run_dir, cid)
+        if rec and rec.get("status") == "accepted" and rec.get("row"):
+            yield OutputRow(**rec["row"])

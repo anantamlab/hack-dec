@@ -5,6 +5,7 @@ Rows returned are surfaced in the ledger; derived values get D ids; media observ
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import math
@@ -135,9 +136,7 @@ class CaseTools:
             return _err("INVALID_ARGUMENTS", _short_validation(e)), []
         try:
             fn = getattr(self, f"_t_{name}")
-            res = fn(args, call_id)
-            if hasattr(res, "__await__"):
-                res = await res
+            res = await asyncio.to_thread(fn, args, call_id)  # media decode and CP-SAT must not block other cases
         except ToolError as e:
             return _err(e.code, str(e)), []
         except Exception as e:  # noqa: BLE001

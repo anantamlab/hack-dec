@@ -48,19 +48,21 @@ class CaseOutcome:
 
 
 class Trace:
-    """Append-only JSONL trace per case. Image bytes are never written, only their labels."""
+    """Append-only JSONL trace per case: to a sink (the runner's ctx.trace) or a file. No image bytes."""
 
-    def __init__(self, path: Path | None):
-        self.path = path
+    def __init__(self, path: Path | None = None, sink=None):
+        self.path, self.sink = path, sink
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
 
     def event(self, kind: str, **data: Any) -> None:
-        if not self.path:
-            return
-        rec = {"t": round(time.time(), 3), "kind": kind, **data}
-        with self.path.open("a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
+        rec = {"kind": kind, **data}
+        if self.sink is not None:
+            self.sink(rec)
+        elif self.path:
+            rec["t"] = round(time.time(), 3)
+            with self.path.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
 
 
 def _msg_for_trace(m: Message) -> dict:
@@ -106,10 +108,10 @@ def build_state(sb, settings, media, ledger_cls, register_cls) -> tuple[CaseStat
 
 
 async def solve_case(sb, *, settings, client, advisor, media, ledger_cls, register_cls,
-                     trace_path: Path | None = None, meter=None) -> CaseOutcome:
+                     trace_path: Path | None = None, trace_sink=None, meter=None) -> CaseOutcome:
     t0 = time.monotonic()
     case_id = sb.request.case_id
-    trace = Trace(trace_path)
+    trace = Trace(trace_path, trace_sink)
     st, dossier = build_state(sb, settings, media, ledger_cls, register_cls)
     tools = CaseTools(st)
     specs = tool_specs()

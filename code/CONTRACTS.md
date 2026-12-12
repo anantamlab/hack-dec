@@ -49,7 +49,7 @@ def split_sentences(question: str) -> list[str]     # Q1..Qn units; stable, dete
 def cell_metrics(sb: Sandbox, scope_id: str, ad_id: str, unit_value: Fraction | None = None) -> CellMetrics
 def pooled_metrics(sb: Sandbox, delivery_ids: list[str], unit_value: Fraction | None = None) -> CellMetrics
 def meets_limit(num: int, den: int, op: str, limit: Decimal) -> bool          # exact: 100*num vs limit*den
-def display(x: Fraction, unit: str) -> float | int                             # half-up, 2 dp; counts int
+def display(x: Fraction, unit: str) -> float | int                             # half-even (measured on worked rows), 2 dp; counts int
 # orchestrate/calc/stats.py, testplan.py, projection.py
 def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]
 def bounded_audit(known: int, unresolved: int, max_added: int, denominator: int, op: str, limit: Decimal) -> dict
@@ -166,7 +166,7 @@ def write_usage_md(run_dir: Path, path: Path) -> None                   # from r
 | `net_value` | `outcomes * (unit_value - incentive) - spend`, unit USD; unit value from request field or a binding `UnitEconomics` |
 | Secondary rate | `100 * sum(numerator) / sum(denominator)` of `request.secondary_metric`, unit `percent` |
 | `meets_limit` | exact `100*num <= limit*den` (or `>=`); equality passes; `None` unless confirmed |
-| Display | half-up to 2 decimals for USD and percent; int for counts |
+| Display | half-even to 2 decimals for USD and percent; int for counts |
 | Test cost | `arms * media_per_arm + setup_fee`; `available_for_test = budget - rollout total`; `fits_budget = cost <= available` |
 | Test timing | `delivery_days = ceil(required_per_arm / per_day_per_arm)`; `result_date = start + delivery_days + review_days`; `fits_deadline` only when a result deadline is given |
 | Bounded audit | `final_architecture.md` section 6.6 |

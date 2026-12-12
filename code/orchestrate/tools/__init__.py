@@ -86,17 +86,23 @@ def _frac(v) -> Fraction:
 
 def _dv(formula: str, name: str, unit: str, value: Fraction | None, status: str = "confirmed",
         operands: dict | None = None, source_ids: list[str] | None = None, note: str | None = None) -> DerivedValue:
+    from ..calc.metrics import display
     disp = None
     if value is not None:
-        if unit == "count" and value.denominator == 1:
-            disp = int(value)
-        else:
-            q = (Decimal(value.numerator) / Decimal(value.denominator)).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
-            disp = float(q)
+        disp = int(value) if (unit == "count" and value.denominator == 1) else display(value, "USD" if unit == "count" else unit)
     return DerivedValue(formula=formula, name=name, unit=unit,
                         exact=None if value is None else (value.numerator, value.denominator),
                         display=disp, status=status, operands={k: _jsonable(v) for k, v in (operands or {}).items()},
                         source_ids=source_ids or [], note=note)
+
+
+def with_value_ids(ledger, m: CellMetrics) -> CellMetrics:
+    """Store the cell's derived values in the ledger and return the metrics carrying their D ids."""
+    def put(v):
+        return None if v is None else ledger.value(ledger.add_value(v))
+    sec = m.secondary.model_copy(update={"value": put(m.secondary.value)})
+    return m.model_copy(update={"qualifying_outcomes": put(m.qualifying_outcomes), "primary": put(m.primary),
+                                "secondary": sec})
 
 
 @dataclass
@@ -416,26 +422,28 @@ class CaseTools:
                                         for r in res]}
 
     def _refresh_unit_values(self):
-        """UnitEconomics obligations feed net value metrics of covered cells."""
+        """Binding UnitEconomics clauses feed the net-value metrics of the cells they cover.
+
+        Same precedence as the solver (solver._unit_value): request fields first, else the latest
+        effective clause covering the cell. cell_metrics subtracts only the request incentive, so the
+        clause incentive is netted into the unit value it receives."""
         from ..calc import metrics as M
-        if self.st.sb.request.objective != "net_value":
+        from ..solver import _unit_value
+        sb = self.st.sb
+        rq = sb.request
+        if rq.outcome_value_usd is not None or not any(r.body.type == "UnitEconomics" for r in self.st.register.binding()):
             return
-        changed = False
-        for ro in self.st.register.binding():
-            b = ro.body
-            if b.type != "UnitEconomics":
-                continue
-            cells = [c for c in self.st.metrics] if b.cells == "all" else [(c.scope_id, c.ad_id) for c in b.cells]
-            for c in cells:
-                uv = _frac(b.value_per_outcome_usd) - _frac(b.incentive_per_outcome_usd)
-                if self.st.unit_values.get(c) != uv:
+        binding = self.st.register.binding()
+        rq_inc = _frac(rq.incentive_cost_usd) if rq.incentive_cost_usd is not None else Fraction(0)
+        for c in list(self.st.metrics):
+            value, inc = _unit_value(sb, binding, CellRef(scope_id=c[0], ad_id=c[1]))
+            uv = None if value is None else value - inc + rq_inc
+            if self.st.unit_values.get(c) != uv:
+                if uv is None:
+                    self.st.unit_values.pop(c, None)
+                else:
                     self.st.unit_values[c] = uv
-                    changed = True
-        if changed:
-            for c in list(self.st.metrics):
-                if c in self.st.unit_values:
-                    # unit_value passed already nets the incentive; request incentive field is not subtracted twice
-                    self.st.metrics[c] = M.cell_metrics(self.st.sb, c[0], c[1], self.st.unit_values[c])
+                self.st.metrics[c] = with_value_ids(self.st.ledger, M.cell_metrics(sb, c[0], c[1], uv))
 
     def _t_record_judgments(self, a, call_id):
         out = []

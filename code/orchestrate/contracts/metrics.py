@@ -1,7 +1,7 @@
 """Frozen contract: derived values (Track A computes them, everyone else reads them).
 
 Exact values are rationals stored as (numerator, denominator) integers. `display` is the value
-rounded half-up to 2 decimals (money, percent) or an int (counts). Display never decides a check.
+rounded half-even to 2 decimals (matches all 11 exact ties in sample_output.csv) (money, percent) or an int (counts). Display never decides a check.
 Status precedence (final_architecture.md 4.3 rule 3, first match wins):
   unavailable (no usable input or zero denominator) > pending > unavailable (missing/incompatible)
   > partial_window > confirmed.  A confirmed zero count stays confirmed with value 0; the cost per

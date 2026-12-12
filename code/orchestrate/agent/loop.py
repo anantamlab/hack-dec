@@ -17,7 +17,7 @@ from typing import Any
 
 from ..contracts.llm import ChatRequest, ImagePart, Message, TextPart
 from ..contracts.plan import OutputRow
-from ..tools import CaseState, CaseTools, result_text, tool_specs
+from ..tools import CaseState, CaseTools, result_text, tool_specs, with_value_ids
 from .dossier import build_dossier
 from .prompts import FINAL_TURN_MESSAGE, NO_TOOL_MESSAGE, PROMPT_VERSION, SYSTEM_PROMPT, task_message
 
@@ -94,6 +94,8 @@ def build_state(sb, settings, media, ledger_cls, register_cls) -> tuple[CaseStat
     arm_metrics = {cid: {arm: M.pooled_metrics(sb, sorted(set(ds))) for arm, ds in arms.items()}
                    for cid, arms in arm_metrics.items()}
     ledger = ledger_cls()
+    metrics = {c: with_value_ids(ledger, m) for c, m in metrics.items()}
+    arm_metrics = {cid: {arm: with_value_ids(ledger, m) for arm, m in arms.items()} for cid, arms in arm_metrics.items()}
     st = CaseState(sb=sb, metrics=metrics, ledger=ledger, register=register_cls(sb), media=media,
                    settings=settings, arm_metrics=arm_metrics)
     media_info = {}

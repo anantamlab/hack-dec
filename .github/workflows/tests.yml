@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --quiet uv
+          python -m uv venv .ci-venv --python 3.11
+          python -m uv pip install --quiet -r code/requirements-dev.txt --python .ci-venv/Scripts/python.exe
+      - name: Run unit tests (no network, no keys)
+        working-directory: code
+        run: ../.ci-venv/Scripts/python.exe -m pytest -q -m "not live"

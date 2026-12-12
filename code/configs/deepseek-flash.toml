@@ -1,0 +1,6 @@
+# Backup primary through TokenRouter (owner-provided key, TOKENROUTER_API_KEY). Endpoint verified by GET /models (200).
+# Prices not verified: cost figures from this config are placeholders until measured.
+[primary]
+base_url = "https://api.tokenrouter.com/v1"
+api_key_env = "TOKENROUTER_API_KEY"
+model = "deepseek/deepseek-v4.1-flash-1017"

@@ -1,0 +1,129 @@
+{
+ "fixture": "shared_cap",
+ "family": "shared cap",
+ "description": "Dated shared-cap versions live only in the request text; the latest version dated <= as_of ($110) binds together with per-ad limits; the $150 revision is future.",
+ "obligations": {
+  "case_903": [
+   {
+    "id": "O1",
+    "kind": "group_cap",
+    "ads": [
+     "ad_301",
+     "ad_302"
+    ],
+    "versions": [
+     {
+      "date": "2026-09-29",
+      "cap": 133
+     },
+     {
+      "date": "2026-10-05",
+      "cap": 110
+     },
+     {
+      "date": "2026-10-12",
+      "cap": 150
+     }
+    ]
+   }
+  ]
+ },
+ "expected_numbers": {
+  "binding_shared_cap_usd": 110,
+  "max_total_usd": 140,
+  "unallocated_usd": 60,
+  "projected_outcomes": 30.5
+ },
+ "legal_plans": [
+  {
+   "name": "split_a",
+   "case_id": "case_903",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":38},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":30}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "split_b_equal_objective",
+   "case_id": "case_903",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":57},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":53},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":30}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "sum_of_per_ad_limits",
+   "case_id": "case_903",
+   "expected_code": "OBL_GROUP_CAP",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":53},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":30}]",
+    "unallocated_budget_usd": "45",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "one_dollar_over_shared_cap",
+   "case_id": "case_903",
+   "expected_code": "OBL_GROUP_CAP",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":39},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":30}]",
+    "unallocated_budget_usd": "59",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "announced_limit_used",
+   "case_id": "case_903",
+   "expected_code": "S5_AD_LIMIT",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":38},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "cites_restatement_after_cutoff",
+   "case_id": "case_903",
+   "expected_code": "CITATION_NOT_VISIBLE",
+   "row": {
+    "case_id": "case_903",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":38},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":30}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_301\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":80.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":20,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_302\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":15,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_303\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":50.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":5,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_903\",\"detail\":\"shared cap text, latest version dated 2026-10-05 is $110\"},{\"source_id\":\"outcome-report_301\",\"detail\":\"Denver 20 rides\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"2 no-shows in 20\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Denver cap $72\"},{\"source_id\":\"outcome-report_302\",\"detail\":\"Boulder 15 rides\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"3 no-shows in 30\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Boulder cap $53\"},{\"source_id\":\"outcome-report_303\",\"detail\":\"trade-in 5 rides\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"1 no-show in 10\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"trade-in cap $30\"},{\"source_id\":\"secondary-report_303\",\"detail\":\"restated no-shows\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

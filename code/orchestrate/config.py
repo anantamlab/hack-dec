@@ -1,0 +1,118 @@
+"""Typed settings: code/config.example.toml, then optional code/config.toml, then env ORCH_CONFIG.
+
+Secrets are read from the environment variable named in the config, never from files.
+`ORCH_ENV_FILE` may point to a KEY=VALUE file outside the repository; it is loaded into the
+process environment once (values never logged).
+"""
+from __future__ import annotations
+
+import os
+import tomllib
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
+
+CODE_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = CODE_DIR.parent
+
+
+class _S(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Paths(_S):
+    dataset: str = "dataset"
+    runs: str = "runs"
+    output: str = "output.csv"
+
+
+class Primary(_S):
+    provider: str = "openai_compatible"
+    base_url: str = "https://api.subq.ai/v1"
+    api_key_env: str = "SUBQ_API_KEY"
+    model: str = "subq-savant-1.4"
+    reasoning_effort: str | None = "medium"
+    max_output_tokens: int = 16000
+    timeout_s: float = 180
+    price_input_per_m: float = 0.10
+    price_cached_input_per_m: float = 0.01
+    price_output_per_m: float = 0.50
+
+
+class Advisor(_S):
+    enabled: bool = True
+    base_url: str = "https://api.scaledown.ai"
+    api_key_env: str = "SCALEDOWN_API_KEY"
+    timeout_s: float = 20
+    price_input_per_m: float = 0.05
+
+
+class Agent(_S):
+    max_turns: int = 14
+    max_correction_rounds: int = 2
+    case_timeout_s: float = 1200
+    case_token_cap: int = 600000
+    case_cost_cap_usd: float = 0.50
+    max_images_per_case: int = 24
+
+
+class Policy(_S):
+    null_scope_cap: str = "no_ceiling"
+    allocation_unit_usd: int = 1
+
+
+class Run(_S):
+    concurrency: int = 8
+    seed: int = 0
+
+
+class Settings(_S):
+    paths: Paths = Paths()
+    primary: Primary = Primary()
+    advisor: Advisor = Advisor()
+    agent: Agent = Agent()
+    policy: Policy = Policy()
+    run: Run = Run()
+
+    def dataset_dir(self) -> Path:
+        p = Path(self.paths.dataset)
+        return p if p.is_absolute() else REPO_ROOT / p
+
+    def runs_dir(self) -> Path:
+        p = Path(self.paths.runs)
+        return p if p.is_absolute() else REPO_ROOT / p
+
+    def output_path(self) -> Path:
+        p = Path(self.paths.output)
+        return p if p.is_absolute() else REPO_ROOT / p
+
+    def secret(self, env_name: str) -> str | None:
+        return os.environ.get(env_name) or None
+
+
+def _merge(a: dict, b: dict) -> dict:
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def load_env_file() -> None:
+    f = os.environ.get("ORCH_ENV_FILE")
+    if not f or not Path(f).is_file():
+        return
+    for line in Path(f).read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+
+def load_settings(path: str | Path | None = None) -> Settings:
+    load_env_file()
+    data: dict = {}
+    for p in [CODE_DIR / "config.example.toml", CODE_DIR / "config.toml",
+              path or os.environ.get("ORCH_CONFIG")]:
+        if p and Path(p).is_file():
+            data = _merge(data, tomllib.loads(Path(p).read_text(encoding="utf-8")))
+    return Settings.model_validate(data)

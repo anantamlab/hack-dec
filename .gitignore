@@ -1,0 +1,25 @@
+# Python build and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+code/.venv/
+.venv/
+
+# Secrets (keys live only in environment variables)
+.env
+*.env
+secrets*
+
+# Run artifacts: checkpoints, traces, caches, partial outputs
+runs/
+code/runs/
+output.partial.csv
+.ci-venv/
+
+# Submission files (generated; kept out of version control per SUBMISSION.md)
+/output.csv
+/code.zip
+/chat_transcript.zip
+/agent-trace.zip

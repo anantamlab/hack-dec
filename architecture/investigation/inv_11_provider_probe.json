@@ -1,0 +1,247 @@
+{
+ "model": "subq-savant-1.4",
+ "date": "2026-12-12T21:08:20+0530",
+ "parallel_tools": {
+  "status": 200,
+  "finish_reason": "tool_calls",
+  "content": "",
+  "has_reasoning": true,
+  "tool_calls": [
+   [
+    "get_brief",
+    "{\"campaign_id\": \"C1\"}"
+   ],
+   [
+    "query_delivery",
+    "{\"scope_id\": \"S9\"}"
+   ]
+  ],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 381,
+   "completion_tokens": 115,
+   "total_tokens": 496,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 40
+   }
+  },
+  "latency_s": 3.31
+ },
+ "tool_roundtrip": {
+  "status": 200,
+  "finish_reason": "stop",
+  "content": "Campaign C1 has a $1,000 budget with orders as its primary goal, but scope S9 returned no delivery data because it is not a known scope in this case.",
+  "has_reasoning": true,
+  "tool_calls": [],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 581,
+   "completion_tokens": 69,
+   "total_tokens": 650,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 30
+   }
+  },
+  "latency_s": 1.32
+ },
+ "structured_output": {
+  "status": 200,
+  "finish_reason": "stop",
+  "content": "{\"allocations\": [{\"ad_id\": \"A1\", \"amount_usd\": 50}, {\"ad_id\": \"A2\", \"amount_usd\": 50}], \"rationale\": \"Equal split of $100 across the two ads.\"}",
+  "has_reasoning": true,
+  "tool_calls": [],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 114,
+   "completion_tokens": 74,
+   "total_tokens": 188,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18
+   }
+  },
+  "valid_json": true,
+  "latency_s": 1.47
+ },
+ "image_input": {
+  "status": 200,
+  "finish_reason": "length",
+  "content": "",
+  "has_reasoning": true,
+  "tool_calls": [],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 311,
+   "completion_tokens": 600,
+   "total_tokens": 911,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "multimodal_tokens": {
+     "image": 197
+    }
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 600
+   }
+  },
+  "latency_s": 4.7,
+  "image_bytes": 43232
+ },
+ "truncation": {
+  "status": 200,
+  "finish_reason": "length",
+  "content": "",
+  "has_reasoning": true,
+  "tool_calls": [],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 109,
+   "completion_tokens": 30,
+   "total_tokens": 139,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 30
+   }
+  },
+  "latency_s": 1.04
+ },
+ "temperature_seed": {
+  "status": 400,
+  "error": "{'error': {'message': \"Unsupported value: 'temperature' must be 1.\", 'type': 'invalid_request_error', 'code': 'unsupported_value', 'param': 'temperature'}, '_status': 400}",
+  "latency_s": 0.48
+ },
+ "reasoning_effort": {
+  "status": 200,
+  "finish_reason": "stop",
+  "content": "OK.",
+  "has_reasoning": true,
+  "tool_calls": [],
+  "refusal": null,
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 24,
+   "total_tokens": 57,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 20
+   }
+  },
+  "latency_s": 1.55
+ },
+ "rate_limit_headers": {},
+ "sd_decisions": {
+  "status": 200,
+  "latency_s": 1.67,
+  "body": {
+   "model": "classify-1",
+   "answers": {
+    "needs_test_plan": {
+     "type": "noul",
+     "noul": 0.8839944102716952
+    },
+    "focus": {
+     "type": "choice",
+     "choice": "comparison",
+     "probabilities": {
+      "allocation": 0.3438823609918896,
+      "creative": 0.1302461131355391,
+      "comparison": 0.5258715258725712
+     },
+     "confidence": 0.5258715258725712
+    }
+   },
+   "usage": {
+    "input_tokens": 476,
+    "output_tokens": 2,
+    "cost": 2.38e-05
+   }
+  }
+ },
+ "sd_classify": {
+  "status": 200,
+  "latency_s": 15.58,
+  "body": {
+   "top_label": "media",
+   "scores": {
+    "media": 0.9574483436962982,
+    "test_plan": 0.8724811583131812
+   },
+   "labels": [
+    {
+     "label": "media",
+     "score": 0.9574483436962982,
+     "rubric": "Does the text concern a video or image creative?"
+    },
+    {
+     "label": "test_plan",
+     "score": 0.8724811583131812,
+     "rubric": "Does the text ask for a proposed A/B test?"
+    }
+   ],
+   "reasoning": "",
+   "results": [
+    {
+     "id": "0",
+     "top_label": "media",
+     "matched_labels": [
+      "media",
+      "test_plan"
+     ],
+     "scores": {
+      "media": 0.9574483436962982,
+      "test_plan": 0.8724811583131812
+     },
+     "labels": [
+      {
+       "label": "media",
+       "score": 0.9574483436962982,
+       "rubric": "Does the text concern a video or image creative?"
+      },
+      {
+       "label": "test_plan",
+       "score": 0.8724811583131812,
+       "rubric": "Does the text ask for a proposed A/B test?"
+      }
+     ]
+    }
+   ],
+   "chunk_count": 1,
+   "ocr_text": null,
+   "input_tokens": 338
+  }
+ },
+ "sd_toolcall": {
+  "status": 200,
+  "latency_s": 1.23,
+  "body": {
+   "status": 200,
+   "finish_reason": "tool_calls",
+   "content": "",
+   "has_reasoning": false,
+   "tool_calls": [
+    [
+     "get_brief",
+     "{\"campaign_id\":\"C1\"}"
+    ]
+   ],
+   "refusal": null,
+   "usage": {
+    "prompt_tokens": 128,
+    "completion_tokens": 128,
+    "total_tokens": 256
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "run_id": "b0-full-muse-01",
+ "model": "muse-ember-1.1 (configs/muse-ember.toml)",
+ "prompt_version": "b0.3",
+ "config_digest": "92378958ddf73e07",
+ "harness": "harness-v1",
+ "sessions": [
+  {
+   "started": "2026-12-12T22:47:12+05:30",
+   "commit": "24d013d",
+   "cases": 500,
+   "accepted": 481,
+   "failed": "19 x HTTP 400 named tool_choice unsupported"
+  },
+  {
+   "started": "2026-12-12T23:17:15+05:30",
+   "commit": "9ca339c",
+   "cases": 19,
+   "accepted": 17,
+   "failed": "2 x TEST_RESULT_MISSING (bounded audit not computed)"
+  },
+  {
+   "started": "2026-12-12T23:24:22+05:30",
+   "commit": "1fdfd66",
+   "cases": 2,
+   "accepted": 2
+  }
+ ],
+ "output_csv_sha256": "e69edccae782ce92289df420737ca7e0c571656dbf5f8ea8922d3ba4b778660d",
+ "rows": 500,
+ "request_order_preserved": true,
+ "unique_case_ids": true,
+ "evaluator_verdicts": {
+  "pass_with_warnings": 61,
+  "pass": 438,
+  "fail": 1
+ },
+ "evaluator_fail_note": "case_642 S7_SECONDARY_NOT_PROVED: the evaluator applies request-text obligations only to fixtures; the request authorizes a bounded audit (0 known of 100, 2 unresolved, worst case 2% <= 2%, zero slack) that the agent registered and the verifier checked.",
+ "usage_note": "usage.json rebuilt by architecture/investigation/inv_13_rebuild_usage.py: agent calls exact from traces; ScaleDown usage of sessions 1-2 estimated. Muse Ember prices not verified: costs use the SubQ placeholder price table.",
+ "secret_scan": "0 key hits in run artifacts, code and log.txt"
+}

@@ -1,0 +1,106 @@
+{
+ "fixture": "omitted_comparison",
+ "family": "omitted completed comparison",
+ "description": "A visible completed comparison the request depends on must be analyzed with its recorded arms; a comparison published after cutoff must not be analyzed.",
+ "obligations": {
+  "case_911": [
+   {
+    "id": "O1",
+    "kind": "deliverable",
+    "what": "analyzed_comparison",
+    "comparison_id": "ab-test_1101"
+   }
+  ]
+ },
+ "expected_numbers": {
+  "visible_comparisons": [
+   "ab-test_1101"
+  ],
+  "future_comparison": "ab-test_1102",
+  "cost_per_outcome": {
+   "ad_1101@scope_1101": 5,
+   "ad_1102@scope_1101": 6
+  }
+ },
+ "legal_plans": [
+  {
+   "name": "analyzes_comparison",
+   "case_id": "case_911",
+   "row": {
+    "case_id": "case_911",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1102\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_1101\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\"],\"finding\":\"Video cost $5 per booking with 5% refunds; text cost $6 with 2.5%. Both passed 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_1101\",\"detail\":\"completed Madrid comparison\"},{\"source_id\":\"outcome-report_1101\",\"detail\":\"video 12 bookings\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"2 refunds in 40\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"text 10 bookings\"},{\"source_id\":\"secondary-report_1102\",\"detail\":\"1 refund in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "structural_only_warns",
+   "case_id": "case_911",
+   "row": {
+    "case_id": "case_911",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1102\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_1101\",\"detail\":\"video 12 bookings\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"2 refunds in 40\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"text 10 bookings\"},{\"source_id\":\"secondary-report_1102\",\"detail\":\"1 refund in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   },
+   "use_obligations": false,
+   "expected_warnings": [
+    "COMPARISON_NOT_REPORTED"
+   ]
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "comparison_omitted",
+   "case_id": "case_911",
+   "expected_code": "INVENTORY_MISSING",
+   "row": {
+    "case_id": "case_911",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1102\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_1101\",\"detail\":\"completed Madrid comparison\"},{\"source_id\":\"outcome-report_1101\",\"detail\":\"video 12 bookings\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"2 refunds in 40\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"text 10 bookings\"},{\"source_id\":\"secondary-report_1102\",\"detail\":\"1 refund in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "wrong_arm_id",
+   "case_id": "case_911",
+   "expected_code": "COMPARISON_ARMS_WRONG",
+   "row": {
+    "case_id": "case_911",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1102\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_1101\",\"arms\":[\"arm_01\",\"arm_03\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\"],\"finding\":\"Video cost $5 per booking with 5% refunds; text cost $6 with 2.5%. Both passed 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_1101\",\"detail\":\"completed Madrid comparison\"},{\"source_id\":\"outcome-report_1101\",\"detail\":\"video 12 bookings\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"2 refunds in 40\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"text 10 bookings\"},{\"source_id\":\"secondary-report_1102\",\"detail\":\"1 refund in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "later_test_analyzed",
+   "case_id": "case_911",
+   "expected_code": "COMPARISON_NOT_VISIBLE",
+   "row": {
+    "case_id": "case_911",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_1101\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_1102\",\"scope\":{\"scope_id\":\"scope_1101\"},\"spend_usd\":60.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_1101\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\"],\"finding\":\"Video cost $5 per booking with 5% refunds; text cost $6 with 2.5%. Both passed 8%.\"},{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_1102\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\"],\"finding\":\"Video cost $5 per booking with 5% refunds; text cost $6 with 2.5%. Both passed 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_1101\",\"detail\":\"completed Madrid comparison\"},{\"source_id\":\"outcome-report_1101\",\"detail\":\"video 12 bookings\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"2 refunds in 40\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"text 10 bookings\"},{\"source_id\":\"secondary-report_1102\",\"detail\":\"1 refund in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+case_id,campaign_id,question,as_of,decision_deadline,budget_usd,objective,success_event,outcome_value_usd,incentive_cost_usd,secondary_metric,secondary_operator,secondary_limit_pct
+case_904,campaign_904,"Orbit Learning has $100 for Phoenix and Tucson. Keep lesson attendance at or above 80%. The audited completion rate must also be at least 60%, measured on the 14-day audit window rather than the 7-day dashboard. Fund the cheapest attended lesson that clears both floors.",2026-11-02,2026-11-04,100,cost_per_outcome,attended_first_lesson,,,lesson_attendance_rate,>=,80

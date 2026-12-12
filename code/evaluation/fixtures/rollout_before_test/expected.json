@@ -1,0 +1,140 @@
+{
+ "fixture": "rollout_before_test",
+ "family": "rollout before priced test",
+ "description": "A positive duty to book the rollout up to caps before pricing a test; test cost uses the budget left after rollout and never changes unallocated.",
+ "obligations": {
+  "case_908": [
+   {
+    "id": "O1",
+    "kind": "rollout_target",
+    "cells": [
+     [
+      "scope_801",
+      "ad_801"
+     ],
+     [
+      "scope_802",
+      "ad_801"
+     ],
+     [
+      "scope_802",
+      "ad_802"
+     ]
+    ],
+    "target": "up_to_applicable_caps"
+   },
+   {
+    "id": "O2",
+    "kind": "test_terms",
+    "arms": 2,
+    "media_per_arm": 35,
+    "setup_fee": 10
+   },
+   {
+    "id": "O3",
+    "kind": "deliverable",
+    "what": "test_cost"
+   }
+  ]
+ },
+ "expected_numbers": {
+  "rollout_target_usd": 140,
+  "available_for_test_usd": 60,
+  "estimated_cost_usd": 80,
+  "fits_budget": false,
+  "unallocated_usd": 60
+ },
+ "legal_plans": [
+  {
+   "name": "rollout_then_test",
+   "case_id": "case_908",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":80,\"available_for_test_usd\":60,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "test_before_rollout_empty_plan",
+   "case_id": "case_908",
+   "expected_code": "OBL_ROLLOUT_TARGET",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "200",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":80,\"available_for_test_usd\":200,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "partial_rollout",
+   "case_id": "case_908",
+   "expected_code": "OBL_ROLLOUT_TARGET",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "100",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":80,\"available_for_test_usd\":100,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "available_ignores_rollout",
+   "case_id": "case_908",
+   "expected_code": "TEST_COST_FIELDS",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":80,\"available_for_test_usd\":200,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "setup_fee_missing",
+   "case_id": "case_908",
+   "expected_code": "TEST_COST_FIELDS",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":70,\"available_for_test_usd\":60,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fits_budget_wrong",
+   "case_id": "case_908",
+   "expected_code": "TEST_COST_FIELDS",
+   "row": {
+    "case_id": "case_908",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":50.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_801\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":42.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_802\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":36.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"return_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current headline\",\"wind-proof headline\"],\"varied\":[\"headline\"],\"held_fixed\":[\"audience\",\"image\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if the new headline lowers cost per first order and returns stay at or below 12%.\",\"estimated_cost_usd\":80,\"available_for_test_usd\":60,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_801\",\"detail\":\"Chicago 10 orders\"},{\"source_id\":\"secondary-report_801\",\"detail\":\"3 returns in 40\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"Chicago cap $80 and test terms\"},{\"source_id\":\"outcome-report_802\",\"detail\":\"Milwaukee 6 orders\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"2 returns in 30\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

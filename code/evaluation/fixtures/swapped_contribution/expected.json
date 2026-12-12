@@ -1,0 +1,88 @@
+{
+ "fixture": "swapped_contribution",
+ "family": "swapped contribution terms",
+ "description": "Per-ad contribution values from request text; swapping them changes net value; a negative net value cell is not fundable; the next-cycle $30 is not in force.",
+ "obligations": {
+  "case_909": [
+   {
+    "id": "O1",
+    "kind": "unit_economics",
+    "ad_id": "ad_901",
+    "unit_value": 22,
+    "incentive": 2
+   },
+   {
+    "id": "O2",
+    "kind": "unit_economics",
+    "ad_id": "ad_902",
+    "unit_value": 25,
+    "incentive": 2
+   },
+   {
+    "id": "O3",
+    "kind": "positive_net_value",
+    "cells": null
+   }
+  ]
+ },
+ "expected_numbers": {
+  "net_value_usd": {
+   "ad_901@scope_901": 40,
+   "ad_902@scope_901": 12,
+   "ad_902@scope_902": -4
+  },
+  "net_value_if_swapped_usd": {
+   "ad_901@scope_901": 55,
+   "ad_902@scope_901": 0
+  },
+  "legal_total_usd": 150
+ },
+ "legal_plans": [
+  {
+   "name": "fund_positive_net_value",
+   "case_id": "case_909",
+   "row": {
+    "case_id": "case_909",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"net_value\",\"value\":40.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":80.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"net_value\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":50.0,\"qualifying_outcomes\":2,\"primary\":{\"name\":\"net_value\",\"value\":-4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_909\",\"detail\":\"signed contribution terms\"},{\"source_id\":\"outcome-report_901\",\"detail\":\"5 orders\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"1 complaint in 50\"},{\"source_id\":\"ad-limit_901\",\"detail\":\"cap $90\"},{\"source_id\":\"outcome-report_902\",\"detail\":\"4 orders\"},{\"source_id\":\"secondary-report_902\",\"detail\":\"1 complaint in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "swapped_contribution_terms",
+   "case_id": "case_909",
+   "expected_code": "METRIC_VALUE",
+   "row": {
+    "case_id": "case_909",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"net_value\",\"value\":55.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":80.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"net_value\",\"value\":0.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":50.0,\"qualifying_outcomes\":2,\"primary\":{\"name\":\"net_value\",\"value\":-4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_909\",\"detail\":\"signed contribution terms\"},{\"source_id\":\"outcome-report_901\",\"detail\":\"5 orders\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"1 complaint in 50\"},{\"source_id\":\"ad-limit_901\",\"detail\":\"cap $90\"},{\"source_id\":\"outcome-report_902\",\"detail\":\"4 orders\"},{\"source_id\":\"secondary-report_902\",\"detail\":\"1 complaint in 40\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_negative_net_value",
+   "case_id": "case_909",
+   "expected_code": "OBL_NET_VALUE",
+   "row": {
+    "case_id": "case_909",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"allocation_usd\":40},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_902\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_901\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"net_value\",\"value\":40.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":80.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"net_value\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_902\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":50.0,\"qualifying_outcomes\":2,\"primary\":{\"name\":\"net_value\",\"value\":-4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"order_complaint_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_909\",\"detail\":\"signed contribution terms\"},{\"source_id\":\"outcome-report_901\",\"detail\":\"5 orders\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"1 complaint in 50\"},{\"source_id\":\"ad-limit_901\",\"detail\":\"cap $90\"},{\"source_id\":\"outcome-report_902\",\"detail\":\"4 orders\"},{\"source_id\":\"secondary-report_902\",\"detail\":\"1 complaint in 40\"},{\"source_id\":\"outcome-report_903\",\"detail\":\"x\"},{\"source_id\":\"secondary-report_903\",\"detail\":\"x\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

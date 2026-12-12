@@ -29,7 +29,21 @@ def view():
 @pytest.fixture(scope="module")
 def sample_results(view):
     return evaluate_rows(DS, DS / "sample_marketing_requests.csv", DS / "sample_output.csv",
-                         reference_csv=DS / "sample_output.csv", view=view)
+                         reference_csv=DS / "sample_output.csv", view=view, harness_version=1)
+
+
+@pytest.fixture(scope="module")
+def sample_results_v2(view):
+    return evaluate_rows(DS, DS / "sample_marketing_requests.csv", DS / "sample_output.csv",
+                         reference_csv=DS / "sample_output.csv", view=view, harness_version=2)
+
+
+def test_worked_plans_v2_no_false_alarm(sample_results_v2):
+    """harness-v2 on the 37 worked plans: no failure, no case-level warning, zero regret where verified."""
+    assert all(r.verdict != "fail" for r in sample_results_v2)
+    assert {v.code for r in sample_results_v2 for v in r.mechanical_warnings} <= {"CSV_LINE_ENDINGS"}
+    assert all(r.metrics["harness_version"] == 2 for r in sample_results_v2)
+    assert all(r.metrics.get("v2_regret") in (0, 0.0, None) for r in sample_results_v2)
 
 
 def _req(cid):

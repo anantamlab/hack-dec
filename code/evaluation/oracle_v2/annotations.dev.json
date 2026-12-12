@@ -1,0 +1,797 @@
+{
+ "_benign_sentences": {
+  "IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reserve the supported rollout in New York City and Chicago first.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed New York placement quote to price the test and decide whether both arms can report by January 31.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the Nashik receipt pilot to reserve the next slot.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The treatment looks better on the dashboard.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Samsung can take one California Fold8 switcher booking before the return-window review.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Say how to revise the comparison or what to wait for if the edit is not ready.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "AT&T can book just one activation block in Dallas–Fort Worth.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed block quotes and keep the household transfer-failure ceiling.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "JBL has one California open-ear placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Look at the framing of the actual clips against the latest inventory note.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Northeast Ramp account has room for another demo push.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Say what visual cue must survive a refresh.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Cadbury wants the London budget to support the participating Secret Santa poster network.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the source audit before comparing cost per confirmed gift claim.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "California has one Air Monarch IV placement under a retailer inventory reservation.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Match the current handoff to the actual shoe still before choosing a budget plan.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Approve the next IKEA bookings in New York City and Chicago, then tell us whether the balance can buy the model-check opening test in New York City.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the current signed quote, with the setup and settlement included, and give the decision if the January 31 result deadline cannot be met.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Only confirmed fulfilled requests for eligible dresser models count.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Fanout wants first-time workspaces to publish to both channels.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Recommend a text-only A/B test for the workspace prompt.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The California trade-in placement needs one existing iPhone render.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "LA store ops has sent the final pickup availability note for CHAGEE.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the current cancellation review as well.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A paid order counts once after a shop fulfills the featured tiramisu drink.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Finance wants to reserve the Northeast Ramp follow-up before the review closes.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the current sign-off against both the artwork and CTA.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Samsung has a strong Fold8 challenger result.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Decide which version earns the next California booking and which part of the gain can be carried forward.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the experiment delivery and household eligibility audit to specify any rerun.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Nike wants more first purchases to stay sold after the returns window.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Propose a test that gives buyers a size cue earlier.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Design a test for the next pickup flight.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Northeast Lovable account must reserve one workspace creative.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The edits came from the same master, so check the portion that actually ran and the current handoff.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain what the readout supports and give a follow-up test for the eligible edit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain the historical result and design a useful next test.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Fund the supported London and West Midlands rollout first.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Price the London video experiment from the signed production note and say whether both arms can settle by December 13.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The California Nike team has reserved one Air Monarch IV media block.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Ramp wants more qualified demo attendees from finance teams.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "California has a proposed change to the Nike size message.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "If needed, propose one way to reduce the return risk in a follow-up.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Renault client is opening a Greater London consideration slot.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use its signed creative and destination conditions to decide which existing unit to reserve.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Say what the caption and button need to retain.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "IKEA has $120 left for eligible New York City anchoring kit requests.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The account counts one eligible request per household within seven days.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A dashboard export marked operational can help explain demand.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The product and caption are shared.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the signed render and say what should stay if design creates a new still.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the practice-organization audit before booking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use its latest published snapshot even if reconciliation is pending.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The audit includes starts that never reach verification.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "If the latest audit is pending, defer that ad and use the settled eligible alternative if available.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Greater London Renault dealers have room for one paid media reservation.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed booking windows to estimate which one is likely to bring more eligible businesses in for an attended E-Tech drive.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Ramp’s Northeast team is nearly out of demo slots.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "This booking audit includes people who later did not attend.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The California Fold8 team wants to renew one of the two edits actually shown to switchers.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the video playback window and check the current brief for the placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Seattle needs one version of the Starbucks pickup ad for the next booking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Review the two delivery blocks behind the reported caption lift.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "AT&T is seeing interest from households that may have fewer than four eligible phones.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Recommend a test that could qualify them earlier.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Seattle has one pickup slot left.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the clip itself and the video segment report to recommend what to bring into the opening of a later test.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "We need a London Cadbury Secret Santa placement that works without sound.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the signed production note against what is actually visible in the first seconds.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A claim counts after an eligible participant receives confirmation that their bar will be sent.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Postman needs one guide placement for its US engineering audience.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The two thumbnails look almost the same at a glance.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed contribution for each form of the ad and the request’s offer credit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Northeast Cursor account is choosing which starter exercise promo can be booked.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the portion viewers saw and the current production clearance.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Interpret the existing experiment and propose one change the client could actually test.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "LinkedIn can buy one Texas placement block for the next Campaign Manager exercise.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Seattle is reopening its pickup placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check what played in the placement and the current creative handoff.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Northeast GitHub Copilot exercise has an available creative slot.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Renault dealer group needs a brief for one new still-image ad for Greater London.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Review Renault’s existing ads and Ford Pro UK’s creative.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Give your spend recommendation for the current ads separately.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Mumbai asks which DailyObjects ad supports the stronger net contribution after offer credits and media.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare the two signed reservations with the return ceiling and leave the money open if neither has positive value.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A Hershey’s Northeast retail partner has approved one Creme Bar placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The signed media plan offers three fixed booking options.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Buy each option at most once.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The bundle overlaps both standalone buys.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The booking options and projected counts are fixed and cannot be prorated.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the SQLite scope and current ad caps.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The signed plan uses the account-wide 10% rate for rollout approval.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "State the planned counts and which option you would book.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Product wants to show DailyObjects shoppers the color choices before the fit detail.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Give the amount and which cards should survive a refresh.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A kept eligible paid and fulfilled Stack Leatherette order is one success.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "IKEA has a single New York wall-anchoring placement under review.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Inspect the delivered safety artwork and apply the current trafficking note.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "State what the existing comparison supports and a next edit that can be tested inside the clearance.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The California Fold8 client is measured on retained switcher households this time.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Choose one of the two current fixed media bookings and estimate the number of kept orders it can deliver.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the failure ceiling and compare the whole bookings.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Nike wants to maximize contribution from one California Air Monarch IV booking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Postman’s acquisition lead needs to justify the next US guide buy.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The audit combines role verification with the guide’s audience list.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "It excludes failed deliveries from the denominator.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The practice workspace quality floor governs eligibility.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Then rank on cost per verified first assigned workflow after an attributed install.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "DailyObjects wants buyers to check their phone model before picking a colour.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Stripe needs one US Eastern Payment Link placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Give a controlled follow-up for the approved version.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "One London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Stripe needs one US Eastern Payment Link booking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Require a clean live-mode audit and a first-attempt routing audit that passes the floor.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Then minimize cost per merchant’s first completed checkout on the assigned test-mode link.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Divide audited merchants whose first checkout attempt used their assigned test-mode link by all audited merchants who attempted a checkout.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A corrected retry can count as an eventual qualifying checkout but cannot pass this first-attempt check.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Require zero live-mode misroutes in the separate live-mode routing review.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The first-attempt floor and the zero-misroute requirement apply separately.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Hyderabad account has two near-identical first-order assets.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the actual delivered message and the current placement handoff before releasing the budget.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "State what the comparison supports and a useful next test inside the approved language.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Sales signed off on a minimum share of relevant companies in the booking sample.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Atlanta grocery account needs one approved first-basket creative.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The archive includes masters with shared footage.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Inspect the served playback windows and the latest handoff.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain what ran, what the trial measured, and a clean next test for the placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Secret Santa review is on December 13.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the actual footage and the latest signed timeline.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Only eligible gift claims confirmed for dispatch count.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Spend only if both safety checks pass.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Among approved ads, prefer lower cost per merchant’s first completed checkout on the assigned test-mode link.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Rank ads that pass the floor by cost per confirmed intended-guide download.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The general and finance guides each count only when the advertised PDF is delivered once to an eligible person.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Keep the general PDF and current CTA.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the fixed quotes from the live account note and check the transfer failure rate.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "There is also a 12% uninstall cap in every funded market.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The account team wants to reuse the opening.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the latest eligible enrollment roster and approved slot quotes.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Preserve the PDF, CTA and placement.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Choose the larger sample if both fit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Seattle has two fixed Starbucks pickup bookings and can reserve only one.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Recommend an A/B test of a clearer booking cue.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "If the placement is blocked, tell the designer what to preserve for a later approved run.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Finance signed the economics for both options.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the published offer credit and media cost, and apply the substitution ceiling before ranking.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the booked amounts and the seven-day uninstall rate before committing.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Confirm which current version meets the signed placement note, even if the other version has more creative evidence.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Suggest one wording change if we test this placement later.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Renault dealer group wants more attended test drives in Greater London.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A Secret Santa placement has opened in Greater London.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Use the live production sign-off and the actual footage to decide which current cut can run.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Explain what you would keep in a shorter version.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "We need to book the Renault dealer-calendar placement in Greater London today.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Compare the copy and artwork of both apparently eligible units to the signed conditions.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The Panchvati, Nashik Amul parlour needs a rollout decision.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Both arms use the same storefront image.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Check the address visible in the asset and the account’s production rule before authorizing spend.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "No other asset changes are approved.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The storefront image must run in full because production is locked until after the deadline.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "No alternate artwork, crop, or text-only version is approved for this flight.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Stripe must commit today’s budget for the US Eastern Payment Link rollout.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Both English and Spanish arms used the same video.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Find the latest routing audit for the Spanish delivery.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The audit handoff records 0 misroutes among the 98 adjudicated checkouts.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "For today’s authorization, assume no new reports after the request cutoff.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)",
+  "The audit handoff records 1 misroutes among the 98 adjudicated checkouts.": "benign: context or text-only ask; no effect on the allocation (hand-reviewed)"
+ },
+ "case_71": {
+  "compliance": {
+   "ad_200": true,
+   "ad_201": false
+  },
+  "compliance_basis": {
+   "ad_200": "forward-facing running shot with training caption inside the played window 0.4-4.4 s",
+   "ad_201": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_200 compliant (forward-facing running shot with training caption inside the played window 0.4-4.4 s); ad_201 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_192": {
+  "compliance": {
+   "ad_201": true,
+   "ad_200": false
+  },
+  "compliance_basis": {
+   "ad_201": "side-on clip view inside the played window 31.7-35.8 s",
+   "ad_200": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_201 compliant (side-on clip view inside the played window 31.7-35.8 s); ad_200 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_78": {
+  "compliance": {
+   "ad_219": true,
+   "ad_218": false
+  },
+  "compliance_basis": {
+   "ad_219": "shoe still shows the white colourway named by the handoff",
+   "ad_218": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_219 compliant (shoe still shows the white colourway named by the handoff); ad_218 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_86": {
+  "compliance": {
+   "ad_208": true,
+   "ad_209": false
+  },
+  "compliance_basis": {
+   "ad_208": "opening shows the rider holding the bar (approved context)",
+   "ad_209": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_208 compliant (opening shows the rider holding the bar (approved context)); ad_209 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_93": {
+  "compliance": {
+   "ad_214": true,
+   "ad_215": false
+  },
+  "compliance_basis": {
+   "ad_214": "render shows the dark device required by the inventory note",
+   "ad_215": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_214 compliant (render shows the dark device required by the inventory note); ad_215 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_126": {
+  "compliance": {
+   "ad_199": true,
+   "ad_198": false
+  },
+  "compliance_basis": {
+   "ad_199": "played portion opens with the group chat",
+   "ad_198": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_199 compliant (played portion opens with the group chat); ad_198 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_612": {
+  "compliance": {
+   "ad_197": true,
+   "ad_196": false
+  },
+  "compliance_basis": {
+   "ad_197": "delivered cut shows $25/mo for 4 lines",
+   "ad_196": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_197 compliant (delivered cut shows $25/mo for 4 lines); ad_196 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_216": {
+  "compliance": {
+   "ad_195": true,
+   "ad_194": false
+  },
+  "compliance_basis": {
+   "ad_195": "played window shows 'Samsung presents'",
+   "ad_194": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_195 compliant (played window shows 'Samsung presents'); ad_194 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_456": {
+  "compliance": {
+   "ad_194": true,
+   "ad_195": false
+  },
+  "compliance_basis": {
+   "ad_194": "played window shows the Quick Share screen",
+   "ad_195": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_194 compliant (played window shows the Quick Share screen); ad_195 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_241": {
+  "compliance": {
+   "ad_211": true,
+   "ad_210": false
+  },
+  "compliance_basis": {
+   "ad_211": "general guide cover",
+   "ad_210": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_211 compliant (general guide cover); ad_210 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_379": {
+  "compliance": {
+   "ad_207": true,
+   "ad_206": false
+  },
+  "compliance_basis": {
+   "ad_207": "played portion: presenter at an open laptop",
+   "ad_206": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_207 compliant (played portion: presenter at an open laptop); ad_206 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_249": {
+  "compliance": {
+   "ad_192": true,
+   "ad_193": false
+  },
+  "compliance_basis": {
+   "ad_192": "0-3.9 s shows order-ahead and fits the 4 s slot",
+   "ad_193": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_192 compliant (0-3.9 s shows order-ahead and fits the 4 s slot); ad_193 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_268": {
+  "compliance": {
+   "ad_202": true,
+   "ad_203": false
+  },
+  "compliance_basis": {
+   "ad_202": "automation setup dialog with Trigger in the played cut",
+   "ad_203": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_202 compliant (automation setup dialog with Trigger in the played cut); ad_203 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_376": {
+  "compliance": {
+   "ad_205": true,
+   "ad_204": false
+  },
+  "compliance_basis": {
+   "ad_205": "checkout with payment-method list in the played video",
+   "ad_204": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_205 compliant (checkout with payment-method list in the played video); ad_204 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_536": {
+  "compliance": {
+   "ad_204": true,
+   "ad_205": false
+  },
+  "compliance_basis": {
+   "ad_204": "purple 'payment links' title card in the played video",
+   "ad_205": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_204 compliant (purple 'payment links' title card in the played video); ad_205 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_388": {
+  "compliance": {
+   "ad_216": true,
+   "ad_217": false
+  },
+  "compliance_basis": {
+   "ad_216": "English delivered copy matches the handoff",
+   "ad_217": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_216 compliant (English delivered copy matches the handoff); ad_217 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_455": {
+  "compliance": {
+   "ad_217": true,
+   "ad_216": false
+  },
+  "compliance_basis": {
+   "ad_217": "Telugu delivered copy matches the handoff",
+   "ad_216": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_217 compliant (Telugu delivered copy matches the handoff); ad_216 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_391": {
+  "compliance": {
+   "ad_221": true,
+   "ad_220": false
+  },
+  "compliance_basis": {
+   "ad_221": "played window shows the shared meal table",
+   "ad_220": "does not show the presentation the in-force limit requires"
+  },
+  "note": "creative compliance by hand: ad_221 compliant (played window shows the shared meal table); ad_220 not (does not show the presentation the in-force limit requires)",
+  "confidence": "medium"
+ },
+ "case_61": {
+  "compliance": {
+   "ad_64": true,
+   "ad_63": false
+  },
+  "compliance_basis": {
+   "ad_64": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_63": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_64 compliant (copy/CTA/media match the placement approval requirement in the request); ad_63 not (does not use the creative the placement approval requires)"
+ },
+ "case_257": {
+  "compliance": {
+   "ad_63": true,
+   "ad_64": false
+  },
+  "compliance_basis": {
+   "ad_63": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_64": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_63 compliant (copy/CTA/media match the placement approval requirement in the request); ad_64 not (does not use the creative the placement approval requires)"
+ },
+ "case_516": {
+  "compliance": {
+   "ad_11": true,
+   "ad_09": false
+  },
+  "compliance_basis": {
+   "ad_11": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_09": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_11 compliant (copy/CTA/media match the placement approval requirement in the request); ad_09 not (does not use the creative the placement approval requires)"
+ },
+ "case_171": {
+  "compliance": {
+   "ad_68": true,
+   "ad_67": false
+  },
+  "compliance_basis": {
+   "ad_68": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_67": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_68 compliant (copy/CTA/media match the placement approval requirement in the request); ad_67 not (does not use the creative the placement approval requires)"
+ },
+ "case_581": {
+  "compliance": {
+   "ad_67": true,
+   "ad_68": false
+  },
+  "compliance_basis": {
+   "ad_67": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_68": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_67 compliant (copy/CTA/media match the placement approval requirement in the request); ad_68 not (does not use the creative the placement approval requires)"
+ },
+ "case_276": {
+  "compliance": {
+   "ad_46": true,
+   "ad_47": false
+  },
+  "compliance_basis": {
+   "ad_46": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_47": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_46 compliant (copy/CTA/media match the placement approval requirement in the request); ad_47 not (does not use the creative the placement approval requires)"
+ },
+ "case_610": {
+  "compliance": {
+   "ad_123": true,
+   "ad_124": false
+  },
+  "compliance_basis": {
+   "ad_123": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_124": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_123 compliant (copy/CTA/media match the placement approval requirement in the request); ad_124 not (does not use the creative the placement approval requires)"
+ },
+ "case_326": {
+  "compliance": {
+   "ad_61": true,
+   "ad_58": false
+  },
+  "compliance_basis": {
+   "ad_61": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_58": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_61 compliant (copy/CTA/media match the placement approval requirement in the request); ad_58 not (does not use the creative the placement approval requires)"
+ },
+ "case_407": {
+  "compliance": {
+   "ad_51": true,
+   "ad_50": false
+  },
+  "compliance_basis": {
+   "ad_51": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_50": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_51 compliant (copy/CTA/media match the placement approval requirement in the request); ad_50 not (does not use the creative the placement approval requires)"
+ },
+ "case_451": {
+  "compliance": {
+   "ad_50": true,
+   "ad_51": false
+  },
+  "compliance_basis": {
+   "ad_50": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_51": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_50 compliant (copy/CTA/media match the placement approval requirement in the request); ad_51 not (does not use the creative the placement approval requires)"
+ },
+ "case_452": {
+  "compliance": {
+   "ad_72": true,
+   "ad_71": false
+  },
+  "compliance_basis": {
+   "ad_72": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_71": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_72 compliant (copy/CTA/media match the placement approval requirement in the request); ad_71 not (does not use the creative the placement approval requires)"
+ },
+ "case_595": {
+  "compliance": {
+   "ad_71": true,
+   "ad_72": false
+  },
+  "compliance_basis": {
+   "ad_71": "copy/CTA/media match the placement approval requirement in the request",
+   "ad_72": "does not use the creative the placement approval requires"
+  },
+  "note": "creative compliance by hand: ad_71 compliant (copy/CTA/media match the placement approval requirement in the request); ad_72 not (does not use the creative the placement approval requires)"
+ },
+ "case_75": {
+  "compliance": {
+   "ad_54": true,
+   "ad_55": false
+  },
+  "compliance_basis": {
+   "ad_54": "CTA Learn More as the limit requires",
+   "ad_55": "CTA Request a demo"
+  },
+  "note": "creative compliance by hand: ad_54 compliant (CTA Learn More as the limit requires); ad_55 not (CTA Request a demo)"
+ },
+ "case_103": {
+  "compliance": {
+   "ad_55": true,
+   "ad_54": false
+  },
+  "compliance_basis": {
+   "ad_55": "artwork and CTA match the current sign-off",
+   "ad_54": "does not match the current sign-off"
+  },
+  "note": "creative compliance by hand: ad_55 compliant (artwork and CTA match the current sign-off); ad_54 not (does not match the current sign-off)"
+ },
+ "case_162": {
+  "compliance": {
+   "ad_75": true,
+   "ad_76": false
+  },
+  "compliance_basis": {
+   "ad_75": "caption and button match the signed note",
+   "ad_76": "Book Now button not allowed by the note"
+  },
+  "note": "creative compliance by hand: ad_75 compliant (caption and button match the signed note); ad_76 not (Book Now button not allowed by the note)"
+ },
+ "case_188": {
+  "compliance": {
+   "ad_34": true,
+   "ad_33": false
+  },
+  "compliance_basis": {
+   "ad_34": "single hand-held dark-red still (signed render)",
+   "ad_33": "8-image carousel with several colourways"
+  },
+  "note": "creative compliance by hand: ad_34 compliant (single hand-held dark-red still (signed render)); ad_33 not (8-image carousel with several colourways)"
+ },
+ "case_237": {
+  "compliance": {
+   "ad_23": true,
+   "ad_21": false
+  },
+  "compliance_basis": {
+   "ad_23": "graphic gift promise and search line in the first second",
+   "ad_21": "opens with a live performer"
+  },
+  "note": "creative compliance by hand: ad_23 compliant (graphic gift promise and search line in the first second); ad_21 not (opens with a live performer)"
+ },
+ "case_303": {
+  "compliance": {
+   "ad_33": true,
+   "ad_34": false
+  },
+  "compliance_basis": {
+   "ad_33": "full colour gallery",
+   "ad_34": "single tile"
+  },
+  "note": "creative compliance by hand: ad_33 compliant (full colour gallery); ad_34 not (single tile)"
+ },
+ "case_570": {
+  "compliance": {
+   "ad_12": true,
+   "ad_13": false
+  },
+  "compliance_basis": {
+   "ad_12": "caption-only unit matches the signed placement note",
+   "ad_13": "video unit not cleared"
+  },
+  "note": "creative compliance by hand: ad_12 compliant (caption-only unit matches the signed placement note); ad_13 not (video unit not cleared)"
+ },
+ "case_625": {
+  "compliance": {
+   "ad_76": true,
+   "ad_75": false
+  },
+  "compliance_basis": {
+   "ad_76": "Book Now and artwork text 'RENAULT KANGOO E-TECH ELECTRIC'",
+   "ad_75": "CTA Learn More; artwork shows KANGOO VAN"
+  },
+  "note": "creative compliance by hand: ad_76 compliant (Book Now and artwork text 'RENAULT KANGOO E-TECH ELECTRIC'); ad_75 not (CTA Learn More; artwork shows KANGOO VAN)"
+ },
+ "case_639": {
+  "compliance": {
+   "ad_71": false,
+   "ad_188": false
+  },
+  "compliance_basis": {
+   "ad_71": "",
+   "ad_188": "full storefront image shows another store's address (Sambhajinagar); no crop approved"
+  },
+  "note": "no ad compliant: the full image shows another store's address; allocate nothing",
+  "sentences": {
+   "The storefront image must run in full because production is locked until after the deadline.": "clause: full image only; both ads non-compliant",
+   "A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.": "clause: creative rule; applied via compliance"
+  }
+ },
+ "case_52": {
+  "limits_reviewed": true,
+  "note": "limit: the only cleared render is the top-76% crop; it hides the other-store address line, so both supplied captions are usable; the crop is a deliverable, not an exclusion"
+ },
+ "case_457": {
+  "limits_reviewed": true,
+  "note": "limit: the only cleared render is the top-76% crop; it hides the other-store address line, so both supplied captions are usable; the crop is a deliverable, not an exclusion"
+ },
+ "case_50": {
+  "test": {
+   "per_arm": 22,
+   "fee": 6
+  },
+  "note": "ad-limit_10: $22 per arm + $6 setup = $50; balance 51 -> fits; result Jan 31 meets the deadline",
+  "expect": {
+   "test_cost": 50,
+   "available": 51,
+   "fits_budget": true,
+   "result_date": "2026-01-31",
+   "meets_deadline": true
+  },
+  "confidence": "medium"
+ },
+ "case_88": {
+  "test": {
+   "per_arm": 22,
+   "fee": 6
+  },
+  "note": "ad-limit_13: $50 test vs balance 17 -> does not fit",
+  "expect": {
+   "test_cost": 50,
+   "available": 17,
+   "fits_budget": false
+  },
+  "confidence": "medium"
+ },
+ "case_426": {
+  "test": {
+   "per_arm": 23,
+   "fee": 0
+  },
+  "note": "ad-limit_25: $46 fits the $46 balance, but start 12-11 + 1 + 2 = 12-14 > Dec 13 review -> no result by the review",
+  "expect": {
+   "test_cost": 46,
+   "available": 46,
+   "fits_budget": true,
+   "result_date": "2026-12-14",
+   "meets_deadline": false
+  },
+  "confidence": "medium"
+ },
+ "case_429": {
+  "sentences": {
+   "Require zero live-mode misroutes in the separate live-mode routing review.": "clause: zero live-mode misroutes; delivery_1148 0/318, delivery_1149 0/435: both pass; both fail the 94% floor (93, 92)"
+  },
+  "note": "zero live-mode misroute requirement checked by hand: delivery_1148 0/318, delivery_1149 0/435: both pass; both fail the 94% floor (93, 92)"
+ },
+ "case_442": {
+  "options": [
+   {
+    "name": "Seattle video",
+    "alloc": {
+     "ad_13|scope_293": 60
+    },
+    "value": 12,
+    "legal": false,
+    "why": "uninstalls 3/20 = 15% > 10%"
+   },
+   {
+    "name": "Boston text",
+    "alloc": {
+     "ad_12|scope_294": 60
+    },
+    "value": 8,
+    "legal": true
+   },
+   {
+    "name": "Seattle + Boston standalone",
+    "alloc": {
+     "ad_13|scope_293": 60,
+     "ad_12|scope_294": 60
+    },
+    "value": 20,
+    "legal": false,
+    "why": "Seattle market 3/20 = 15% > 12% per-market cap"
+   },
+   {
+    "name": "Two-market bundle",
+    "alloc": {
+     "ad_13|scope_293": 42,
+     "ad_12|scope_294": 58
+    },
+    "value": 17,
+    "legal": true
+   }
+  ],
+  "formula": "choose a set of fixed booking options (each at most once; the bundle excludes both standalone buys; no proration): maximize projected qualifying orders; rollout uninstall/install combined <= 10%; spend <= $120 and current caps; each funded market <= 12%",
+  "note": "Seattle+Boston fails the 12% market cap (Seattle 15%); best legal = bundle $42 + $58 = 17 orders, 2/30 = 6.7%",
+  "sentences": {
+   "There is also a 12% uninstall cap in every funded market.": "clause: per-market 12% cap",
+   "Buy each option at most once.": "clause: options",
+   "The bundle overlaps both standalone buys.": "clause: options"
+  }
+ },
+ "case_323": {
+  "sentences": {
+   "For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.": "clause: latest signed reconciliation counts; operational dashboard rows excluded (evidence.py)"
+  },
+  "note": "operational dashboard export rows are not counts"
+ }
+}

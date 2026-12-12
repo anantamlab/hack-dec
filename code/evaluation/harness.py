@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import re
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -32,6 +33,7 @@ JSON_COLUMNS = [
     "comparisons_json", "evidence_refs_json",
 ]
 STATUSES = {"confirmed", "pending", "unavailable", "partial_window", "projected"}
+DEFAULT_HARNESS_VERSION = 2
 VALUE_TOL = Fraction(1, 200) + Fraction(1, 10**9)  # any correct half-up/half-even 2-dp display
 
 
@@ -902,7 +904,7 @@ def _oracle_checks(facts: CaseFacts, plan: dict, col: Collector, metrics: dict) 
 def evaluate_case(view: DatasetView, request: dict, row: dict | None, *, obligations: list[dict] | None = None,
                   trace_ids: set[str] | None = None, run_dir_given: bool = False,
                   requests_by_id: dict | None = None, reference_row: dict | None = None,
-                  oracle: bool = True) -> CaseEvaluation:
+                  oracle: bool = True, harness_version: int = 1, v2ctx: Any = None) -> CaseEvaluation:
     cid = request["case_id"]
     if row is None:
         return CaseEvaluation(case_id=cid, verdict="missing", mechanical_failures=[
@@ -922,8 +924,14 @@ def evaluate_case(view: DatasetView, request: dict, row: dict | None, *, obligat
             col.fail("LEAK_TRACE", f"trace holds {len(leaked)} ids of rows after as_of", "trace", evidence=leaked[:20])
     elif run_dir_given:
         col.warn("TRACE_MISSING", "no trace file for this case", "trace")
-    if oracle and parsed.get("allocations_json") is not None:
-        _oracle_checks(facts, plan, col, metrics)
+    if harness_version == 1:
+        if oracle and parsed.get("allocations_json") is not None:
+            _oracle_checks(facts, plan, col, metrics)
+    elif oracle:
+        from .v2 import apply_v2
+
+        metrics["harness_version"] = 2
+        apply_v2(v2ctx, request, row, col, metrics)
     if reference_row is not None:
         try:
             ref_plan = {cell_key(a): to_frac(a["allocation_usd"])
@@ -948,9 +956,20 @@ def read_output(path: Path) -> tuple[list[str], list[dict], bool]:
 
 def evaluate_rows(dataset_root: Path, requests_csv: Path, output_csv: Path, run_dir: Path | None = None, *,
                   obligations: dict[str, list[dict]] | None = None, reference_csv: Path | None = None,
-                  oracle: bool = True, view: DatasetView | None = None) -> list[CaseEvaluation]:
-    """One CaseEvaluation per request row (in request order), plus one per unknown output row."""
+                  oracle: bool = True, view: DatasetView | None = None,
+                  harness_version: int = DEFAULT_HARNESS_VERSION) -> list[CaseEvaluation]:
+    """One CaseEvaluation per request row (in request order), plus one per unknown output row.
+
+    harness_version 1 reproduces the tag `harness-v1` verdicts; 2 adds the request-aware checks of
+    evaluation/v2.py (holdout annotations only from env AUDIT_SEALED_DIR)."""
+    if harness_version not in (1, 2):
+        raise ValueError(f"harness_version must be 1 or 2, not {harness_version}")
     view = view or DatasetView(Path(dataset_root))
+    v2ctx = None
+    if harness_version == 2 and oracle:
+        from .v2 import V2Context
+
+        v2ctx = V2Context(Path(dataset_root))
     requests = read_requests(Path(requests_csv))
     req_ids = [r["case_id"] for r in requests]
     by_id = {r["case_id"]: r for r in requests}
@@ -983,7 +1002,8 @@ def evaluate_rows(dataset_root: Path, requests_csv: Path, output_csv: Path, run_
         tids = _trace_ids(run_dir, cid)
         ev = evaluate_case(view, by_id[cid], first.get(cid), obligations=(obligations or {}).get(cid),
                            trace_ids=tids, run_dir_given=run_dir is not None, requests_by_id=by_id,
-                           reference_row=refs.get(cid), oracle=oracle)
+                           reference_row=refs.get(cid), oracle=oracle, harness_version=harness_version,
+                           v2ctx=v2ctx)
         extra_fail = list(file_fail)
         if seen.get(cid, 0) > 1:
             extra_fail.append(Violation(code="CASE_DUPLICATE", severity="hard", path="file",
@@ -1035,6 +1055,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--usage-report", type=Path, default=None, help="write usage_report.md here (needs --run-dir)")
     ap.add_argument("--json", type=Path, default=None, help="write the CaseEvaluation list as JSON here")
     ap.add_argument("--no-oracle", action="store_true")
+    ap.add_argument("--harness-version", type=int, choices=(1, 2),
+                    default=int(os.environ.get("EVAL_HARNESS_VERSION") or DEFAULT_HARNESS_VERSION),
+                    help="1 = tag harness-v1 (structural); 2 = request-aware (default)")
     ap.add_argument("--semantic", default=None,
                     help="run the model-graded rubric: 'all' or comma-separated case ids (needs SUBQ_API_KEY "
                          "or ORCH_ENV_FILE)")
@@ -1043,7 +1066,8 @@ def main(argv: list[str] | None = None) -> int:
     obligations = json.loads(a.obligations.read_text(encoding="utf-8")) if a.obligations else None
     view = DatasetView(dataset)
     results = evaluate_rows(dataset, a.requests, a.output_csv, a.run_dir, obligations=obligations,
-                            reference_csv=a.reference_csv, oracle=not a.no_oracle, view=view)
+                            reference_csv=a.reference_csv, oracle=not a.no_oracle, view=view,
+                            harness_version=a.harness_version)
     if a.semantic:
         from . import semantic  # local import: the mechanical path needs no network client
 
@@ -1056,7 +1080,7 @@ def main(argv: list[str] | None = None) -> int:
                                    semantic.SemanticClient(key=key), ids)
     if a.json:
         a.json.write_text(json.dumps([r.model_dump(mode="json") for r in results], indent=1), encoding="utf-8")
-    meta = {"requests": str(a.requests), "output_csv": str(a.output_csv), "dataset": str(dataset),
+    meta = {"harness_version": a.harness_version, "requests": str(a.requests), "output_csv": str(a.output_csv), "dataset": str(dataset),
             "run_dir": str(a.run_dir) if a.run_dir else None}
     if a.report:
         write_evaluation_md(results, a.report, meta)

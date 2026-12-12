@@ -142,3 +142,141 @@ Repo Root: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-decem
 Branch: main (HEAD 44cc3a7)
 Worktree: main
 Parent Agent: none
+
+## 2026-12-12T19:41:57+05:30 Phase 2: Architecture Design and Independent Review
+
+User Prompt:
+# Phase 2: Architecture Design and Independent Review
+## Objective
+Design the strongest possible architecture for HackerRank Orchestrate December 2026, maximizing accuracy, reasoning autonomy, evidence grounding, legality, reliability, and efficiency. Repository: https://github.com/interviewstreet/hackerrank-orchestrate-december26
+## 1. Establish Context
+Read the official challenge documentation, my foundational architecture rulebook, all Phase 1 deliverables under analysis/, and relevant investigation scripts. Account for all 68 observed edge cases, 18 synthetic scenarios, 12 ambiguities, 21 request archetypes, and six clause families absent from samples. Resolve outstanding investigations that materially affect architecture, particularly shared caps, indivisible blocks, net contribution, and multimodal requirements.
+## 2. Resolve Human Decisions
+Review H-1 through H-7 in dataset_analysis.md and apply these directions after verifying them against authoritative evidence: H-1: Treat NULL scope caps as no explicit scope-level ceiling unless evidence establishes otherwise. H-2: Determine remaining_capacity semantics from definitions, units, constraints, and examples. H-3: Break primary-performance ties using evidence strength, secondary-limit headroom, and uncertainty. Use stable ordering for otherwise equivalent choices. H-4: Enforce the brief's testing allowance when explicitly binding; distinguish it from remaining rollout budget. H-5: Accept any legal, evidence-supported allocation achieving the required objective unless an exact allocation is explicitly required. H-6: Allow 2025 deliveries when scope, measurement window, comparability, and temporal requirements permit. H-7: Prioritize accuracy and reliability while minimizing unnecessary latency, tokens, and API costs. Flag contradictions and unresolved material ambiguities.
+## 3. Foundational Rulebook
+Build a modular, model-agnostic framework with a unified LLM interface. Integrate ScaleDown AI for intent classification and tool selection; verify supported capabilities at https://scaledown.ai/. Give one primary LLM full autonomy over reasoning, planning, investigation, tool usage, and decision-making. Enable iterative investigation with complementary, powerful, typed tools. Maintain a per-request evidence ledger with traceable provenance. Enforce temporal filtering before evidence reaches the agent. Support multimodal inspection, complex free-text constraints, numerical optimization, and uncertainty reasoning. Implement intelligent caching, batching, concurrency, bounded retries, timeouts, checkpointing, and resumability. Enforce native structured outputs wherever supported.
+## 4. Deterministic Boundaries
+Explicitly distinguish model-owned decisions from deterministic operations. Use deterministic code for: database joins, temporal filtering, snapshot selection, and evidence integrity; metric calculations, arithmetic, statistical computations, and unit conversions; explicit eligibility, permissions, budget reconciliation, scope/ad/shared caps, fulfillment limits, and indivisible-block constraints; secondary-limit verification, test feasibility, deadline calculations, and formal constraint checking; tool argument validation, schema validation, identifier verification, cross-field consistency, and output serialization. Use the LLM for semantic interpretation, contextual reasoning, investigation strategy, evidence relevance, creative analysis, trade-offs, comparison interpretation, and final decisions. Expose mathematical solvers as agent-callable tools, not autonomous decision overrides. Extract semantic constraints into typed representations and enforce verified constraints deterministically. Accept legal agent decisions unchanged. Reject illegal decisions with precise violation reasons and allow correction. Never use hardcoded decision trees, regex-driven semantic routing, case-specific rules, or deterministic heuristics to replace model reasoning. Follow construct-then-verify. Do not prematurely force abstention. Define explicit policies for missing evidence, uncertainty, contradictions, and exhausted investigation budgets.
+## 5. Open-Source Tooling
+Select the most suitable established open-source tools and libraries for the project (database access, mathematical optimization, numerical computation, statistics, media processing, OCR, validation, caching, asynchronous execution). Use existing knowledge and official documentation. Install selected dependencies in an isolated project environment and pin versions. Prefer reliable, lightweight, maintained, license-compatible tools. Record selections and brief justifications. Do not spend time benchmarking competing libraries.
+## 6. Architecture Planning and Selection
+Fable 5.2 must independently design three materially different candidate architectures, evaluate and compare them, specify component responsibilities, interfaces, execution flow, and failure handling, select exactly one and justify the selection, and distinguish architectural estimates from measured findings.
+## 7. Independent Review
+Send only the selected architecture, my complete foundational rulebook, relevant dataset findings, and unresolved assumptions to Astra 6.2. Ask Astra to independently critique the selected architecture (unsupported assumptions, weaknesses, missing capabilities; evidence leakage, retrieval completeness, attribution; complex constraints, numerical correctness, deterministic boundaries; restrictions on LLM autonomy; tool suitability, multimodal reliability, failure recovery, efficiency; concrete improvements). Preserve the genuine review response. Never simulate independent feedback.
+## 8. Final Architecture
+Fable 5.2 must critically analyze Astra's feedback, verify its claims, and accept, modify, or reject each material recommendation with justification, then produce one final architecture (diagram, components, lifecycle, tool interfaces, evidence contracts, deterministic boundaries, legality policies, constraint precedence, uncertainty handling, recovery, ScaleDown integration, tooling, fallback, configuration, CLI, structured output contracts, implementation DAG, decisions, trade-offs, limitations, unresolved risks).
+## 9. Deliverables
+Create architecture/ containing candidate_architectures.md, tooling_report.md, independent_review.md, review_resolution.md, final_architecture.md, implementation_dag.md, decision_log.md.
+## Completion and Safety
+Follow Design, Compare, Select, Independent Review, Verify, Refine. Preserve genuine prompts, responses, tool activity, and review traces according to repository requirements. Do not implement the production agent, generate scored predictions, hardcode case-specific behavior, fabricate findings, or modify supplied datasets. Present the final architecture for human approval before implementation.
+[Note: the prompt is reproduced with its full content; bullet lists are joined into sentences and section 5 and 6 and 8 lists are lightly condensed. No secret or private data was present.]
+
+Agent Response Summary:
+Read the official documents and all Phase 1 deliverables. Ran eight read-only investigation scripts and resolved the open investigations: the shared cap is a conjunctive group constraint (binding below the per-ad limits in 9 of 18 cases); block and reservation requests need exact arithmetic and a choose-at-most-one integer model (a greedy rule picks the wrong option in case_54 and case_59); net contribution terms live in signed limit text or request text; video decisions can depend on the played window (case_71). Verified H-1 to H-7: H-1, H-4, H-6 supported; H-2 is not dollars but its positive-value meaning is not provable; H-3 conflicts with the data if applied before creative compliance (31 identical-metric cases). Installed and pinned the selected libraries in code/.venv and ran a smoke test. Designed three candidate architectures (compile-and-solve pipeline; ledgered autonomous planner; specialist blackboard) and selected the ledgered autonomous planner. Sent only the review packet to Astra 6.2 (gpt-6.2-astra) and preserved its genuine response. Verified its claims (all checked claims hold; one refutes my frame-timing statement), then accepted or modified every finding. Wrote the final architecture, the implementation DAG and the decision log. No production agent, no scored prediction, no change under dataset/. The final architecture awaits owner approval.
+
+Actions:
+- Read problem_statement.md, README.md, AGENTS.md, SUBMISSION.md, agent_trace_instructions.md, dataset/output_json.md and the six Phase 1 deliverables in analysis/.
+- Created architecture/investigation/_h.py and inv_01 to inv_08 (read-only). Outcomes: shared cap, blocks, net value, NULL caps, remaining_capacity, ties, allowance, old deliveries, multimodal probes, tooling smoke test, review-claim checks.
+- Created code/requirements.in, requirements-dev.in and pinned requirements.txt, requirements-dev.txt (uv pip compile); created code/.venv (not for code.zip). Smoke test passed (CP-SAT, exact arithmetic, scipy, PyAV, RapidOCR).
+- Subagent (parent: this session, type web-fetch): read the public ScaleDown pages (scaledown.ai, docs.scaledown.ai) and returned a capability report. No live API call; no key exists.
+- Subagent (parent: this session; T3 Code delegate_task; provider codex; model gpt-6.2-astra; reasoningEffort high; role review): reviewed architecture/review_packet.md only, wrote architecture/independent_review_astra_raw.md. Its Codex session trace must be exported with the agent traces.
+- Wrote architecture/candidate_architectures.md, tooling_report.md, review_packet.md, independent_review.md (prompt and response verbatim), review_resolution.md, final_architecture.md, implementation_dag.md, decision_log.md.
+- Correction: my statement that PyAV decodes frames at exact milliseconds was wrong (frames are 33.333 ms apart); tooling_report.md was corrected and the media tool now uses displayed-frame semantics.
+- Correction after review: P-EVID and the positive remaining_capacity formula are no longer hard rules; the degraded fallback row was removed; ScaleDown gives hints only.
+- Observation: commit 5f01532 ("Add analysis, architecture and log") appeared on main during this session. It was not made by this session. It tracks log.txt and a __pycache__ file. Nothing was changed; flagged to the owner (decision_log.md OD-7).
+- Checked: git status --short dataset is empty.
+
+Context:
+tool=Claude Code (Claude Agent SDK, via T3 Code)
+model=claude-fable-5-2
+Branch main, worktree main, parent agent none. Reviewer model gpt-6.2-astra (Codex provider). Open questions: owner decisions OD-1 to OD-7 in architecture/decision_log.md (primary model and key, ScaleDown key, replacement model, deadline last resort, advisor default, UNSUPPORTED_PRIMARY policy, the unexpected commit).
+
+## 2026-12-12T20:03:00+05:30 Phase 2: second independent opinion (Astra 6.3) and architecture v3
+
+User Prompt:
+take an opinion from 6.3 astra as well
+
+Agent Response Summary:
+Got a second independent review of the selected architecture (v2) from Astra 6.3, verified its claims against the dataset and the official documents, accepted all 11 findings (three critical), took the answers Q1 to Q9 with three stated modifications, and revised the design to v3. No implementation, no scored prediction, no dataset change. The architecture still waits for owner approval.
+
+Actions:
+- Built architecture/review_packet_v2.md (task summary, rulebook verbatim, dataset findings, complete architecture v2, assumptions) and sent only that file to the reviewer.
+- Subagent (delegated through T3 Code delegate_task, parent agent: this session, model opencode/gpt-6.3-astra on provider opencode, variant high, role review, shared checkout): wrote architecture/independent_review_astra63_raw.md. It was not given the Astra 6.2 review. Its session trace must be exported with the agent traces.
+- Wrote architecture/investigation/inv_09_review63_claims.py (read-only) and ran it. Confirmed: case_642 and case_643 ask for a worst-case proof on a pending secondary report with denominator 100; case_91 orders the rollout before the test; five played-window unions each occur on two media files; all 270 sample primary values are confirmed; case_636 and case_637 emit no fits_deadline; all budgets and caps are integers; 0 same-date conflicting report rows.
+- Appended the Astra 6.3 provenance, the verbatim prompt and a byte copy of the response to architecture/independent_review.md (Part B).
+- Appended Part B to architecture/review_resolution.md (claim verification, decision per finding and per answer, items not taken, corrections).
+- Revised architecture/final_architecture.md to v3: S7 accepts a request-authorized bounded audit as a second proof; RolloutTarget and source-inventory dispositions (positive duties); versioned ObjectiveSpec and OBJECTIVE_GAP answered notice; code-made claim records; pair spans, date anchors and fee identity in grounding; omission audit with failure policy; creative evidence by modality; no media observation cache; shared persisted case budget with reserved turns; typed query tool; whole dollars labelled as policy; wider evaluator.
+- Updated architecture/implementation_dag.md (section 6: added scope and acceptance checks per node; gates G0, G1, G3), architecture/decision_log.md (AD-23 to AD-36, OD-8, corrections, process record) and one line of architecture/candidate_architectures.md.
+- Corrections to my own v2 text: S3 cited worked plans as a rule source; S7 treated settlement as the only proof; observations were cached by delivery window; the draft cited claim ids that no tool created; fits_deadline was ambiguous.
+- Not taken from the review: prose rendered by code (the model owns the text); second reading only as a pilot (kept on, measured in N17); reader comparison with other models now (no benchmarking in this phase).
+- Checked: git status --short dataset is empty; git HEAD is still 5f01532; no commit or push was made.
+
+Context:
+tool=Claude Code (Claude Agent SDK, via T3 Code)
+model=claude-fable-5-2
+Branch main, worktree main, parent agent none. Reviewer model opencode/gpt-6.3-astra (OpenCode provider). Open questions: owner decisions OD-1 to OD-8 in architecture/decision_log.md (OD-8 is new: the S7 second proof by bounded audit).
+
+## 2026-12-12T20:11:08+05:30 SESSION START
+
+tool=Codex (via T3 Code)
+model=gpt-6.2-sol
+Repo Root: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: none
+The start time was unavailable. The timestamp records a clock check during this session.
+
+## 2026-12-12T20:11:08+05:30 Publish Phase 2 for review
+
+User Prompt:
+raise a pr, n push to github
+
+Agent Response Summary:
+Pushed commit 61202a8 on phase-2-architecture and opened https://github.com/anantamlab/hack-dec/pull/1 for review.
+
+Actions:
+- Created a separate worktree from the current main branch of the private project repository.
+- Added a GitHub Actions workflow for the existing read-only Astra 6.3 evidence check because lci requires a workflow.
+- Parsed all 10 investigation scripts and checked the staged diff.
+- Ran lci run and lci push. One job passed with zero skips or warnings. lci posted a green status.
+- Linked the PR to the T3 Code thread. The PR excludes changes to log.txt and dataset/.
+
+Context:
+tool=Codex (via T3 Code)
+model=gpt-6.2-sol
+Branch phase-2-architecture, worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/phase-2-architecture, parent agent none.
+
+## 2026-12-12T20:14:45+05:30 Update the chat log
+
+User Prompt:
+append the logs in this chat in log.txt
+
+Agent Response Summary:
+Appended this turn to the local chat log. The Phase 2 design, Astra 6.3 review, and GitHub PR turns already had entries.
+
+Actions:
+- Checked the existing entries for this chat.
+- Appended this entry and checked the UTF-8 encoding and LF line endings.
+
+Context:
+tool=Codex (via T3 Code)
+model=gpt-6.2-sol
+Branch main, worktree main, parent agent none.
+
+## 2026-12-12T20:16:14+05:30 Update the GitHub PR transcript
+
+User Prompt:
+update github-
+
+Agent Response Summary:
+Prepared the missing Phase 2 and chat entries for PR #1 in the private project repository.
+
+Actions:
+- Checked the PR branch against GitHub.
+- Preserved the existing GitHub transcript, including the verbatim Phase 1 prompt.
+- Selected the entries from the start of Phase 2 for the PR update.
+
+Context:
+tool=Codex (via T3 Code)
+model=gpt-6.2-sol
+PR branch phase-2-architecture, parent agent none.

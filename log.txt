@@ -726,7 +726,115 @@ open question: live semantic call blocked by provider rate limit (HTTP 429)
 ## 2026-12-12T23:36:52+05:30 Phase 3 integration, baseline B0 and contingency run (integrator)
 
 User Prompt:
-Phase 3 brief (model/API configuration, PR #2 and repository hygiene, tooling, contract freeze and independent evaluation harness, parallel baseline tracks in worktrees, integration and measurement, complete baseline run with a contingency set, Git ownership and final report). Keys for SubQ Savant and ScaleDown were pasted: [REDACTED]. Mid-turn the user added backup keys: "use muse ember v1.1 : [REDACTED] or deepseek v4.1 flash: [REDACTED] (tokenrouter) if necessary".
+# Phase 3: Evaluation Harness and Baseline Implementation
+
+Architecture v3.1 is approved. Our immediate objective is a complete, reliable, evidence-grounded baseline that subsequent research can improve.
+
+## 1. Model and API Configuration
+
+- Primary LLM: SubQ Savant.
+- Intent classification and tool selection: ScaleDown AI.
+- API credentials are provided alongside this prompt.
+- Verify actual API capabilities, model identifiers, multimodal support, tool calling, structured outputs, rate limits, and usage accounting through a complete adapter exchange.
+- Preserve the unified model-agnostic interface.
+- Keep credentials in environment variables and exclude them from Git, traces, caches, and submission artifacts.
+- If a capability is unsupported, assess the implications and propose a compatible solution.
+
+## 2. Repository and Architecture
+
+Review and merge PR #2 following final diff verification.
+Resolve the stale checkout and tracked `.pyc` files.&#x20;
+
+The selected architecture remains the Ledgered Autonomous Planner v3.1.
+
+Three concerns remain:
+
+- The evaluation harness must precede baseline implementation to prevent circular validation.
+- Explicit challenge requirements, including bounded audits and mandatory rollout obligations, belong in the baseline.
+- Subsequent AutoResearch should retain four independent parallel tracks: evidence grounding, output correctness, safety, and optimisation.
+
+Consider these concerns when finalizing the implementation DAG.
+
+## 3. Open-Source Tooling
+
+Review the approved tooling report and identify the most suitable open-source libraries for each architectural component.
+
+- Consider structured retrieval, SQL querying, constraint solving, exact arithmetic, image and video analysis, OCR, schema validation, asynchronous execution, caching, tracing, and testing.
+- Select the best-fit library for each requirement based on correctness, reliability, performance, compatibility, maintenance, and licensing.
+- Install, configure, pin, and integrate the selected dependencies into the actual implementation.
+- Prefer mature open-source implementations over unnecessary custom implementations.
+- Verify that each dependency works correctly with representative challenge data.
+- Equip the agent with powerful, complementary domain-specific tools backed by these libraries, with typed arguments, clear descriptions, usage examples, and structured responses.
+- Document selected dependencies, their purpose, and significant engineering trade-offs.
+
+Exercise engineering judgment when selecting tools. Maximize practical agent capabilities while minimizing unnecessary complexity.
+
+## 4. Contract Freeze and Evaluation Harness
+
+Establish exact requirements, policy precedence, tool interfaces, schemas, metric definitions, CLI arguments, and acceptance criteria before implementation.
+
+Build an independent evaluation harness covering:
+
+- All 37 worked examples as a regression set.
+- Independent fixtures for the six clause families absent from worked examples.
+- Observed edge cases and synthetic boundary conditions from Phase 1.
+- Allocation legality, objective correctness, numerical accuracy, temporal leakage, evidence attribution, and output contracts.
+- Mutation and metamorphic tests, including acceptance of equivalent legal allocations.
+- Semantic correctness of creative analysis, comparison interpretation, and rationale grounding.
+- Runtime, token consumption, API cost, tool reliability, and failure rates.
+
+Distinguish mechanical correctness from semantic evaluation. Freeze the harness before baseline development and preserve independent expected results.
+
+## 5. Parallel Baseline Implementation
+
+Use the approved dependency-aware DAG to organize parallel implementation tracks in isolated Git worktrees.
+
+Preserve our foundational engineering principles:
+
+- One primary LLM owns interpretation, reasoning, investigation, planning, and final decisions.
+- ScaleDown assists intent classification and tool selection without restricting agent autonomy.
+- Deterministic code owns exact computation, temporal filtering, evidence integrity, explicit constraint enforcement, and output verification.
+- Powerful tools support iterative model-driven investigation.
+- Legal decisions are accepted unchanged; illegal decisions receive precise violations and correction opportunities.
+- Every material decision, metric, explanation, and citation is grounded in retrieved evidence.
+- Construct-then-verify, with explicit uncertainty and failure handling.
+
+Follow Plan → Implement → Run → Debug → Correct → Review.
+
+Each implementation track should have clear ownership, dependencies, measurable acceptance criteria, tests, and meaningful commits.
+
+## 6. Integration and Baseline Measurement
+
+Integrate independently verified components and run the complete regression harness.
+Investigate failures at their root cause rather than introducing case-specific patches.
+
+Measure actual accuracy, legality, evidence correctness, output validity, latency, token consumption, API costs, and recovery effectiveness.
+
+Use measured results to establish practical concurrency, timeouts, retry limits, and per-case budgets.
+Assess provider latency, multimodal processing, tool effectiveness, and investigation overhead.
+
+## 7. Complete Baseline Run
+
+Once the integrated baseline satisfies its acceptance criteria, execute all 500 scored requests.
+
+Preserve a complete, independently verified baseline submission with matching code, configuration, output, traces, and usage reports as our contingency.
+
+Keep scored outputs separate from development tuning. Preserve original request ordering and exact input-output correspondence.
+
+## 8. Git and Engineering Ownership
+
+Maintain meaningful commits, genuine append-only development transcripts, actual tool outputs, test results, and decision records.
+
+Raise PRs for independently reviewable implementation tracks and the integrated baseline.
+Verify diffs, CI results, dataset integrity, credential exclusion, and submission compliance.
+
+Challenge my assumptions wherever justified. Surface material trade-offs, blockers, and proposed alternatives with evidence.
+
+Report baseline metrics, unresolved failures, installed dependencies, resource consumption, PR links, and readiness for the four parallel AutoResearch tracks.
+
+AutoResearch begins as a separate phase after baseline acceptance.
+
+[Credential and follow-up note: Keys for SubQ Savant and ScaleDown were pasted: [REDACTED]. Mid-turn the user added backup keys: "use muse ember v1.1 : [REDACTED] or deepseek v4.1 flash: [REDACTED] (tokenrouter) if necessary".]
 
 Agent Response Summary:
 Integrated tracks A-E (PRs #3-#7), wrote the dossier, prompts, 8-tool layer, agent loop, run pipeline and commands, froze the evaluator as harness-v1 before any sample run, and ran the baselines. subq-savant-1.4 returned HTTP 429 for every request; on the 37 worked examples muse-ember-1.1 beat subq-savant-latest (36 pass/0 fail, p50 46 s vs 35 pass/1 missing, p50 139 s). Full run b0-full-muse-01: 500/500 accepted; evaluator 438 pass, 61 pass with warnings, 1 fail (case_642: evaluator has no request-text obligations for scored cases). Contingency set frozen (tag baseline-b0) and integrated PR #8 opened into main.

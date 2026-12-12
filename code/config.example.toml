@@ -27,7 +27,7 @@ price_input_per_m = 0.05
 [agent]
 max_turns = 14             # model turns before the reserved submit turns; set from measurement
 max_correction_rounds = 2  # reserved turns = 1 + this value
-case_timeout_s = 600
+case_timeout_s = 1200
 case_token_cap = 600000
 case_cost_cap_usd = 0.50
 max_images_per_case = 24

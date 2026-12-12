@@ -314,7 +314,7 @@ class CaseTools:
     def _t_calc(self, a, call_id):
         from ..calc import metrics as M  # Track A
         op = a.operation
-        o = {k: self._operand(v) for k, v in a.operands.items()}
+        o = {k: self._operand(v) for k, v in a.operands.items() if not (op == "sum" and k == "values")}
         req = self.st.sb.request
         if op == "cell_metrics":
             if a.cell is None:

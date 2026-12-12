@@ -50,7 +50,7 @@ class Advisor(_S):
 class Agent(_S):
     max_turns: int = 14
     max_correction_rounds: int = 2
-    case_timeout_s: float = 600
+    case_timeout_s: float = 1200
     case_token_cap: int = 600000
     case_cost_cap_usd: float = 0.50
     max_images_per_case: int = 24

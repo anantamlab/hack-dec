@@ -23,6 +23,7 @@ from .prompts import FINAL_TURN_MESSAGE, NO_TOOL_MESSAGE, PROMPT_VERSION, SYSTEM
 
 TRUNCATED_MESSAGE = ("Your last answer was cut off at the output limit. Think less and act: make the next tool call "
                      "now, with compact arguments.")
+LLM_OUTAGE_WAITS_S = (20, 45, 90)  # after the adapter's own 4 attempts; then the case fails and stays resumable
 RECOVERY_MESSAGE = ("A previous attempt on this request ended without an accepted plan. Its last draft and the exact "
                     "violations follow. Fix the violations (and only change what they require), then call submit_plan.")
 
@@ -137,7 +138,7 @@ async def solve_case(sb, *, settings, client, advisor, media, ledger_cls, regist
     reason = await _run_loop(messages, st, tools, specs, client, settings, trace, counters,
                              max_turns=ag.max_turns, reserved=1 + ag.max_correction_rounds, meter=meter, case_id=case_id)
     recovered = False
-    if st.accepted_row is None and reason not in ("budget_exhausted",):
+    if st.accepted_row is None and reason != "budget_exhausted" and not reason.startswith(("llm_error", "refusal")):
         last = st.verdicts[-1] if st.verdicts else None
         if st.last_draft is not None and last is not None:
             recovered = True
@@ -194,11 +195,17 @@ async def _run_loop(messages, st, tools, specs, client, settings, trace, counter
         req = ChatRequest(messages=messages, tools=specs, tool_choice="submit_plan" if final_mode else "auto",
                           max_output_tokens=pr.max_output_tokens, reasoning_effort=pr.reasoning_effort,
                           purpose="agent", case_id=case_id)
-        try:
-            resp = await client.complete(req)
-        except Exception as e:  # noqa: BLE001  the adapter already retried; this attempt ends
-            trace.event("llm_error", error=f"{type(e).__name__}: {e}")
-            return f"llm_error: {type(e).__name__}"
+        resp = None
+        for wait_s in (*LLM_OUTAGE_WAITS_S, None):
+            try:
+                resp = await client.complete(req)
+                break
+            except Exception as e:  # noqa: BLE001  the adapter already retried with short backoff
+                transient = type(e).__name__ == "LLMUnavailableError"
+                trace.event("llm_error", error=f"{type(e).__name__}: {e}", transient=transient, wait_s=wait_s)
+                if not transient or wait_s is None:
+                    return f"llm_error: {type(e).__name__}"
+                await asyncio.sleep(wait_s)  # provider overload (429 concurrency) or outage: same turn again
         counters["turns"] += 1
         am = Message(role="assistant", content=[TextPart(text=resp.text)] if resp.text else [],
                      tool_calls=resp.tool_calls, reasoning=resp.reasoning)

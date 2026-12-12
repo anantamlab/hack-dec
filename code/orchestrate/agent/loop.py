@@ -192,7 +192,12 @@ async def _run_loop(messages, st, tools, specs, client, settings, trace, counter
             final_mode = True
             messages.append(Message(role="user", content=[TextPart(text=FINAL_TURN_MESSAGE)]))
             trace.event("message", **_msg_for_trace(messages[-1]))
-        req = ChatRequest(messages=messages, tools=specs, tool_choice="submit_plan" if final_mode else "auto",
+        # Final mode offers only submit_plan, which forces a submission on every provider; the named
+        # tool_choice is sent only where the provider supports it (Muse Ember accepts "auto" only).
+        submit_only = [t for t in specs if t.name == "submit_plan"]
+        forced = final_mode and not counters.get("no_forced_tool_choice")
+        req = ChatRequest(messages=messages, tools=submit_only if final_mode else specs,
+                          tool_choice="submit_plan" if forced else "auto",
                           max_output_tokens=pr.max_output_tokens, reasoning_effort=pr.reasoning_effort,
                           purpose="agent", case_id=case_id)
         resp = None
@@ -201,6 +206,15 @@ async def _run_loop(messages, st, tools, specs, client, settings, trace, counter
                 resp = await client.complete(req)
                 break
             except Exception as e:  # noqa: BLE001  the adapter already retried with short backoff
+                if req.tool_choice != "auto" and "tool_choice" in str(e):
+                    counters["no_forced_tool_choice"] = 1
+                    req = req.model_copy(update={"tool_choice": "auto"})
+                    trace.event("llm_capability", note="forced tool_choice unsupported; auto with submit_plan only")
+                    try:
+                        resp = await client.complete(req)
+                        break
+                    except Exception as e2:  # noqa: BLE001
+                        e = e2
                 transient = type(e).__name__ == "LLMUnavailableError"
                 trace.event("llm_error", error=f"{type(e).__name__}: {e}", transient=transient, wait_s=wait_s)
                 if not transient or wait_s is None:

@@ -122,3 +122,18 @@ Without the sealed annotations, 28/200 holdout cases are unverified for the orac
 - `BREAKDOWN_NO_DIMENSION` is a word test; it cannot tell whether the named dimension is the one that reverses the ranking.
 - `FORECAST_STATUS_CONFIRMED` sees projections only through metric names.
 - The quoted-total check fires only when the estimate is exactly twice a quoted total and equals no quoted total.
+
+## Holdout validation (parent, once, before freeze)
+
+Run by the Phase 4 integrator with `AUDIT_SEALED_DIR` set, against the sealed holdout labels (200 cases; 69 with blind semantic labels). The harness-v2 author did not see these labels.
+
+| Item | Result |
+| --- | --- |
+| Holdout cases unverified with sealed annotations | 0 of 200 |
+| v2 fails on holdout | 2 (`TEST_COST_WRONG` + `TEST_FIT_WRONG`); both are audit defects (quoted total doubled): precision 2/2 |
+| Holdout semantic decision errors caught as fail | 1 of 3 (missed: proposed test against a binding clearance; breakdown question unanswered — both outside the deterministic checks, see "Rejected checks") |
+| `FORECAST_STATUS_CONFIRMED` vs labels | precision 5/6, recall 5/6 |
+| `BREAKDOWN_NO_DIMENSION` vs labels | precision 1/2, recall 1/2 |
+| `METRIC_SOURCE_DASHBOARD` vs labels | precision 1/1, recall 1/3 |
+
+Defect found by this validation and fixed before freeze: `case_642` still failed `S7_SECONDARY_NOT_PROVED` once its annotation was present. Cause: the v1 S7 violation uses the path `allocations[<scope>|<ad>]`, and the v2 override parsed only `allocations[<index>]`, so it skipped silently. Fix: parse both forms and record unmatched paths (`v2.py`); test `test_s7_override_accepts_both_path_forms`. This corrects a defect the audit had already specified (an authorized worst-case check must not fail S7); no threshold or rule was tuned on holdout labels. After the fix, B0 under v2 (sealed annotations): 85 pass / 413 pass_with_warnings / 2 fail; the only verdict change is `case_642` fail → pass_with_warnings.

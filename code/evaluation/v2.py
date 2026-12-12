@@ -337,11 +337,17 @@ def _apply(ctx: V2Context, request: dict, row: dict, col, info: dict) -> None:
         exp = X["exp"]
         allocs = _loads(row.get("allocations_json") or "[]")
         for v in s7:
+            # S7 paths come in two forms: allocations[<index>] and allocations[<scope_id>|<ad_id>]
             m = re.match(r"allocations\[(\d+)\]", v.path or "")
+            m2 = re.match(r"allocations\[([^|\]]+)\|([^\]]+)\]", v.path or "")
             try:
-                a = allocs[int(m.group(1))]
-                key = (a["ad_variant_id"], a["scope"]["scope_id"])
+                if m2:
+                    key = (m2.group(2), m2.group(1))
+                else:
+                    a = allocs[int(m.group(1))]
+                    key = (a["ad_variant_id"], a["scope"]["scope_id"])
             except Exception:
+                info.setdefault("s7_unmatched_path", []).append(v.path)
                 continue
             fundable = (key in {b[0] for b in exp["blocks"]}) if exp["blocks"] is not None else \
                 (key in exp["cell_info"] and not exp["cell_info"][key])

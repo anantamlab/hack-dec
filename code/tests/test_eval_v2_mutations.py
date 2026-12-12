@@ -283,3 +283,26 @@ def test_missing_annotation_never_fails(env, cid):
     stripped.ann = {k: v for k, v in ctx.ann.items() if k != cid}
     ev = evaluate_case(view, REQ[cid], DEV_ROWS[cid], requests_by_id=REQ, harness_version=2, v2ctx=stripped)
     assert ev.verdict != "fail"
+
+
+# ---------------------------------------------------------------- S7 override path forms
+@pytest.mark.parametrize("path", ["allocations[0]", "allocations[scope_9|ad_9]"])
+def test_s7_override_accepts_both_path_forms(env, monkeypatch, path):
+    """A v1 S7 fail on a cell the request-aware oracle proves fundable (for example an authorized
+    worst-case check) is removed, whatever the path form of the S7 violation."""
+    _, ctx = env
+    row = {"allocations_json": json.dumps([{"ad_variant_id": "ad_9", "scope": {"scope_id": "scope_9"},
+                                             "allocation_usd": 10}]),
+           "rationale": "", "comparisons_json": "[]", "creative_recommendations_json": "[]",
+           "decision_metrics_json": "[]", "evidence_refs_json": "[]"}
+    res = {"parse_status": "full", "verdict": "correct", "confidence": "high", "legality_violations": [],
+           "regret": 0, "regret_pct": 0, "optimal_value": 1, "submitted_value": 1, "optimal_allocations": []}
+    X = {"exp": {"blocks": None, "cell_info": {("ad_9", "scope_9"): []}}}
+    monkeypatch.setattr(v2.OC, "run_case", lambda *a, **k: (res, X))
+    monkeypatch.setattr(v2, "_test_checks", lambda *a, **k: None)
+    col = Collector()
+    col.fail("S7_SECONDARY_NOT_PROVED", "secondary pending", path)
+    info = {}
+    v2._apply(ctx, dict(next(iter(REQ.values())), case_id="case_x"), row, col, info)
+    assert "S7_SECONDARY_NOT_PROVED" not in {v.code for v in col.failures}
+    assert info.get("v1_overridden") == ["S7 ad_9|scope_9"]

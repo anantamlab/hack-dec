@@ -67,7 +67,8 @@ def cmd_resume(args) -> int:
 
 
 def cmd_evaluate(args) -> int:
-    from evaluation.harness import evaluate_rows, write_evaluation_md
+    """Thin wrapper over the independent evaluator CLI (evaluation.harness.main)."""
+    from evaluation.harness import main as eval_main
 
     settings = load_settings(getattr(args, "config", None))
     run_dir = settings.runs_dir() / args.run_id if args.run_id else None
@@ -82,18 +83,17 @@ def cmd_evaluate(args) -> int:
         print("give --run-id or --output-csv")
         return 1
     requests_csv = _requests_path(settings, args.requests)
-    results = evaluate_rows(settings.dataset_dir(), requests_csv, out_csv, run_dir)
-    report = Path(args.report) if args.report else CODE_DIR / "evaluation" / "evaluation.md"
-    meta = {"run_id": args.run_id, "output_csv": str(out_csv), "requests": str(requests_csv)}
+    report = Path(args.report) if args.report else (run_dir or CODE_DIR) / "evaluation.md"
+    argv = ["--requests", str(requests_csv), "--output-csv", str(out_csv), "--dataset", str(settings.dataset_dir()),
+            "--report", str(report)]
+    if run_dir is not None:
+        argv += ["--run-dir", str(run_dir), "--json", str(run_dir / "evaluation.json"),
+                 "--usage-report", str(run_dir / "usage_report.md")]
+    if requests_csv.name.startswith("sample_"):
+        argv += ["--reference-csv", str(settings.dataset_dir() / "sample_output.csv")]
     if args.semantic:
-        from evaluation import semantic as sem
-        meta["semantic"] = asyncio.run(sem.grade(settings, results, out_csv, requests_csv))
-    write_evaluation_md(results, report, meta)
-    counts: dict[str, int] = {}
-    for r in results:
-        counts[r.verdict] = counts.get(r.verdict, 0) + 1
-    print(json.dumps({"report": str(report), "verdicts": counts}, ensure_ascii=False))
-    return 0 if not counts.get("fail") and not counts.get("missing") else 4
+        argv += ["--semantic", "all"]
+    return eval_main(argv)
 
 
 def cmd_report(args) -> int:

@@ -62,11 +62,11 @@ def projection_floor(price: Decimal, hist_spend: Decimal, hist_outcomes: int) ->
 # orchestrate/solver/__init__.py   (CP-SAT, one worker, fixed seed; integer dollars)
 @dataclass
 class CellBounds: cell: CellRef; ub_usd: Decimal | None; block_price: Decimal | None; rate: Fraction | None
-def legal_cell_bounds(sb, metrics: dict[CellRef, CellMetrics], obligations: list[RegisteredObligation]) -> dict[CellRef, CellBounds]
-def solve(sb, metrics, obligations, objective: str, budget: Decimal, priority: list[CellRef] = (), candidates=None) -> dict
+def legal_cell_bounds(sb, metrics: dict[CellRef, CellMetrics], obligations: list[RegisteredObligation], judgments: list[Judgment] = ()) -> dict[CellRef, CellBounds]
+def solve(sb, metrics, obligations, objective: str, budget: Decimal, priority: list[CellRef] = (), candidates=None, judgments=()) -> dict
     # keys: allocations [{scope_id, ad_id, allocation_usd}], total_usd, objective_value, proved_optimal,
     #       binding [str], headroom {"scope|ad": usd}, excluded {"scope|ad": reason}
-def max_total(sb, metrics, obligations, cells: list[CellRef], budget: Decimal) -> Decimal   # T* for RolloutTarget
+def max_total(sb, metrics, obligations, cells: list[CellRef], budget: Decimal, judgments=()) -> Decimal   # T* for RolloutTarget
 ```
 
 ### Track B: model path (`orchestrate/llm/`, `orchestrate/advisor/`)

@@ -110,6 +110,7 @@ class BoundedAudit(_Ob):
     delivery_id: str
     metric: str
     denominator: int
+    adjudicated: int | None = Field(None, description="items already reviewed; code checks adjudicated + unresolved == denominator when given")
     known_events: int
     unresolved: int
     max_added_per_unresolved: int = 1

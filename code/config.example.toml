@@ -17,12 +17,15 @@ price_input_per_m = 0.10
 price_cached_input_per_m = 0.01
 price_output_per_m = 0.50
 
-[advisor]                  # ScaleDown: intent facets + one tool suggestion, hints only, fails open
+[advisor]                  # ScaleDown: intent facets, hints only, fails open
 enabled = true
 base_url = "https://api.scaledown.ai"
 api_key_env = "SCALEDOWN_API_KEY"
 timeout_s = 20
 price_input_per_m = 0.05
+deadline_s = 2.0           # the first model call waits at most this long; later facet batches are dropped
+toolcall = false           # Toolcall suggestion (never shown to the agent); probe still tests it
+cache = true               # answers cached by request text in <runs>/advisor_cache
 
 [agent]
 max_turns = 14             # model turns before the reserved submit turns; set from measurement

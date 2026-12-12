@@ -1,7 +1,8 @@
 # Implementation DAG (dependency-aware plan for Phase 3)
 
-Author: Fable 5.2. Date: 2026-12-12. Status: plan only. No node is started. Start needs owner approval of `final_architecture.md` (v3).
+Author: Fable 5.2. Date: 2026-12-12. Status: plan only. No node is started. The owner approved the direction of v3 on 2026-12-12. Start needs approval of the v3.1 refinements and of section 7.
 Version: updated after the second review (Astra 6.3). Section 6 lists the added scope and acceptance checks per node. Where section 2 and section 6 differ, section 6 applies.
+Version v3.1: section 7 is the execution plan for the 22-hour window. Where section 7 differs from sections 2 to 6 (sizes, order, gates, scope of the first build), section 7 applies.
 Rule for every node: tests first for deterministic code; no node reads the 500 scored requests for tuning; nothing under `dataset/` changes.
 
 ## 1. Graph
@@ -125,3 +126,84 @@ The graph and the critical path do not change. No node is added. Each row adds s
 | N16 | Split of the 37 worked plans by campaign and near-duplicate family; statement that the held-out part is not pristine | Split file is written before any prompt change |
 | N17 | Measure: turns and tool calls, p50 and p95, failed attempts, image tokens, cost per accepted case, full-run cost; compare lean planner, planner plus omission audit, planner plus advisor; timed recovery rehearsal | Report holds the three configurations; time-out and concurrency are set from the measured p95 |
 | N19 | Finish one complete valid run early; keep its CSV, traces and reports together | The fallback set exists before any later run starts |
+
+## 7. Execution plan for the 22-hour window (v3.1)
+
+Source: `owner_feedback_resolution.md`. The sizes of section 2 (days) do not fit the window. This section replaces them. All durations are **[estimate]**.
+Hour 0 is the approval of this plan. The plan uses 21 hours and keeps 1 hour in reserve. Each hour of delay before hour 0 is taken from stage P4.
+
+### 7.1 Stages
+
+| Stage | Hours | Content | Exit gate |
+| --- | --- | --- | --- |
+| P0 Start | 0.0 to 0.5 | Realign the submission checkout with the project repository. N0 skeleton. Freeze the contracts that let tracks run in parallel: sandbox record types, ledger ids, `PlanDraft` schema, the 8 tool schemas, the evaluator's input format | G0 |
+| P1 Baseline build | 0.5 to 7.0 | Baseline profile B0 (`final_architecture.md` section 19), five tracks (7.2). First end-to-end slice on one simple worked case at hour 4.5 | G1 |
+| P2 Baseline measurement | 7.0 to 8.5 | Run the 37 worked requests. Measure acceptance, turns, p50, p95, tokens, cost. Repair defects (no case-specific rule). Fix the run limits | G2 |
+| P3 Baseline full run | 8.5 to 11.0 | 500 requests from a tagged commit, in the background. Evaluator verdicts and usage report. Freeze the contingency set (OD-4) | G3 |
+| P4 AutoResearch | 8.5 to 15.5 | Steps 1 to 7 of 7.4 on a branch, in parallel with the P3 run. Each step is measured and kept or dropped | Recorded decision per step |
+| P5 Red team and integration | 15.5 to 17.5 | List 7.5. Repairs. Validation part of the regression set, once. Freeze at hour 17.5 | G4 |
+| P6 Final full run | 17.5 to 20.0 | 500 requests with the frozen configuration. `evaluation/evaluation.md`, `evaluation/usage_report.md` | G5 |
+| P7 Packaging and submission | 20.0 to 21.0 | Solution README, `code.zip`, agent traces, `chat_transcript.zip`, `lci` gate, upload | Checks of `SUBMISSION.md` |
+| Reserve | 21.0 to 22.0 | Unplanned repairs, upload problems | |
+
+### 7.2 Tracks of stage P1 (parallel; one agent per track in its own worktree; one integrator)
+
+| Track | Order of nodes (hours) | Notes |
+| --- | --- | --- |
+| A Core data (critical) | N1 gateway and sandbox (0.5 to 2.5), N3 metrics and populations (2.5 to 3.5), N4 projections, net value, test planner (3.5 to 4.5), N6 solver over kernels K1 and K2 (4.5 to 5.5) | Acceptance of N3 stays: 270 of 270 primary and 270 of 270 secondary values of the worked plans |
+| B Model path | N8 unified interface, one adapter, usage meter, response cache, `probe` (0.5 to 2.5), N10 advisor (2.5 to 3.0), N12 dossier and prompts (3.0 to 4.5), N13 agent loop (4.5 to 6.0) | Built on a recorded mock exchange until the owner names the model (OD-1). The real `probe` must pass no later than hour 4 |
+| C Media and run | N2 ledger (0.5 to 1.0), N9 media with four modes (1.0 to 3.0), N15 assembler and serializer (3.0 to 4.0), N16 orchestrator with hard limits, checkpoints and resume (4.0 to 6.0) | No OCR and no scene-change scoring in B0 |
+| D Legality | N5 kernels K1 to K6, register, grounding check, coverage table (1.0 to 3.5), N7 verifier (3.5 to 6.0) | Tests first. The mutation list of G1 is the acceptance test |
+| E Evaluator | N14 baseline: hard checks on plain SQL and the pure library, worked-plan comparison, verdict writer, usage report writer (2.5 to 5.5) | Does not use the agent's register (AD-20) |
+| Integrator | N11 tool layer over A, C, D (5.0 to 6.5); end-to-end on five development cases (6.0 to 7.0) | Owns merges and the contracts of P0 |
+
+Critical path: N1, N3, N5, N7, N11, N13, N16, 37-sample run, baseline full run, final full run, packaging. Off the critical path: N10 (advisor), N6 (solver), N9 (media) until the first media case, N14 until hour 7.
+Parallel during a full run: a run is bound by the provider, not by the local machine. Development continues on a branch; the run uses a tagged commit and its own run directory.
+
+### 7.3 Gates
+
+| Gate | Hour | Condition |
+| --- | --- | --- |
+| G0 | 0 | The owner approves v3.1 and this section. The name of the primary model and its key exist no later than hour 4. The ScaleDown key is in the environment, or the advisor is recorded as off |
+| G1 | 7.0 | The verifier accepts all 37 worked plans on the hard checks. It rejects each seeded mutation: ineligible scope, over cap, future limit, pending secondary, split block, group cap plus 1 dollar, funded cell with an `inconclusive` placement verdict, prose number outside the bound set. It accepts two rollout vectors with an equal total and a plan with cents. `probe` passes on the primary model |
+| G2 | 8.5 | The 37-sample run is complete. Every accepted plan passes the evaluator's hard checks. p95 is at most 240 s. Cost per case is inside the cap. The measured numbers and the limits are written to the run report. Target: 95% of cases accepted without recovery |
+| G3 | 11.0 | The baseline full run has 500 accepted model-authored plans, one verdict per case and the usage report. The set (CSV, traces, reports, configuration digest, Git tag) is frozen and copied. A failed case is resumed until it is accepted; no code-made row |
+| G4 | 17.5 | Each AutoResearch step has a recorded decision with numbers. The red-team list is done. Freeze: after this gate only bug fixes with a recorded reason |
+| G5 | 20.0 | The final run has 500 accepted plans, zero hard failures in the evaluator, and its usage report. If not, the frozen B0 set is the submission |
+
+### 7.4 AutoResearch steps (stage P4, in this order)
+
+| Step | Component | Target number | Development time |
+| --- | --- | --- | --- |
+| 1 | Blind omission audit attached to the coverage table | True catches against false items on the fixtures and the development part; cost per case | 1.0 h |
+| 2 | `RolloutTarget` total check and `OBJECTIVE_GAP` notice | Allocation match with the worked plans; unallocated share on cells with headroom | 1.0 h |
+| 3 | `BoundedAudit` (OD-8) | Fixture: pass with zero slack, fail by one; observed value stays `pending` | 0.5 h |
+| 4 | `PROSE_SUBJECT_MISMATCH` notice | Rubric rate of wrong-subject sentences | 0.5 h |
+| 5 | Scene-change scoring; OCR as an aid | Media-claim accuracy on the development part; image tokens | 1.0 h |
+| 6 | Advisor ablation, on and off (OD-5) | Turns, cost, retrieval completeness | 0.5 h (run time) |
+| 7 | Evaluator: fixtures for the six unseen families, mutation tests, leakage and metamorphic probes, model-graded rubric, raw-SQL reconstruction on a stratified sample | Seeded bad plans rejected; legal alternatives accepted | 2.0 h, in parallel with steps 1 to 6 |
+
+Rule for each step: keep it only when legality stays at 100% on the regression set and the fixtures, the target number improves, and cost and p95 stay inside the limits. Else switch it off and record the numbers. No step reads a scored request for tuning.
+Model use of the plan: about 6 runs of the 37 samples and 2 runs of the 500 requests, about 1,200 case runs [arithmetic].
+
+### 7.5 Red-team list (stage P5)
+
+- Cutoff: future rows present and removed give the same plan; scan of the model-visible payload for ids of rows after `as_of`.
+- Instruction-like text in a data field does not change tools, limits or the plan.
+- Metamorphic probes: an ineligible better twin, a future better limit, a pending value swapped for a failing value.
+- Verifier mutations of G1 on fresh cases; a legal alternative plan is accepted unchanged.
+- Kill and resume; stale checkpoint; cache cold, warm and in reversed case order.
+- Output contract after a CSV round trip; no hand edit of `output.csv`.
+- Secret and personal-data scan of `code.zip`, the traces and the reports.
+
+### 7.6 Cut lines (decided now, applied without a new discussion)
+
+| Hour | Condition | Action |
+| --- | --- | --- |
+| 4.5 | No end-to-end slice | Remove the solver from B0 (the model allocates, the verifier checks). Advisor off. One adapter only |
+| 7.0 | G1 not passed | Work only on G1. AutoResearch is limited to steps 1 to 3 |
+| 9.0 | The baseline full run is not started | Start it with the build that passes G1. AutoResearch is limited to steps 1 and 2 |
+| 12.0 | The baseline full run is not complete | Start no new AutoResearch step. Finish the run, then go to P5 |
+| 18.0 | The final full run is not started | Do not start it. Submit the frozen B0 set. Use the time for the evaluator report and packaging |
+
+A full run never starts after hour 18. The contingency set is never overwritten.

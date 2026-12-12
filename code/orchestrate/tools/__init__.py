@@ -105,6 +105,19 @@ def with_value_ids(ledger, m: CellMetrics) -> CellMetrics:
                                 "secondary": sec})
 
 
+def audit_results(binding, request) -> dict[str, dict]:
+    """Code-computed bounded-audit result per binding BoundedAudit (assembler and model read it by O id)."""
+    from ..calc import stats
+    out = {}
+    for ro in binding:
+        b = ro.body
+        if getattr(b, "type", None) == "BoundedAudit":
+            out[ro.obligation_id] = stats.bounded_audit(b.known_events, b.unresolved, b.max_added_per_unresolved,
+                                                        b.denominator, request.secondary_operator,
+                                                        request.secondary_limit_pct)
+    return out
+
+
 @dataclass
 class CaseState:
     sb: Sandbox
@@ -418,8 +431,13 @@ class CaseTools:
         if a.add:
             res += reg.add(list(a.add))
         self._refresh_unit_values()
-        return {"ok": True, "results": [{"obligation_id": r.obligation_id, "type": r.body.type, "status": r.status, "reason": r.reason}
-                                        for r in res]}
+        audits = audit_results(self.st.register.binding(), self.st.sb.request)
+        self.st.test_results.update(audits)
+        out = {"ok": True, "results": [{"obligation_id": r.obligation_id, "type": r.body.type, "status": r.status, "reason": r.reason}
+                                       for r in res]}
+        if audits:
+            out["bounded_audits"] = audits
+        return out
 
     def _refresh_unit_values(self):
         """Binding UnitEconomics clauses feed the net-value metrics of the cells they cover.
@@ -496,6 +514,11 @@ class CaseTools:
                 ro = next((r for r in self.st.register.all() if r.obligation_id == c.test_terms_id), None)
                 if ro is not None and isinstance(ro.body, TestTerms):
                     self.st.test_results[c.test_terms_id] = testplan.plan_test(ro.body, self.st.sb.request.budget_usd, rollout)
+        for oid in [k for k in self.st.test_results if k.startswith("O") and k[1:].isdigit()
+                    and k not in {r.obligation_id for r in self.st.register.binding()}
+                    and "worst_case_pct" in self.st.test_results[k]]:
+            del self.st.test_results[oid]  # a withdrawn audit no longer applies
+        self.st.test_results.update(audit_results(self.st.register.binding(), self.st.sb.request))
         verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics)
         row = None
         if verdict.accepted:

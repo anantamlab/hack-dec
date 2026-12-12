@@ -21,3 +21,21 @@ def test_bad_arguments_return_typed_errors():
     assert res["error"]["code"] == "INVALID_JSON"
     res, _ = asyncio.run(t.call("no_such_tool", {}, "c3"))
     assert res["error"]["code"] == "UNKNOWN_TOOL"
+
+
+def test_audit_results_from_binding_bounded_audit():
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from orchestrate.contracts.obligations import BoundedAudit, Span
+    from orchestrate.tools import audit_results
+
+    span = [Span(source="case_x", text="review 100 items")]
+    body = BoundedAudit(spans=span, report_id="secondary-report_1", delivery_id="delivery_1", metric="complaint_rate",
+                        denominator=100, known_events=0, unresolved=2, max_added_per_unresolved=1)
+    ro = SimpleNamespace(obligation_id="O1", body=body)
+    req = SimpleNamespace(secondary_operator="<=", secondary_limit_pct=Decimal("2"))
+    res = audit_results([ro], req)["O1"]
+    assert res["passes"] is True and res["zero_slack"] is True and res["worst_case_pct"] == 2
+    res = audit_results([ro], SimpleNamespace(secondary_operator="<=", secondary_limit_pct=Decimal("1.5")))["O1"]
+    assert res["passes"] is False

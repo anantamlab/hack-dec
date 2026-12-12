@@ -17,6 +17,7 @@ from evaluation.harness import (
 from orchestrate.contracts.plan import OUTPUT_COLUMNS
 
 DS = Path(__file__).resolve().parents[2] / "dataset"
+CRLF = b"\r\n" in (DS / "sample_output.csv").read_bytes()  # depends on the checkout (core.autocrlf)
 EVAL = Path(__file__).resolve().parents[1] / "evaluation"
 
 
@@ -199,10 +200,21 @@ def test_cli_runs(tmp_path, capsys):
                "--report", str(tmp_path / "evaluation.md"), "--no-oracle"])
     assert rc == 0
     s = json.loads(capsys.readouterr().out)
-    assert s["cases"] == 37 and s["by_verdict"] == {"pass_with_warnings": 37}
+    assert s["cases"] == 37 and s["by_verdict"] == ({"pass_with_warnings": 37} if CRLF else {"pass": 37})
     assert (tmp_path / "evaluation.md").read_text(encoding="utf-8").count("| case_") >= 37
 
 
 def test_summary_counts(sample_results):
     s = summarize(sample_results)
-    assert s["cases"] == 37 and s["by_code"] == {"CSV_LINE_ENDINGS": 37}
+    assert s["cases"] == 37 and s["by_code"] == ({"CSV_LINE_ENDINGS": 37} if CRLF else {})
+
+
+def test_crlf_output_warns_only(tmp_path):
+    """The sample file is CRLF or LF depending on the checkout; both line endings are checked here."""
+    raw = (DS / "sample_output.csv").read_bytes().replace(b"\r\n", b"\n")
+    for name, data, warn in (("lf.csv", raw, False), ("crlf.csv", raw.replace(b"\n", b"\r\n"), True)):
+        (tmp_path / name).write_bytes(data)
+        res = evaluate_rows(DS, DS / "sample_marketing_requests.csv", tmp_path / name, oracle=False)
+        assert all(not r.mechanical_failures for r in res)
+        codes = {v.code for r in res for v in r.mechanical_warnings}
+        assert codes == ({"CSV_LINE_ENDINGS"} if warn else set())

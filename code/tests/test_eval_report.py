@@ -38,7 +38,7 @@ def test_evaluation_md_one_verdict_per_case(tmp_path):
     table = text.split("## Verdict per case", 1)[1]
     for r in results:
         assert table.count(f"| {r.case_id} | {r.verdict} |") == 1
-    assert "CSV_LINE_ENDINGS" in text and "unverified" in text
+    assert "unverified" in text
 
 
 def test_evaluation_md_with_run_dir_and_semantic(tmp_path):

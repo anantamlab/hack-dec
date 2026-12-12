@@ -30,6 +30,16 @@ def _cell(text: Any) -> str:
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
+def _semantic_cell(sem: dict) -> str:
+    """Short semantic summary: rubric result and failed criteria; reasons stay in the JSON output."""
+    rubric = sem.get("rubric") or "unverified"
+    if rubric == "fail" and sem.get("failed"):
+        return f"semantic fail: {sem['failed']}"
+    if rubric in ("pass", "fail", "error"):
+        return f"semantic {rubric}"
+    return str(rubric)
+
+
 def _codes(vs) -> str:
     c = Counter(v.code for v in vs)
     return ", ".join(f"{k}" + (f" x{n}" if n > 1 else "") for k, n in sorted(c.items())) or "-"
@@ -205,7 +215,7 @@ def write_evaluation_md(results: Iterable[CaseEvaluation], path: Path, run_meta:
               "| case_id | Verdict | Failures | Warnings | Allocation match | Objective gap | Semantic |",
               "| --- | --- | --- | --- | --- | ---: | --- |"]
     for r in results:
-        sem = ", ".join(f"{k}={v}" for k, v in sorted(r.semantic.items())) or "unverified"
+        sem = _semantic_cell(r.semantic)
         gap = r.metrics.get("objective_gap")
         lines.append(f"| {r.case_id} | {r.verdict} | {_cell(_codes(r.mechanical_failures))} | "
                      f"{_cell(_codes(r.mechanical_warnings))} | {r.metrics.get('allocation_match', '-')} | "

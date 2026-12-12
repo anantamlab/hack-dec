@@ -1035,11 +1035,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--usage-report", type=Path, default=None, help="write usage_report.md here (needs --run-dir)")
     ap.add_argument("--json", type=Path, default=None, help="write the CaseEvaluation list as JSON here")
     ap.add_argument("--no-oracle", action="store_true")
+    ap.add_argument("--semantic", default=None,
+                    help="run the model-graded rubric: 'all' or comma-separated case ids (needs SUBQ_API_KEY "
+                         "or ORCH_ENV_FILE)")
     a = ap.parse_args(argv)
     dataset = a.dataset or a.requests.parent
     obligations = json.loads(a.obligations.read_text(encoding="utf-8")) if a.obligations else None
+    view = DatasetView(dataset)
     results = evaluate_rows(dataset, a.requests, a.output_csv, a.run_dir, obligations=obligations,
-                            reference_csv=a.reference_csv, oracle=not a.no_oracle)
+                            reference_csv=a.reference_csv, oracle=not a.no_oracle, view=view)
+    if a.semantic:
+        from . import semantic  # local import: the mechanical path needs no network client
+
+        key = semantic.api_key()
+        if key is None:
+            ap.error("--semantic needs SUBQ_API_KEY or ORCH_ENV_FILE")
+        ids = None if a.semantic == "all" else set(a.semantic.split(","))
+        _, rows, _ = read_output(a.output_csv)
+        semantic.grade_evaluations(view, read_requests(a.requests), rows, results,
+                                   semantic.SemanticClient(key=key), ids)
     if a.json:
         a.json.write_text(json.dumps([r.model_dump(mode="json") for r in results], indent=1), encoding="utf-8")
     meta = {"requests": str(a.requests), "output_csv": str(a.output_csv), "dataset": str(dataset),

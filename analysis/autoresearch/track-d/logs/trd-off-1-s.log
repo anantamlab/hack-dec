@@ -1,0 +1,10 @@
+{
+ "run_id": "trd-off-1-s",
+ "accepted": 37,
+ "skipped": 0,
+ "failed": {},
+ "wall_s": 296.047,
+ "output": "C:\\Users\\arsat\\OneDrive\\Desktop\\hack-dec\\wt-track-d-optimisation\\runs\\trd-off-1-s\\output.csv",
+ "csv_problems": [],
+ "missing": null
+}

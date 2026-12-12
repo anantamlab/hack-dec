@@ -1,0 +1,13 @@
+{
+ "cases": 500,
+ "by_verdict": {
+  "missing": 446,
+  "pass_with_warnings": 43,
+  "pass": 11
+ },
+ "by_code": {
+  "BREAKDOWN_NO_DIMENSION": 3,
+  "CASE_MISSING": 446,
+  "INTERNAL_LABEL_IN_TEXT": 43
+ }
+}

@@ -8,6 +8,7 @@ with a shorter-answer instruction; (3) a rejected final plan gets correction rou
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import time
 from dataclasses import dataclass, field
@@ -76,7 +77,7 @@ def _msg_for_trace(m: Message) -> dict:
 def _advisor_hints(adv: dict | None) -> str | None:
     if not adv or adv.get("error"):
         return None
-    facets = {k: v for k, v in (adv.get("facets") or {}).items() if v and v >= 0.5}
+    facets = {k: v for k, v in (adv.get("facets") or {}).items() if v and v >= 0.6}  # measured: 0.5 admits wrong facets
     if not facets:
         return None
     return ("ADVISORY FACETS (a small classifier; may be wrong, you decide): "
@@ -112,13 +113,14 @@ async def solve_case(sb, *, settings, client, advisor, media, ledger_cls, regist
     t0 = time.monotonic()
     case_id = sb.request.case_id
     trace = Trace(trace_path, trace_sink)
-    st, dossier = build_state(sb, settings, media, ledger_cls, register_cls)
-    tools = CaseTools(st)
     specs = tool_specs()
+    adv_task = asyncio.create_task(advisor.advise(case_id, sb.request.question, specs)) if advisor is not None else None
+    st, dossier = await asyncio.to_thread(build_state, sb, settings, media, ledger_cls, register_cls)
+    tools = CaseTools(st)
     adv = None
-    if advisor is not None:
+    if adv_task is not None:
         try:
-            adv = await advisor.advise(case_id, sb.request.question, specs)
+            adv = await adv_task
         except Exception as e:  # noqa: BLE001  advisory path fails open
             adv = {"error": str(e)}
     trace.event("start", case_id=case_id, prompt_version=PROMPT_VERSION, sandbox_digest=sb.digest,

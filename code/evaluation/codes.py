@@ -57,6 +57,13 @@ FAIL = {
     "OBL_ROLLOUT_TARGET": "rollout total on the covered cells differs from the maximum the rules permit",
     "DELIVERABLE_MISSING": "a deliverable the request asks for is missing",
     "INVENTORY_MISSING": "a completed comparison the request depends on is not reported",
+    # harness-v2 only (request-aware oracle and deliverables; see evaluation/v2.py)
+    "ORACLE_ILLEGAL": "allocation breaks a rule of the request-aware oracle (cell not fundable, cap, block, at-most-K, option)",
+    "ORACLE_REGRET": "submitted objective is more than 0.5% below the request-aware optimum (high-confidence oracle)",
+    "FOLLOWUP_CONDITION": "a conditional follow-up test is proposed (or omitted) against the request's settled-zero condition",
+    "TEST_COST_WRONG": "estimated_cost_usd differs from the quoted test terms (incl. a quoted total read as per-arm)",
+    "TEST_FIT_WRONG": "fits_budget differs from quoted test cost <= budget - rollout",
+    "TEST_DEADLINE_WRONG": "fits_deadline differs from result_date <= the date the request asks about",
 }
 
 WARN = {
@@ -68,9 +75,18 @@ WARN = {
     "METRIC_UNVERIFIED": "value not recomputable (e.g. net value without a unit value)",
     "CITATION_SUPERSEDED": "a cited outcome/secondary row is visible but superseded by a later snapshot",
     "COMPARISON_NOT_REPORTED": "a visible completed comparison of the case is neither analyzed nor cited",
+    # harness-v1 only (structural oracle; ignores request text; not emitted by v2)
     "OBJECTIVE_GAP": "the structural oracle finds a legal plan with a better objective value",
     "UNALLOCATED_WITH_HEADROOM": "money left while a legal passing cell has headroom (structural rules only)",
     "TRACE_MISSING": "run_dir given but no trace for this case",
+    # harness-v2 only
+    "ORACLE_UNVERIFIED": "request text has unread clauses and no hand review; optimality and text rules not verified",
+    "ORACLE_UNCERTAIN": "request-aware oracle finds a defect at medium confidence or under an ambiguous reading",
+    "SECONDARY_PROOF_UNVERIFIED": "v1 S7 on a case with unread request text (a bounded check may be authorized)",
+    "INTERNAL_LABEL_IN_TEXT": "client text holds internal value labels (D12, M1, O2, M?) instead of numbers",
+    "FORECAST_STATUS_CONFIRMED": "a projected value (forecast, net value at a price) carries status confirmed",
+    "METRIC_SOURCE_DASHBOARD": "qualifying_outcomes is an operational dashboard count while a settled count exists",
+    "BREAKDOWN_NO_DIMENSION": "'which breakdown matters' answered without the delivery dimension that differs",
 }
 
 ALL = {**FAIL, **WARN}

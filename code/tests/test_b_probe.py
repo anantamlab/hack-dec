@@ -5,7 +5,6 @@ import asyncio
 import json
 
 import httpx
-import pytest
 
 from orchestrate import commands
 from orchestrate.config import Settings
@@ -72,8 +71,10 @@ def test_probe_reports_failure_without_raising(tmp_path, monkeypatch):
     reset_breakers()
 
 
-def test_other_commands_not_implemented():
-    for fn in (commands.cmd_run, commands.cmd_resume, commands.cmd_evaluate, commands.cmd_report,
-               commands.cmd_inspect_case):
-        with pytest.raises(NotImplementedError):
-            fn(None)
+def test_resume_unknown_run_returns_error(tmp_path, monkeypatch, capsys):
+    import argparse
+    monkeypatch.setenv("ORCH_CONFIG", "")
+    monkeypatch.setattr(commands, "load_settings", lambda *_: __import__("orchestrate.config", fromlist=["Settings"])
+                        .Settings.model_validate({"paths": {"runs": str(tmp_path)}}))
+    assert commands.cmd_resume(argparse.Namespace(run_id="nope", config=None)) == 1
+    assert "no run nope" in capsys.readouterr().out

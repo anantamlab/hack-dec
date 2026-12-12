@@ -18,3 +18,5 @@ jobs:
           python-version: '3.11'
       - name: Reproduce architecture review evidence
         run: python -B -X utf8 architecture/investigation/inv_09_review63_claims.py
+      - name: Reproduce owner review evidence
+        run: python -B -X utf8 architecture/investigation/inv_10_owner_feedback.py

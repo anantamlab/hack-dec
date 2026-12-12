@@ -281,9 +281,7 @@ async def run_cases(case_ids: list[str], solve: Callable[[CaseContext], Awaitabl
             "complete" if set(accepted) == set(case_ids) else "incomplete")
         atomic_write_json(run_json_path, run_info)
         if meter is not None:
-            usage = meter.to_json()
-            if isinstance(usage, str):
-                usage = json.loads(usage)
+            usage = _merged_usage(run_dir, meter)
             atomic_write_json(run_dir / "usage.json", usage)
     order = {c: i for i, c in enumerate(case_ids)}
     return RunSummary(run_id=run_dir.name, run_dir=run_dir, case_ids=list(case_ids),
@@ -305,6 +303,20 @@ def _finish(ctx: CaseContext, record: dict, status: str, error: str | None, resu
         {"attempt": record["attempts"], "status": upd["status"], "error": upd["error"],
          "started_at": record["started_at"], "ended_at": upd["ended_at"]}]
     ctx._write(**upd)
+
+
+def _merged_usage(run_dir: Path, meter: Any) -> dict:
+    """usage.json covers every session of the run: this session's raw records are appended to
+    usage_records.jsonl (append-only) and the totals are rebuilt from all records."""
+    if not hasattr(meter, "records"):
+        usage = meter.to_json()
+        return json.loads(usage) if isinstance(usage, str) else usage
+    path = run_dir / "usage_records.jsonl"
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        for r in meter.records():
+            f.write(json.dumps(r, default=str) + "\n")
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return type(meter).from_records(records).to_json()
 
 
 def collect_rows(run_dir: Path, case_ids: list[str]) -> list[OutputRow]:

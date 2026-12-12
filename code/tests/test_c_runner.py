@@ -243,3 +243,16 @@ def test_bad_arguments(tmp_path):
     with pytest.raises(ValueError):
         run(["a"], solve, tmp_path / "r", 0, 5)
     assert isinstance(Path(tmp_path), Path)
+
+
+def test_usage_json_covers_every_session(tmp_path):
+    from orchestrate.contracts.llm import Usage
+    from orchestrate.llm.usage import UsageMeter
+    from orchestrate.runner import _merged_usage
+
+    for n in (3, 2):  # two sessions of the same run, each with its own meter
+        m = UsageMeter()
+        for _ in range(n):
+            m.record("p", "m", "agent", "case_1", Usage(input_tokens=10, output_tokens=1, cost_usd=0.5), 1.0)
+        usage = _merged_usage(tmp_path, m)
+    assert usage["overall"]["calls"] == 5 and usage["overall"]["input_tokens"] == 50

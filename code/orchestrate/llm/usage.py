@@ -57,6 +57,12 @@ class UsageMeter:
         self._lock = threading.Lock()
         self._records: list[dict[str, Any]] = []
 
+    @classmethod
+    def from_records(cls, records: list[dict[str, Any]]) -> "UsageMeter":
+        m = cls()
+        m._records = [dict(r) for r in records]
+        return m
+
     def record(self, provider: str, model: str, purpose: str, case_id: str | None, usage: Usage,
                latency_s: float, cached: bool = False) -> None:
         rec = {"provider": provider, "model": model, "purpose": purpose, "case_id": case_id,

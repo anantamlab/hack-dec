@@ -127,7 +127,7 @@ async def solve_case(sb, *, settings, client, advisor, media, ledger_cls, regist
         except Exception as e:  # noqa: BLE001  advisory path fails open
             adv = {"error": str(e)}
     trace.event("start", case_id=case_id, prompt_version=PROMPT_VERSION, sandbox_digest=sb.digest,
-                advisor={k: v for k, v in (adv or {}).items() if k != "usage"})
+                advisor={k: (v.model_dump() if hasattr(v, "model_dump") else v) for k, v in (adv or {}).items()})
     hints = _advisor_hints(adv)
     messages = [Message(role="system", content=[TextPart(text=SYSTEM_PROMPT)]),
                 Message(role="user", content=[TextPart(text=task_message(dossier, hints))])]

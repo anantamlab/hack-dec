@@ -111,7 +111,7 @@ EXEMPT_RES = [
     re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?\b"),  # 00:03, 0:03, 00:03.500
     re.compile(r"\b\d+(?:\.\d+)?\s?(?:s|sec|secs|second|seconds|ms)\b"),  # 3.0 s
     re.compile(r"\b\d+(?:st|nd|rd|th)\b", re.I),  # ordinals
-    re.compile(r"(?<![\d$.,])\b(?:19|20)\d{2}\b(?![\d%.,])"),  # years
+    re.compile(r"(?<![\d$])(?<!\d[.,])\b(?:19|20)\d{2}\b(?![\d%]|[.,]\d)"),  # years ("in 2026, ...")
 ]
 
 

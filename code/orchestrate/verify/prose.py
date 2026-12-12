@@ -73,7 +73,8 @@ def pair_closure(base: list[Decimal]) -> set[Decimal]:
 
 class BoundSet:
     def __init__(self, values):
-        self.values = sorted({Decimal(v) for v in values})
+        # absolute values too: prose writes "a loss of $5" for a net value of -5
+        self.values = sorted({abs(Decimal(v)) for v in values} | {Decimal(v) for v in values})
 
     def matches(self, written: Decimal, places: int) -> bool:
         # a bound value matches when rounded half-up to the written precision (4.2105 -> "4.21", "4.2"; 6.0 -> "6")

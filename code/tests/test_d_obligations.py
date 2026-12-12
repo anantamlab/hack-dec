@@ -121,6 +121,10 @@ def test_ambiguous_pairing():
     ob = IndivisibleBlock(cell=B, price_usd=Decimal(40), spans=q("Signed blocks: ad_12 at $40 and ad_13 at $60"))
     ok, why = ground(sb, ob)
     assert not ok and why.startswith("AMBIGUOUS_PAIRING")
+    sb_usd = sb_with("Signed blocks: ad_12 at USD 40 and ad_13 at USD 60.")
+    ok, why = ground(sb_usd, IndivisibleBlock(cell=B, price_usd=Decimal(40),
+                                              spans=q("Signed blocks: ad_12 at USD 40 and ad_13 at USD 60")))
+    assert not ok and why.startswith("AMBIGUOUS_PAIRING")
     ob2 = IndivisibleBlock(cell=B, price_usd=Decimal(40),
                            spans=q("Signed blocks: ad_12 at $40 and ad_13 at $60") + q("ad_12 at $40"))
     assert ground(sb, ob2)[0]
@@ -184,6 +188,6 @@ def test_register_ids_withdraw_history_and_families():
 
 def test_prose_number_exemptions():
     t = ("Use scope_110 and ad_12 from delivery_04, arm_01. On 2026-06-05, Jun 8 and 8 June 2026 the 00:03–00:04 "
-         "shot at 3.0 s, the 2nd cut, in 2026; spend $1,040.50 and 12% and 4.2.")
+         "shot at 3.0 s, the 2nd cut, in 2026, spend $1,040.50 and 12% and 4.2.")
     assert [(tok, str(v), p) for tok, v, p in prose_numbers(t)] == [("$1,040.50", "1040.50", 2), ("12%", "12", 0),
                                                                      ("4.2", "4.2", 1)]

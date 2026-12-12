@@ -169,8 +169,9 @@ def _money_values(text: str) -> list[Decimal]:
     s = normalize(text)
     out = []
     for m in NUM_RE.finditer(s):
-        tail = s[m.end():m.end() + 4].lower()
-        if m.group(1) or tail.startswith((" usd", " dollar")):
+        tail = s[m.end():m.end() + 8].lower()
+        head = s[max(0, m.start() - 4):m.start()].lower()
+        if m.group(1) or tail.startswith((" usd", " dollar")) or head == "usd ":
             out.append(to_decimal(m.group(0)))
     return [v for v in out if v is not None]
 

@@ -1,0 +1,12 @@
+# LF for files we author. dataset/ is left untouched on purpose.
+*.py text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+log.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+dataset/** -text

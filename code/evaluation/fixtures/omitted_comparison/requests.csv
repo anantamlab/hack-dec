@@ -1,0 +1,2 @@
+case_id,campaign_id,question,as_of,decision_deadline,budget_usd,objective,success_event,outcome_value_usd,incentive_cost_usd,secondary_metric,secondary_operator,secondary_limit_pct
+case_911,campaign_911,"Use the completed Madrid video-versus-text comparison to explain what changed and how both metrics moved, then fund the $120 in Madrid. Refunds must stay at or below 8%.",2026-09-30,2026-10-02,120,cost_per_outcome,completed_trip_booking,,,booking_refund_rate,<=,8

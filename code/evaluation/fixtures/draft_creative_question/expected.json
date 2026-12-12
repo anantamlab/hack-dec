@@ -1,0 +1,109 @@
+{
+ "fixture": "draft_creative_question",
+ "family": "draft creative question",
+ "description": "The request asks for a drafted creative-team question: a proposed test (null id, decision rule) and a creative recommendation with a timestamp are deliverables.",
+ "obligations": {
+  "case_906": [
+   {
+    "id": "O1",
+    "kind": "deliverable",
+    "what": "proposed_comparison"
+   },
+   {
+    "id": "O2",
+    "kind": "deliverable",
+    "what": "creative_recommendation",
+    "ad_id": "ad_601"
+   }
+  ]
+ },
+ "expected_numbers": {
+  "cta_clicks_per_100_playbacks": {
+   "video-segment_601": 0.5,
+   "video-segment_602": 3.0
+  },
+  "segment_retention": {
+   "video-segment_601": 0.6,
+   "video-segment_602": 0.7
+  },
+  "legal_total_usd": 90
+ },
+ "legal_plans": [
+  {
+   "name": "fund_and_draft_test",
+   "case_id": "case_906",
+   "row": {
+    "case_id": "case_906",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":70.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":2.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_602\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":48.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_601\",\"element\":\"video opening\",\"reference\":\"00:03–00:06\",\"proposed_change\":\"Open on the note-sync demo.\",\"reason\":\"The demo segment drew most CTA clicks.\",\"source_id\":\"video-segment_602\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"demo first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if demo-first lowers cost per paid subscription and refunds stay at or below 6% after both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_601\",\"detail\":\"7 paid subscriptions\"},{\"source_id\":\"secondary-report_601\",\"detail\":\"1 refund in 35\"},{\"source_id\":\"video-segment_602\",\"detail\":\"demo segment keeps 70% and draws 18 CTA clicks\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "no_proposed_test",
+   "case_id": "case_906",
+   "expected_code": "DELIVERABLE_MISSING",
+   "row": {
+    "case_id": "case_906",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":70.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":2.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_602\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":48.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_601\",\"element\":\"video opening\",\"reference\":\"00:03–00:06\",\"proposed_change\":\"Open on the note-sync demo.\",\"reason\":\"The demo segment drew most CTA clicks.\",\"source_id\":\"video-segment_602\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_601\",\"detail\":\"7 paid subscriptions\"},{\"source_id\":\"secondary-report_601\",\"detail\":\"1 refund in 35\"},{\"source_id\":\"video-segment_602\",\"detail\":\"demo segment keeps 70% and draws 18 CTA clicks\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "proposed_with_recorded_id",
+   "case_id": "case_906",
+   "expected_code": "COMPARISON_STATUS_KEYS",
+   "row": {
+    "case_id": "case_906",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":70.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":2.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_602\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":48.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_601\",\"element\":\"video opening\",\"reference\":\"00:03–00:06\",\"proposed_change\":\"Open on the note-sync demo.\",\"reason\":\"The demo segment drew most CTA clicks.\",\"source_id\":\"video-segment_602\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":\"ab-test_601\",\"arms\":[\"current opening\",\"demo first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if demo-first lowers cost per paid subscription and refunds stay at or below 6% after both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_601\",\"detail\":\"7 paid subscriptions\"},{\"source_id\":\"secondary-report_601\",\"detail\":\"1 refund in 35\"},{\"source_id\":\"video-segment_602\",\"detail\":\"demo segment keeps 70% and draws 18 CTA clicks\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "no_creative_recommendation",
+   "case_id": "case_906",
+   "expected_code": "DELIVERABLE_MISSING",
+   "row": {
+    "case_id": "case_906",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":70.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":2.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_602\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":48.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"demo first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if demo-first lowers cost per paid subscription and refunds stay at or below 6% after both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_601\",\"detail\":\"7 paid subscriptions\"},{\"source_id\":\"secondary-report_601\",\"detail\":\"1 refund in 35\"},{\"source_id\":\"video-segment_602\",\"detail\":\"demo segment keeps 70% and draws 18 CTA clicks\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "creative_cites_unknown_segment",
+   "case_id": "case_906",
+   "expected_code": "CITATION_UNKNOWN",
+   "row": {
+    "case_id": "case_906",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_601\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":70.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":2.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_602\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":48.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"fourteen_day_refund_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_601\",\"element\":\"video opening\",\"reference\":\"00:03–00:06\",\"proposed_change\":\"Open on the note-sync demo.\",\"reason\":\"The demo segment drew most CTA clicks.\",\"source_id\":\"video-segment_699\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"demo first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"spend per arm\"],\"decision_rule\":\"Switch if demo-first lowers cost per paid subscription and refunds stay at or below 6% after both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_601\",\"detail\":\"7 paid subscriptions\"},{\"source_id\":\"secondary-report_601\",\"detail\":\"1 refund in 35\"},{\"source_id\":\"video-segment_602\",\"detail\":\"demo segment keeps 70% and draws 18 CTA clicks\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

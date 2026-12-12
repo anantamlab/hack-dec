@@ -10,3 +10,5 @@ log.txt text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 dataset/** -text
+*.sqlite binary
+code/evaluation/fixtures/**/*.csv text eol=lf

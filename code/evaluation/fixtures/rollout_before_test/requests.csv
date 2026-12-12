@@ -1,0 +1,2 @@
+case_id,campaign_id,question,as_of,decision_deadline,budget_usd,objective,success_event,outcome_value_usd,incentive_cost_usd,secondary_metric,secondary_operator,secondary_limit_pct
+case_908,campaign_908,Book the Chicago and Milwaukee rollout up to the applicable caps first. Then price the two-arm headline test from the clearance terms and say whether it fits in what is left of the $200. Returns must stay at or below 12%.,2026-11-15,2026-11-17,200,cost_per_outcome,first_paid_order,,,return_rate,<=,12

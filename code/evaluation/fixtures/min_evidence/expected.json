@@ -1,0 +1,108 @@
+{
+ "fixture": "min_evidence",
+ "family": "minimum evidence",
+ "description": "Cheapest cell has 4 confirmed outcomes (< 5); boundary cell has exactly 5; a pending outcome never counts; a zero-capacity line is blocked.",
+ "obligations": {
+  "case_901": [
+   {
+    "id": "O1",
+    "kind": "min_confirmed_outcomes",
+    "n": 5,
+    "cells": null
+   }
+  ]
+ },
+ "expected_numbers": {
+  "cost_per_outcome": {
+   "ad_101@scope_101": 8,
+   "ad_102@scope_102": 12,
+   "ad_103@scope_103": 13,
+   "ad_104@scope_102": 2
+  },
+  "confirmed_outcomes": {
+   "ad_101@scope_101": 4,
+   "ad_102@scope_102": 5,
+   "ad_103@scope_103": 7
+  },
+  "legal_total_usd": 150,
+  "unallocated_usd": 0
+ },
+ "legal_plans": [
+  {
+   "name": "fund_proven_cells",
+   "case_id": "case_901",
+   "row": {
+    "case_id": "case_901",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":32.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":91.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":50.0,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":20.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_901\",\"detail\":\"$150 and the 5-outcome rule\"},{\"source_id\":\"outcome-report_103\",\"detail\":\"Denver text: 5 first paid orders\"},{\"source_id\":\"secondary-report_102\",\"detail\":\"Denver text: 2 refunds in 50 orders\"},{\"source_id\":\"outcome-report_104\",\"detail\":\"Austin carousel: 7 orders\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"Austin carousel: 3 refunds in 60 orders\"},{\"source_id\":\"outcome-report_101\",\"detail\":\"Portland video: only 4 confirmed orders\"},{\"source_id\":\"outcome-report_105\",\"detail\":\"Portland text outcome pending until 2026-11-24\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Denver pastry line blocked\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "fund_unproven_cheapest",
+   "case_id": "case_901",
+   "expected_code": "OBL_MIN_OUTCOMES",
+   "row": {
+    "case_id": "case_901",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":32.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":91.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":50.0,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":20.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_901\",\"detail\":\"$150 and the 5-outcome rule\"},{\"source_id\":\"outcome-report_103\",\"detail\":\"Denver text: 5 first paid orders\"},{\"source_id\":\"secondary-report_102\",\"detail\":\"Denver text: 2 refunds in 50 orders\"},{\"source_id\":\"outcome-report_104\",\"detail\":\"Austin carousel: 7 orders\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"Austin carousel: 3 refunds in 60 orders\"},{\"source_id\":\"outcome-report_101\",\"detail\":\"Portland video: only 4 confirmed orders\"},{\"source_id\":\"outcome-report_105\",\"detail\":\"Portland text outcome pending until 2026-11-24\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Denver pastry line blocked\"},{\"source_id\":\"secondary-report_101\",\"detail\":\"Portland video refunds\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_pending_outcome",
+   "case_id": "case_901",
+   "expected_code": "OBL_MIN_OUTCOMES",
+   "row": {
+    "case_id": "case_901",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"allocation_usd\":50},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"allocation_usd\":20}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":32.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":91.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":50.0,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":20.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_901\",\"detail\":\"$150 and the 5-outcome rule\"},{\"source_id\":\"outcome-report_103\",\"detail\":\"Denver text: 5 first paid orders\"},{\"source_id\":\"secondary-report_102\",\"detail\":\"Denver text: 2 refunds in 50 orders\"},{\"source_id\":\"outcome-report_104\",\"detail\":\"Austin carousel: 7 orders\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"Austin carousel: 3 refunds in 60 orders\"},{\"source_id\":\"outcome-report_101\",\"detail\":\"Portland video: only 4 confirmed orders\"},{\"source_id\":\"outcome-report_105\",\"detail\":\"Portland text outcome pending until 2026-11-24\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Denver pastry line blocked\"},{\"source_id\":\"secondary-report_104\",\"detail\":\"Portland text refunds\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_zero_capacity",
+   "case_id": "case_901",
+   "expected_code": "S6_ZERO_CAPACITY",
+   "row": {
+    "case_id": "case_901",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":40},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":40},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":32.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":91.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":50.0,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":20.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_901\",\"detail\":\"$150 and the 5-outcome rule\"},{\"source_id\":\"outcome-report_103\",\"detail\":\"Denver text: 5 first paid orders\"},{\"source_id\":\"secondary-report_102\",\"detail\":\"Denver text: 2 refunds in 50 orders\"},{\"source_id\":\"outcome-report_104\",\"detail\":\"Austin carousel: 7 orders\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"Austin carousel: 3 refunds in 60 orders\"},{\"source_id\":\"outcome-report_101\",\"detail\":\"Portland video: only 4 confirmed orders\"},{\"source_id\":\"outcome-report_105\",\"detail\":\"Portland text outcome pending until 2026-11-24\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Denver pastry line blocked\"},{\"source_id\":\"outcome-report_106\",\"detail\":\"pastry\"},{\"source_id\":\"secondary-report_105\",\"detail\":\"pastry\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "fund_ineligible_scope",
+   "case_id": "case_901",
+   "expected_code": "S2_INELIGIBLE_SCOPE",
+   "row": {
+    "case_id": "case_901",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_104\"},\"allocation_usd\":30},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"allocation_usd\":40}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":32.0,\"qualifying_outcomes\":4,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":2.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":60.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":91.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":50.0,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_102\"},\"spend_usd\":20.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_refund_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_901\",\"detail\":\"$150 and the 5-outcome rule\"},{\"source_id\":\"outcome-report_103\",\"detail\":\"Denver text: 5 first paid orders\"},{\"source_id\":\"secondary-report_102\",\"detail\":\"Denver text: 2 refunds in 50 orders\"},{\"source_id\":\"outcome-report_104\",\"detail\":\"Austin carousel: 7 orders\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"Austin carousel: 3 refunds in 60 orders\"},{\"source_id\":\"outcome-report_101\",\"detail\":\"Portland video: only 4 confirmed orders\"},{\"source_id\":\"outcome-report_105\",\"detail\":\"Portland text outcome pending until 2026-11-24\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Denver pastry line blocked\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

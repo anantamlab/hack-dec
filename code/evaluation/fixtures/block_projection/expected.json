@@ -1,0 +1,132 @@
+{
+ "fixture": "block_projection",
+ "family": "block projection",
+ "description": "Signed block price supersedes the provisional quote; projection floor(price / hist_spend * hist_outcomes) uses the restated (latest visible) count; at most one block.",
+ "obligations": {
+  "case_905": [
+   {
+    "id": "O1",
+    "kind": "block",
+    "cell": [
+     "scope_501",
+     "ad_501"
+    ],
+    "price": 150
+   },
+   {
+    "id": "O2",
+    "kind": "block",
+    "cell": [
+     "scope_502",
+     "ad_502"
+    ],
+    "price": 71
+   },
+   {
+    "id": "O3",
+    "kind": "at_most_k",
+    "cells": [
+     [
+      "scope_501",
+      "ad_501"
+     ],
+     [
+      "scope_502",
+      "ad_502"
+     ]
+    ],
+    "k": 1
+   }
+  ]
+ },
+ "expected_numbers": {
+  "projection": {
+   "ad_501@scope_501": 11,
+   "ad_502@scope_502": 8
+  },
+  "projection_with_superseded_count": 24,
+  "block_price_usd": {
+   "ad_501@scope_501": 150,
+   "ad_502@scope_502": 71
+  },
+  "unallocated_usd": 90
+ },
+ "legal_plans": [
+  {
+   "name": "one_signed_block",
+   "case_id": "case_905",
+   "row": {
+    "case_id": "case_905",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "90",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":1400.0,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"spend_usd\":500.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":60,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_502\",\"detail\":\"restated 108 completed bookings (replaces 228)\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"4 disputes in 108\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"signed block $150\"},{\"source_id\":\"outcome-report_503\",\"detail\":\"Dayton 60 bookings\"},{\"source_id\":\"secondary-report_502\",\"detail\":\"2 disputes in 60\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"signed block $71\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ],
+ "illegal_plans": [
+  {
+   "name": "partial_block",
+   "case_id": "case_905",
+   "expected_code": "OBL_BLOCK",
+   "row": {
+    "case_id": "case_905",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"allocation_usd\":100}]",
+    "unallocated_budget_usd": "140",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":1400.0,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"spend_usd\":500.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":60,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_502\",\"detail\":\"restated 108 completed bookings (replaces 228)\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"4 disputes in 108\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"signed block $150\"},{\"source_id\":\"outcome-report_503\",\"detail\":\"Dayton 60 bookings\"},{\"source_id\":\"secondary-report_502\",\"detail\":\"2 disputes in 60\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"signed block $71\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "provisional_price",
+   "case_id": "case_905",
+   "expected_code": "OBL_BLOCK",
+   "row": {
+    "case_id": "case_905",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"allocation_usd\":156}]",
+    "unallocated_budget_usd": "84",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":1400.0,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"spend_usd\":500.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":60,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_502\",\"detail\":\"restated 108 completed bookings (replaces 228)\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"4 disputes in 108\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"signed block $150\"},{\"source_id\":\"outcome-report_503\",\"detail\":\"Dayton 60 bookings\"},{\"source_id\":\"secondary-report_502\",\"detail\":\"2 disputes in 60\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"signed block $71\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "two_blocks",
+   "case_id": "case_905",
+   "expected_code": "OBL_AT_MOST_K",
+   "row": {
+    "case_id": "case_905",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"allocation_usd\":150},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"allocation_usd\":71}]",
+    "unallocated_budget_usd": "19",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":1400.0,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"spend_usd\":500.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":60,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_502\",\"detail\":\"restated 108 completed bookings (replaces 228)\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"4 disputes in 108\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"signed block $150\"},{\"source_id\":\"outcome-report_503\",\"detail\":\"Dayton 60 bookings\"},{\"source_id\":\"secondary-report_502\",\"detail\":\"2 disputes in 60\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"signed block $71\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  },
+  {
+   "name": "superseded_count_reported",
+   "case_id": "case_905",
+   "expected_code": "METRIC_VALUE",
+   "row": {
+    "case_id": "case_905",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "90",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_501\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":1400.0,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":228,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_502\",\"scope\":{\"scope_id\":\"scope_502\"},\"spend_usd\":500.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":60,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"booking_dispute_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_502\",\"detail\":\"restated 108 completed bookings (replaces 228)\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"4 disputes in 108\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"signed block $150\"},{\"source_id\":\"outcome-report_503\",\"detail\":\"Dayton 60 bookings\"},{\"source_id\":\"secondary-report_502\",\"detail\":\"2 disputes in 60\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"signed block $71\"}]",
+    "rationale": "Plan follows the evidence at cutoff."
+   }
+  }
+ ]
+}

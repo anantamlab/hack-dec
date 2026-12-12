@@ -53,7 +53,7 @@ def test_fixture_set_is_complete():
 
 def _dump(fx: Path) -> dict:
     out = {"expected": json.loads((fx / "expected.json").read_text(encoding="utf-8")),
-           "requests": (fx / "requests.csv").read_text(encoding="utf-8")}
+           "requests": read_requests(fx / "requests.csv")}
     for db in sorted(fx.glob("*.sqlite")):
         con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
         out[db.name] = sorted(map(tuple, con.execute(f"select * from {db.stem}")), key=repr)

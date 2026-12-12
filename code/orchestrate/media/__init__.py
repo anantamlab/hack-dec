@@ -368,14 +368,11 @@ class MediaService:
                     out.append({"frame_index": i, "pts_ms": _num(start), "next_pts_ms": _num(end)})
         return list({d["frame_index"]: d for d in out}.values())
 
-    def sample(self, path: str, windows: list[tuple[int, int]] | None, n: int, long_edge: int = 768,
-               edges: bool = False) -> list[dict]:
+    def sample(self, path: str, windows: list[tuple[int, int]] | None, n: int, long_edge: int = 768) -> list[dict]:
         """Up to n displayed frames at evenly spaced times inside the union of windows (half-open, ms).
 
         Each requested time t lies inside a window and inside the frame's displayed interval, so the
         frame's interval intersects the window. Duplicate frames are dropped; order is by time.
-        Default: midpoints of n equal slices. edges=True: the first time is the union start and the
-        last is the final millisecond of the union, so the opening and closing frames are shown.
         """
         if n < 1:
             raise MediaError("BAD_ARGUMENT", "n must be >= 1", path)
@@ -386,12 +383,8 @@ class MediaService:
         union = self._union(idx, windows, path)
         total = sum(b - a for a, b in union)
         picks: dict[int, tuple[Fraction, tuple[Fraction, Fraction]]] = {}
-        last_off = max(Fraction(0), total - Fraction(1, 1000))
         for k in range(n):
-            if edges:
-                off = Fraction(0) if n == 1 else min(last_off, total * k / (n - 1))
-            else:
-                off = total * (2 * k + 1) / (2 * n)  # midpoints of n equal slices
+            off = total * (2 * k + 1) / (2 * n)  # midpoints of n equal slices
             for a, b in union:
                 if off < b - a:
                     t = a + off

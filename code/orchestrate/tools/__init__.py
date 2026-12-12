@@ -25,8 +25,6 @@ from ..contracts.sandbox import Sandbox
 from ..contracts.tools import TOOL_ARG_MODELS
 from ..contracts.verdict import Verdict
 
-VIDEO_SHEET_FRAMES = 12  # contact-sheet frames for overview / played_window (window start and end included)
-
 TOOL_DESCRIPTIONS = {
     "get_evidence": "Read visible rows of one view with typed filters. Views: cell (scope_id+ad_id: deliveries, outcome/secondary history, limits, values), deliveries, outcomes, secondaries, limits, comparison (comparison_id: arms, texts, pooled arm values, diagnostics), segments (delivery_id), creative (ad_id), peers, scopes, brief. Set include_superseded=true to see superseded snapshots. Example: {\"view\":\"comparison\",\"comparison_id\":\"ab-test_01\"}.",
     "inspect_media": "Look at a creative. Images: overview (full image) or crop (crop_box fractions). Videos: overview (contact sheet over the whole video), played_window (frames inside the played window of delivery_id, from its segment rows), times (displayed frames at times_ms), crop (crop of the frame at times_ms[0]). Returns images with the displayed interval of each frame (ms from the start of the original video) and an M id. Example: {\"ad_id\":\"ad_13\",\"delivery_id\":\"delivery_03\",\"mode\":\"played_window\",\"question\":\"Is the order-ahead screen shown?\"}.",
@@ -310,7 +308,7 @@ class CaseTools:
                 win = window if a.mode == "played_window" else None
                 if a.mode == "played_window" and not window:
                     raise ToolError("NO_SEGMENTS", f"no segment rows for {a.delivery_id}; use mode overview or times")
-                frs = media.sample(ref.path, win, VIDEO_SHEET_FRAMES, edges=True)  # first and last frame of the window included
+                frs = media.sample(ref.path, win, 8)
                 for fr in frs:
                     frames_meta.append({"displayed_from_ms": fr["pts_ms"], "displayed_to_ms": fr["next_pts_ms"]})
                 sheet = media.contact_sheet(frs)
@@ -322,11 +320,8 @@ class CaseTools:
                "mode": a.mode, "frames": frames_meta, "question": a.question, "call_id": call_id}
         mid = self.st.ledger.add_observation(obs)
         self.st.ledger.surface([a.ad_id], by=call_id)
-        note = "The images follow in the next message. Describe only what is visible."
-        if ref.kind != "image" and a.mode in ("overview", "played_window"):
-            note += (" The sheet shows sampled frames only (first and last of the window included): a claim about a"
-                     " whole window or an exact moment holds only where a frame shows it; use mode times to check a moment.")
-        return {"ok": True, "observation_id": mid, "frames": frames_meta, "played_window_ms": window, "note": note}, imgs
+        return {"ok": True, "observation_id": mid, "frames": frames_meta, "played_window_ms": window,
+                "note": "The images follow in the next message. Describe only what is visible."}, imgs
 
     # ------------------------------------------------------------------ calc
     def _t_calc(self, a, call_id):

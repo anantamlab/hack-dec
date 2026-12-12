@@ -140,7 +140,10 @@ class CaseTools:
                 res = await res
         except ToolError as e:
             return _err(e.code, str(e)), []
-        except Exception as e:  # a tool defect must not kill the case; the model sees a typed error
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, "code", None)
+            if code and type(e).__name__ in ("MediaError", "AssemblyError"):
+                return _err(code, str(e)), []
             return _err("TOOL_ERROR", f"{type(e).__name__}: {e}"), []
         if isinstance(res, tuple):
             return _jsonable(res[0]), res[1]
@@ -280,17 +283,9 @@ class CaseTools:
                     imgs.append(ImagePart(data_b64=base64.b64encode(fr["jpeg"]).decode(),
                                           label=f"{a.ad_id} frame requested {t} ms, displayed {fr['pts_ms']}-{fr['next_pts_ms']} ms"))
             elif a.mode == "crop" and a.times_ms and a.crop_box:
-                fr = media.frame_at(ref.path, int(a.times_ms[0]), long_edge=1600)
-                from io import BytesIO
-
-                from PIL import Image
-                im = Image.open(BytesIO(fr["jpeg"]))
-                x0, y0, x1, y1 = a.crop_box
-                im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
-                buf = BytesIO()
-                im.convert("RGB").save(buf, "JPEG", quality=85)
+                fr = media.frame_at(ref.path, int(a.times_ms[0]), long_edge=1024, crop=tuple(a.crop_box))
                 frames_meta.append({"requested_ms": a.times_ms[0], "displayed_from_ms": fr["pts_ms"], "displayed_to_ms": fr["next_pts_ms"], "crop": a.crop_box})
-                imgs.append(ImagePart(data_b64=base64.b64encode(buf.getvalue()).decode(), label=f"{a.ad_id} crop of frame at {fr['pts_ms']} ms"))
+                imgs.append(ImagePart(data_b64=base64.b64encode(fr["jpeg"]).decode(), label=f"{a.ad_id} crop {a.crop_box} of frame displayed {fr['pts_ms']}-{fr['next_pts_ms']} ms"))
             else:
                 win = window if a.mode == "played_window" else None
                 if a.mode == "played_window" and not window:
@@ -497,12 +492,19 @@ class CaseTools:
         verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics)
         row = None
         if verdict.accepted:
-            from ..assemble import build_row
-            row = build_row(self.st.sb, draft, self.st.metrics, self.st.ledger, self.st.register.binding(),
-                            {**self.st.test_results, "arm_metrics": self.st.arm_metrics})
-            v2: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, row=row)
-            if not v2.accepted:
-                verdict = v2
+            from ..assemble import AssemblyError, build_row
+            try:
+                row = build_row(self.st.sb, draft, self.st.metrics, self.st.ledger, self.st.register.binding(),
+                                {**self.st.test_results, "arm_metrics": self.st.arm_metrics})
+            except AssemblyError as e:
+                from ..contracts.verdict import Violation
+                row = None
+                verdict = Verdict(accepted=False, violations=[Violation(code="OUTPUT_CONTRACT", severity="hard", path="plan",
+                                                                        message=f"{e.code}: {e}")])
+            if row is not None:
+                v2: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, row=row)
+                if not v2.accepted:
+                    verdict = v2
         rec = {"dry_run": a.dry_run, "accepted": verdict.accepted, "verdict": verdict.model_dump(mode="json")}
         self.st.verdicts.append(rec)
         if verdict.accepted and not a.dry_run:

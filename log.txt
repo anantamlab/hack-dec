@@ -41,3 +41,112 @@ Repo Root: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-decem
 Branch: main (HEAD 44cc3a7)
 Worktree: main
 Parent Agent: none
+
+
+## 2026-12-12T19:35:12+05:30 Transcript correction: full Phase 1 user prompt
+
+The User Prompt in the 18:45 Phase 1 entry above is a summary. Sathvik supplied and confirmed the full wording below for this correction.
+
+User Prompt (verbatim):
+# Phase 1: Comprehensive Dataset Analysis and Edge-Case Discovery
+
+## Objective
+Perform an exhaustive, evidence-driven analysis of HackerRank Orchestrate December 2026. Understand the dataset, decision requirements, hidden complexities, and edge cases before designing the agent.
+
+## Repository
+Clone https://github.com/interviewstreet/hackerrank-orchestrate-december26
+Read `README.md`, `problem_statement.md`, `AGENTS.md`, `SUBMISSION.md`, `agent_trace_instructions.md`, and `dataset/output_json.md`.
+Follow official transcript requirements and maintain append-only `log.txt` from the beginning.
+
+## 1. Dataset Inventory
+Inspect every supplied file:
+- `marketing_requests.csv`, `sample_marketing_requests.csv`, `sample_output.csv`, `output.csv`
+- `campaign_briefs/`, `media/`
+- `case_scopes.sqlite`, `ad_limits.sqlite`, `ads.sqlite`
+- `delivery_report.sqlite`, `outcome_reports.sqlite`, `secondary_reports.sqlite`
+- `ab_tests.sqlite`, `video_segment_metrics.sqlite`
+
+Document schemas, types, record counts, keys, cardinalities, relationships, missing values, duplicates, inconsistencies, distributions, and media formats.
+Construct a complete entity-relationship diagram and experimentally verify every relevant join path.
+
+## 2. Request Analysis
+Analyze all 500 scored requests and 37 sample requests.
+- Identify distinct intents, objectives, constraints, deliverables, and overlapping requirements.
+- Quantify request categories, complexity distributions, and rare requirements.
+- Investigate explicit, implicit, conditional, and conflicting instructions.
+- Identify requests requiring multi-step investigation, numerical reasoning, forecasting, comparisons, or multimodal analysis.
+- Discover recurring decision structures without deriving case-specific answer rules.
+
+## 3. Metrics and Temporal Evidence
+- Reconstruct the complete funnel from impressions to qualifying outcomes.
+- Establish metric formulas, units, denominators, optimization directions, and aggregation rules.
+- Investigate reporting snapshots, publication dates, measurement windows, and `as_of` restrictions.
+- Distinguish confirmed, pending, unavailable, partial-window, projected, and measured-zero results.
+- Examine signed values, zero denominators, uncertainty bounds, conflicting snapshots, and incomplete reports.
+- Determine valid pooling conditions and identify misleading aggregations.
+- Discover every potential temporal leakage mechanism.
+
+## 4. Budget and Constraint Analysis
+- Investigate campaign budgets, scope eligibility, scope caps, ad-specific caps, and fulfillment limits.
+- Analyze primary objectives, secondary limits, comparison operators, and threshold boundaries.
+- Examine placement compatibility, audience restrictions, geography, language, and device requirements.
+- Investigate interacting constraints, forecasts, conservative bounds, and unresolved evidence.
+- Establish conditions for full allocation, partial allocation, and justified abstention.
+- Analyze proposed test costs, one-time fees, delivery duration, reporting delays, and deadline feasibility.
+- Resolve constraint precedence using official documentation and worked examples.
+
+## 5. Creative and Comparison Analysis
+Inspect actual local images, videos, and ad copy.
+- Analyze creative variants, formats, headlines, offers, CTAs, languages, visual and audio elements.
+- Investigate video timestamps, playback windows, segment engagement, and placement compatibility.
+- Identify when media inspection materially changes decisions.
+- Analyze completed A/B comparisons, arm membership, controlled variables, confounders, and causal attribution.
+- Determine when peer performance is comparable versus useful only for creative inspiration.
+- Establish requirements for actionable creative briefs and future test designs.
+
+## 6. Exhaustive Edge-Case Discovery
+Actively search for edge cases using SQL queries, statistical profiling, cross-table analysis, and controlled synthetic scenarios.
+Investigate at minimum:
+- Missing, duplicated, contradictory, delayed, superseded, or incorrectly scoped evidence.
+- Zero spend, zero outcomes, zero denominators, negative values, and undefined metrics.
+- Exact threshold equality, rounding-sensitive decisions, and conflicting metric directions.
+- Ineligible high-performing ads, zero-cap scopes, exhausted budgets, and overlapping spending limits.
+- Pending secondary metrics, partially settled outcomes, and uncertain forecasts.
+- No feasible allocations, multiple equally valid allocations, and competing feasible allocations.
+- Aggregation bias, unequal sample sizes, incompatible measurement windows, and confounded comparisons.
+- Missing or incompatible media, language mismatches, ambiguous timestamps, and playback-window boundaries.
+- Incomparable peer benchmarks, incomplete A/B arms, and unaffordable or late-settling proposed tests.
+- Contradictory request instructions, ambiguous objectives, and interacting edge cases.
+
+Do not limit discovery to this list. Search for rare combinations and previously unidentified failure modes.
+For each edge case, document occurrence count, representative evidence, trigger conditions, severity, potential failure, expected handling, and supporting policy.
+Separate observed dataset cases from synthetic robustness scenarios and unresolved ambiguities.
+
+## 7. Worked Example Analysis
+Independently reconstruct all 37 sample plans using underlying evidence.
+Verify metrics, allocations, comparisons, creative claims, and citations.
+Investigate discrepancies and distinguish explicit requirements from inferred conventions.
+Never encode sample-specific answers or identifiers as decision rules.
+
+## 8. Investigation Method
+Follow: Inspect → Hypothesize → Query → Verify → Correct → Document.
+Use executable SQL/Python analysis and actual media inspection.
+Cross-validate important findings independently and investigate anomalies until resolved or explicitly documented.
+Preserve reproducible scripts, raw findings, queries, source IDs, and measured statistics.
+
+## 9. Deliverables
+Create `analysis/` containing:
+- `dataset_analysis.md`: comprehensive findings and distributions.
+- `schema_map.md`: verified relationships and ER diagram.
+- `request_taxonomy.md`: categories, frequencies, and complexity.
+- `metric_catalog.md`: formulas, units, statuses, and aggregation rules.
+- `constraint_catalog.md`: legality, precedence, and allocation constraints.
+- `edge_cases.md`: comprehensive edge-case registry, severity, evidence, and expected handling.
+- `analysis_scripts/`: reproducible investigation scripts.
+
+## 10. Completion and Safety
+Keep datasets immutable. Prevent temporal leakage, evaluation leakage, and case-specific overfitting.
+Do not implement architecture, tools, agent, evaluator, or AutoResearch yet.
+Do not generate scored predictions or fabricate findings.
+Verify all deliverables and report coverage, unresolved ambiguities, critical risks, and required human decisions.
+Conclude with evidence-backed requirements for the subsequent architecture and evaluation harness.

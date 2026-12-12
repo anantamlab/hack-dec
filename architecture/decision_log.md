@@ -1,4 +1,4 @@
-# Decision log: Phase 2
+# Decision log: Phase 2 (updated after the owner review, v3.1)
 
 Author: Fable 5.2 (`claude-fable-5-2`). Date: 2026-12-12.
 Evidence tags: **[measured]** = read-only script on the dataset; **[doc]** = official challenge document; **[review]** = `independent_review.md`; **[estimate]** = not measured.
@@ -56,7 +56,7 @@ Evidence tags: **[measured]** = read-only script on the dataset; **[doc]** = off
 | H-6 | Allow 2025 deliveries when rules permit | 43 cases have only old deliveries; no recency wording [measured] | Usable; age stated; comparability checked | None |
 | H-7 | Accuracy first, then cost | Owner direction | AD-21, caches, budgets, measurement gate N17 | Cost is an estimate until N17 |
 
-## 3. Open owner decisions
+## 3. Owner decisions (questions as asked in v3; the owner's answers are in section 7)
 
 | # | Decision needed | Options | Recommendation | Needed by |
 | --- | --- | --- | --- | --- |
@@ -99,8 +99,66 @@ Evidence tags: **[measured]** = read-only script on the dataset; **[doc]** = off
 | Same-date snapshot tie | Higher `report_id` wins (v2) | `contested`; the model records its choice; 0 rows in the data [measured] |
 | `fits_deadline` | "Only with a deadline" (v2, ambiguous) | Only with a result deadline from the text or the test terms; not from `decision_deadline` alone [measured] |
 | Claim records | Ids written by the model, no creation tool (v2) | Made by code from typed draft fields |
+| Unverified placement compliance | Answered notice `UNVERIFIED_COMPLIANCE` (v3) | Hard violation; only `compliant` funds (v3.1) |
+| Prose numbers | Advisory against the whole ledger (v3); this contradicted principle 5 | Hard check against the plan's bound set (v3.1) |
+| Whole dollars | Listed under "always hard" with the sentence "removes no legal plan" (v3) | Solver search unit only; a plan with cents is legal; the search loses no optimum on the data (v3.1) |
+| Correction budget | 3 rounds but 3 reserved turns (v3) | 2 rounds; reserved turns = 1 + rounds (v3.1) |
+| Rollout target | "Largest vector" must be reached (v3) | The maximum total `T*` must be reached; every vector with that total passes (v3.1) |
+| Validation data | "Held-out" part of the 37 worked plans (v3) | Regression set with a development part and a validation part; no holdout claim (v3.1) |
+| Run limits | 600 s, 6 workers, cost cap 0, 12 + 6 + 3 turns (v3); stress bound 14 hours | 240 s, 10 workers, non-zero caps, 8 + 3 turns (v3.1); stress bound 3.3 hours |
+| DAG sizes | Days per node (v3) | Hours, staged build (`implementation_dag.md` section 7) |
 
 ## 6. Process record
 
 Design, Compare, Select, Independent Review, Verify, Refine were done in that order. Files: `candidate_architectures.md`, `tooling_report.md`, `review_packet.md` (as sent), `independent_review.md` and `independent_review_astra_raw.md` (genuine response), `review_resolution.md`, `final_architecture.md`, `implementation_dag.md`, this file, and `investigation/inv_01` to `inv_08`. A second independent review was added at the owner's request: `review_packet_v2.md` (as sent), `independent_review_astra63_raw.md` (genuine response of Astra 6.3), verification in `investigation/inv_09`, resolution in `review_resolution.md` Part B, and v3 of `final_architecture.md`. The second reviewer did not see the first review.
 Not done, by instruction: no production agent, no scored prediction, no case-specific rule, no change under `dataset/`.
+Owner review (2026-12-12): the owner approved the direction of v3, gave nine concerns and decided OD-1 to OD-8, H-1 and H-2. Assessment and resolution: `owner_feedback_resolution.md`. Measurement: `investigation/inv_10_owner_feedback.py`. No third independent review was requested: two exist, and the owner asked for deliberation in proportion to the remaining time.
+
+## 7. Owner decisions received on 2026-12-12
+
+| # | Owner decision | Status | Still needed |
+| --- | --- | --- | --- |
+| OD-1 | The primary model and provider stay configurable through the unified interface. The model is named separately | Decided | Model name and key, no later than hour 4 of the plan |
+| OD-2 | ScaleDown credentials through environment variables | Decided | The key in `SCALEDOWN_API_KEY` |
+| OD-3 | A configurable replacement model with the same capability requirements | Decided | Optional: name of the replacement model |
+| OD-4 | A complete, verified baseline early, kept as the submission contingency | Decided (AD-46) | |
+| OD-5 | Advisor on by default; contribution measured by ablation | Decided | |
+| OD-6 | Weak primary evidence funds only through relevant qualifying evidence or an explicitly permitted, grounded forecast | Decided. Equal to the `FundingBasis` rule of v3 | |
+| OD-7 | Keep the complete transcript. Inspect the unexpected commit. No destructive Git operation, no history rewrite | Done (section 9) | Two housekeeping choices in section 9 |
+| OD-8 | Approved: a request-authorized worst-case bound can establish secondary compliance when code verifies it. Pending observation and mathematical proof stay separate | Decided (AD-23) | |
+| H-1 | Approved as a configurable inference: NULL cap = no explicit scope ceiling | Decided (`policy.null_scope_cap`) | |
+| H-2 | Positive `remaining_capacity` is not a monetary cap without supporting evidence | Decided. Equal to S6 and the sensitivity output of v3 | |
+
+## 8. Architecture decisions after the owner review (v3.1)
+
+| # | Decision | Alternatives considered | Reason | Trade-off |
+| --- | --- | --- | --- | --- |
+| AD-37 | A mandatory placement requirement is established only by the verdict `compliant`; `inconclusive` blocks funding. Principle 9 | Answered notice (v3) | 20 of 20 scored placement requests use mandatory wording [measured]; S7 already treats an unestablished limit as a hard stop; "Leave unsupported spending unallocated" [doc] | A vision miss causes abstention, the safer error |
+| AD-38 | `LinearAllocationConstraint` for numeric clauses; `binding_unrepresented` needs a `satisfied` judgment; its rate is reported | Flag only (v3); a new type per clause form | One generic kernel covers caps, exclusions, shares, minimum spend and ratios, and replaces three enforcement paths | A non-numeric clause is still checked only by the model and the rubric (risk R14) |
+| AD-39 | Prose numbers: hard check against the plan's bound set; subject notice after measurement | Advisory against the whole ledger (v3); prose rendered by code | v3 contradicted principle 5; a number of another ad or snapshot passed; the model keeps the text | Sentence meaning is not checked by code (risk R18) |
+| AD-40 | The verifier accepts amounts with cents; whole dollars are the solver search unit | Whole dollars as a hard rule (v3) | No published source; 0 budgets, caps, limits or unit prices with cents [measured], so the unit loses no optimum on the data | None |
+| AD-41 | `max_correction_rounds = 2`; reserved turns = 1 + rounds (derived) | 3 rounds with 3 reserved turns (v3); 4 reserved turns | One number; more rounds only through the resume step, from the shared budget | A third correction in one attempt is not available |
+| AD-42 | `RolloutTarget` compares the total on the covered cells with the exact maximum `T*`; every vector with that total passes | Compare with one largest vector (v3) | 396 of 500 scored cases have several vectors with the same maximum total [measured]; H-5 | The split is decided by the objective, not by this rule |
+| AD-43 | The 37 worked plans are a regression set (development part, validation part); no holdout claim; generalization evidence from fixtures, mutations, probes and label-free run numbers | A "held-out" split (v3) | All 37 plans and the text of the 500 requests were analysed in Phase 1 and Phase 2 | No pristine labelled data exists |
+| AD-44 | Staged build: baseline profile B0, then measured AutoResearch steps, then freeze and final run. Build merges: 8 tools, 6 enforcement kernels, one coverage table keyed by source unit, claim records computed at verification, 3-step recovery ladder | Build all of v3 before the first run | The DAG sizes sum to about 15 to 20 working days [arithmetic]; the window is 22 hours | Components that fail their measurement stay off in the submission |
+| AD-45 | Hard limits per case from the first run (8 + 3 turns, 240 s, token and money caps above zero, 10 workers); no full run before the 37-sample measurement | Limits set after measurement, cost cap 0 (v3) | v3 stress bound 14 hours and about 80 calls per case in the worst case [arithmetic] | A hard case can reach the limit and go to the recovery ladder |
+| AD-46 | The baseline full run is frozen as the contingency set (CSV, traces, reports, configuration digest, Git tag) and is never overwritten. A failed case still gets no code-made row | Withhold everything when one case fails at the deadline | OD-4; AD-17 stays | The contingency set has baseline quality |
+
+## 9. Inspection of the unexpected commit and of the repository state (OD-7)
+
+Read-only inspection on 2026-12-12. Nothing was rewritten, reset, rebased or force-pushed.
+
+| Item | Finding |
+| --- | --- |
+| Commit `5f01532` "Add analysis, architecture and log" | A normal local commit in the submission checkout at 19:08:33 +05:30 (reflog: `commit`). Author and committer are the owner's Git identity. Parent: `44cc3a7`, the head of the organisers' repository. It was not made by the Phase 2 design session |
+| Content of `5f01532` | Phase 1 deliverables under `analysis/`, the first two files of `architecture/investigation/`, `log.txt`, and 3 Python bytecode files (`__pycache__/*.pyc`) |
+| Dataset and rulebook | `git diff 44cc3a7 anantamlab/main -- dataset AGENTS.md README.md SUBMISSION.md problem_statement.md agent_trace_instructions.md` is empty. The dataset and the challenge documents are unchanged |
+| Credentials | A pattern scan of every tracked text file outside `dataset/` finds no key, token, password or e-mail address |
+| Personal data | The local Windows user name appears inside file paths in `log.txt` and in the three review files. The project repository is private. To be redacted in the staged submission copies if the owner wants it |
+| Later history | `d598786` is the owner's merge of pull request 1. `ca68447` changed the Phase 1 entry of `log.txt` in place on GitHub. `a7586f1` appended the Phase 2 prompts and replies to `log.txt` on `main` at the owner's request |
+| Two transcript copies | The copy on GitHub (`anantamlab/main`) holds the verbatim prompts and replies; one earlier entry was edited in place. The local `log.txt` beside `AGENTS.md` is append-only and holds the correction as a new entry. Both are kept. The local file is the transcript for the submission |
+| Local checkout | The submission checkout is on `main` at `5f01532`, 5 commits behind `anantamlab/main`. Its untracked architecture files are byte-identical to the files on `anantamlab/main`. Only `log.txt` differs |
+
+Open housekeeping choices for the owner (no action taken):
+1. `AGENTS.md` says: "Keep the log, staged traces, and generated submission files out of version control." `log.txt` is tracked in the project repository. Options: keep it (private repository, owner's choice so far), or stop tracking it with a new commit (`git rm --cached log.txt`; the history stays).
+2. Three `.pyc` files are tracked. Recommended: stop tracking them with a new commit. They must not go into `code.zip`.

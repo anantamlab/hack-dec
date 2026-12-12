@@ -1,7 +1,7 @@
-# Final architecture: Ledgered Autonomous Planner (v3, after two independent reviews)
+# Final architecture: Ledgered Autonomous Planner (v3.1, after two independent reviews and the owner review)
 
-Author: Fable 5.2 (`claude-fable-5-2`). Date: 2026-12-12. Status: **design, awaiting owner approval. Nothing is implemented.**
-History: v1 is in `review_packet.md` (reviewed by Astra 6.2). v2 is in `review_packet_v2.md` (reviewed by Astra 6.3). Both reviews are in `independent_review.md`. Every change is justified in `review_resolution.md` (Part A: v1 to v2; Part B: v2 to v3).
+Author: Fable 5.2 (`claude-fable-5-2`). Date: 2026-12-12. Status: **direction approved by the owner on 2026-12-12. v3.1 holds the refinements of the owner review. Nothing is implemented.**
+History: v1 is in `review_packet.md` (reviewed by Astra 6.2). v2 is in `review_packet_v2.md` (reviewed by Astra 6.3). Both reviews are in `independent_review.md`. Every change is justified in `review_resolution.md` (Part A: v1 to v2; Part B: v2 to v3) and in `owner_feedback_resolution.md` (v3 to v3.1; changed text carries the mark **[v3.1]**).
 Tags: **[measured]** = from a read-only script on the dataset. **[estimate]** = not measured.
 
 ## 1. Principles
@@ -14,6 +14,7 @@ Tags: **[measured]** = from a read-only script on the dataset. **[estimate]** = 
 6. A hard rule needs an explicit source: a challenge document, a structured field, or a verified text clause. A pattern in the worked plans is not a hard rule. A rule without such a source is labelled **policy** and has a configuration switch.
 7. A ceiling check is not sufficient. The verifier also checks positive duties that a verified clause states (required rollout, required use of completed comparisons).
 8. Every emitted claim is bound to the current source row, population, asset and decision version until serialization.
+9. **[v3.1]** A mandatory condition on funding must be established. A verdict of `inconclusive`, `unknown` or `pending` never funds a cell. The only paths are the proofs that a rule names (S7, section 6.2).
 
 ## 2. Architecture diagram
 
@@ -38,7 +39,7 @@ flowchart TD
     AG -- "submit_plan(PlanDraft)" --> VER["L7b Legality verifier<br/>hard violations, answered notices,<br/>advisories"]
     REG --> VER
     LED --> VER
-    VER -- "reject + reasons (max 3 rounds)" --> AG
+    VER -- "reject + reasons (max 2 rounds per attempt)" --> AG
     VER -- "accepted, unchanged" --> ASM["L8 Assembler + serializer<br/>numbers from ledger, unallocated,<br/>compact JSON, UTF-8, LF"]
     ASM --> CK["Per-case checkpoint + trace"]
     CK --> OUT["output.csv (only when all cases are complete)"]
@@ -109,6 +110,8 @@ Rules:
 
 ## 5. Tool interfaces
 
+**[v3.1]** The table is the logical interface. The build merges it into 8 tools without loss of an evidence path (section 19; `owner_feedback_resolution.md` CR-1).
+
 All inputs and outputs are pydantic models with JSON schemas. An invalid call returns a typed error to the model. Every result is ledgered. Independent calls can go in one model turn (parallel tool calls). Budgets count model turns, not tool calls.
 
 | Tool | Input | Output | Notes |
@@ -166,7 +169,7 @@ An obligation is one binding statement. Fields: `type`, `subject` (cells, ads, d
 | `MinConfirmedOutcomes` | Funded covered cells need a confirmed qualifying count of at least n (pending and funnel counts do not count) |
 | `AdditionalMetricLimit` | Named metric, own denominator and window, confirmed and passing, checked separately from the request's secondary |
 | `CellExclusion` | Allocation 0. Kinds: creative compliance, placement requirement, stock, other. A creative kind needs evidence of the right modality (section 9): an `M` observation bound to the delivery window, or an exact copy span |
-| `PlacementRequirement` | Records the requirement text in force; every cell of the placement needs a model compliance verdict (`J`) with evidence of the right modality. `non_compliant` blocks funding. `inconclusive` gives `UNVERIFIED_COMPLIANCE` |
+| `PlacementRequirement` | Records the requirement text in force; every cell of the placement needs a model compliance verdict (`J`) with evidence of the right modality. **[v3.1]** A funded cell needs `compliant`. `non_compliant` and `inconclusive` block funding (hard). The model can inspect further and record a new verdict |
 | `PositiveNetValueRequired` | Funded cells need a projected net value above 0 (exactly 0 fails) |
 | `UnitEconomics` | Contribution and incentive per ad or cell, dated; feeds `calc` |
 | `ProjectionRecipe` | Operands and rounding; feeds `calc` |
@@ -176,7 +179,8 @@ An obligation is one binding statement. Fields: `type`, `subject` (cells, ads, d
 | `OutputCondition` | Simple predicate over a ledger value that requires or forbids an output element (for example a follow-up test only if a settled count is zero) |
 | `Deliverable` | An output element that the request asks for (completed-test report, proposed test, cost and timing, creative brief, timestamp citation, bounds and tolerance) |
 | `BoundedAudit` | A request-authorized proof for a pending secondary. Parameters: exact report id, delivery, metric, fixed denominator, adjudicated count, known events, unresolved count, maximum added events per unresolved item. Code checks that the report is the latest visible row of that delivery and metric, that its denominator equals the stated one, and that adjudicated plus unresolved equals the denominator. Code computes both endpoints and the integer tolerance (section 6.6) |
-| `RolloutTarget` | A positive duty: named cells or scopes, target (`up_to_applicable_caps` or an amount), and priority (for example before a test assessment). Code computes the largest vector that every hard rule and every other obligation permits on those cells. The submitted vector must reach it, or the model must show the constraint conflict that prevents it |
+| `RolloutTarget` | A positive duty: named cells or scopes, target (`up_to_applicable_caps` or an amount), and priority (for example before a test assessment). **[v3.1]** Code computes `T*`, the maximum total on the covered cells that every hard rule and every other obligation permits (exact, with blocks). A plan passes when it is feasible and its total on those cells equals `T*` (or the stated amount). Every vector with that total passes; the split is the model's choice (396 of 500 scored cases have several such vectors [measured]). A lower total needs the constraint conflict that prevents `T*` |
+| `LinearAllocationConstraint` **[v3.1]** | A sum of cell allocations with coefficients, an operator (`<=`, `>=`, `=`) and a grounded bound. States group caps, exclusions, minimum spend, shares and ratios. Use it for a numeric clause that no other type states |
 
 `OutputCondition` has a `polarity`: `sufficient` ("if") or `necessary` ("only if"). A necessary condition alone never compels the element.
 
@@ -191,7 +195,7 @@ Grounding check (code):
 Completeness (three mechanisms):
 1. **Blind omission audit.** The same primary model, in a separate context with the source texts only (numbered request sentences, request fields, brief, visible limit texts with class and dates, definitions), lists prohibitions, exceptions, positive duties, required outputs, and facts that would reverse an authorization. It runs in parallel with the start of the main loop. It does not see the agent's register. A fresh context removes anchoring; it does not remove shared blind spots (risk R2).
 2. **Reconciliation.** Code matches the two lists on normalised subject set, predicate polarity, operator, unit, effective interval, condition and consequence. Matches can be one-to-many. Spans are evidence, not identity. Every `only in one reading`, `parameter mismatch` or `AMBIGUOUS_PAIRING` becomes a dispute. The agent resolves all disputes in one call. Open disputes block submission.
-3. **Coverage map, merged with the source inventory.** Every numbered request sentence, every in-force limit text and every definition used maps to one or more obligations, a deliverable, a definition, `context`, or `binding_unrepresented`. A compound sentence can map to several obligations. `binding_unrepresented` means that the clause binds but no type can state it: the model writes the check that it applied, and the case is flagged for the evaluator. A binding clause is never mapped to `context`.
+3. **Coverage map, merged with the source inventory.** Every numbered request sentence, every in-force limit text and every definition used maps to one or more obligations, a deliverable, a definition, `context`, or `binding_unrepresented`. A compound sentence can map to several obligations. `binding_unrepresented` means that the clause binds but no type can state it. **[v3.1]** The model records a `J` judgment with the check in words, the verdict `satisfied` and evidence refs. A missing judgment, the verdict `violated`, or `unknown` on a clause that restricts funding is a hard violation (principle 9). The case is flagged for the evaluator and the run report gives the rate. A binding clause is never mapped to `context`.
 Reader failure: one retry. Then the primary agent does the same omission audit in its own loop, and the trace records `review_coverage = reduced`.
 These reduce omissions. They cannot prove semantic completeness (section 17). The audit is measured against a single-reader baseline in DAG node N17 (true catches, joint misses, false disputes, cost); the switch `agent.omission_audit` stays in the configuration.
 
@@ -201,7 +205,7 @@ These reduce omissions. They cannot prove semantic completeness (section 17). Th
 | --- | --- | --- |
 | S1 | Ids exist in the sandbox; the ad is a client ad of the request's campaign; one allocation entry per cell. A cell with no visible delivery is not a structural violation: it gets `UNSUPPORTED_PRIMARY` (section 6.4) | Schema; problem statement |
 | S2 | The scope has `eligible = 1` | `case_scopes`; problem statement |
-| S3 | Positive amounts; `sum <= budget_usd`. **Policy:** whole dollars (`policy.allocation_unit_usd = 1`). All 59 worked allocations, all budgets and all caps are integers [measured], so the policy removes no legal plan in the data | Request field. The whole-dollar unit has no published source |
+| S3 | **[v3.1]** Positive amounts with at most 2 decimals; `sum <= budget_usd`. A plan with cents is legal. **Policy:** the solver searches in whole dollars (`policy.allocation_unit_usd = 1`) and switches to cents when a budget, a cap or a price of the case carries cents. All 59 worked allocations, all budgets, all caps and all prices of fundable units are integers [measured], so the whole-dollar search loses no optimum in the data | Request field. The whole-dollar unit has no published source and is not a hard rule |
 | S4 | Scope cap: NULL adds no ceiling (H-1); 0 blocks; else scope total at most the cap | `case_scopes.max_spend_usd` |
 | S5 | Ad limit in force: cell amount at most `max_spend_usd`; 0 blocks | `ad_limits` |
 | S6 | `remaining_capacity = 0` blocks the cell | `ad_limits` ("cannot be transferred") |
@@ -211,24 +215,27 @@ The default proof is the reading of the problem statement and the worked plans (
 
 ### 6.4 Verifier verdict on `submit_plan`
 
-**Hard violations** (reject with the field, the rule, the evidence, the expected bound and the observed value; at most 3 correction rounds):
+**Hard violations** (reject with the field, the rule, the evidence, the expected bound and the observed value; at most `max_correction_rounds` rounds per attempt, default 2 **[v3.1]**):
 - S1 to S7 and every accepted obligation, including each `RolloutTarget`;
 - open obligation disputes; incomplete coverage map; a missing required `Deliverable`;
 - source inventory: each visible completed comparison of the case and each reference named in the request has a disposition (`used`, or `excluded` with a reason). A comparison with disposition `used` is reported with both arms;
 - citations: every `source_id` resolves to a visible, surfaced `E` entry; every claim record has compatible provenance (the cited rows belong to the claimed scope, ad, delivery, event or metric, and the arm is keyed by comparison plus arm); a `current` claim cites the current snapshot, and a superseded row is allowed only under a claim with snapshot role `historical`; the rows behind each funded cell's primary and secondary values and behind each limit that bounded an allocation are cited (the verifier lists the missing ids; the model writes the detail text);
 - decidable contradictions: a `delivered_scene` reference whose displayed interval does not intersect the played window of its delivery; a peer benchmark attested as comparable when recorded window days differ, or when the attestation states a fact that contradicts the ledger; wrong arm membership in an analyzed comparison; a typed direction or pass flag of a comparison that differs from the `D` entries; test feasibility fields that differ from `plan_test` on the final rollout; a structured number that differs from its `D` entry; a `stale` `D` entry;
+- **[v3.1]** compliance: a funded cell under a `PlacementRequirement` without the verdict `compliant`; a `binding_unrepresented` unit without a `satisfied` judgment;
+- **[v3.1]** prose numbers: each amount, percentage and decimal number in `rationale`, `finding`, `decision_rule`, `reason` and `detail` equals the display value of a member of the plan's bound set (the allocations, `unallocated`, the request fields, and the `E` and `D` entries that the typed fields of this draft reference). Ids, dates and counts written as words are exempt. The rejection names the number and the nearest bound values;
 - output contract, checked on the assembled row after a CSV round trip: types, required keys, `null` and `0` convention, `proposed` with a null comparison id, `analyzed` with a recorded id.
 
 **Answered notices** (block until the model answers; the answer is the model's decision and is recorded):
 - `UNSUPPORTED_PRIMARY`: a funded cell whose primary is pending, unavailable or a measured zero, or that has no visible delivery. The model removes the allocation or attaches a typed `FundingBasis`. A basis is accepted only when it cites confirmed qualifying outcomes that are relevant to the cell, or a forecast that the request permits, with its `D` entry, its assumptions and a reversal condition. Code rejects a basis that holds only clicks or funnel counts, or that treats a pending value as zero (problem statement: "Leave unsupported spending unallocated"; "Use qualifying outcomes from the comparison to decide whether to fund the change"). Relevance is the model's judgment.
 - `OBJECTIVE_GAP`: a proved optimum under the identical `ObjectiveSpec` and register version is better than the submitted vector. The model adopts it or states its reason (H-3, H-5).
-- `UNVERIFIED_COMPLIANCE`: a funded cell under a `PlacementRequirement` whose compliance verdict is `inconclusive`.
+- **[v3.1]** `UNVERIFIED_COMPLIANCE` is removed. That state is a hard violation.
+- **[v3.1]** `PROSE_SUBJECT_MISMATCH` (enters after the baseline, by measurement): a sentence names exactly one ad, scope or arm and holds a bound number, but no bound entry with that value has that subject. The model corrects or confirms.
 - `EVENT_LABEL_DIFFERS`: a peer benchmark attested as comparable when event names differ. The model justifies the equivalence or changes the role.
 
 Staleness is not a notice. When a dependency of the draft changes (an obligation version, the `ObjectiveSpec`, an operand row, the allocations), code recomputes the dependent `D` entries and checks again. An unrelated ledger append does not invalidate a draft.
 
 **Advisories** (grouped, shown once, no reply required):
-unallocated budget while a legal passing cell has headroom (computed with joint caps and blocks); a prose number that matches no ledger value; positive `remaining_capacity` sensitivity; a pass whose interval crosses the limit; a `BoundedAudit` pass with zero tolerance; identical-metric cells without a recorded compliance or tie-break note; old evidence without a stated age.
+unallocated budget while a legal passing cell has headroom (computed with joint caps and blocks); positive `remaining_capacity` sensitivity; a pass whose interval crosses the limit; a `BoundedAudit` pass with zero tolerance; identical-metric cells without a recorded compliance or tie-break note; old evidence without a stated age.
 
 Abstention is never forced by code. A zero-allocation plan is legal when no `RolloutTarget` is violated, and must still fill every section. Code never rewrites a claim or an allocation.
 
@@ -292,7 +299,7 @@ A lower layer never relaxes a higher one. Limits are conjunctive: the most restr
 | Frame semantics | A requested time returns the **displayed** frame (latest presentation time at or before the request) with its displayed interval `[pts, next pts)`. Frames are discrete (33.333 ms at 30 fps [measured]) |
 | Played window | With a `delivery_id`, sampling is limited to the union of that delivery's segment windows, in original-video time. Bounds are reported with the frames. A frame is in the window when its displayed interval intersects the played interval. The cited time must lie inside that intersection |
 | Evidence by modality | Copy or CTA claim: exact span of the `ads` field (an `E` entry). No media observation is needed. Image or video claim: `M` entries. Engagement claim: segment rows |
-| Verdicts | `compliant`, `non_compliant` or `inconclusive`, recorded with `record_judgment`. Funding under `inconclusive` gives `UNVERIFIED_COMPLIANCE` |
+| Verdicts | `compliant`, `non_compliant` or `inconclusive`, recorded with `record_judgment`. **[v3.1]** Only `compliant` permits funding under a mandatory requirement |
 | Absence and short overlays | A sampled frame cannot prove absence. A claim "not shown in the window" needs `dense` mode (every displayed frame, downscaled, as contact sheets) and is worded with its coverage. Brief overlays use the same mode |
 | Default sample | First and last displayed frame of each played interval, plus scene-change candidates (frame-difference score on downscaled frames inside the window), plus a floor of 1 frame per second |
 | Decisive claims | Before a claim that changes funding or a compliance verdict, the model inspects neighbouring frames and a native-resolution crop. The system prompt requires it; the claim record must cite the `M` entries |
@@ -324,7 +331,7 @@ A lower layer never relaxes a higher one. Limits are conjunctive: the most restr
 3. In parallel: the blind omission audit and the ScaleDown advisor.
 4. Agent loop: the model reads the dossier (and hints), investigates with tools (independent reads in one turn), registers all obligations in one call, sets the `ObjectiveSpec`, inspects media where a creative detail can change the decision, computes with `calc`, may call `solve_allocation`.
 5. `reconcile_obligations`: disputes between the two readings are resolved by the model in one call.
-6. `check_plan` (optional) and `submit_plan`. The verifier returns hard violations, notices and advisories. The model corrects (at most 3 rounds) and answers notices. One submit turn and two repair turns are reserved; investigation cannot use them.
+6. `check_plan` (optional) and `submit_plan`. The verifier returns hard violations, notices and advisories. The model corrects and answers notices inside the repair submission. **[v3.1]** Reserved turns are `1 + max_correction_rounds` (default 3: one submit, two repairs); investigation cannot use them. More rounds come only from recovery step 1.
 7. Accepted: the plan is frozen unchanged. The assembler fills numbers and derived fields. Trace and checkpoint are written atomically.
 8. Not accepted within the budgets: recovery ladder (section 12).
 9. After all cases are complete: serializer writes `output.csv`; evaluator and reports run.
@@ -339,10 +346,10 @@ A lower layer never relaxes a higher one. Limits are conjunctive: the most restr
 | Invalid tool arguments | Typed error to the model; counts as a step |
 | Structured output not parsable | Native strict schema first; one repair request; then the step fails |
 | Tool or media error | Typed error (`MEDIA_UNAVAILABLE`, `DECODE_ERROR`, `NO_SEGMENTS`); the model continues without that evidence |
-| Turn allowance reached | Soft limit: "finalise" message. One model-requested extension. Hard limit: the reserved turns, with only `submit_plan` and the repair tools. `check_plan` cannot use the last turn |
+| Turn allowance reached | Soft limit: "finalise" message. **[v3.1]** No extension in the baseline. Hard limit: the reserved turns, with only `submit_plan` and the repair tools. `check_plan` cannot use the last turn |
 | Checkpoints | Written after each material change (register, objective, draft, accepted plan), not only at the end |
 | Earlier complete run | A full valid run is finished early and its CSV, traces and reports are kept together. A later run that fails does not delete it. The owner can submit that complete set |
-| No accepted plan in this attempt | 1. Resume the same model with its ledger, register and outstanding violations, with a reserved correction allowance. 2. A fresh attempt by the same model. 3. A fresh attempt by an explicitly configured replacement model, recorded as the owner of that plan. 4. The case is `failed`: it stays resumable, it is listed in the run report, and `output.csv` is not written |
+| No accepted plan in this attempt | **[v3.1]** 1. Resume the same model with its ledger, register and outstanding violations, with a new reserved allowance (`1 + max_correction_rounds`) from the shared case budget. 2. A fresh attempt by an explicitly configured replacement model (same capability requirements, passed `probe`), recorded as the owner of that plan. 3. The case is `failed`: it stays resumable, it is listed in the run report, and `output.csv` is not written |
 | Reuse of an earlier plan | Only the exact model-authored plan, after full re-verification against the final ledger and register versions |
 | Crash | Per-case checkpoints; `resume` continues; cached model responses replay only under an identical cache key |
 | Adapter capability gap | `probe` runs one complete exchange on every configured model: evidence blocks with an image, parallel typed tool calls, a tool error, a strict structured proposal, a refusal, a truncated answer, and usage accounting. Separate capability checks are not sufficient. A model that fails cannot be primary or replacement |
@@ -355,13 +362,13 @@ Unified model interface (acceptance contract): one provider-neutral type set for
 
 - One agent loop per case; the dossier removes most retrieval turns. Target: 6 to 9 primary turns before repairs, plus one omission-audit call [estimate]; to be measured. Without batching, the reviewer's count for a hard case is 14 serial turns, and 19 with one dispute, one preview and three repairs [reviewer estimate]. Therefore batching is part of the design: parallel reads, windows returned with comparison evidence, one call for all obligations, one call for all disputes, test feasibility inside `check_plan`.
 - Measured separately in DAG node N17: turns, tool calls, p50 and p95 time, failed attempts, image tokens, cost per accepted case, cost of the full run.
-- Stress bound, not a forecast: 500 cases × 600 s ÷ 6 workers is about 14 hours [arithmetic]. The time-out and the concurrency are set from the measured p95.
+- **[v3.1]** Stress bound, not a forecast: 500 cases × 240 s ÷ 10 workers is about 3.3 hours [arithmetic]. The v3 bound (600 s, 6 workers) was about 14 hours and does not fit the window. Target for a full run: 2 hours or less. The time-out and the concurrency are confirmed by the measured p95 of the 37-sample run. No full run starts before that measurement.
 - Provider prompt caching for the static prefix (system prompt, tool schemas).
 - Concurrency: bounded pool (default 6) with rate-limit awareness; CPU work (frames, OCR, solver) in a thread pool.
 - Caches (`diskcache`): frames, OCR, ScaleDown answers, model responses. There is no separate cache of media observations (section 9). Tests run cold, warm and with the case order reversed.
 - Model response cache key: digest of sandbox digest, `as_of`, ordered messages, tool and prompt versions, model id and settings, media content hashes. Any change in evidence or prompts gives a miss.
 - Determinism: temperature 0 where supported, logged seeds, single-worker solver, stable ordering. Remaining nondeterminism is stated in the solution README.
-- Budgets (defaults, tunable after measurement): 12 model turns plus one extension of 6, plus 3 reserved turns (one submit, two repairs); token cap, money cap and wall-clock cap per case, shared across attempts (section 12).
+- **[v3.1]** Budgets (hard from the first run, adjusted after measurement): 8 model turns, no extension, plus `1 + max_correction_rounds` reserved turns; a token cap, a money cap and a wall-clock cap per case, all non-zero, shared across attempts (section 12). Worst case per case: 11 + 3 + 11 primary calls over the three recovery steps, plus the audit and the advisor [arithmetic]. Expected: 3 to 6 primary calls [estimate].
 
 ## 14. Configuration, CLI and output contracts
 
@@ -381,27 +388,31 @@ model = "<set by owner>"
 temperature = 0
 max_output_tokens = 8000
 
-[replacement]                  # optional; used only by the recovery ladder
+[replacement]                  # owner decision OD-3; same fields and capability requirements as [primary]; must pass probe
 enabled = false
+provider = "openai_compatible"
+base_url_env = "REPLACEMENT_BASE_URL"
+api_key_env = "REPLACEMENT_API_KEY"
+model = "<set by owner>"
 
 [advisor]                      # ScaleDown
-enabled = true
-api_key_env = "SCALEDOWN_API_KEY"
+enabled = true                 # owner decision OD-5; off automatically when the key is absent
+api_key_env = "SCALEDOWN_API_KEY"  # owner decision OD-2
 timeout_s = 2
 prefetch = false
 
 [agent]
-max_turns = 12                 # model turns, not tool calls
-turn_extension = 6
-reserved_turns = 3             # one submit, two repairs
-max_correction_rounds = 3
-case_timeout_s = 600
-case_cost_cap_usd = 0          # 0 = set after measurement (DAG node N17)
-omission_audit = true
+max_turns = 8                  # model turns, not tool calls
+turn_extension = 0
+max_correction_rounds = 2      # reserved turns = 1 + this value (derived, not configured)
+case_timeout_s = 240
+case_token_cap = 400000        # input + output, all attempts; confirmed by the 37-sample measurement
+case_cost_cap_usd = 2.00       # never 0; confirmed by the 37-sample measurement
+omission_audit = false         # baseline off; enters by ablation (AutoResearch step 1)
 
 [policy]                       # rules without a published source
-allocation_unit_usd = 1        # whole dollars (S3)
-null_scope_cap = "no_ceiling"  # H-1 (S4)
+allocation_unit_usd = 1        # solver search unit; the verifier accepts cents (S3)
+null_scope_cap = "no_ceiling"  # H-1 (S4), approved as a configurable inference
 
 [tools]
 sql_query = false              # free SELECT; only after a documented retrieval miss
@@ -409,10 +420,11 @@ sql_query = false              # free SELECT; only after a documented retrieval 
 [media]
 survey_long_edge_px = 768
 min_frames_per_second = 1
+max_images_per_case = 24       # shown to the model; dense mode counts
 audio_transcripts = false
 
 [run]
-concurrency = 6
+concurrency = 10
 seed = 0
 ```
 
@@ -452,7 +464,7 @@ seed = 0
 }
 ```
 
-The model points each citation to the output path that it supports. Code builds the claim records (`K`) from these typed fields. Typed direction and pass slots (`better_on_primary`, `secondary_pass`) are checked against the `D` entries; the prose stays the model's text. Prose numbers are checked against ledger values (advisory).
+The model points each citation to the output path that it supports. Code builds the claim records (`K`) from these typed fields. Typed direction and pass slots (`better_on_primary`, `secondary_pass`) are checked against the `D` entries; the prose stays the model's text. **[v3.1]** Prose numbers are checked against the plan's bound set (hard, section 6.4).
 
 ### 14.4 Output row (what the assembler writes)
 
@@ -481,7 +493,7 @@ File: UTF-8, LF, compact single-line JSON, `csv` module quoting, request order, 
 | Oracle | Objective value against a solver optimum computed from the fixture's or the hand-checked constraint set; accepts any legal plan of equal value (H-5) |
 | Probes | Leakage (future rows present or removed: plan unchanged); metamorphic (ineligible better twin, future better limit, pending swapped for failing) |
 | Semantic rubric | Model-graded, separate from mechanical checks: creative claims against media observations, comparison interpretation, test design |
-| Split | 37 worked plans split by campaign and by near-duplicate family into development and held-out before any tuning; the 500 scored requests are never tuned on. Limit: Phase 1 and Phase 2 analysed all 37 plans, so the held-out part is not pristine |
+| Split | **[v3.1]** The 37 worked plans are a regression set, split by campaign and by near-duplicate family into a development part and a validation part before any prompt is written. The validation part runs only at gates. It is not a holdout: Phase 1 and Phase 2 analysed all 37 plans and read the text of the 500 scored requests. Evidence of generalization comes from hand-written fixtures, mutation tests, probes and label-free health numbers of the scored run. The 500 scored requests are never tuned on |
 | Reports | One verdict per case with reason and steps; mechanical, semantic and unverified findings reported separately; cases with `review_coverage = reduced` or `binding_unrepresented` listed; per-archetype tables; usage and cost |
 | Known blind spots | An omitted clause in a scored request, a wrong but plausible cohort, missed negative evidence, unnecessary abstention, and a grader that trusts a false observation are not detectable by fixtures. They are stated in `evaluation.md` |
 
@@ -526,7 +538,7 @@ File: UTF-8, LF, compact single-line JSON, `csv` module quoting, request order, 
 | S02, S07 | Integrity flags in the dossier (zero spend, clicks above impressions, outcome above funnel); the model decides; `UNSUPPORTED_PRIMARY` style notice for a zero-spend cell |
 | S03, S04 | `PositiveNetValueRequired` (0 fails) |
 | S05 | Zero-dollar allocations are not written (S3) |
-| S06 | Whole dollars (policy); the remainder stays unallocated |
+| S06 | Cents are legal (S3); the solver searches in whole dollars by policy; the remainder stays unallocated |
 | S08 | Same-date rows with different values: `contested`; the model records its choice |
 | S09, S10 | Cutoff is `<=` for `reported_on` and `effective_on` |
 | S11 | Caps bind; remainder unallocated |
@@ -592,13 +604,27 @@ File: UTF-8, LF, compact single-line JSON, `csv` module quoting, request order, 
 | R11 | Model nondeterminism | Temperature 0, caches, logged settings | Provider-side variance |
 | R12 | OCR handles Latin text best; 5 scopes use Marathi, Telugu or Spanish | The vision model reads the pixels; OCR is only an aid | |
 | R13 | The model registers a wrong `BoundedAudit` or `RolloutTarget` (wrong report, wrong cells) | Code checks report identity, denominator and totals; pair spans; omission audit; fixtures | The scope of "approved" or "mature" is the model's reading |
-| R14 | The typed obligation set does not cover a new clause form | `binding_unrepresented` flag with the model's own check; evaluator list | That clause is not enforced by code |
+| R14 | The typed obligation set does not cover a new clause form | **[v3.1]** `LinearAllocationConstraint` for numeric clauses; `binding_unrepresented` with a mandatory `satisfied` judgment; rate in the run report | A non-numeric clause is not enforced by code |
 | R15 | The run does not finish inside the available time | Batching, shared budgets, measured p95 before the full run, an early complete run kept as a fallback set | Depends on provider speed |
 | R16 | The secondary proof by bounded audit is not what the scorer expects | The observed value stays `null` and `pending`; the proof is in separate fields; zero-slack advisory | Unknown scorer |
+| R17 | **[v3.1]** The complete design does not fit the 22-hour window | Staged build (section 19); cut lines in `implementation_dag.md` section 7; the baseline set is the contingency (OD-4) | Components that do not pass their measurement stay off |
+| R18 | **[v3.1]** A correct number inside a wrong sentence | Typed slots carry the checked facts; bound-set check; subject notice; rubric | Sentence meaning is not checked by code |
 
-## 18. Approval request
+## 18. Approval record
 
-Implementation has not started. Before Phase 3 the owner should confirm:
-1. The final architecture in this file (v3).
-2. Open decisions OD-1 to OD-8 in `decision_log.md` (primary model and access route; ScaleDown key; replacement model; deadline last resort; advisor default; `UNSUPPORTED_PRIMARY` policy; the unexpected commit; the S7 second proof).
-3. The treatment of H-1 (risk R1), of `UNSUPPORTED_PRIMARY` (risk R5) and of the bounded-audit proof (risk R16).
+Implementation has not started.
+1. The owner approved the direction of v3 on 2026-12-12.
+2. The owner decided OD-1 to OD-8, H-1 and H-2 (`decision_log.md` section 3). Still needed: the name of the primary model and its key (OD-1), and the ScaleDown key in the environment (OD-2).
+3. Waiting for approval: the v3.1 refinements in this file and the execution plan in `implementation_dag.md` section 7 (pull request).
+
+## 19. Build profile and stages **[v3.1]**
+
+The sections above are the target design. The build is staged because the complete design does not fit the window (risk R17). No stage removes a legality or grounding guarantee.
+
+| Stage | Content | Exit |
+| --- | --- | --- |
+| B0 baseline | Gateway and sandbox; exact library; ledger; obligation kernels K1 to K6 (without `BoundedAudit`); verifier with S1 to S7, compliance, citations, bound-set prose check, inventory dispositions and `UNSUPPORTED_PRIMARY`; solver as a tool; coverage table with a single reader; media with four modes; 8 merged tools; one adapter; advisor (hints, fails open); orchestrator with hard limits; evaluator hard checks and both reports | A complete, verified run of the 500 requests, frozen as the contingency set (OD-4) |
+| M1 AutoResearch | In this order, each by measurement: omission audit; `RolloutTarget` total check and `OBJECTIVE_GAP`; `BoundedAudit`; subject notice; scene-change scoring and OCR; advisor ablation; fixtures, mutations, probes and rubric | Each step is kept only when legality stays at 100% and its target number improves inside the limits |
+| F final | Red team, freeze, final full run, packaging | A final run that passes every gate, or the B0 set is submitted |
+
+Build-level merges (same checks, less code): 8 tools for the 20 logical tools; 6 enforcement kernels for the obligation types (the type names stay as presets for the model); one coverage table keyed by source unit in place of the semantic matcher (an omission-audit item attaches to its source unit and blocks submission until the model adopts or rejects it); claim records computed at verification; a 3-step recovery ladder. Details: `owner_feedback_resolution.md` sections 4 and 5.

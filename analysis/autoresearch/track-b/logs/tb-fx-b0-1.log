@@ -1,0 +1,16 @@
+{
+ "run_id": "tb-fx-b0-1",
+ "accepted": 0,
+ "skipped": 0,
+ "failed": {
+  "case_50": "rejected_final_plan",
+  "case_426": "corrections_exhausted"
+ },
+ "wall_s": 162.297,
+ "output": null,
+ "csv_problems": [],
+ "missing": {
+  "case_50": "failed: rejected_final_plan",
+  "case_426": "failed: corrections_exhausted"
+ }
+}

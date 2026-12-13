@@ -79,3 +79,5 @@ tzdata==2026.6
     # via
     #   pandas
     #   python-dateutil
+z3-solver==5.5.0.0
+    # via -r requirements-dev.in

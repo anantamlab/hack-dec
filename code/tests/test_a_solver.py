@@ -303,6 +303,18 @@ def test_cents_unit_when_cap_has_cents():
     assert solve(sb, {}, [], "max_total_spend", Decimal(100))["total_usd"] == Decimal("30.50")
 
 
+@pytest.mark.parametrize("objective", ["max_total_spend", "max_projected_outcomes"])
+def test_block_keeps_its_weight_in_cents_units(objective):
+    """Phase 4.5 z3 finding: in cents units CP-SAT weighed a block 100 times too low against divisible cells."""
+    sb = make_sb([("s0", "a0", 10, 1, 0, 10), ("s1", "a1", 10, 10, 0, 10)], budget=Decimal("13.50"),
+                 scope_caps={"s0": Decimal("2.00")})
+    obs = reg(ob.IndivisibleBlock(spans=SP, cell=C("s1", "a1"), price_usd=Decimal("13.20")),
+              ob.AtMostK(spans=SP, members=[C("s0", "a0"), C("s1", "a1")], k=1))
+    res = solve(sb, {}, obs, objective, Decimal("13.50"))
+    assert res["method"] == "cp_sat" and res["proved_optimal"]
+    assert [(a["ad_id"], a["allocation_usd"]) for a in res["allocations"]] == [("a1", Decimal("13.20"))]
+
+
 # --------------------------------------------------------------------------- worked plans
 
 def test_priority_fill_reproduces_37_worked_allocations():

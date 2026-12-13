@@ -1,0 +1,116 @@
+{
+ "summary": {
+  "replay_register_obligations_same": 707,
+  "solve_replay_same": 784,
+  "solve_calls": 784,
+  "method_greedy_exact": 713,
+  "feasibility_agree": 784,
+  "objective_agree": 784,
+  "no_violation": 784,
+  "replay_record_judgments_same": 506,
+  "method_cp_sat": 64,
+  "method_greedy_fill": 7,
+  "wall_s": 1039.1
+ },
+ "solve_calls": 784,
+ "dev_calls": 711,
+ "sample_calls": 73,
+ "distinct_dev_cases": 300,
+ "distinct_sample_cases": 37,
+ "by_objective": {
+  "max_projected_outcomes": 687,
+  "max_net_value": 90,
+  "priority_fill": 7
+ },
+ "by_method": {
+  "greedy_exact": 713,
+  "cp_sat": 64,
+  "greedy_fill": 7
+ },
+ "unit": {
+  "1": 784
+ },
+ "cents_checks": 780,
+ "cents_gain_nonzero": [],
+ "constraint_kinds_seen": {
+  "budget": 784,
+  "scope_cap": 855,
+  "ad_limit": 482,
+  "obligation": 105
+ },
+ "cp_sat_cases": [
+  "case_01",
+  "case_114",
+  "case_126",
+  "case_143",
+  "case_158",
+  "case_160",
+  "case_197",
+  "case_207",
+  "case_245",
+  "case_247",
+  "case_264",
+  "case_282",
+  "case_291",
+  "case_296",
+  "case_307",
+  "case_308",
+  "case_34",
+  "case_343",
+  "case_36",
+  "case_386",
+  "case_388",
+  "case_392",
+  "case_401",
+  "case_412",
+  "case_416",
+  "case_442",
+  "case_470",
+  "case_477",
+  "case_495",
+  "case_500",
+  "case_518",
+  "case_523",
+  "case_536",
+  "case_54",
+  "case_569",
+  "case_71",
+  "case_82"
+ ],
+ "greedy_fill_cases": [
+  [
+   "case_171",
+   "priority_fill"
+  ],
+  [
+   "case_268",
+   "priority_fill"
+  ],
+  [
+   "case_276",
+   "priority_fill"
+  ],
+  [
+   "case_323",
+   "priority_fill"
+  ],
+  [
+   "case_442",
+   "priority_fill"
+  ],
+  [
+   "case_536",
+   "priority_fill"
+  ]
+ ],
+ "linear_clause_cases": [],
+ "infeasible_solver": 0,
+ "z3_unsat": 0,
+ "violations": 0,
+ "disagreements": 0,
+ "cells_per_call_max": 6,
+ "cells_per_call_median": 2.0,
+ "z3_s_median": 0.169,
+ "z3_s_max": 14.355,
+ "z3_s_total": 475.1
+}

@@ -16,7 +16,7 @@ Give the API keys as environment variables, or in a KEY=VALUE file outside the r
 
 ```text
 MUSE_API_KEY=...          # primary model of the submitted run (configs/muse-ember.toml)
-SCALEDOWN_API_KEY=...     # advisory classifier (optional; the agent runs without it)
+SCALEDOWN_API_KEY=...     # advisory classifier (optional; off by default, see [advisor] enabled)
 SUBQ_API_KEY=...          # only for configs/subq-latest.toml or the default config
 ```
 
@@ -73,7 +73,7 @@ After `python main.py evaluate --run-id <id>` on the final run, run `python scri
    - `plan_test`: test cost and timing.
    - `submit_plan`: submits the plan.
 
-   ScaleDown gives advisory facets only. The first model call waits at most `[advisor] deadline_s` (2 s) for them; `[advisor] enabled = false` turns the advisor off (Track D re-ablation: no measured effect on correctness).
+   ScaleDown gives advisory facets only. It is off by default: two ablations (B0 and Track D) showed no effect above noise. `[advisor] enabled = true` turns it on; then the first model call waits at most `[advisor] deadline_s` (2 s) for the facets.
 4. **Verifier.**
    - Checks the legality rules S1–S7: ids, eligibility, budget, scope caps, in-force limits, zero capacity, and proof of the secondary limit.
    - Checks every binding obligation, including `RolloutTarget` and `BoundedAudit`.

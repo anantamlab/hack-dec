@@ -51,17 +51,27 @@ Classes (12 cases): 10 evaluator limitation (4 of them also have one row with no
 | F1 | Low | Brief loader needs `**Campaign ID**` + `campaign_\d+` and exact budget labels; a non-matching brief is skipped with no warning | None: `problem_statement.md:71` and all 30 briefs fix this format. Input contract, not overfitting |
 | F2 | Low | `ad_\d+` / `DATASET_ID_RE` id patterns in obligations and verify | None for the dataset; not run by the invariance test |
 | F3 | None | Ties break by id text order | Legal, equal objective; evaluator scores by regret |
-| F4 | Low, open | 3–4 dev cases (`case_107`, `412`, `457`, `565`) change one metric cell under renumbered ids: a selection in `calc/metrics.py` depends on id text order. Root cause not traced | These cases pass the evaluator with the real ids. Risk only if two candidate rows tie on every key except id |
+| F4 | None (closed) | 4 dev cases (`case_107`, `412`, `457`, `565`) showed a metric change under renumbered ids. Trace (`f4_trace/`): each cell pools 2 deliveries; reversing their order changes only the order of `delivery_ids` and `source_ids` lists. All values (exact counts, rates, operands) are equal. The follow-up classifier compared raw JSON, so it counted list order as a metric change | None. No wrong evidence can be selected. No code change |
 | F5 | Low | Reason code `net_value_not_positive` when net value is unknown (synthetic case D3) | Decision correct; rationale wording only |
 | F6 | Low–medium, fixed | `case_323` dashboard count shown instead of settled count | Fixed by `df8fb61`; no full dev run on HEAD confirms it yet |
 
-## 5. Recommendations
+## 5. Decisions (owner approval, Phase 5.6 final)
 
-- Keep the current implementation. Evidence does not show overfitting to dataset values; the id and brief patterns are the stated input contract.
-- Optional, low risk: log a warning when a brief file does not match (F1). Needs approval.
-- Before the freeze, trace F4 (one offline case, about 5 minutes). Change code only if the selection is wrong for real ids.
-- Do not change F5 before the deadline.
+- F1, F2, F3: accepted as the input contract. No change.
+- F4: traced and closed as a test artifact. No change.
+- F5: deferred.
+- F6: `df8fb61` kept.
+- No change to the architecture, prompts or frozen evaluators.
 
-## 6. Freeze readiness
+## 6. Limits of the live generalization tests
 
-Ready for freeze, with two conditions: (1) the independent review accepts F4 as low risk or F4 is traced; (2) the final scored run on HEAD confirms the `case_323` fix. No blocking defect was found.
+- 10 cases, 2 base requests (`case_01`, `case_02`), 1 model config (`muse-ember`), 1 run per case. The results do not give a rate with statistical confidence.
+- Paraphrase consistency covers 2 groups only (5 runs).
+- Regret is measured only on the 5 cases with a gold answer.
+- Not covered live: superseded snapshots, dashboard vs settled counts, missing evidence, a separate creative-placement or A/B case. These classes have offline solver tests only (`agent1_generalization/`).
+- The gateway and LLM path on request wording from outside the dataset is tested only by these 5 paraphrase runs.
+- One expectation in `CASES.md` (`c02_cf_limit`) was wrong; the record keeps it as written.
+
+## 7. Freeze readiness
+
+No blocking defect. The remaining condition is that the final scored run on HEAD confirms the `case_323` fix (F6).

@@ -1,0 +1,26 @@
+{
+ "case_107": {
+  "cell": "scope_160|ad_156",
+  "deliveries": 2,
+  "exact_equal": false,
+  "equal_ignoring_list_order": true
+ },
+ "case_412": {
+  "cell": "scope_135|ad_146",
+  "deliveries": 2,
+  "exact_equal": false,
+  "equal_ignoring_list_order": true
+ },
+ "case_457": {
+  "cell": "scope_189|ad_167",
+  "deliveries": 2,
+  "exact_equal": false,
+  "equal_ignoring_list_order": true
+ },
+ "case_565": {
+  "cell": "scope_239|ad_184",
+  "deliveries": 2,
+  "exact_equal": false,
+  "equal_ignoring_list_order": true
+ }
+}

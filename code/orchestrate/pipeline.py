@@ -7,6 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .agent.prompts import PROMPT_VERSION
+from .config import repo_relative
 
 
 def config_digest(settings) -> str:
@@ -102,7 +103,7 @@ async def run(settings, requests_csv: Path, run_id: str, case_ids: list[str] | N
 
     summary = await run_cases(order, solve, run_dir, concurrency, settings.agent.case_timeout_s,
                               config_digest=digest, sandbox_digest=lambda c: sandbox(c).digest, meter=meter,
-                              run_meta={"requests_csv": str(requests_csv), "prompt_version": PROMPT_VERSION,
+                              run_meta={"requests_csv": repo_relative(requests_csv), "prompt_version": PROMPT_VERSION,
                                         "model": settings.primary.model, "partial": partial,
                                         "build_digest": build},
                               case_identity=identity)

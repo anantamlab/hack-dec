@@ -2,7 +2,7 @@
 
 For each marketing request, a primary LLM agent investigates the case through 8 typed tools and submits a plan. Deterministic code checks the plan and writes the row only when the plan is legal. Code never changes a plan and never writes a row the model did not submit.
 
-**Status (2026-12-13, Phase 5.5):** this document describes the integrated build on `main` after pull request 23: prompt version `p5.0`, evaluator default `harness-v2.1`. The architecture is not yet frozen. The final scored run and the protected holdout evaluation are not done.
+**Status (2026-12-13, Phase 5.5):** this document describes the integrated build on `main` after pull request 23: prompt version `p5.0`, evaluator default `harness-v2.1`. The architecture is not yet frozen. The final scored run and the protected holdout evaluation of this build are not done.
 
 ## Documentation map
 
@@ -53,11 +53,11 @@ python main.py --config configs/muse-ember.toml run --requests ../dataset/market
 
 | Command | What it does |
 | --- | --- |
-| `python main.py [--config F] run [--requests F] [--cases a,b] [--run-id ID] [--output F] [--concurrency N] [--partial]` | Runs the agent. `--partial` also writes `output.partial.csv` (debug only). No subcommand means `run`. |
+| `python main.py [--config F] run [--requests F] [--cases a,b] [--run-id ID] [--output F] [--concurrency N] [--partial]` | Runs the agent. `--partial` also writes `output.partial.csv` (debug only). `python main.py` without a subcommand and without `--config` also means `run`. |
 | `python main.py resume --run-id ID` | Continues a run. See [Recovery](#recovery). |
-| `python main.py evaluate --run-id ID [--requests F] [--harness-version {1,2,2.1}] [--semantic]` | Runs the independent evaluator on a run. Writes `runs/ID/evaluation.md`, `evaluation.json` and `usage_report.md`. Exit code 1 when a case fails or is missing. |
-| `python main.py evaluate --output-csv F --requests F [--report F]` | Evaluates a CSV without a run directory. The default report path is `code/evaluation.md`. |
-| `python main.py report --run-id ID` | Writes the usage report of a run. |
+| `python main.py evaluate --run-id ID [--requests F] [--harness-version {1,2,2.1}] [--semantic]` | Runs the independent evaluator on a run. Writes `evaluation.md`, `evaluation.json` and `usage_report.md` in `../runs/ID/`. Exit code 1 when a case fails or is missing. |
+| `python main.py evaluate --output-csv F --requests F [--report F]` | Evaluates a CSV without a run directory. The default report path is `evaluation.md` in `code/`. |
+| `python main.py report --run-id ID` | Writes the usage report of a run to `evaluation/usage_report.md`. This replaces the tracked B0 record. |
 | `python main.py inspect-case case_01 --requests ../dataset/sample_marketing_requests.csv` | Prints the dossier that the agent sees. |
 | `python main.py probe` | Live capability test of the configured model. It tests ScaleDown only when the advisor is on. |
 | `pytest -q -m "not live"` | Offline tests (no network, no keys). |
@@ -190,15 +190,16 @@ Layers, later wins: `config.example.toml` (the defaults), then an optional local
 | 2 | The version 1 checks without the two structural oracle codes, plus a request-aware oracle (`evaluation/oracle_v2/`) and test-term checks | tag `harness-v2`; `../analysis/audit_b0/harness_v2/REPORT.md` |
 | 2.1 (default) | Version 2, but a dashboard export row is not the settled count when a settled row exists | `../analysis/harness_v21/EXPERIMENTS.md`; no tag yet |
 
-- **Methodology:** the 500 scored requests are split into 300 development cases and 200 holdout cases (`../analysis/audit_b0/split.json`, frozen 2026-12-13). Tuning and stop decisions use only the development cases and the 37 worked examples. The holdout annotations are sealed outside the repository. The holdout has not been evaluated.
-- **Oracle:** the request-aware oracle uses hand-reviewed annotations of the development cases (`evaluation/oracle_v2/annotations.dev.json`). A request without an annotation gives the warning `ORACLE_UNVERIFIED`, never a fail.
+- **Methodology:** the 500 scored requests are split into 300 development cases and 200 holdout cases (`../analysis/audit_b0/split.json`, frozen 2026-12-13 at the start of Phase 4). Since the split, agent tuning and stop decisions use only the development cases and the 37 worked examples. The holdout annotations are sealed outside the repository.
+- **Holdout history:** the baseline B0 ran on all 500 cases before the split, and harness-v1 evaluated all of them. In Phase 4 the B0 holdout rows were evaluated with harness-v1 and harness-v2, and the sealed labels were used once to validate harness-v2. That validation found one evaluator defect (`case_642`), which was corrected before the harness-v2 tag (`../analysis/audit_b0/harness_v2/REPORT.md`). No agent build after B0 was run or evaluated on the holdout.
+- **Oracle:** the request-aware oracle uses hand-reviewed annotations of the development cases (`evaluation/oracle_v2/annotations.dev.json`). A request that the oracle cannot read completely gives the warning `ORACLE_UNVERIFIED`, never a fail.
 - **Semantic evaluation:** optional (`--semantic`), model-graded, separate from the mechanical verdict. It always uses `subq-savant-1.4`.
 - **Regression:** with the worked examples, the evaluator reports the allocation match with `sample_output.csv`.
 - Versions 1 and 2 stay available so that the earlier results can be reproduced.
 
 ## Development results
 
-Development measurements only. No holdout case and no final scored run is in this table.
+Rows 1 and 2 are development measurements of the current line of builds; they hold no holdout case. Row 3 is the baseline B0 on all 500 scored cases (200 of them are now holdout cases). No final scored run is in this table.
 
 | Build | Cases | Evaluator result | Allocation agreement | Est. cost and time |
 | --- | --- | --- | --- | --- |
@@ -227,11 +228,11 @@ Development measurements only. No holdout case and no final scored run is in thi
 
 ## Tests
 
-`pytest -q -m "not live"` runs the offline suite (CI: `.github/workflows/tests.yml`, Windows, pinned `requirements-dev.txt`). The marker `live` needs keys and the network. The evaluator tests use synthetic fixtures (`evaluation/fixtures/`), the worked examples, and 15 development rows of B0 (`tests/data/b0_dev_subset.json`). No test loads a holdout record.
+`pytest -q -m "not live"` runs the offline suite (CI: `../.github/workflows/tests.yml`, Windows, pinned `requirements-dev.txt`). The marker `live` needs keys and the network. The evaluator tests use synthetic fixtures (`evaluation/fixtures/`), the worked examples, and 15 development rows of B0 (`tests/data/b0_dev_subset.json`). No test loads a holdout output row or a holdout label, and `tests/conftest.py` removes `AUDIT_SEALED_DIR` for the test session. Some tests read the request rows of all 500 scored cases as inputs only (for example the visibility test of the gateway).
 
 ## Known limitations
 
-- No full live run of the integrated build yet; the holdout is not evaluated.
+- No full live run of the integrated build yet. No build after B0 is evaluated on the holdout.
 - Placement-judgment variance (see [Nondeterminism](#nondeterminism)).
 - A wrong-ad timestamp citation is an advisory only, so it can go out.
 - A group with a signed funnel row and a dashboard outcome row can be counted differently by the gateway, the evaluator and the oracle. No development or sample request has this pattern.

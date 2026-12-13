@@ -51,12 +51,15 @@ def _run(dev, version):
     return {r.case_id: r for r in res}
 
 
-def test_fixture_is_development_only():
+def test_fixtures_are_development_only():
     if not SPLIT.is_file():
-        pytest.skip("analysis/audit_b0/split.json is not in this checkout (code.zip layout)")
+        assert not (ROOT / "analysis").is_dir(), "analysis/ is here, so analysis/audit_b0/split.json must be too"
+        pytest.skip("no analysis/ folder in this checkout (code.zip layout)")
     split = json.loads(SPLIT.read_text(encoding="utf-8"))
-    assert set(CASES) <= set(split["dev"])
-    assert not set(CASES) & set(split["holdout"])
+    snapshot = json.loads((Path(__file__).resolve().parent / "data" / "harness_v1_v2_snapshot.json").read_text(encoding="utf-8"))
+    ids = set(CASES) | set(snapshot["dev_cases"])
+    assert ids <= set(split["dev"])
+    assert not ids & set(split["holdout"])
 
 
 def _key(r):
@@ -96,7 +99,8 @@ def test_v2_known_text_defects(dev):
     assert "INTERNAL_LABEL_IN_TEXT" in codes("case_36")
 
 
-def test_cli_flag(dev, tmp_path):
+def test_cli_flag(dev, tmp_path, monkeypatch):
+    monkeypatch.delenv("AUDIT_SEALED_DIR", raising=False)
     from evaluation.harness import main
 
     req, path = dev
@@ -115,6 +119,9 @@ def test_cli_flag(dev, tmp_path):
     assert rc1 == 0 and rc2 == 0  # no fail and no missing row among the 15 development cases
     assert set(v1) == set(v2) == set(CASES)
     assert has_gap(v1, "case_103") and not has_gap(v2, "case_103")  # the flag selects the version
+    rc21, v21 = cli("2.1")  # the B0 row of case_323 reports a dashboard count: a fail under 2.1 only
+    assert rc21 == 1 and v21["case_323"]["verdict"] == "fail"
+    assert {c for c, r in v21.items() if r["verdict"] == "fail"} == {"case_323"}
     with pytest.raises(SystemExit):
         main(["--requests", "x", "--output-csv", "y", "--harness-version", "3"])
 

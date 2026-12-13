@@ -28,7 +28,7 @@ toolcall = false           # Toolcall suggestion (never shown to the agent); pro
 cache = true               # answers cached by request text in <runs>/advisor_cache
 
 [agent]
-max_turns = 14             # total model turns of a case; the last (1 + max_correction_rounds) offer only submit_plan
+max_turns = 14             # model turns of the main conversation; the last (1 + max_correction_rounds) offer only submit_plan
 max_correction_rounds = 2  # reserved turns = 1 + this value
 case_timeout_s = 1200
 case_token_cap = 600000

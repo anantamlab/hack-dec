@@ -25,7 +25,7 @@ The folder is in the repository only. It is not in `code.zip`.
 
 ## Rules for these records
 
-- **Holdout:** no record uses the 200 holdout cases for tuning or for a stop decision. Scripts take the case ids from `audit_b0/split.json`.
+- **Holdout:** since the split (start of Phase 4), no record uses the 200 holdout cases to tune the agent or for a stop decision. Scripts take the case ids from `audit_b0/split.json`. Two records hold holdout results by design: the B0 audit, and the single validation of harness-v2 against the sealed labels (`audit_b0/harness_v2/REPORT.md`, last section), which corrected one evaluator defect (`case_642`).
 - **Raw outputs** (`*.log`, `raw/`, `*.json` results) are kept as the tools wrote them. Some hold absolute paths of the development machine. The helper scripts (`*.sh`, some `*.py`) also hold such paths; change the path variables before you run them on another machine.
 - **Run folders:** the records name run ids (for example `b0-full-muse-01`, `p5-int-1-d`). The run folders are under `runs/` on the development machine. They are not in version control.
-- **Removed input:** `code/tests/data/b0_v1_subset.json` was removed in Phase 5.5 because it held one holdout row. Its 15 development rows are `code/tests/data/b0_dev_subset.json`. `harness_v21/make_dev_fixture.py` and `harness_v21/snapshot_v1_v2.py` read the removed file; to run them again, take it from the commit `b72e6d3`.
+- **Removed input:** `code/tests/data/b0_v1_subset.json` was removed in Phase 5.5 because it held one holdout row. Its 15 development rows are `code/tests/data/b0_dev_subset.json`. `harness_v21/snapshot_v1_v2.py` now reads the development file. `harness_v21/make_dev_fixture.py` is a one-time record: its input stays in the git history (commit `b72e6d3`) and is not needed again.

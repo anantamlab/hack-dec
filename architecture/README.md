@@ -22,7 +22,7 @@ The files are kept unchanged as records. Do not update them to follow the code.
 
 | Phase 2 design (v3.1) | Current build | Record |
 | --- | --- | --- |
-| Primary model `subq-savant-1.4` | Measured runs use `muse-ember-1.1`; the default returned HTTP 429 | `code/configs/muse-ember.toml` |
+| No model named (the Phase 3 contract then chose `subq-savant-1.4`) | Measured runs use `muse-ember-1.1`; `subq-savant-1.4` returned HTTP 429 | `code/CONTRACTS.md` section 1, `code/configs/muse-ember.toml` |
 | ScaleDown advisor in the pipeline (hints only) | Off by default; no measured effect | `analysis/audit_b0/ablation/REPORT.md`, `analysis/autoresearch/track-d/EXPERIMENTS.md` |
 | Claim records (K) | Not built; citations are checked by id, visibility, surfacing and required ids | `code/CONTRACTS.md` section 6 |
 | Blind omission audit | Off | `code/CONTRACTS.md` section 6 |

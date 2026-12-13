@@ -9,8 +9,7 @@ Rows: the dev rows of code/tests/data/b0_v1_subset.json (holdout ids from analys
 are removed before evaluation) and dataset/sample_output.csv. No model call; AUDIT_SEALED_DIR is unset.
 
 Phase 5.5 note: code/tests/data/b0_v1_subset.json was removed from the repository (it held one holdout row).
-Its 15 development rows are code/tests/data/b0_dev_subset.json. To run this script again, take the removed
-file from the commit b72e6d3.
+This script now reads code/tests/data/b0_dev_subset.json, which has the same 15 development rows.
 """
 from __future__ import annotations
 
@@ -36,7 +35,7 @@ def main(code_dir: str, repo: str, out: str) -> None:
     root = Path(repo).resolve()
     ds = root / "dataset"
     holdout = set(json.loads((root / "analysis/audit_b0/split.json").read_text(encoding="utf-8"))["holdout"])
-    sub = json.loads((root / "code/tests/data/b0_v1_subset.json").read_text(encoding="utf-8"))["cases"]
+    sub = json.loads((root / "code/tests/data/b0_dev_subset.json").read_text(encoding="utf-8"))["cases"]
     dev = {c: v["row"] for c, v in sub.items() if c not in holdout}
     view = DatasetView(ds)
     snap: dict = {"dev_cases": sorted(dev), "versions": {}}

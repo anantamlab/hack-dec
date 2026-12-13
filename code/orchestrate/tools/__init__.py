@@ -302,9 +302,14 @@ class CaseTools:
         window = None
         fallback = ""
         if a.delivery_id:
+            d = next((x for x in sb.deliveries if x.delivery_id == a.delivery_id), None)
+            if d is None or d.ad_id != a.ad_id:
+                own = sorted(x.delivery_id for x in sb.deliveries if x.ad_id == a.ad_id)
+                raise ToolError("DELIVERY_MISMATCH", f"{a.delivery_id} is not a delivery of {a.ad_id}; deliveries of "
+                                f"{a.ad_id}: {own or 'none'} (or omit delivery_id)")
             segs = [g for g in sb.segments if g.delivery_id == a.delivery_id]
             if segs:
-                window = [(min(g.start_ms for g in segs), max(g.end_ms for g in segs))]
+                window = _union([(g.start_ms, g.end_ms) for g in segs])  # gaps between segments did not play
             self.st.ledger.surface([a.delivery_id] + [g.segment_report_id for g in segs], by=call_id)
         if ref.kind == "image":
             crop = tuple(a.crop_box) if (a.mode == "crop" and a.crop_box) else None
@@ -328,7 +333,7 @@ class CaseTools:
                     # B0 traces: this error cost a second inspect_media turn in 27 of 28 cases. Answer with the
                     # whole-video overview instead, recorded as mode overview, and say so.
                     fallback = (f"no segment rows for {a.delivery_id}, so no played window: frames sampled over the "
-                                "whole video (mode overview)")
+                                "whole video (mode overview) and marked outside the played window")
                     a = a.model_copy(update={"mode": "overview"})
                 frs = media.sample(ref.path, win, 8)
                 for fr in frs:
@@ -336,7 +341,13 @@ class CaseTools:
                 sheet = media.contact_sheet(frs)
                 imgs.append(ImagePart(data_b64=base64.b64encode(sheet).decode(),
                                       label=f"{a.ad_id} contact sheet of {len(frs)} frames" + (f" inside played window {window}" if win else " over the whole video")
+                                      + (" (not evidence of what played)" if fallback else "")
                                       + " (labels mm:ss.mmm from the start of the original video)"))
+        if a.delivery_id:  # frames of a delivery request say whether they lie in what played
+            for f in frames_meta:
+                if "displayed_from_ms" in f:
+                    f["in_played_window"] = bool(window) and any(
+                        f["displayed_from_ms"] < b and f["displayed_to_ms"] > a0 for a0, b in window)
         self.st.images_used += len(imgs)
         obs = {"ad_id": a.ad_id, "path": ref.path, "panel": panel, "delivery_id": a.delivery_id, "window_ms": window,
                "mode": a.mode, "frames": frames_meta, "question": a.question, "call_id": call_id}
@@ -504,9 +515,13 @@ class CaseTools:
             if j.kind == "creative_compliance" and not j.evidence_refs:
                 out.append({"subject": j.subject, "status": "rejected", "reason": "creative_compliance needs evidence refs (an M id from inspect_media or a copy source id)"})
                 continue
-            bad = [r for r in j.evidence_refs if not (r[:1] in "MDJO" and r[1:].isdigit()) and r not in self.st.ledger.surfaced()]
+            obligations = {r.obligation_id for r in self.st.register.all()}
+            bad = [r for r in j.evidence_refs if not (
+                self.st.ledger.has(r) if (r[:1] in "MDJ" and r[1:].isdigit()) else
+                r in obligations if (r[:1] == "O" and r[1:].isdigit()) else r in self.st.ledger.surfaced())]
             if bad:
-                out.append({"subject": j.subject, "status": "rejected", "reason": f"evidence refs not surfaced or unknown: {bad}"})
+                out.append({"subject": j.subject, "status": "rejected", "reason": f"evidence refs not surfaced or unknown "
+                            f"(M/D/J ids must exist in the ledger, O ids must be registered): {bad}"})
                 continue
             jid = self.st.ledger.add_judgment(j)
             out.append({"subject": j.subject, "judgment_id": jid, "status": "recorded"})
@@ -555,7 +570,9 @@ class CaseTools:
             del self.st.test_results[oid]  # a withdrawn audit no longer applies
         self.st.test_results.update(audit_results(self.st.register.binding(), self.st.sb.request))
         labels = self._label_severity()
-        verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, labels=labels)
+        durations = self._video_durations()
+        verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, labels=labels,
+                                  media_durations=durations)
         row = None
         if verdict.accepted:
             from ..assemble import AssemblyError, build_row
@@ -569,7 +586,7 @@ class CaseTools:
                                                                         message=f"{e.code}: {e}")])
             if row is not None:
                 v2: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, row=row,
-                                     labels=labels)
+                                     labels=labels, media_durations=durations)
                 if not v2.accepted:
                     verdict = v2
         rec = {"dry_run": a.dry_run, "accepted": verdict.accepted, "verdict": verdict.model_dump(mode="json")}
@@ -583,6 +600,23 @@ class CaseTools:
                 "notices": [_viol(v) for v in verdict.notices],
                 "advisories": [_viol(v) for v in verdict.advisories],
                 "test_feasibility": {k: v for k, v in self.st.test_results.items()}}
+
+    def _video_durations(self) -> dict[str, float]:
+        """Ad id -> longest video duration (ms) of its media; unreadable files are left out."""
+        media, out = self.st.media, {}
+        if media is None:
+            return out
+        for ad in self.st.sb.ads:
+            for m in ad.media:
+                if m.kind != "video":
+                    continue
+                try:
+                    d = media.probe(m.path).get("duration_ms")
+                except Exception:  # noqa: BLE001  a missing file is reported by inspect_media, not here
+                    continue
+                if d is not None:
+                    out[ad.ad_id] = max(out.get(ad.ad_id, 0.0), float(d))
+        return out
 
     def _label_severity(self) -> str:
         """Internal ids in client text are hard violations until `max_label_rejections` rejected submissions
@@ -605,6 +639,17 @@ def _viol(v) -> dict:
     if v.evidence:
         d["evidence"] = v.evidence
     return d
+
+
+def _union(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Sorted union of half-open intervals; touching intervals merge."""
+    out: list[tuple[int, int]] = []
+    for a, b in sorted(spans):
+        if out and a <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
 
 
 class ToolError(Exception):

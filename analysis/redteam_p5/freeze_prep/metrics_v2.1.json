@@ -1,0 +1,211 @@
+{
+ "p5.0 dev 1": {
+  "b0_alloc_agree": 299,
+  "b0_disagree": [
+   "case_52"
+  ],
+  "codes": {
+   "FORECAST_STATUS_CONFIRMED": 1,
+   "METRIC_SOURCE_DASHBOARD": 1,
+   "METRIC_UNVERIFIED": 10,
+   "METRIC_VALUE": 1,
+   "ORACLE_REGRET": 1
+  },
+  "fails": [
+   "case_323",
+   "case_52"
+  ],
+  "rows": 300,
+  "unallocated_vs_b0": [
+   "case_52"
+  ],
+  "usage": {
+   "cached_input_per_case": 62128.76,
+   "calls_per_case": 7.683333333333334,
+   "cases": 300,
+   "cost_per_case": 0.003596332933333333,
+   "input_tokens_per_case": 68530.31666666667,
+   "output_tokens_per_case": 4686.66,
+   "wall_p50_s": 26.6875,
+   "wall_p95_s": 46.578
+  },
+  "verdicts": {
+   "fail": 2,
+   "pass": 287,
+   "pass_with_warnings": 11
+  }
+ },
+ "p5.0 dev 2": {
+  "b0_alloc_agree": 300,
+  "b0_disagree": [],
+  "codes": {
+   "CITATION_SUPERSEDED": 1,
+   "METRIC_SOURCE_DASHBOARD": 1,
+   "METRIC_UNVERIFIED": 10,
+   "METRIC_VALUE": 1
+  },
+  "fails": [
+   "case_323"
+  ],
+  "rows": 300,
+  "unallocated_vs_b0": [],
+  "usage": {
+   "cached_input_per_case": 64959.56,
+   "calls_per_case": 7.72,
+   "cases": 300,
+   "cost_per_case": 0.0034900134333333333,
+   "input_tokens_per_case": 69682.10666666667,
+   "output_tokens_per_case": 4747.85,
+   "wall_p50_s": 26.3825,
+   "wall_p95_s": 50.453
+  },
+  "verdicts": {
+   "fail": 1,
+   "pass": 288,
+   "pass_with_warnings": 11
+  }
+ },
+ "p5.0 dev repeat agreement": 0.9966666666666667,
+ "p5.0 samples 1": {
+  "codes": {
+   "FORECAST_STATUS_CONFIRMED": 1,
+   "ORACLE_UNVERIFIED": 1
+  },
+  "gold_agree": 36,
+  "gold_disagree": [
+   "case_04"
+  ],
+  "usage": {
+   "cached_input_per_case": 77064,
+   "calls_per_case": 7.8108108108108105,
+   "cases": 37,
+   "cost_per_case": 0.0037476616216216216,
+   "input_tokens_per_case": 81039.1081081081,
+   "output_tokens_per_case": 5168.216216216216,
+   "wall_p50_s": 29.297,
+   "wall_p95_s": 46.422
+  },
+  "verdicts": {
+   "pass": 35,
+   "pass_with_warnings": 2
+  }
+ },
+ "p5.0 samples 2": {
+  "codes": {
+   "INTERNAL_LABEL_IN_TEXT": 1
+  },
+  "gold_agree": 37,
+  "gold_disagree": [],
+  "usage": {
+   "cached_input_per_case": 81972.86486486487,
+   "calls_per_case": 8.108108108108109,
+   "cases": 37,
+   "cost_per_case": 0.0037754516216216218,
+   "input_tokens_per_case": 85825.64864864865,
+   "output_tokens_per_case": 5158.621621621622,
+   "wall_p50_s": 30.282,
+   "wall_p95_s": 47.0
+  },
+  "verdicts": {
+   "pass": 36,
+   "pass_with_warnings": 1
+  }
+ },
+ "p5f dev 1": {
+  "b0_alloc_agree": 300,
+  "b0_disagree": [],
+  "codes": {
+   "CITATION_SUPERSEDED": 1,
+   "METRIC_SOURCE_DASHBOARD": 1,
+   "METRIC_UNVERIFIED": 10,
+   "METRIC_VALUE": 1
+  },
+  "fails": [
+   "case_323"
+  ],
+  "rows": 300,
+  "unallocated_vs_b0": [],
+  "usage": {
+   "cached_input_per_case": 64646.973333333335,
+   "calls_per_case": 4.72,
+   "cases": 300,
+   "cost_per_case": 0.0034925797333333333,
+   "input_tokens_per_case": 69026.34,
+   "output_tokens_per_case": 4816.346666666666,
+   "wall_p50_s": 26.922,
+   "wall_p95_s": 52.61
+  },
+  "verdicts": {
+   "fail": 1,
+   "pass": 288,
+   "pass_with_warnings": 11
+  }
+ },
+ "p5f dev 2": {
+  "b0_alloc_agree": 300,
+  "b0_disagree": [],
+  "codes": {
+   "CITATION_SUPERSEDED": 1,
+   "METRIC_SOURCE_DASHBOARD": 1,
+   "METRIC_UNVERIFIED": 10,
+   "METRIC_VALUE": 1
+  },
+  "fails": [
+   "case_323"
+  ],
+  "rows": 300,
+  "unallocated_vs_b0": [],
+  "usage": {
+   "cached_input_per_case": 65161.64,
+   "calls_per_case": 4.743333333333333,
+   "cases": 300,
+   "cost_per_case": 0.0034998970666666666,
+   "input_tokens_per_case": 69624.69666666667,
+   "output_tokens_per_case": 4803.95,
+   "wall_p50_s": 26.0785,
+   "wall_p95_s": 54.266
+  },
+  "verdicts": {
+   "fail": 1,
+   "pass": 288,
+   "pass_with_warnings": 11
+  }
+ },
+ "p5f dev repeat agreement": 1.0,
+ "p5f samples 1": {
+  "codes": {},
+  "gold_agree": 37,
+  "gold_disagree": [],
+  "usage": {
+   "cached_input_per_case": 78426.05405405405,
+   "calls_per_case": 4.891891891891892,
+   "cases": 37,
+   "cost_per_case": 0.0036880172972972975,
+   "input_tokens_per_case": 82128.48648648648,
+   "output_tokens_per_case": 5067.027027027027,
+   "wall_p50_s": 30.094,
+   "wall_p95_s": 48.453
+  },
+  "verdicts": {
+   "pass": 37
+  }
+ },
+ "p5f samples 2": {
+  "codes": {},
+  "gold_agree": 37,
+  "gold_disagree": [],
+  "usage": {
+   "cached_input_per_case": 71690.91891891892,
+   "calls_per_case": 4.5675675675675675,
+   "cases": 37,
+   "cost_per_case": 0.0034205443243243245,
+   "input_tokens_per_case": 75057,
+   "output_tokens_per_case": 4734.054054054054,
+   "wall_p50_s": 23.312,
+   "wall_p95_s": 38.859
+  },
+  "verdicts": {
+   "pass": 37
+  }
+ }
+}

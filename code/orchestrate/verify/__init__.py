@@ -36,7 +36,8 @@ from orchestrate.contracts.sandbox import Sandbox
 from orchestrate.contracts.verdict import ADVISORY_CODES, HARD_CODES, NOTICE_CODES, Verdict, Violation
 from orchestrate.obligations import Register, cell_refs
 from orchestrate.verify._index import DATASET_ID_RE, Index
-from orchestrate.verify.prose import BoundSet, pair_closure, record_numbers, unbound_numbers, value_numbers
+from orchestrate.verify.prose import (CALC_FORMULAS, BoundSet, id_tokens, internal_ids, pair_closure, record_numbers, unbound_numbers,
+                                      value_numbers)
 
 __all__ = ["verify", "LedgerView"]
 
@@ -64,7 +65,11 @@ def _ledger_values(ledger) -> dict[str, DerivedValue]:
     v = getattr(ledger, "values", None)
     if callable(v):
         v = v()
-    return dict(v) if isinstance(v, dict) else {}
+    if isinstance(v, dict):
+        return dict(v)
+    if isinstance(v, (list, tuple)):  # orchestrate.ledger.Ledger.values() returns a list of DerivedValue
+        return {x.value_id: x for x in v if getattr(x, "value_id", None)}
+    return {}
 
 
 def _covered(cells, alloc: dict[Cell, Decimal], universe: list[Cell]) -> list[Cell]:
@@ -510,7 +515,7 @@ class _Verifier:
                 vals += record_numbers(rec)
         vals += record_numbers(self.sb.request) + record_numbers(self.sb.brief)
         for dv in _ledger_values(self.ledger).values():
-            vals += value_numbers(dv)
+            vals += value_numbers(dv, operands=dv.formula not in CALC_FORMULAS)
         for m in self.metrics.values():
             for dv in (m.primary, m.secondary.value, m.qualifying_outcomes):
                 if set(dv.source_ids) & self.surfaced or not dv.source_ids:
@@ -524,7 +529,7 @@ class _Verifier:
             b = r.body
             if isinstance(b, IndivisibleBlock):
                 base.append(b.price_usd)
-            for k in ("cap_usd", "bound_usd", "media_per_arm_usd", "setup_fee_usd"):
+            for k in ("cap_usd", "bound_usd", "media_per_arm_usd", "total_media_usd", "setup_fee_usd"):
                 if getattr(b, k, None) is not None:
                     base.append(Decimal(getattr(b, k)))
         vals += list(pair_closure(base))
@@ -543,8 +548,50 @@ class _Verifier:
         for p, t in texts:
             for tok, val, places in unbound_numbers(t or "", bs):
                 self.v("PROSE_NUMBER_UNBOUND", p, f"'{tok}' in {p} matches no value of the evidence, the ledger, the "
-                       f"request or the plan. Use a computed value (calc) or remove the number.",
+                       f"request or the plan. Use a computed value (calc) or remove the number. Write the number "
+                       f"itself, never an internal id (D3) in its place.",
                        expected=f"one of nearest bound values {bs.nearest(val)}", observed=tok)
+
+    def client_texts(self) -> list[tuple[str, str]]:
+        """Draft text the client reads in the output row (rationale, comparisons, creative recommendations)."""
+        out = [("rationale", self.d.rationale)]
+        for i, c in enumerate(self.d.comparisons):
+            p = f"comparisons[{i}]"
+            out += [(f"{p}.arms[{j}]", x) for j, x in enumerate(c.arms)]
+            out += [(f"{p}.varied[{j}]", x) for j, x in enumerate(c.varied)]
+            out += [(f"{p}.held_fixed[{j}]", x) for j, x in enumerate(c.held_fixed)]
+            out += [(f"{p}.finding", c.finding), (f"{p}.decision_rule", c.decision_rule)]
+        for i, c in enumerate(self.d.creative_recommendations):
+            p = f"creative_recommendations[{i}]"
+            out += [(f"{p}.element", c.element), (f"{p}.proposed_change", c.proposed_change),
+                    (f"{p}.reference", c.reference), (f"{p}.reason", c.reason)]
+        return [(p, t) for p, t in out if t]
+
+    def labels(self, severity: str = "hard"):
+        """Internal ids (D, M, J, O, Q) in client text: the client cannot read them. The message gives the value
+        of a D id so the model can write the number; code never rewrites the text."""
+        allowed = id_tokens([self.req.question, self.sb.brief.text] +
+                            [t for a in self.sb.ads for t in (a.ad_copy, a.cta) if t])
+        values = _ledger_values(self.ledger)
+        for p, t in self.client_texts():
+            toks = list(dict.fromkeys(internal_ids(t, allowed)))
+            if not toks:
+                continue
+            hints = []
+            for tok in toks:
+                dv = values.get(tok)
+                if tok.startswith("D") and dv is not None and dv.display is not None:
+                    unit = {"USD": "$", "percent": "%"}.get(dv.unit, "")
+                    val = f"${dv.display}" if unit == "$" else f"{dv.display}{unit}"
+                    hints.append(f"{tok} = {val} ({dv.name}, {dv.status})")
+                elif tok.startswith("D"):
+                    hints.append(f"{tok}: write the number or the status in words")
+                else:
+                    hints.append(f"{tok}: say it in plain words")
+            self.v("PROSE_INTERNAL_LABEL", p, f"{', '.join(toks)} in {p} are internal ids that the client cannot "
+                   f"read. Write the value itself (a number from the ledger, with its unit) or plain words, and "
+                   f"keep source ids in evidence_refs. " + "; ".join(hints) + ".",
+                   expected="numbers and words, no internal ids", observed=",".join(toks), severity=severity)
 
     # ---------- comparisons ----------
     def comparisons(self):
@@ -744,8 +791,10 @@ class _Verifier:
 
 def verify(sb: Sandbox, draft: PlanDraft, register: Register, ledger: LedgerView,
            metrics: dict[Cell, CellMetrics], row: OutputRow | None = None,
-           max_total_fn: Callable[..., Decimal] | None = None) -> Verdict:
-    """Check a draft against every hard rule, binding obligation, coverage, inventory, citation and prose rule."""
+           max_total_fn: Callable[..., Decimal] | None = None, labels: str = "hard") -> Verdict:
+    """Check a draft against every hard rule, binding obligation, coverage, inventory, citation and prose rule.
+
+    `labels`: severity of internal ids in client text ("hard" rejects, "advisory" only reports, "off" skips)."""
     v = _Verifier(sb, draft, register, ledger, metrics, max_total_fn)
     v.structural()
     v.obligations()
@@ -753,6 +802,8 @@ def verify(sb: Sandbox, draft: PlanDraft, register: Register, ledger: LedgerView
     v.inventory()
     v.citations()
     v.prose()
+    if labels != "off":
+        v.labels(labels)
     v.comparisons()
     v.reported()
     v.unsupported_primary()

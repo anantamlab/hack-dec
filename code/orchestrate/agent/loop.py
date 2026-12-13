@@ -76,9 +76,11 @@ def _msg_for_trace(m: Message) -> dict:
 
 
 def _advisor_hints(adv: dict | None) -> str | None:
-    if not adv or adv.get("error"):
+    """Facets at or above their per-facet threshold; facets that answered are kept when another batch failed."""
+    if not adv:
         return None
-    facets = {k: v for k, v in (adv.get("facets") or {}).items() if v and v >= 0.6}  # measured: 0.5 admits wrong facets
+    from ..advisor.scaledown import shown_facets
+    facets = shown_facets(adv.get("facets"))
     if not facets:
         return None
     return ("ADVISORY FACETS (a small classifier; may be wrong, you decide): "
@@ -117,7 +119,8 @@ async def solve_case(sb, *, settings, client, advisor, media, ledger_cls, regist
     case_id = sb.request.case_id
     trace = Trace(trace_path, trace_sink)
     specs = tool_specs()
-    adv_task = asyncio.create_task(advisor.advise(case_id, sb.request.question, specs)) if advisor is not None else None
+    adv_tools = specs if getattr(settings.advisor, "toolcall", False) else []
+    adv_task = asyncio.create_task(advisor.advise(case_id, sb.request.question, adv_tools)) if advisor is not None else None
     st, dossier = await asyncio.to_thread(build_state, sb, settings, media, ledger_cls, register_cls)
     tools = CaseTools(st)
     adv = None

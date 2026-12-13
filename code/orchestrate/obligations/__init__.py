@@ -95,7 +95,7 @@ def _numeric_params(ob) -> list[tuple[str, Decimal]]:
         if ob.incentive_per_outcome_usd:
             p.append(("incentive_per_outcome_usd", ob.incentive_per_outcome_usd))
     elif isinstance(ob, TestTerms):
-        p = [("media_per_arm_usd", ob.media_per_arm_usd)]
+        p = [("media_per_arm_usd", ob.media_per_arm_usd), ("total_media_usd", ob.total_media_usd)]
         if ob.setup_fee_usd:
             p.append(("setup_fee_usd", ob.setup_fee_usd))
         if ob.arms != 2:
@@ -153,8 +153,12 @@ def _sanity(ob) -> str:
         return "k must be >= 0 and smaller than the number of members"
     if isinstance(ob, MinConfirmedOutcomes) and ob.n < 0:
         return "n must be >= 0"
-    if isinstance(ob, TestTerms) and (ob.media_per_arm_usd < 0 or ob.setup_fee_usd < 0 or ob.arms < 2):
-        return "media_per_arm_usd and setup_fee_usd must be >= 0 and arms >= 2"
+    if isinstance(ob, TestTerms):
+        if (ob.media_per_arm_usd is None) == (ob.total_media_usd is None):
+            return ("give exactly one media price: media_per_arm_usd (a price for each arm) or total_media_usd "
+                    "(one quoted price for the whole test)")
+        if min(ob.media_per_arm_usd or 0, ob.total_media_usd or 0, ob.setup_fee_usd) < 0 or ob.arms < 2:
+            return "media prices and setup_fee_usd must be >= 0 and arms >= 2"
     if isinstance(ob, RolloutTarget) and not isinstance(ob.target, str) and ob.target < 0:
         return "target must be >= 0"
     if isinstance(ob, BoundedAudit):
@@ -199,10 +203,33 @@ def _pairing_problem(ob, spans) -> str:
     return ""
 
 
+def _restated_ad_limit(sb: Sandbox, ob) -> str:
+    """A one-cell GroupCap that quotes that cell's in-force ad limit and is not stricter than it.
+
+    The solver and the verifier already apply every in-force ad limit, so such an item adds no
+    constraint. B0 traces: the model retried these items up to 6 times (the limit value is a field,
+    not a quote of the limit's reason text). The item stays rejected; the reason ends the retries.
+    """
+    if not isinstance(ob, GroupCap) or len(ob.members) != 1:
+        return ""
+    m = ob.members[0]
+    lim = sb.in_force_limit(m.scope_id, m.ad_id)
+    if lim is None or lim.max_spend_usd is None or ob.cap_usd < lim.max_spend_usd:
+        return ""
+    if not any(sp.source.split(".", 1)[0] == lim.limit_id for sp in ob.spans):
+        return ""
+    return (f"REDUNDANT_AD_LIMIT: {lim.limit_id} is the in-force ad limit of {m.scope_id}|{m.ad_id} "
+            f"(max {lim.max_spend_usd}); solve_allocation and submit_plan already apply it. Do not register it; "
+            "register an obligation from a limit only for a further or stricter rule in its reason text")
+
+
 def ground(sb: Sandbox, ob) -> tuple[bool, str]:
     """Grounding check of one obligation. Returns (ok, reason); the reason tells the model what to fix."""
     if isinstance(ob, dict):
         ob = _OB_ADAPTER.validate_python(ob)
+    redundant = _restated_ad_limit(sb, ob)
+    if redundant:
+        return False, redundant
     problems: list[str] = []
     for i, sp in enumerate(ob.spans):
         if not normalize(sp.text):

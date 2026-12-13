@@ -1,0 +1,32 @@
+{
+ "method": "dev cases whose question matches /which breakdown/i (harness-v2 BREAKDOWN_Q; 26) + the only dev case with an operational-export outcome row (case_323)",
+ "cases": [
+  "case_94",
+  "case_117",
+  "case_169",
+  "case_173",
+  "case_175",
+  "case_208",
+  "case_211",
+  "case_213",
+  "case_234",
+  "case_297",
+  "case_340",
+  "case_342",
+  "case_351",
+  "case_387",
+  "case_447",
+  "case_450",
+  "case_460",
+  "case_464",
+  "case_484",
+  "case_519",
+  "case_538",
+  "case_543",
+  "case_547",
+  "case_593",
+  "case_602",
+  "case_611",
+  "case_323"
+ ]
+}

@@ -191,3 +191,23 @@ def test_prose_number_exemptions():
          "shot at 3.0 s, the 2nd cut, in 2026, spend $1,040.50 and 12% and 4.2.")
     assert [(tok, str(v), p) for tok, v, p in prose_numbers(t)] == [("$1,040.50", "1040.50", 2), ("12%", "12", 0),
                                                                      ("4.2", "4.2", 1)]
+
+
+def test_restated_in_force_ad_limit_is_rejected_with_reason():
+    asof = REQ["case_01"].as_of
+    lim = LimitRow(limit_id="ad-limit_9201", scope_id="scope_110", ad_id="ad_12", max_spend_usd=Decimal(62),
+                   remaining_capacity=None, effective_on=asof - timedelta(days=3), reported_on=asof - timedelta(days=3),
+                   reason="Current approved ceiling for this delivery line.", limit_class="in_force")
+    sb = sb_with(limits=[lim])
+    for spans in ([Span(source="ad-limit_9201", text="62.0")],
+                  [Span(source="ad-limit_9201.max_spend_usd", text="62")],
+                  [Span(source="ad-limit_9201", text="Current approved ceiling for this delivery line.")]):
+        ok, why = ground(sb, GroupCap(members=[B], cap_usd=Decimal(62), spans=spans))
+        assert not ok and why.startswith("REDUNDANT_AD_LIMIT: ad-limit_9201")
+    # a stricter cap, a request clause or a shared cap keeps the normal grounding path
+    ok, why = ground(sb, GroupCap(members=[B], cap_usd=Decimal(50), spans=[Span(source="ad-limit_9201", text="62")]))
+    assert not ok and "REDUNDANT" not in why
+    sb2 = sb_with("Keep Boston text at $62 in total.", limits=[lim])
+    assert ground(sb2, GroupCap(members=[B], cap_usd=Decimal(62), spans=q("Keep Boston text at $62 in total")))[0]
+    ok, why = ground(sb, GroupCap(members=[B, S], cap_usd=Decimal(62), spans=[Span(source="ad-limit_9201", text="62")]))
+    assert "REDUNDANT" not in why

@@ -87,7 +87,9 @@ class UnitEconomics(_Ob):
 
 class TestTerms(_Ob):
     type: Literal["TestTerms"] = "TestTerms"
-    media_per_arm_usd: Decimal
+    media_per_arm_usd: Decimal | None = Field(None, description="media price of one arm; give this or total_media_usd")
+    total_media_usd: Decimal | None = Field(None, description="one quoted media price for all arms together "
+                                            "(e.g. 'costs $N total'); never split or double it")
     setup_fee_usd: Decimal = Decimal(0)
     arms: int = 2
     required_per_arm: int | None = None

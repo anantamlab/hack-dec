@@ -51,8 +51,8 @@ def test_advise_success_and_payloads():
     assert out["error"] is None and out["facets"]["proposed_test"] == 0.9 and set(out["facets"]) == set(FACETS)
     assert out["suggested_tool"] == {"name": "get_brief", "arguments": {"campaign_id": "campaign_03"}}
     dec = [c[1] for c in calls if c[0] == "/v1/scaledown"]
-    assert len(dec) == 4 and sum(len(d["questions"]) for d in dec) == len(FACETS)  # batches of 3, in parallel
-    assert out["usage"].cost_usd == pytest.approx(4 * 4.5e-05 + 200 * 0.05 / 1e6)
+    assert len(dec) == 3 and sum(len(d["questions"]) for d in dec) == len(FACETS)  # batches of 3, in parallel
+    assert out["usage"].cost_usd == pytest.approx(3 * 4.5e-05 + 200 * 0.05 / 1e6)
     paths = {c[0]: c[1] for c in calls}
     assert all(d["model"] == "classify-1" and d["state"] == TEXT for d in dec)
     assert all(q["type"] == "noul" for d in dec for q in d["questions"].values())
@@ -60,7 +60,7 @@ def test_advise_success_and_payloads():
     assert paths["/v1/chat/completions"]["model"] == "toolcall" and "response_format" not in paths["/v1/chat/completions"]
     assert all(c[2] == "k" for c in calls)
     pm = meter.per_model()
-    assert pm["scaledown/classify-1"]["calls"] == 4 and pm["scaledown/toolcall"]["input_tokens"] == 200
+    assert pm["scaledown/classify-1"]["calls"] == 3 and pm["scaledown/toolcall"]["input_tokens"] == 200
 
 
 def test_timeout_fails_open():
@@ -76,7 +76,7 @@ def test_timeout_fails_open():
     adv = Advisor(AdvisorSettings(timeout_s=0.2), meter, api_key="k", transport=SlowTransport())
     out = asyncio.run(adv.advise("c", TEXT, TOOLS))
     assert out["facets"] == {} and out["suggested_tool"] is None and "timeout" in out["error"]
-    assert meter.totals()["errors"] == 5  # 4 decision batches + toolcall
+    assert meter.totals()["errors"] == 4  # 3 decision batches + toolcall
 
 
 def test_http_500_fails_open():
@@ -110,7 +110,7 @@ def test_one_failed_decision_batch_keeps_others():
         return httpx.Response(200, json=toolcall_reply())
     out = asyncio.run(make(h).advise("c", TEXT, TOOLS))
     assert len(out["facets"]) == len(FACETS) - 3 and "shared_cap" not in out["facets"]
-    assert "1/4 batches failed" in out["error"] and out["suggested_tool"]
+    assert "1/3 batches failed" in out["error"] and out["suggested_tool"]
 
 
 def test_unknown_tool_name_dropped():
@@ -137,7 +137,55 @@ def test_cache_by_payload(tmp_path):
     adv = make(ok_handler(calls), cache=cache, meter=meter)
     a = asyncio.run(adv.advise("c", TEXT, TOOLS))
     b = asyncio.run(adv.advise("c", TEXT, TOOLS))
-    assert len(calls) == 5 and b["cached"] and b["facets"] == a["facets"] and b["suggested_tool"] == a["suggested_tool"]
+    assert len(calls) == 4 and b["cached"] and b["facets"] == a["facets"] and b["suggested_tool"] == a["suggested_tool"]
     assert meter.totals()["cached_calls"] == 2
     asyncio.run(adv.advise("c", TEXT + " More.", TOOLS))
-    assert len(calls) == 10
+    assert len(calls) == 8
+
+
+def test_deadline_keeps_batches_that_answered():
+    class Transport(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            if "net_value" in json.loads(request.content)["questions"]:
+                await asyncio.sleep(1.0)
+            return httpx.Response(200, json=decisions_reply())
+
+    meter = UsageMeter()
+    adv = Advisor(AdvisorSettings(timeout_s=5, deadline_s=0.3), meter, api_key="k", transport=Transport())
+    out = asyncio.run(adv.advise("c", TEXT, []))
+    assert set(out["facets"]) == set(FACETS) - {"net_value"} and "deadline" in out["error"]
+    assert out["latency_s"] < 0.9 and meter.totals()["errors"] == 1
+
+
+def test_cache_by_request_text_without_toolcall(tmp_path):
+    calls: list = []
+    adv = make(ok_handler(calls), cache=ResponseCache(tmp_path / "c"))
+    a = asyncio.run(adv.advise("case_01", TEXT, []))
+    b = asyncio.run(adv.advise("case_99", TEXT, []))
+    assert len(calls) == 3 and all(c[0] == "/v1/scaledown" for c in calls)
+    assert b["cached"] and b["facets"] == a["facets"] and a["suggested_tool"] is None
+
+
+def test_shown_facets_and_hint_line():
+    from orchestrate.advisor.scaledown import FACET_THRESHOLDS, shown_facets
+    from orchestrate.agent.loop import _advisor_hints
+    assert set(FACET_THRESHOLDS) == set(FACETS) and "allocation_split" not in FACETS
+    f = {"creative_element": 0.75, "net_value": 0.7, "proposed_test": 0.6, "allocation_split": 0.99}
+    assert shown_facets(f) == {"net_value": 0.7, "proposed_test": 0.6}
+    # a failed batch no longer hides the facets that answered
+    line = _advisor_hints({"facets": f, "error": "decisions: 1/3 batches failed"})
+    assert line.startswith("ADVISORY FACETS") and "net_value 0.70" in line and "creative_element" not in line
+    assert _advisor_hints({"facets": {}, "error": "advisor disabled"}) is None and _advisor_hints(None) is None
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_enabled_switch_builds_or_skips_advisor(tmp_path, enabled):
+    from orchestrate.config import Settings
+    from orchestrate.pipeline import build_services
+    s = Settings().model_copy(update={"advisor": AdvisorSettings(enabled=enabled)})
+    s = s.model_copy(update={"paths": s.paths.model_copy(update={"runs": str(tmp_path)})})
+    _, _, _, advisor, media = build_services(s, tmp_path / "run")
+    media.close()
+    assert (advisor is not None) is enabled
+    if enabled:
+        assert advisor.cache is not None and (tmp_path / "advisor_cache").is_dir()

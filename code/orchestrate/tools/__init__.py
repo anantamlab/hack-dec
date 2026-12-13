@@ -28,7 +28,7 @@ from ..contracts.verdict import Verdict
 TOOL_DESCRIPTIONS = {
     "get_evidence": "Read visible rows of one view with typed filters. Views: cell (scope_id+ad_id: deliveries, outcome/secondary history, limits, values), deliveries, outcomes, secondaries, limits, comparison (comparison_id: arms, texts, pooled arm values, diagnostics), segments (delivery_id), creative (ad_id), peers, scopes, brief. Set include_superseded=true to see superseded snapshots. Example: {\"view\":\"comparison\",\"comparison_id\":\"ab-test_01\"}.",
     "inspect_media": "Look at a creative. Images: overview (full image) or crop (crop_box fractions). Videos: overview (contact sheet over the whole video), played_window (frames inside the played window of delivery_id, from its segment rows), times (displayed frames at times_ms), crop (crop of the frame at times_ms[0]). Returns images with the displayed interval of each frame (ms from the start of the original video) and an M id. Example: {\"ad_id\":\"ad_13\",\"delivery_id\":\"delivery_03\",\"mode\":\"played_window\",\"question\":\"Is the order-ahead screen shown?\"}.",
-    "calc": "Exact arithmetic; returns a D id you can cite in prose and in reported_cells.extra_value_ids. Operations: cell_metrics (cell), pooled_metrics (delivery_ids), rate (numerator, denominator -> percent), ratio (a, b), per_100 (count, spend), net_value (outcomes, unit_value, incentive, spend), projection_floor (price, hist_spend, hist_outcomes), stress_test (numerator, denominator, k: rate after k more events and whether it meets the request limit), wilson_interval (k, n), difference (a, b), sum (values: comma-separated), bounded_audit (known, unresolved, max_added, denominator). Operands may be numbers or D ids. Example: {\"operation\":\"stress_test\",\"operands\":{\"numerator\":1,\"denominator\":16,\"k\":1}}.",
+    "calc": "Exact arithmetic; returns a D id for calc operands and reported_cells.extra_value_ids (in client text write its value, not the id). Set projected=true when an operand is a forecast or planned amount. Operations: cell_metrics (cell), pooled_metrics (delivery_ids), rate (numerator, denominator -> percent), ratio (a, b), per_100 (count, spend), net_value (outcomes, unit_value, incentive, spend), projection_floor (price, hist_spend, hist_outcomes), stress_test (numerator, denominator, k: rate after k more events and whether it meets the request limit), wilson_interval (k, n), difference (a, b), sum (values: comma-separated), bounded_audit (known, unresolved, max_added, denominator). Operands may be numbers or D ids. Example: {\"operation\":\"stress_test\",\"operands\":{\"numerator\":1,\"denominator\":16,\"k\":1}}.",
     "register_obligations": "Register binding clauses as typed obligations with verbatim spans (one call for all). Returns per item: obligation id, status binding|context|rejected and the reason. Withdraw ids with `withdraw`.",
     "record_judgments": "Record your judgments (creative compliance per cell 'scope_id|ad_id', comparison validity, definition compatibility, reference disposition, binding_unrepresented for a sentence 'Q3'). Each needs evidence refs (source ids or M ids).",
     "solve_allocation": "Compute the legal allocation under every hard rule and binding obligation for an objective: max_projected_outcomes (default for cost_per_outcome), min_blended_cost, max_net_value, max_total_spend, or priority_fill with your own cell order. Returns allocations, total, objective value, binding constraints, per-cell headroom and excluded cells with reasons. Advisory: you decide.",
@@ -38,8 +38,25 @@ TOOL_DESCRIPTIONS = {
 
 
 def tool_specs() -> list[ToolSpec]:
-    return [ToolSpec(name=n, description=TOOL_DESCRIPTIONS[n], parameters=_clean_schema(m.model_json_schema()))
-            for n, m in TOOL_ARG_MODELS.items()]
+    specs = [ToolSpec(name=n, description=TOOL_DESCRIPTIONS[n], parameters=_clean_schema(m.model_json_schema()))
+             for n, m in TOOL_ARG_MODELS.items()]
+    for s in specs:
+        if s.name == "submit_plan":
+            _require_status_keys(s.parameters)
+    return specs
+
+
+# Keys of a comparison that the verifier requires by status (analyzed -> finding, proposed ->
+# decision_rule). They stay nullable in the contract, but the schema lists them as required: with
+# optional keys the model can drop `finding` and resubmit the same draft until corrections run out
+# (replay probe, track-c EXPERIMENTS.md H3: 2/24 resampled corrections carried the key, 24/24 when required).
+_COMPARISON_STATUS_KEYS = ("finding", "decision_rule")
+
+
+def _require_status_keys(schema: dict) -> None:
+    item = schema["properties"]["plan"]["properties"]["comparisons"]["items"]
+    req = item.setdefault("required", [])
+    req += [k for k in _COMPARISON_STATUS_KEYS if k in item["properties"] and k not in req]
 
 
 def _clean_schema(s: dict) -> dict:
@@ -283,6 +300,7 @@ class CaseTools:
         imgs: list[ImagePart] = []
         frames_meta: list[dict] = []
         window = None
+        fallback = ""
         if a.delivery_id:
             segs = [g for g in sb.segments if g.delivery_id == a.delivery_id]
             if segs:
@@ -307,7 +325,11 @@ class CaseTools:
             else:
                 win = window if a.mode == "played_window" else None
                 if a.mode == "played_window" and not window:
-                    raise ToolError("NO_SEGMENTS", f"no segment rows for {a.delivery_id}; use mode overview or times")
+                    # B0 traces: this error cost a second inspect_media turn in 27 of 28 cases. Answer with the
+                    # whole-video overview instead, recorded as mode overview, and say so.
+                    fallback = (f"no segment rows for {a.delivery_id}, so no played window: frames sampled over the "
+                                "whole video (mode overview)")
+                    a = a.model_copy(update={"mode": "overview"})
                 frs = media.sample(ref.path, win, 8)
                 for fr in frs:
                     frames_meta.append({"displayed_from_ms": fr["pts_ms"], "displayed_to_ms": fr["next_pts_ms"]})
@@ -321,7 +343,7 @@ class CaseTools:
         mid = self.st.ledger.add_observation(obs)
         self.st.ledger.surface([a.ad_id], by=call_id)
         return {"ok": True, "observation_id": mid, "frames": frames_meta, "played_window_ms": window,
-                "note": "The images follow in the next message. Describe only what is visible."}, imgs
+                "note": (fallback + ". " if fallback else "") + "The images follow in the next message. Describe only what is visible."}, imgs
 
     # ------------------------------------------------------------------ calc
     def _t_calc(self, a, call_id):
@@ -344,7 +366,7 @@ class CaseTools:
                 "net_value": ["outcomes", "unit_value", "spend"], "projection_floor": ["price", "hist_spend", "hist_outcomes"],
                 "stress_test": ["numerator", "denominator", "k"], "wilson_interval": ["k", "n"], "difference": ["a", "b"],
                 "sum": ["values"], "bounded_audit": ["known", "unresolved", "denominator"]}[op]
-        miss = [n for n in need if n not in o]
+        miss = [n for n in need if n not in o and n not in a.operands]
         if miss:
             raise ToolError("MISSING_OPERAND", f"{op} needs operands {need}; missing {miss}")
         lab = a.label or op
@@ -394,6 +416,8 @@ class CaseTools:
             return {"ok": True, "values": ids, "result": res}
         else:
             raise ToolError("UNKNOWN_OPERATION", op)
+        if dv.status == "confirmed" and (a.projected or self._projected_operand(a.operands)):
+            dv.status = "projected"  # a value computed from a forecast is a forecast
         vid = self.st.ledger.add_value(dv)
         return {"ok": True, "value": self._show(vid)}
 
@@ -407,6 +431,17 @@ class CaseTools:
             return _frac(v)
         except Exception:
             raise ToolError("BAD_OPERAND", f"operand {v!r} is not a number or a D id")
+
+    def _projected_operand(self, operands: dict) -> bool:
+        """True when an operand names a D id whose status is projected."""
+        for v in operands.values():
+            for x in (str(v).split(",") if isinstance(v, str) else []):
+                x = x.strip().upper()
+                if x.startswith("D") and x[1:].isdigit():
+                    dv = self.st.ledger.value(x)
+                    if dv is not None and dv.status == "projected":
+                        return True
+        return False
 
     def _show(self, vid: str) -> dict:
         v = self.st.ledger.value(vid)
@@ -519,7 +554,8 @@ class CaseTools:
                     and "worst_case_pct" in self.st.test_results[k]]:
             del self.st.test_results[oid]  # a withdrawn audit no longer applies
         self.st.test_results.update(audit_results(self.st.register.binding(), self.st.sb.request))
-        verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics)
+        labels = self._label_severity()
+        verdict: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, labels=labels)
         row = None
         if verdict.accepted:
             from ..assemble import AssemblyError, build_row
@@ -532,7 +568,8 @@ class CaseTools:
                 verdict = Verdict(accepted=False, violations=[Violation(code="OUTPUT_CONTRACT", severity="hard", path="plan",
                                                                         message=f"{e.code}: {e}")])
             if row is not None:
-                v2: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, row=row)
+                v2: Verdict = verify(self.st.sb, draft, self.st.register, self.st.ledger, self.st.metrics, row=row,
+                                     labels=labels)
                 if not v2.accepted:
                     verdict = v2
         rec = {"dry_run": a.dry_run, "accepted": verdict.accepted, "verdict": verdict.model_dump(mode="json")}
@@ -546,6 +583,17 @@ class CaseTools:
                 "notices": [_viol(v) for v in verdict.notices],
                 "advisories": [_viol(v) for v in verdict.advisories],
                 "test_feasibility": {k: v for k, v in self.st.test_results.items()}}
+
+    def _label_severity(self) -> str:
+        """Internal ids in client text are hard violations until `max_label_rejections` rejected submissions
+        carried them; then they are only reported, so they never use up the correction rounds of a case."""
+        ag = getattr(getattr(self.st, "settings", None), "agent", None)
+        mode = getattr(ag, "internal_labels", "reject")
+        if mode != "reject":
+            return "off" if mode == "off" else "advisory"
+        strikes = sum(1 for r in self.st.verdicts
+                      if any(v.get("code") == "PROSE_INTERNAL_LABEL" for v in r["verdict"].get("violations", [])))
+        return "hard" if strikes < getattr(ag, "max_label_rejections", 2) else "advisory"
 
 
 def _viol(v) -> dict:

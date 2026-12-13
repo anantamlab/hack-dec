@@ -1,0 +1,10 @@
+{
+ "cases": 37,
+ "by_verdict": {
+  "pass_with_warnings": 29,
+  "pass": 8
+ },
+ "by_code": {
+  "INTERNAL_LABEL_IN_TEXT": 29
+ }
+}

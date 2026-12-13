@@ -61,7 +61,7 @@ Other commands:
    - `plan_test`: test cost and timing.
    - `submit_plan`: submits the plan.
 
-   ScaleDown gives advisory facets only.
+   ScaleDown gives advisory facets only. The first model call waits at most `[advisor] deadline_s` (2 s) for them; `[advisor] enabled = false` turns the advisor off (Track D re-ablation: no measured effect on correctness).
 4. **Verifier.**
    - Checks the legality rules S1–S7: ids, eligibility, budget, scope caps, in-force limits, zero capacity, and proof of the secondary limit.
    - Checks every binding obligation, including `RolloutTarget` and `BoundedAudit`.

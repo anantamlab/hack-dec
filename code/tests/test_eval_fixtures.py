@@ -86,9 +86,13 @@ def test_illegal_plans_fail_with_code(name):
             (p["name"], [v.code for v in ev.mechanical_failures])
 
 
+@pytest.mark.parametrize("version", [1, 2])
 @pytest.mark.parametrize("name", sorted(FIXTURES))
-def test_evaluate_rows_on_fixture_csv(name, tmp_path):
-    """The file-level path works on fixture datasets (legal plans written as an output.csv)."""
+def test_evaluate_rows_on_fixture_csv(name, version, tmp_path):
+    """The file-level path works on fixture datasets (legal plans written as an output.csv).
+
+    v1 applies the fixture obligations and passes every legal plan. v2 cannot read the fixture
+    request sentences (no hand review): it must never fail a legal plan, only warn (unverified)."""
     import csv
 
     from orchestrate.contracts.plan import OUTPUT_COLUMNS
@@ -104,8 +108,14 @@ def test_evaluate_rows_on_fixture_csv(name, tmp_path):
         w.writeheader()
         for r in read_requests(fx / "requests.csv"):
             w.writerow(rows[r["case_id"]])
-    res = evaluate_rows(fx, fx / "requests.csv", out, obligations=exp["obligations"], view=view)
-    assert [r.verdict for r in res] == ["pass"] * len(res)
+    res = evaluate_rows(fx, fx / "requests.csv", out, obligations=exp["obligations"], view=view,
+                        harness_version=version)
+    if version == 1:
+        assert [r.verdict for r in res] == ["pass"] * len(res)
+    else:
+        assert all(r.verdict != "fail" for r in res), [(r.case_id, [v.code for v in r.mechanical_failures]) for r in res]
+        allowed = {"ORACLE_UNVERIFIED", "SECONDARY_PROOF_UNVERIFIED"}
+        assert {v.code for r in res for v in r.mechanical_warnings} <= allowed
 
 
 def _cell(facts, key):

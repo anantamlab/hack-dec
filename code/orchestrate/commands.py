@@ -75,6 +75,9 @@ def cmd_evaluate(args) -> int:
     """Thin wrapper over the independent evaluator CLI (evaluation.harness.main)."""
     from evaluation.harness import main as eval_main
 
+    if getattr(args, "harness_version", None):  # main.py normally reads the flag first; same effect here
+        import os
+        os.environ["EVAL_HARNESS_VERSION"] = args.harness_version
     settings = load_settings(getattr(args, "config", None))
     run_dir = settings.runs_dir() / args.run_id if args.run_id else None
     if args.output_csv:

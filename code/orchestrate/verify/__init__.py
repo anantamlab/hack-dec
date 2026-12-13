@@ -462,7 +462,7 @@ class _Verifier:
             ok = bool(d.creative_recommendations)
             need = "a creative recommendation"
         elif k == "timestamp_citation":
-            ok = any(c.reference and _TS_RE.search(c.reference) and not self._beyond_video(c)
+            ok = any(_stamps(c.reference) and not self._beyond_video(c)
                      for c in d.creative_recommendations)
             need = ("a creative recommendation whose reference holds an mm:ss timestamp inside the video "
                     "(ms from the start of the original video)")
@@ -563,14 +563,30 @@ class _Verifier:
 
     # ---------- creative timestamps ----------
     def _beyond_video(self, rec) -> list[str]:
-        """Timestamps of the reference past the end of the recommendation ad's video (known durations only)."""
-        dur = self.durations.get(rec.ad_variant_id) if rec.ad_variant_id else None
-        if dur is None:
+        """Timestamps of the reference past the end of every video the recommendation can refer to: the
+        recommendation ad and each ad it cites (segment, delivery or ad ids in source_ids, ad ids named in the
+        reference). A borrowed scene from a longer source video is legitimate (review P5, blocker 2), so the
+        bound is the longest of these videos. Known durations only; an unknown duration disables the check."""
+        ix = self.ix
+        ads = {rec.ad_variant_id} if rec.ad_variant_id else set()
+        for s in rec.source_ids or []:
+            if s in ix.segments and ix.segments[s].delivery_id in ix.deliveries:
+                ads.add(ix.deliveries[ix.segments[s].delivery_id].ad_id)
+            elif s in ix.deliveries:
+                ads.add(ix.deliveries[s].ad_id)
+            elif s.startswith("ad_"):
+                ads.add(s)
+        ads |= set(re.findall(r"\bad_\d+\b", rec.reference or ""))
+        if not ads or any(a not in self.durations for a in ads):
             return []
-        dids = {d for d, x in self.ix.deliveries.items() if x.ad_id == rec.ad_variant_id}
-        dur = max([dur] + [g.end_ms for g in self.sb.segments if g.delivery_id in dids])  # segment rows may end later
-        out = []
+        dur = self._video_bound(ads)
         return [txt for txt, t, slack in _stamps(rec.reference) if t > dur + slack - 1]
+
+    def _video_bound(self, ads: set[str]) -> int:
+        """Longest known length (ms) among the videos of these ads, including segment rows that end later."""
+        dids = {d for d, x in self.ix.deliveries.items() if x.ad_id in ads}
+        return max([self.durations[a] for a in ads if a in self.durations]
+                   + [g.end_ms for g in self.sb.segments if g.delivery_id in dids])
 
     def creative_timestamps(self):
         """Cited times use the original-video timeline. A time past the end of the recommendation ad's video is
@@ -585,9 +601,9 @@ class _Verifier:
             p = f"creative_recommendations[{i}].reference"
             late = self._beyond_video(rec)
             if late:
-                self.v("CITATION_UNKNOWN", p, f"{late} lie after the end of the {rec.ad_variant_id} video "
-                       f"({_money(round(Decimal(str(self.durations[rec.ad_variant_id]))))} ms long); timestamps are "
-                       f"mm:ss from the start of the original video.", expected=f"<= {self.durations[rec.ad_variant_id]} ms",
+                self.v("CITATION_UNKNOWN", p, f"{late} lie after the end of the {rec.ad_variant_id} video and of "
+                       f"every video it cites; timestamps are mm:ss from the start of the original video.",
+                       expected=f"<= {self.durations[rec.ad_variant_id]} ms for {rec.ad_variant_id}",
                        observed=",".join(late), evidence=[rec.ad_variant_id])
             segs = [ix.segments[s] for s in rec.source_ids if s in ix.segments]
             if not segs:

@@ -36,7 +36,8 @@ RUN_NAMES = ["int-p41-1-d", "int-p41-2-d", "int-p41-1-s", "int-p41-2-s", "cmp-p4
 def runs():
     for n in RUN_NAMES:
         yield AUDIT / n
-    for n in ("p45-int-s", "p45-int-cmp", "p5fix-1", "p5fix-2"):
+    for n in ("p45-int-s", "p45-int-cmp", "p5fix-1", "p5fix-2",
+              "p5-int-1-d", "p5-int-2-d", "p5-int-1-s", "p5-int-2-s"):  # p5.0 integration runs (review P5 re-check)
         yield MAIN / "runs" / n
     yield from sorted(p for p in (MAIN / "runs" / "rt-p5").glob("rt-*") if p.is_dir())
 

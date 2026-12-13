@@ -149,6 +149,34 @@ def test_recommendation_citing_only_another_ads_segments_is_flagged():
     assert v.accepted and len(flagged) == 1 and "ad_12" in flagged[0].message
 
 
+def test_timestamp_bound_uses_the_cited_source_video():
+    """Review P5 blocker 2: a scene borrowed from a longer source video is checked against that video."""
+    c = Case("case_01")
+    c.reg.add([Deliverable(kind="timestamp_citation", description="Cite the video timing", spans=SPAN)])
+    seg = SegmentRow(segment_report_id="video-segment_99001", delivery_id="delivery_02", start_ms=10000, end_ms=18000,
+                     playbacks_at_start=10, playbacks_at_end=5, cta_clicks=0, reported_on=c.sb.request.as_of)
+    c.sb = c.sb.model_copy(update={"segments": [*c.sb.segments, seg]})
+    dur = {"ad_13": 10005.0, "ad_12": 18000.0}
+    for ref, src in [("Borrow the scene from ad_12 at 00:14", ["video-segment_99001"]),  # segment source
+                     ("Borrow the scene at 00:14", ["video-segment_99001"]),
+                     ("Borrow the scene from ad_12 at 00:14", [])]:  # ad named in the text only
+        assert verify_with(c, _rec(c, reference=ref, source_ids=src), dur).accepted, (ref, src)
+    # past the end of every candidate video: still a hard rejection
+    v = verify_with(c, _rec(c, reference="Borrow the scene from ad_12 at 00:19", source_ids=["video-segment_99001"]), dur)
+    assert {"CITATION_UNKNOWN", "DELIVERABLE_MISSING"} <= codes(v)
+    # a cited source with an unknown duration disables the hard bound (no false rejection)
+    assert verify_with(c, _rec(c, reference="Borrow the scene from ad_12 at 00:14", source_ids=[]),
+                       {"ad_13": 10005.0}).accepted
+
+
+def test_timestamp_deliverable_needs_a_parseable_timestamp():
+    """Review P5: '00:61' and '10:01 AM' are not video timestamps and do not satisfy timestamp_citation."""
+    c = Case("case_01")
+    c.reg.add([Deliverable(kind="timestamp_citation", description="Cite the video timing", spans=SPAN)])
+    for ref in ("00:61", "at 10:01 AM"):
+        assert "DELIVERABLE_MISSING" in codes(verify_with(c, _rec(c, reference=ref), {"ad_13": 10005.0})), ref
+
+
 def verify_with(c: Case, plan, durations):
     from orchestrate.verify import verify
     return verify(c.sb, plan, c.reg, c.ledger(), c.m, media_durations=durations)

@@ -64,3 +64,13 @@ cd code
 ## Decision
 
 Keep the hard checks that have 0 false positives on 883 plans: ledger ids in judgments, M-id evidence for placement compliance, delivery/ad match and union windows in `inspect_media`, timestamps past the video end. The played-window and other-ad checks are advisories: as hard checks they would reject 5 plans, of which 4 are legitimate.
+
+## Follow-up: review P5 blocker 2 (parent agent, 2026-12-13 ~11:30 IST)
+
+Defect (`review_p5/REVIEW.md`, `review_p5/repro_timestamps.py`): `_beyond_video` used only the duration of the recommendation ad. A valid `00:14` citation of an 18 s source video (ad_12) failed against the 10.005 s recipient (ad_13): hard `CITATION_UNKNOWN` + `DELIVERABLE_MISSING`. Second defect: the `timestamp_citation` deliverable used the loose `_TS_RE`, so `00:61` and `10:01 AM` satisfied it.
+
+Fix (`code/orchestrate/verify/__init__.py`): the bound is the longest video among the recipient ad and every ad the recommendation cites (segment, delivery or ad ids in `source_ids`; ad ids in the reference text), with segment rows that end later. An unknown duration of any candidate ad disables the hard bound. The deliverable needs a timestamp that `_stamps` parses.
+
+Tests: `test_timestamp_bound_uses_the_cited_source_video`, `test_timestamp_deliverable_needs_a_parseable_timestamp` (both fail on 93e7a54 for the borrowed-scene and `00:61` paths). Full suite: 814 passed, 13 skipped, 1 xfailed.
+
+Replay (`replay.py`, now also the four p5.0 integration runs): base 93e7a54 vs fixed tree, 1557 accepted plans, 1557/1557 accepted in both, 0 per-plan differences (6 skipped: modified-dataset rt runs).

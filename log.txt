@@ -2515,3 +2515,122 @@ tool=Claude Code (Agent tool, general-purpose sub-agent, read-only)
 model=claude-fable-5-2
 Parent Agent: Phase 5.5 parent (this session). Entry added by the parent agent from the brief and the report.
 Holdout not evaluated or used. The reviewer compared fixture ids with the split by id only.
+
+## [2026-12-13T14:30:00+05:30] Pull request 24: check update (automated harness message)
+
+User Prompt:
+Summary of an automated message of the T3 Code harness, not an owner prompt (the full text is in the agent trace): update on pull request #24; all 3 checks passed on 97d6923; look into each item and act on it; call unwatch_pull_request before the hand-back.
+
+Agent Response Summary:
+Confirmed the three checks on 97d6923 (hosted unit-tests, hosted review-evidence, lci status). Stopped the watch and gave the cleanup report to the owner. No merge.
+
+Actions:
+- Read the pull request state. Called unwatch_pull_request. No file change.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-fable-5-2
+Branch phase55/cleanup, main checkout. Holdout not evaluated or used.
+
+## [2026-12-13T15:30:00+05:30] Phase 5.5: final cleanup approval and corrections (parent agent)
+
+User Prompt:
+# Phase 5.5: Final Cleanup Approval and Corrections
+
+Approve merging PR #24 following final diff and CI verification.
+
+## Required Actions
+- Tag the verified default evaluator as `harness-v2.1`.
+- Verify that `test_eval_v2_repro.py` no longer accesses holdout records.
+- Restore missing `SECONDARY_PROOF_UNVERIFIED` regression coverage using an independently constructed synthetic fixture that tests equivalent behavior.
+- Rerun the affected tests and verify that evaluator behavior remains unchanged.
+- Preserve accurate disclosure of all prior holdout exposure, distinguishing access, evaluator validation and agent evaluation.
+- Preserve original transcripts and research records. Redact sensitive personal information and credentials in submission copies where permitted.
+- Prevent newly generated usage reports from accidentally overwriting historical B0 reports.
+- Verify that current documentation accurately reflects the integrated implementation, configuration defaults and known limitations.
+
+## Verification
+- Run the complete automated test suite.
+- Verify production build and configuration digest consistency.
+- Preserve frozen evaluators, baseline artifacts and protected holdout records.
+- Independently review the changes for unintended regressions.
+- Report exact commit SHAs, CI status, resolved findings and remaining limitations.
+
+Exercise engineering judgment and challenge any proposed correction that introduces unnecessary complexity or compromises reproducibility.
+
+Do not freeze the architecture or initiate final evaluation yet.
+
+Agent Response Summary:
+Made the corrections as new commits on phase55/cleanup (pull request 24), then verified them. Decisions:
+1. Usage reports. `python main.py report --run-id` writes code/evaluation/usage_report.md, which was the B0 report. I moved the three B0 records to analysis/baseline_b0/ (same bytes as the tag baseline-b0) and restored the empty starter placeholders. I did not change orchestrate/commands.py: that changes the build digest for no gain. Challenge accepted by me: no write guard in code.
+2. SECONDARY_PROOF_UNVERIFIED. New test code/tests/test_eval_v2_secondary_unverified.py on invented data (bike rental campaign, 3 requests): harness-v1 fails all 3; v2 and v2.1 give the warning pair for bounded-check wording (full parse) and for unread text (partial parse); a plain request that the oracle reads in full keeps the failure. No evaluator code change.
+3. test_eval_v2_repro.py. An audit hook on file opens and a wrapper on evaluate_case showed: 15 ids evaluated, 0 holdout ids, no sealed path, AUDIT_SEALED_DIR removed by conftest. It reads dataset/marketing_requests.csv and keeps the 15 development rows by id; the evaluator opens the dataset tables of all cases.
+4. Holdout exposure. New record analysis/HOLDOUT_EXPOSURE.md with four classes: access, evaluator validation, agent evaluation, influence on the agent. The independent review found that my first draft was wrong: two agent changes of Phase 4 (quoted test totals, test clearance prompt line) answer defect classes that the B0 audit found on holdout cases only, and two evaluator rules exist for holdout-only wording. The record and both README files now say this.
+5. Redaction. New tool code/scripts/redact_transcript.py writes labelled redacted copies of transcripts to a new folder and never changes an original. Dry run on log.txt (copy in the session scratch folder, not kept): secret=0, credential=0, email=0, user=157. No submission archive was built.
+6. Documentation. code/README.md, analysis/README.md and analysis/baseline_b0/README.md updated (report paths, tag harness-v2.1, tests, holdout statements, limitations). config.example.toml gives the same configuration digest as the defaults.
+Correction of an earlier entry: the Phase 5.5 entry of 14:20 says "6 small lint items"; the correct number is 7 (3 unused imports, 4 unused variables).
+Planned after this entry: lci push, merge of pull request 24 only with a green lci status on its head, then the annotated tag harness-v2.1 on the merge commit. The commit ids of the merge and the tag are in the final report and in the next entry.
+
+Actions:
+- git: fast-forward of the local branch to the owner's commit 36a64f1. The owner also put the same log.txt on main (894048a).
+- New: code/tests/test_eval_v2_secondary_unverified.py (8 tests + wording asserts), code/scripts/redact_transcript.py, code/tests/test_redact_transcript.py (17 tests), analysis/HOLDOUT_EXPOSURE.md, analysis/baseline_b0/README.md.
+- Moved (git mv, content unchanged): code/evaluation/evaluation.md, usage_report.md, contingency_b0.json to analysis/baseline_b0/. New empty placeholders code/evaluation/evaluation.md and usage_report.md (as in the challenge starter).
+- Changed: code/README.md, analysis/README.md, .gitignore (/submission-stage/, /transcript-stage/).
+- Scans (case ids only): run folders of 13 worktrees (only b0-full-muse-01 has holdout ids), tracked files that name a holdout id (47 files).
+- Tests: first full-suite run used the wrong Python (system Python; 4 collection errors, no test result). Run again with code/.venv: 846 passed, 11 skipped, 2 deselected, 1 xfailed (before the review corrections). Affected files after the corrections: 489 passed, 11 skipped. The full suite runs again inside lci.
+- Digests: build cb3176ebaa479a5d; configuration a21d62038dcad511 (default and config.example.toml), 6e2807c80aa69b22 (muse-ember), c0a4c1047655f415 (subq-latest), 12ccbe2ba417a57e (deepseek-flash). All equal to the values before this work.
+- Identity: no diff against b72e6d3 in code/orchestrate, code/evaluation/*.py, code/main.py, requirements*.txt, dataset and the official documents.
+- Review corrections applied: exposure record rewritten (sections 2, 3, 4); redaction tool (user folder of each absolute path, file names, key header without an end line, bearer and JSON key forms, JSON-escaped secrets, wide text refused, output folder must be empty, missing secret file refused); tests made independent of the host; wording asserts for each alternative of the bounded-check pattern; two README statements.
+- Review notes not applied: a test of the annotated path of v2.py line 308 (needs an annotation in the sealed format); the help text of `evaluate` in orchestrate/cli.py names evaluation/evaluation.md but the default report path without a run id is code/evaluation.md (a change there changes the build digest).
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-fable-5-2
+Branch phase55/cleanup, main checkout. Architecture not frozen. No final ablation, no holdout evaluation, no full scored run, no submission archive. The sealed folder was not read.
+
+## [2026-12-13T15:20:00+05:30] Phase 5.5 independent review of the correction changes (read-only sub-agent)
+
+User Prompt:
+Independent read-only review. Do not edit, create, stage or commit files in the repository. Do not push. Do not run a model or a live provider call.
+
+Repository: C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup, HEAD 36a64f1). Review the uncommitted working-tree changes: `git status --short`, `git diff HEAD` (new files are marked intent-to-add, so the diff shows them). Use Git Bash syntax.
+
+Hard rules:
+- Never read `~/.hack-dec/sealed` or any path with `sealed` in it. Do not set `AUDIT_SEALED_DIR`.
+- Holdout cases are the `holdout` list of `analysis/audit_b0/split.json`. Do not open, print or evaluate holdout output rows, verdicts or labels. You may compare case ids. Do not print rows of `analysis/baseline_b0/evaluation.md`.
+- Keep output small: filter with grep/head; do not dump files.
+
+Context: the owner asked for these corrections before PR #24 merges:
+1. Verify that `code/tests/test_eval_v2_repro.py` no longer accesses holdout records.
+2. Restore `SECONDARY_PROOF_UNVERIFIED` regression coverage with an independently constructed synthetic fixture that tests equivalent behavior (the old test used the holdout row `case_642`; see `git show b72e6d3:code/tests/test_eval_v2_repro.py`).
+3. Evaluator behavior must stay unchanged (`code/evaluation/*.py`, `code/orchestrate/` must have no diff against `b72e6d3`).
+4. Accurate disclosure of all prior holdout exposure, with access, evaluator validation and agent evaluation kept apart (`analysis/HOLDOUT_EXPOSURE.md`).
+5. Original transcripts and research records stay; a tool makes redacted submission copies (`code/scripts/redact_transcript.py`).
+6. New usage reports must not overwrite the historical B0 reports (B0 reports moved from `code/evaluation/` to `analysis/baseline_b0/`; empty starter placeholders restored).
+7. Current documentation must match the implementation, configuration defaults and known limitations (`code/README.md`, `analysis/README.md`).
+
+Check and report on each of these. Find defects; do not confirm my claims without evidence:
+a. `code/tests/test_eval_v2_secondary_unverified.py`: Is the data invented and independent of `case_642` (compare by reading `code/evaluation/v2.py` lines 290-335, not the holdout row)? Does it fail if the `BOUNDED_RE` branch (v2.py lines 308-312) or the S7-to-warning conversion (lines 331-334) is removed? Test this by mutation in a temporary copy of `code/` outside the repository (copy `code/` without `.venv`, `runs`, caches), never in the working tree. Is any assertion vacuous or over-fitted to the parser?
+b. `code/scripts/redact_transcript.py` and its test: can it change or overwrite an original? Can a secret, key block, e-mail or user name survive (give a concrete input)? Does it print matched text? Is any part unnecessary?
+c. B0 move: are the three files byte-identical to `git show baseline-b0:code/evaluation/<name>`? Does any code, test, script or workflow still need the old paths (`git grep`)? Does `stage_submission.py` still work with empty placeholders (read `stage()` and `verify_zip()`)? Does `python main.py report --run-id` now touch a B0 record?
+d. `analysis/HOLDOUT_EXPOSURE.md`: check each row against the record it cites (for example `analysis/audit_b0/harness_v2/REPORT.md`, `analysis/audit_b0/oracle/REPORT.md`, `analysis/audit_b0/AUDIT_REPORT.md`, `analysis/harness_v21/EXPERIMENTS.md`, `analysis/redteam_p5/FINDINGS.md`, `analysis/baseline_b0/contingency_b0.json`). Report each statement that is wrong, overstated, understated or not supported, and each known exposure that is missing. Is the split between access, evaluator validation and agent evaluation correct?
+e. `code/README.md` and `analysis/README.md` changes: any statement that is false for the code at this tree (commands, paths, defaults in `code/config.example.toml` versus `code/orchestrate/config.py`, limitations)? Note: the tag `harness-v2.1` will be made right after the merge; the README already names it.
+f. Run from `code/`: `python -m pytest tests/test_eval_v2_secondary_unverified.py tests/test_redact_transcript.py tests/test_eval_v2_repro.py tests/test_eval_v2_mutations.py tests/test_submission_archive.py tests/test_eval_fixtures.py -q -p no:cacheprovider` and report the counts. Do not run the full suite (it runs elsewhere).
+g. Anything else that is an unintended regression, unnecessary complexity, or a risk to reproducibility.
+
+Report format (max 60 lines): a list of findings, each with severity (blocker / should-fix / note), `path:line`, the evidence, and a proposed correction. Then a list of the checks that passed, with the command or evidence. State clearly what you did not check.
+
+Agent Response Summary:
+Items 1, 2, 3 and 6 pass. Item 4 has a blocker: the statements "held out from tuning" and "agent evaluation after the split: none" were false, because two agent changes after the split (TestTerms.total_media_usd in f28a3c1; the clearance prompt line) answer defect classes that the audit found on holdout cases only, and the B0 holdout output was scored after the split by the blind reviewers and the oracle. Also: evaluator rules for holdout-only wording (bounded-check guard, quoted-total check), at least two runs with the sealed labels, three holdout cases with details in audit_b0/oracle/REPORT.md line 39, holdout ids in log.txt. Item 5 has defects: paths with other user names stay, file names are not redacted, a key header without an end line removes the rest of the file, several credential forms stay, stale copies, host-dependent test. Item 7: three notes on wording.
+
+Actions:
+- Read-only in the repository. Mutation tests in a scratch copy of code/: 11 of 14 mutations killed for the new evaluator test. Probes of the redaction tool in a scratch copy.
+- Ran the six named test files: 464 passed, 11 skipped.
+- Reviewer disclosure: a grep printed line 39 of audit_b0/oracle/REPORT.md, which has details of three holdout cases; it computed word overlap with holdout request texts and printed numbers only.
+- Not done by the reviewer: full suite, lci, any read of the sealed folder, the rows of baseline_b0/evaluation.md.
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent, read-only)
+model=claude-fable-5-2
+Parent Agent: Phase 5.5 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+Holdout not evaluated. Exposure as stated in the reviewer disclosure.

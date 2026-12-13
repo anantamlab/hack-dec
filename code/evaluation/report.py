@@ -283,6 +283,7 @@ def write_usage_md(run_dir: Path, path: Path) -> None:
         lines.append("- per-request averages: n/a (request count unknown)")
     lines += ["", "Reasoning and cached tokens are part of the output and input counts when the provider reports "
               "them that way; they are shown separately for information. Costs are estimates from the run's "
-              "price table, not invoices. No key or credential is stored in this file."]
+              "configured price table (`price_*_per_m`), not invoices and not verified provider prices. No key or "
+              "credential is stored in this file."]
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

@@ -1,0 +1,8329 @@
+{
+ "model": "small",
+ "compute_type": "int8",
+ "cpu_threads": 4,
+ "load": {
+  "cpu_s": 7.73,
+  "wall_s": 6.17
+ },
+ "videos": {
+  "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+   "language": "en",
+   "language_probability": 0.995,
+   "duration_ms": 15041,
+   "cpu_s": 67.08,
+   "wall_s": 54.07,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2900,
+     "text": "With Amazon Grocery, you can finally spend less",
+     "avg_logprob": -0.219,
+     "no_speech_prob": 0.081,
+     "words": [
+      [
+       0,
+       200,
+       "With",
+       0.62
+      ],
+      [
+       200,
+       640,
+       "Amazon",
+       0.99
+      ],
+      [
+       640,
+       1340,
+       "Grocery,",
+       0.922
+      ],
+      [
+       1420,
+       1480,
+       "you",
+       0.996
+      ],
+      [
+       1480,
+       1660,
+       "can",
+       0.997
+      ],
+      [
+       1660,
+       2180,
+       "finally",
+       0.977
+      ],
+      [
+       2180,
+       2480,
+       "spend",
+       0.997
+      ],
+      [
+       2480,
+       2900,
+       "less",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 2900,
+     "end_ms": 5100,
+     "text": "on all those vultures who eat your food,",
+     "avg_logprob": -0.219,
+     "no_speech_prob": 0.081,
+     "words": [
+      [
+       2900,
+       3160,
+       "on",
+       0.991
+      ],
+      [
+       3160,
+       3300,
+       "all",
+       0.983
+      ],
+      [
+       3300,
+       3520,
+       "those",
+       0.99
+      ],
+      [
+       3520,
+       4160,
+       "vultures",
+       0.994
+      ],
+      [
+       4160,
+       4360,
+       "who",
+       0.982
+      ],
+      [
+       4360,
+       4580,
+       "eat",
+       0.997
+      ],
+      [
+       4580,
+       4720,
+       "your",
+       0.998
+      ],
+      [
+       4720,
+       5100,
+       "food,",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 5240,
+     "end_ms": 8200,
+     "text": "like your kids and a bunch of other people's kids.",
+     "avg_logprob": -0.219,
+     "no_speech_prob": 0.081,
+     "words": [
+      [
+       5240,
+       5460,
+       "like",
+       0.986
+      ],
+      [
+       5460,
+       5740,
+       "your",
+       0.992
+      ],
+      [
+       5740,
+       6220,
+       "kids",
+       0.943
+      ],
+      [
+       6220,
+       6620,
+       "and",
+       0.864
+      ],
+      [
+       6620,
+       6800,
+       "a",
+       0.998
+      ],
+      [
+       6800,
+       7140,
+       "bunch",
+       0.999
+      ],
+      [
+       7140,
+       7320,
+       "of",
+       0.999
+      ],
+      [
+       7320,
+       7480,
+       "other",
+       0.994
+      ],
+      [
+       7480,
+       7980,
+       "people's",
+       0.991
+      ],
+      [
+       7980,
+       8200,
+       "kids.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 9160,
+     "end_ms": 9980,
+     "text": "No Capicola?",
+     "avg_logprob": -0.219,
+     "no_speech_prob": 0.081,
+     "words": [
+      [
+       9160,
+       9400,
+       "No",
+       0.77
+      ],
+      [
+       9400,
+       9980,
+       "Capicola?",
+       0.703
+      ]
+     ]
+    },
+    {
+     "start_ms": 10500,
+     "end_ms": 10960,
+     "text": "No.",
+     "avg_logprob": -0.219,
+     "no_speech_prob": 0.081,
+     "words": [
+      [
+       10500,
+       10960,
+       "No.",
+       0.39
+      ]
+     ]
+    },
+    {
+     "start_ms": 10960,
+     "end_ms": 14200,
+     "text": "So spend less on your groceries with Amazon.",
+     "avg_logprob": -0.323,
+     "no_speech_prob": 0.02,
+     "words": [
+      [
+       10960,
+       11560,
+       "So",
+       0.808
+      ],
+      [
+       11560,
+       11880,
+       "spend",
+       0.927
+      ],
+      [
+       11880,
+       12240,
+       "less",
+       0.999
+      ],
+      [
+       12240,
+       12500,
+       "on",
+       0.998
+      ],
+      [
+       12500,
+       12600,
+       "your",
+       0.993
+      ],
+      [
+       12600,
+       13140,
+       "groceries",
+       0.998
+      ],
+      [
+       13140,
+       13800,
+       "with",
+       0.943
+      ],
+      [
+       13800,
+       14200,
+       "Amazon.",
+       0.996
+      ]
+     ]
+    }
+   ]
+  },
+  "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+   "language": "en",
+   "language_probability": 0.997,
+   "duration_ms": 15041,
+   "cpu_s": 65.94,
+   "wall_s": 49.65,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2880,
+     "text": "With Amazon Grocery, you can finally spend less",
+     "avg_logprob": -0.248,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       0,
+       180,
+       "With",
+       0.628
+      ],
+      [
+       180,
+       660,
+       "Amazon",
+       0.994
+      ],
+      [
+       660,
+       1340,
+       "Grocery,",
+       0.942
+      ],
+      [
+       1400,
+       1480,
+       "you",
+       0.997
+      ],
+      [
+       1480,
+       1660,
+       "can",
+       0.997
+      ],
+      [
+       1660,
+       2200,
+       "finally",
+       0.967
+      ],
+      [
+       2200,
+       2500,
+       "spend",
+       0.996
+      ],
+      [
+       2500,
+       2880,
+       "less",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 2880,
+     "end_ms": 4120,
+     "text": "on all the people you love,",
+     "avg_logprob": -0.248,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       2880,
+       3060,
+       "on",
+       0.989
+      ],
+      [
+       3060,
+       3320,
+       "all",
+       0.998
+      ],
+      [
+       3320,
+       3440,
+       "the",
+       0.992
+      ],
+      [
+       3440,
+       3660,
+       "people",
+       1.0
+      ],
+      [
+       3660,
+       3860,
+       "you",
+       0.998
+      ],
+      [
+       3860,
+       4120,
+       "love,",
+       0.961
+      ]
+     ]
+    },
+    {
+     "start_ms": 4340,
+     "end_ms": 6740,
+     "text": "like your husband and his latest health kit.",
+     "avg_logprob": -0.248,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       4340,
+       4700,
+       "like",
+       0.976
+      ],
+      [
+       4700,
+       4860,
+       "your",
+       0.995
+      ],
+      [
+       4860,
+       5280,
+       "husband",
+       0.998
+      ],
+      [
+       5280,
+       5720,
+       "and",
+       0.903
+      ],
+      [
+       5720,
+       5860,
+       "his",
+       0.999
+      ],
+      [
+       5860,
+       6220,
+       "latest",
+       0.999
+      ],
+      [
+       6220,
+       6520,
+       "health",
+       0.692
+      ],
+      [
+       6520,
+       6740,
+       "kit.",
+       0.532
+      ]
+     ]
+    },
+    {
+     "start_ms": 6900,
+     "end_ms": 8640,
+     "text": "Hey, babe, this colon's not gonna cleanse itself.",
+     "avg_logprob": -0.248,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       6900,
+       7000,
+       "Hey,",
+       0.835
+      ],
+      [
+       7060,
+       7160,
+       "babe,",
+       0.951
+      ],
+      [
+       7380,
+       7460,
+       "this",
+       0.904
+      ],
+      [
+       7460,
+       7760,
+       "colon's",
+       0.722
+      ],
+      [
+       7760,
+       7880,
+       "not",
+       0.999
+      ],
+      [
+       7880,
+       8020,
+       "gonna",
+       0.499
+      ],
+      [
+       8020,
+       8300,
+       "cleanse",
+       0.998
+      ],
+      [
+       8300,
+       8640,
+       "itself.",
+       0.995
+      ]
+     ]
+    },
+    {
+     "start_ms": 9800,
+     "end_ms": 10660,
+     "text": "That's disgusting.",
+     "avg_logprob": -0.248,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       9800,
+       10240,
+       "That's",
+       0.733
+      ],
+      [
+       10240,
+       10660,
+       "disgusting.",
+       0.992
+      ]
+     ]
+    },
+    {
+     "start_ms": 10660,
+     "end_ms": 14260,
+     "text": "So spend less on your groceries with Amazon.",
+     "avg_logprob": -0.322,
+     "no_speech_prob": 0.087,
+     "words": [
+      [
+       10660,
+       11600,
+       "So",
+       0.585
+      ],
+      [
+       11600,
+       11940,
+       "spend",
+       0.938
+      ],
+      [
+       11940,
+       12300,
+       "less",
+       0.999
+      ],
+      [
+       12300,
+       12560,
+       "on",
+       0.998
+      ],
+      [
+       12560,
+       12680,
+       "your",
+       0.993
+      ],
+      [
+       12680,
+       13220,
+       "groceries",
+       0.998
+      ],
+      [
+       13220,
+       13860,
+       "with",
+       0.95
+      ],
+      [
+       13860,
+       14260,
+       "Amazon.",
+       0.997
+      ]
+     ]
+    }
+   ]
+  },
+  "media/att/bring-your-phone-video-1001434886017838.mp4": {
+   "language": "en",
+   "language_probability": 0.378,
+   "duration_ms": 12006,
+   "cpu_s": 33.16,
+   "wall_s": 17.38,
+   "segments": []
+  },
+  "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+   "language": "en",
+   "language_probability": 0.967,
+   "duration_ms": 30017,
+   "cpu_s": 69.06,
+   "wall_s": 28.16,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2060,
+     "text": "Calico Creators!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       0,
+       1060,
+       "Calico",
+       0.606
+      ],
+      [
+       1060,
+       2060,
+       "Creators!",
+       0.693
+      ]
+     ]
+    },
+    {
+     "start_ms": 2780,
+     "end_ms": 5900,
+     "text": "Come and see! It's holiday time!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       2780,
+       3540,
+       "Come",
+       0.925
+      ],
+      [
+       3540,
+       3840,
+       "and",
+       0.983
+      ],
+      [
+       3840,
+       4160,
+       "see!",
+       0.98
+      ],
+      [
+       4660,
+       4940,
+       "It's",
+       0.987
+      ],
+      [
+       4940,
+       5260,
+       "holiday",
+       0.88
+      ],
+      [
+       5260,
+       5900,
+       "time!",
+       0.991
+      ]
+     ]
+    },
+    {
+     "start_ms": 6540,
+     "end_ms": 8300,
+     "text": "Everyone is full of joy!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       6540,
+       7100,
+       "Everyone",
+       0.989
+      ],
+      [
+       7100,
+       7480,
+       "is",
+       0.998
+      ],
+      [
+       7480,
+       7780,
+       "full",
+       0.995
+      ],
+      [
+       7780,
+       7960,
+       "of",
+       0.999
+      ],
+      [
+       7960,
+       8300,
+       "joy!",
+       0.991
+      ]
+     ]
+    },
+    {
+     "start_ms": 8640,
+     "end_ms": 10380,
+     "text": "Waiting for the party to begin!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       8640,
+       9060,
+       "Waiting",
+       0.981
+      ],
+      [
+       9060,
+       9340,
+       "for",
+       0.999
+      ],
+      [
+       9340,
+       9460,
+       "the",
+       0.998
+      ],
+      [
+       9460,
+       9840,
+       "party",
+       0.988
+      ],
+      [
+       9840,
+       10060,
+       "to",
+       0.999
+      ],
+      [
+       10060,
+       10380,
+       "begin!",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 11100,
+     "end_ms": 13080,
+     "text": "Families and friends are arriving!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       11100,
+       11540,
+       "Families",
+       0.991
+      ],
+      [
+       11540,
+       11900,
+       "and",
+       0.998
+      ],
+      [
+       11900,
+       12240,
+       "friends",
+       0.994
+      ],
+      [
+       12240,
+       12540,
+       "are",
+       0.997
+      ],
+      [
+       12540,
+       13080,
+       "arriving!",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 13640,
+     "end_ms": 14760,
+     "text": "Singing and dancing!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       13640,
+       14020,
+       "Singing",
+       0.959
+      ],
+      [
+       14020,
+       14340,
+       "and",
+       0.994
+      ],
+      [
+       14340,
+       14760,
+       "dancing!",
+       0.993
+      ]
+     ]
+    },
+    {
+     "start_ms": 15260,
+     "end_ms": 16760,
+     "text": "Happy moments and love!",
+     "avg_logprob": -0.216,
+     "no_speech_prob": 0.675,
+     "words": [
+      [
+       15260,
+       15580,
+       "Happy",
+       0.993
+      ],
+      [
+       15580,
+       16060,
+       "moments",
+       0.967
+      ],
+      [
+       16060,
+       16400,
+       "and",
+       0.591
+      ],
+      [
+       16400,
+       16760,
+       "love!",
+       0.993
+      ]
+     ]
+    },
+    {
+     "start_ms": 16760,
+     "end_ms": 23360,
+     "text": "It's a magical night, sharing laughter, warmth and heartfelt moments together.",
+     "avg_logprob": -0.303,
+     "no_speech_prob": 0.608,
+     "words": [
+      [
+       16760,
+       17360,
+       "It's",
+       0.868
+      ],
+      [
+       17360,
+       17460,
+       "a",
+       0.97
+      ],
+      [
+       17460,
+       18040,
+       "magical",
+       0.994
+      ],
+      [
+       18040,
+       18640,
+       "night,",
+       0.998
+      ],
+      [
+       18780,
+       19600,
+       "sharing",
+       0.965
+      ],
+      [
+       19600,
+       20180,
+       "laughter,",
+       0.999
+      ],
+      [
+       20640,
+       21080,
+       "warmth",
+       0.996
+      ],
+      [
+       21080,
+       21720,
+       "and",
+       0.234
+      ],
+      [
+       21720,
+       22160,
+       "heartfelt",
+       0.993
+      ],
+      [
+       22160,
+       22800,
+       "moments",
+       0.998
+      ],
+      [
+       22800,
+       23360,
+       "together.",
+       0.994
+      ]
+     ]
+    },
+    {
+     "start_ms": 24100,
+     "end_ms": 28620,
+     "text": "Best wishes from Red Roof Country Home, Secret Attic Playroom.",
+     "avg_logprob": -0.303,
+     "no_speech_prob": 0.608,
+     "words": [
+      [
+       24100,
+       24480,
+       "Best",
+       0.971
+      ],
+      [
+       24480,
+       24920,
+       "wishes",
+       0.8
+      ],
+      [
+       24920,
+       25380,
+       "from",
+       0.988
+      ],
+      [
+       25380,
+       25660,
+       "Red",
+       0.986
+      ],
+      [
+       25660,
+       25980,
+       "Roof",
+       0.927
+      ],
+      [
+       25980,
+       26440,
+       "Country",
+       0.965
+      ],
+      [
+       26440,
+       26880,
+       "Home,",
+       0.951
+      ],
+      [
+       27160,
+       27500,
+       "Secret",
+       0.712
+      ],
+      [
+       27500,
+       28000,
+       "Attic",
+       0.938
+      ],
+      [
+       28000,
+       28620,
+       "Playroom.",
+       0.925
+      ]
+     ]
+    }
+   ]
+  },
+  "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+   "language": "en",
+   "language_probability": 0.977,
+   "duration_ms": 15041,
+   "cpu_s": 61.48,
+   "wall_s": 28.45,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1460,
+     "text": "Calico Critters!",
+     "avg_logprob": -0.243,
+     "no_speech_prob": 0.426,
+     "words": [
+      [
+       0,
+       520,
+       "Calico",
+       0.641
+      ],
+      [
+       520,
+       1460,
+       "Critters!",
+       0.98
+      ]
+     ]
+    },
+    {
+     "start_ms": 1700,
+     "end_ms": 2820,
+     "text": "Hi, I'm Freya!",
+     "avg_logprob": -0.243,
+     "no_speech_prob": 0.426,
+     "words": [
+      [
+       1700,
+       2020,
+       "Hi,",
+       0.946
+      ],
+      [
+       2200,
+       2380,
+       "I'm",
+       0.993
+      ],
+      [
+       2380,
+       2820,
+       "Freya!",
+       0.98
+      ]
+     ]
+    },
+    {
+     "start_ms": 3320,
+     "end_ms": 6220,
+     "text": "Red Roof Cozy Cottage is a lovely two-story dollhouse.",
+     "avg_logprob": -0.243,
+     "no_speech_prob": 0.426,
+     "words": [
+      [
+       3320,
+       3480,
+       "Red",
+       0.919
+      ],
+      [
+       3480,
+       3660,
+       "Roof",
+       0.91
+      ],
+      [
+       3660,
+       4020,
+       "Cozy",
+       0.826
+      ],
+      [
+       4020,
+       4400,
+       "Cottage",
+       0.979
+      ],
+      [
+       4400,
+       4600,
+       "is",
+       0.995
+      ],
+      [
+       4600,
+       4720,
+       "a",
+       0.994
+      ],
+      [
+       4720,
+       4960,
+       "lovely",
+       0.996
+      ],
+      [
+       4960,
+       5240,
+       "two",
+       0.853
+      ],
+      [
+       5240,
+       5560,
+       "-story",
+       0.872
+      ],
+      [
+       5560,
+       6220,
+       "dollhouse.",
+       0.802
+      ]
+     ]
+    },
+    {
+     "start_ms": 6720,
+     "end_ms": 8660,
+     "text": "So many fun things to do at the house.",
+     "avg_logprob": -0.243,
+     "no_speech_prob": 0.426,
+     "words": [
+      [
+       6720,
+       6900,
+       "So",
+       0.985
+      ],
+      [
+       6900,
+       7160,
+       "many",
+       0.984
+      ],
+      [
+       7160,
+       7420,
+       "fun",
+       0.999
+      ],
+      [
+       7420,
+       7620,
+       "things",
+       0.998
+      ],
+      [
+       7620,
+       7800,
+       "to",
+       0.999
+      ],
+      [
+       7800,
+       7980,
+       "do",
+       0.999
+      ],
+      [
+       7980,
+       8180,
+       "at",
+       0.996
+      ],
+      [
+       8180,
+       8320,
+       "the",
+       0.994
+      ],
+      [
+       8320,
+       8660,
+       "house.",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 9100,
+     "end_ms": 11380,
+     "text": "Enjoy playing with Freya and with your friends!",
+     "avg_logprob": -0.243,
+     "no_speech_prob": 0.426,
+     "words": [
+      [
+       9100,
+       9400,
+       "Enjoy",
+       0.994
+      ],
+      [
+       9400,
+       9740,
+       "playing",
+       0.997
+      ],
+      [
+       9740,
+       9960,
+       "with",
+       0.998
+      ],
+      [
+       9960,
+       10380,
+       "Freya",
+       0.999
+      ],
+      [
+       10380,
+       10680,
+       "and",
+       0.944
+      ],
+      [
+       10680,
+       10860,
+       "with",
+       0.978
+      ],
+      [
+       10860,
+       11000,
+       "your",
+       0.997
+      ],
+      [
+       11000,
+       11380,
+       "friends!",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 11380,
+     "end_ms": 14740,
+     "text": "Calico Critters, Red Roof Cootie Cottage Starter Home.",
+     "avg_logprob": -0.513,
+     "no_speech_prob": 0.717,
+     "words": [
+      [
+       11380,
+       12240,
+       "Calico",
+       0.597
+      ],
+      [
+       12240,
+       12680,
+       "Critters,",
+       0.959
+      ],
+      [
+       12980,
+       13180,
+       "Red",
+       0.921
+      ],
+      [
+       13180,
+       13400,
+       "Roof",
+       0.808
+      ],
+      [
+       13400,
+       13740,
+       "Cootie",
+       0.416
+      ],
+      [
+       13740,
+       14100,
+       "Cottage",
+       0.969
+      ],
+      [
+       14100,
+       14500,
+       "Starter",
+       0.728
+      ],
+      [
+       14500,
+       14740,
+       "Home.",
+       0.903
+      ]
+     ]
+    }
+   ]
+  },
+  "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+   "language": "en",
+   "language_probability": 0.641,
+   "duration_ms": 13164,
+   "cpu_s": 33.67,
+   "wall_s": 12.06,
+   "segments": [
+    {
+     "start_ms": 1800,
+     "end_ms": 3200,
+     "text": "Music",
+     "avg_logprob": -1.182,
+     "no_speech_prob": 0.396,
+     "words": [
+      [
+       1800,
+       3200,
+       "Music",
+       0.023
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+   "language": "en",
+   "language_probability": 0.971,
+   "duration_ms": 15041,
+   "cpu_s": 38.56,
+   "wall_s": 13.3,
+   "segments": [
+    {
+     "start_ms": 1600,
+     "end_ms": 4640,
+     "text": "Send a free gift secretly to someone special.",
+     "avg_logprob": -0.31,
+     "no_speech_prob": 0.057,
+     "words": [
+      [
+       1600,
+       2240,
+       "Send",
+       0.823
+      ],
+      [
+       2240,
+       2380,
+       "a",
+       0.986
+      ],
+      [
+       2380,
+       2620,
+       "free",
+       0.975
+      ],
+      [
+       2620,
+       2980,
+       "gift",
+       0.995
+      ],
+      [
+       2980,
+       3500,
+       "secretly",
+       0.873
+      ],
+      [
+       3500,
+       3980,
+       "to",
+       0.933
+      ],
+      [
+       3980,
+       4220,
+       "someone",
+       0.99
+      ],
+      [
+       4220,
+       4640,
+       "special.",
+       0.995
+      ]
+     ]
+    },
+    {
+     "start_ms": 8340,
+     "end_ms": 10280,
+     "text": "Look out for posters where you live.",
+     "avg_logprob": -0.31,
+     "no_speech_prob": 0.057,
+     "words": [
+      [
+       8340,
+       8980,
+       "Look",
+       0.872
+      ],
+      [
+       8980,
+       9160,
+       "out",
+       0.993
+      ],
+      [
+       9160,
+       9300,
+       "for",
+       0.998
+      ],
+      [
+       9300,
+       9620,
+       "posters",
+       0.996
+      ],
+      [
+       9620,
+       9860,
+       "where",
+       0.986
+      ],
+      [
+       9860,
+       10000,
+       "you",
+       0.996
+      ],
+      [
+       10000,
+       10280,
+       "live.",
+       0.996
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+   "language": "en",
+   "language_probability": 0.968,
+   "duration_ms": 6081,
+   "cpu_s": 35.88,
+   "wall_s": 11.86,
+   "segments": [
+    {
+     "start_ms": 880,
+     "end_ms": 4060,
+     "text": "Send a free gift secretly to someone special.",
+     "avg_logprob": -0.367,
+     "no_speech_prob": 0.041,
+     "words": [
+      [
+       880,
+       1680,
+       "Send",
+       0.782
+      ],
+      [
+       1680,
+       1820,
+       "a",
+       0.985
+      ],
+      [
+       1820,
+       2060,
+       "free",
+       0.969
+      ],
+      [
+       2060,
+       2440,
+       "gift",
+       0.993
+      ],
+      [
+       2440,
+       2960,
+       "secretly",
+       0.913
+      ],
+      [
+       2960,
+       3420,
+       "to",
+       0.898
+      ],
+      [
+       3420,
+       3660,
+       "someone",
+       0.987
+      ],
+      [
+       3660,
+       4060,
+       "special.",
+       0.994
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+   "language": "nn",
+   "language_probability": 0.311,
+   "duration_ms": 10007,
+   "cpu_s": 72.22,
+   "wall_s": 24.13,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 9980,
+     "text": "\u10da\u10da \u10dc\u10dc \u10d8\u10d8 \u10e0\u10e0 \u10e1\u10e1 \u10db\u10db \u10d5\u10d5 \u10d4\u10d4 \u10d7\u10e6\u10d7 \u10e6",
+     "avg_logprob": -0.742,
+     "no_speech_prob": 0.815,
+     "words": [
+      [
+       0,
+       1860,
+       "\u10da\u10da",
+       0.414
+      ],
+      [
+       1860,
+       1860,
+       "\u10dc\u10dc",
+       0.5
+      ],
+      [
+       1860,
+       2680,
+       "\u10d8\u10d8",
+       0.528
+      ],
+      [
+       2680,
+       2680,
+       "\u10e0\u10e0",
+       0.576
+      ],
+      [
+       2680,
+       5520,
+       "\u10e1\u10e1",
+       0.54
+      ],
+      [
+       5520,
+       5520,
+       "\u10db\u10db",
+       0.586
+      ],
+      [
+       5520,
+       5520,
+       "\u10d5\u10d5",
+       0.567
+      ],
+      [
+       5520,
+       5520,
+       "\u10d4\u10d4",
+       0.551
+      ],
+      [
+       5520,
+       9980,
+       "\u10d7\u10e6\u10d7",
+       0.529
+      ],
+      [
+       9980,
+       9980,
+       "\u10e6",
+       0.615
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cursor/demo-first-review-1533986461599660.mp4": {
+   "language": "en",
+   "language_probability": 0.998,
+   "duration_ms": 26391,
+   "cpu_s": 96.03,
+   "wall_s": 40.98,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 3340,
+     "text": "One of the really cool things that we found and used a lot internally,",
+     "avg_logprob": -0.231,
+     "no_speech_prob": 0.012,
+     "words": [
+      [
+       0,
+       240,
+       "One",
+       0.379
+      ],
+      [
+       240,
+       340,
+       "of",
+       0.999
+      ],
+      [
+       340,
+       420,
+       "the",
+       0.999
+      ],
+      [
+       420,
+       600,
+       "really",
+       0.994
+      ],
+      [
+       600,
+       900,
+       "cool",
+       0.998
+      ],
+      [
+       900,
+       1340,
+       "things",
+       0.992
+      ],
+      [
+       1340,
+       1860,
+       "that",
+       0.976
+      ],
+      [
+       1860,
+       2120,
+       "we",
+       0.899
+      ],
+      [
+       2120,
+       2340,
+       "found",
+       0.734
+      ],
+      [
+       2340,
+       2600,
+       "and",
+       0.724
+      ],
+      [
+       2600,
+       2800,
+       "used",
+       0.426
+      ],
+      [
+       2800,
+       2900,
+       "a",
+       0.967
+      ],
+      [
+       2900,
+       2960,
+       "lot",
+       1.0
+      ],
+      [
+       2960,
+       3340,
+       "internally,",
+       0.994
+      ]
+     ]
+    },
+    {
+     "start_ms": 3860,
+     "end_ms": 5680,
+     "text": "having multiple agents run on a single prompt.",
+     "avg_logprob": -0.231,
+     "no_speech_prob": 0.012,
+     "words": [
+      [
+       3860,
+       4040,
+       "having",
+       0.988
+      ],
+      [
+       4040,
+       4380,
+       "multiple",
+       0.999
+      ],
+      [
+       4380,
+       4680,
+       "agents",
+       0.986
+      ],
+      [
+       4680,
+       4940,
+       "run",
+       0.923
+      ],
+      [
+       4940,
+       5060,
+       "on",
+       0.984
+      ],
+      [
+       5060,
+       5160,
+       "a",
+       0.964
+      ],
+      [
+       5160,
+       5300,
+       "single",
+       0.983
+      ],
+      [
+       5300,
+       5680,
+       "prompt.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 6140,
+     "end_ms": 8520,
+     "text": "Where before, if you have a bunch of agents go work on a",
+     "avg_logprob": -0.231,
+     "no_speech_prob": 0.012,
+     "words": [
+      [
+       6140,
+       6220,
+       "Where",
+       0.758
+      ],
+      [
+       6220,
+       6580,
+       "before,",
+       0.963
+      ],
+      [
+       7240,
+       7420,
+       "if",
+       0.996
+      ],
+      [
+       7420,
+       7480,
+       "you",
+       0.995
+      ],
+      [
+       7480,
+       7540,
+       "have",
+       0.871
+      ],
+      [
+       7540,
+       7580,
+       "a",
+       0.996
+      ],
+      [
+       7580,
+       7700,
+       "bunch",
+       0.999
+      ],
+      [
+       7700,
+       7820,
+       "of",
+       0.999
+      ],
+      [
+       7820,
+       7980,
+       "agents",
+       0.992
+      ],
+      [
+       7980,
+       8180,
+       "go",
+       0.779
+      ],
+      [
+       8180,
+       8360,
+       "work",
+       0.969
+      ],
+      [
+       8360,
+       8460,
+       "on",
+       0.996
+      ],
+      [
+       8460,
+       8520,
+       "a",
+       0.988
+      ]
+     ]
+    },
+    {
+     "start_ms": 8520,
+     "end_ms": 11060,
+     "text": "single prompt, they'd come back with four times the code.",
+     "avg_logprob": -0.231,
+     "no_speech_prob": 0.012,
+     "words": [
+      [
+       8520,
+       8660,
+       "single",
+       0.996
+      ],
+      [
+       8660,
+       8920,
+       "prompt,",
+       0.994
+      ],
+      [
+       9020,
+       9100,
+       "they'd",
+       0.882
+      ],
+      [
+       9100,
+       9240,
+       "come",
+       0.997
+      ],
+      [
+       9240,
+       9420,
+       "back",
+       0.999
+      ],
+      [
+       9420,
+       9680,
+       "with",
+       0.996
+      ],
+      [
+       9680,
+       10460,
+       "four",
+       0.772
+      ],
+      [
+       10460,
+       10720,
+       "times",
+       0.995
+      ],
+      [
+       10720,
+       10840,
+       "the",
+       0.991
+      ],
+      [
+       10840,
+       11060,
+       "code.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 11060,
+     "end_ms": 12820,
+     "text": "And you just had to review a lot more code.",
+     "avg_logprob": -0.175,
+     "no_speech_prob": 0.017,
+     "words": [
+      [
+       11060,
+       11520,
+       "And",
+       0.435
+      ],
+      [
+       11520,
+       11600,
+       "you",
+       0.944
+      ],
+      [
+       11600,
+       11700,
+       "just",
+       0.8
+      ],
+      [
+       11700,
+       11760,
+       "had",
+       0.981
+      ],
+      [
+       11760,
+       11820,
+       "to",
+       0.999
+      ],
+      [
+       11820,
+       12060,
+       "review",
+       0.995
+      ],
+      [
+       12060,
+       12340,
+       "a",
+       0.997
+      ],
+      [
+       12340,
+       12460,
+       "lot",
+       0.999
+      ],
+      [
+       12460,
+       12600,
+       "more",
+       0.998
+      ],
+      [
+       12600,
+       12820,
+       "code.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 12940,
+     "end_ms": 15060,
+     "text": "And it was not that helpful or not that enjoyable.",
+     "avg_logprob": -0.175,
+     "no_speech_prob": 0.017,
+     "words": [
+      [
+       12940,
+       12980,
+       "And",
+       0.871
+      ],
+      [
+       12980,
+       13020,
+       "it",
+       0.991
+      ],
+      [
+       13020,
+       13100,
+       "was",
+       0.993
+      ],
+      [
+       13100,
+       13380,
+       "not",
+       0.999
+      ],
+      [
+       13380,
+       13580,
+       "that",
+       0.998
+      ],
+      [
+       13580,
+       13920,
+       "helpful",
+       0.995
+      ],
+      [
+       13920,
+       14460,
+       "or",
+       0.812
+      ],
+      [
+       14460,
+       14600,
+       "not",
+       0.994
+      ],
+      [
+       14600,
+       14740,
+       "that",
+       0.988
+      ],
+      [
+       14740,
+       15060,
+       "enjoyable.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 15680,
+     "end_ms": 19820,
+     "text": "Now they can come back with working prototypes and demos of their work.",
+     "avg_logprob": -0.175,
+     "no_speech_prob": 0.017,
+     "words": [
+      [
+       15680,
+       15940,
+       "Now",
+       0.997
+      ],
+      [
+       15940,
+       16400,
+       "they",
+       0.609
+      ],
+      [
+       16400,
+       16520,
+       "can",
+       0.998
+      ],
+      [
+       16520,
+       16660,
+       "come",
+       0.998
+      ],
+      [
+       16660,
+       16860,
+       "back",
+       0.999
+      ],
+      [
+       16860,
+       17200,
+       "with",
+       0.994
+      ],
+      [
+       17200,
+       18040,
+       "working",
+       0.977
+      ],
+      [
+       18040,
+       18540,
+       "prototypes",
+       0.998
+      ],
+      [
+       18540,
+       18980,
+       "and",
+       0.974
+      ],
+      [
+       18980,
+       19240,
+       "demos",
+       0.995
+      ],
+      [
+       19240,
+       19420,
+       "of",
+       0.997
+      ],
+      [
+       19420,
+       19540,
+       "their",
+       0.999
+      ],
+      [
+       19540,
+       19820,
+       "work.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 19980,
+     "end_ms": 21480,
+     "text": "And so you can really quickly move through and",
+     "avg_logprob": -0.175,
+     "no_speech_prob": 0.017,
+     "words": [
+      [
+       19980,
+       20080,
+       "And",
+       0.953
+      ],
+      [
+       20080,
+       20180,
+       "so",
+       0.99
+      ],
+      [
+       20180,
+       20240,
+       "you",
+       0.973
+      ],
+      [
+       20240,
+       20340,
+       "can",
+       0.994
+      ],
+      [
+       20340,
+       20560,
+       "really",
+       0.997
+      ],
+      [
+       20560,
+       20820,
+       "quickly",
+       0.996
+      ],
+      [
+       20820,
+       21060,
+       "move",
+       0.995
+      ],
+      [
+       21060,
+       21300,
+       "through",
+       0.999
+      ],
+      [
+       21300,
+       21480,
+       "and",
+       0.992
+      ]
+     ]
+    },
+    {
+     "start_ms": 21480,
+     "end_ms": 23220,
+     "text": "and see which one gave you the best result.",
+     "avg_logprob": -0.312,
+     "no_speech_prob": 0.008,
+     "words": [
+      [
+       21480,
+       21480,
+       "and",
+       0.356
+      ],
+      [
+       21480,
+       21620,
+       "see",
+       0.955
+      ],
+      [
+       21620,
+       21860,
+       "which",
+       0.998
+      ],
+      [
+       21860,
+       22040,
+       "one",
+       0.993
+      ],
+      [
+       22040,
+       22580,
+       "gave",
+       0.991
+      ],
+      [
+       22580,
+       22700,
+       "you",
+       0.996
+      ],
+      [
+       22700,
+       22780,
+       "the",
+       0.998
+      ],
+      [
+       22780,
+       22920,
+       "best",
+       0.999
+      ],
+      [
+       22920,
+       23220,
+       "result.",
+       0.968
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+   "language": "en",
+   "language_probability": 0.999,
+   "duration_ms": 27884,
+   "cpu_s": 96.44,
+   "wall_s": 34.44,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1400,
+     "text": "So agents can now use a computer.",
+     "avg_logprob": -0.189,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       0,
+       220,
+       "So",
+       0.636
+      ],
+      [
+       220,
+       500,
+       "agents",
+       0.851
+      ],
+      [
+       500,
+       740,
+       "can",
+       0.952
+      ],
+      [
+       740,
+       840,
+       "now",
+       0.964
+      ],
+      [
+       840,
+       1020,
+       "use",
+       0.997
+      ],
+      [
+       1020,
+       1100,
+       "a",
+       0.707
+      ],
+      [
+       1100,
+       1400,
+       "computer.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 2320,
+     "end_ms": 2620,
+     "text": "What changes?",
+     "avg_logprob": -0.189,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       2320,
+       2340,
+       "What",
+       0.941
+      ],
+      [
+       2340,
+       2620,
+       "changes?",
+       0.996
+      ]
+     ]
+    },
+    {
+     "start_ms": 3360,
+     "end_ms": 5540,
+     "text": "You do a lot of firing tasks off.",
+     "avg_logprob": -0.189,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       3360,
+       3360,
+       "You",
+       0.646
+      ],
+      [
+       3360,
+       3500,
+       "do",
+       0.997
+      ],
+      [
+       3500,
+       3600,
+       "a",
+       0.999
+      ],
+      [
+       3600,
+       3760,
+       "lot",
+       0.999
+      ],
+      [
+       3760,
+       3960,
+       "of",
+       0.998
+      ],
+      [
+       3960,
+       4700,
+       "firing",
+       0.986
+      ],
+      [
+       4700,
+       5140,
+       "tasks",
+       0.986
+      ],
+      [
+       5140,
+       5540,
+       "off.",
+       0.991
+      ]
+     ]
+    },
+    {
+     "start_ms": 6000,
+     "end_ms": 9340,
+     "text": "So instead of planning the work that you're going to do in sort",
+     "avg_logprob": -0.189,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       6000,
+       6000,
+       "So",
+       0.969
+      ],
+      [
+       6000,
+       6320,
+       "instead",
+       0.958
+      ],
+      [
+       6320,
+       6600,
+       "of",
+       1.0
+      ],
+      [
+       6600,
+       7140,
+       "planning",
+       0.992
+      ],
+      [
+       7140,
+       7980,
+       "the",
+       0.89
+      ],
+      [
+       7980,
+       8180,
+       "work",
+       0.999
+      ],
+      [
+       8180,
+       8320,
+       "that",
+       0.986
+      ],
+      [
+       8320,
+       8420,
+       "you're",
+       0.993
+      ],
+      [
+       8420,
+       8540,
+       "going",
+       0.999
+      ],
+      [
+       8540,
+       8660,
+       "to",
+       0.999
+      ],
+      [
+       8660,
+       8900,
+       "do",
+       0.999
+      ],
+      [
+       8900,
+       9200,
+       "in",
+       0.979
+      ],
+      [
+       9200,
+       9340,
+       "sort",
+       0.607
+      ]
+     ]
+    },
+    {
+     "start_ms": 9340,
+     "end_ms": 11120,
+     "text": "of smaller chunks, you can just do more.",
+     "avg_logprob": -0.189,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       9340,
+       9420,
+       "of",
+       0.998
+      ],
+      [
+       9420,
+       9620,
+       "smaller",
+       0.997
+      ],
+      [
+       9620,
+       10000,
+       "chunks,",
+       0.998
+      ],
+      [
+       10220,
+       10300,
+       "you",
+       0.995
+      ],
+      [
+       10300,
+       10440,
+       "can",
+       0.999
+      ],
+      [
+       10440,
+       10620,
+       "just",
+       0.999
+      ],
+      [
+       10620,
+       10780,
+       "do",
+       0.999
+      ],
+      [
+       10780,
+       11120,
+       "more.",
+       1.0
+      ]
+     ]
+    },
+    {
+     "start_ms": 11120,
+     "end_ms": 14160,
+     "text": "And you can fire these tasks off, and we'll have like four of these running.",
+     "avg_logprob": -0.202,
+     "no_speech_prob": 0.008,
+     "words": [
+      [
+       11120,
+       11400,
+       "And",
+       0.371
+      ],
+      [
+       11400,
+       11500,
+       "you",
+       0.977
+      ],
+      [
+       11500,
+       11620,
+       "can",
+       0.996
+      ],
+      [
+       11620,
+       11960,
+       "fire",
+       0.998
+      ],
+      [
+       11960,
+       12160,
+       "these",
+       0.988
+      ],
+      [
+       12160,
+       12440,
+       "tasks",
+       0.977
+      ],
+      [
+       12440,
+       12740,
+       "off,",
+       0.947
+      ],
+      [
+       12960,
+       12960,
+       "and",
+       0.95
+      ],
+      [
+       12960,
+       13160,
+       "we'll",
+       0.831
+      ],
+      [
+       13160,
+       13320,
+       "have",
+       0.997
+      ],
+      [
+       13320,
+       13480,
+       "like",
+       0.598
+      ],
+      [
+       13480,
+       13740,
+       "four",
+       0.945
+      ],
+      [
+       13740,
+       13860,
+       "of",
+       0.995
+      ],
+      [
+       13860,
+       13940,
+       "these",
+       0.996
+      ],
+      [
+       13940,
+       14160,
+       "running.",
+       0.996
+      ]
+     ]
+    },
+    {
+     "start_ms": 14380,
+     "end_ms": 15660,
+     "text": "We'll split it across different models.",
+     "avg_logprob": -0.202,
+     "no_speech_prob": 0.008,
+     "words": [
+      [
+       14380,
+       14500,
+       "We'll",
+       0.991
+      ],
+      [
+       14500,
+       14840,
+       "split",
+       0.995
+      ],
+      [
+       14840,
+       14940,
+       "it",
+       0.939
+      ],
+      [
+       14940,
+       15080,
+       "across",
+       0.999
+      ],
+      [
+       15080,
+       15320,
+       "different",
+       0.975
+      ],
+      [
+       15320,
+       15660,
+       "models.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 16180,
+     "end_ms": 18460,
+     "text": "And when they come back, they're coming back with a demo.",
+     "avg_logprob": -0.202,
+     "no_speech_prob": 0.008,
+     "words": [
+      [
+       16180,
+       16500,
+       "And",
+       0.99
+      ],
+      [
+       16500,
+       16780,
+       "when",
+       0.987
+      ],
+      [
+       16780,
+       16900,
+       "they",
+       0.999
+      ],
+      [
+       16900,
+       17040,
+       "come",
+       0.998
+      ],
+      [
+       17040,
+       17300,
+       "back,",
+       0.999
+      ],
+      [
+       17420,
+       17500,
+       "they're",
+       0.993
+      ],
+      [
+       17500,
+       17640,
+       "coming",
+       0.999
+      ],
+      [
+       17640,
+       17920,
+       "back",
+       1.0
+      ],
+      [
+       17920,
+       18120,
+       "with",
+       0.999
+      ],
+      [
+       18120,
+       18240,
+       "a",
+       0.885
+      ],
+      [
+       18240,
+       18460,
+       "demo.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 18940,
+     "end_ms": 21460,
+     "text": "So you can actually quickly scan through those demos and",
+     "avg_logprob": -0.202,
+     "no_speech_prob": 0.008,
+     "words": [
+      [
+       18940,
+       19040,
+       "So",
+       0.994
+      ],
+      [
+       19040,
+       19160,
+       "you",
+       0.984
+      ],
+      [
+       19160,
+       19260,
+       "can",
+       0.997
+      ],
+      [
+       19260,
+       19480,
+       "actually",
+       0.995
+      ],
+      [
+       19480,
+       19920,
+       "quickly",
+       0.996
+      ],
+      [
+       19920,
+       20320,
+       "scan",
+       0.999
+      ],
+      [
+       20320,
+       20580,
+       "through",
+       0.996
+      ],
+      [
+       20580,
+       20960,
+       "those",
+       0.885
+      ],
+      [
+       20960,
+       21280,
+       "demos",
+       0.993
+      ],
+      [
+       21280,
+       21460,
+       "and",
+       0.843
+      ]
+     ]
+    },
+    {
+     "start_ms": 21460,
+     "end_ms": 24420,
+     "text": "see which one got the closest to the idea that you had in your head.",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.002,
+     "words": [
+      [
+       21460,
+       21580,
+       "see",
+       0.255
+      ],
+      [
+       21580,
+       21780,
+       "which",
+       0.997
+      ],
+      [
+       21780,
+       21960,
+       "one",
+       0.996
+      ],
+      [
+       21960,
+       22140,
+       "got",
+       0.999
+      ],
+      [
+       22140,
+       22280,
+       "the",
+       0.998
+      ],
+      [
+       22280,
+       22700,
+       "closest",
+       0.998
+      ],
+      [
+       22700,
+       23420,
+       "to",
+       0.998
+      ],
+      [
+       23420,
+       23540,
+       "the",
+       0.999
+      ],
+      [
+       23540,
+       23740,
+       "idea",
+       0.995
+      ],
+      [
+       23740,
+       23880,
+       "that",
+       0.965
+      ],
+      [
+       23880,
+       23940,
+       "you",
+       0.999
+      ],
+      [
+       23940,
+       24080,
+       "had",
+       0.981
+      ],
+      [
+       24080,
+       24160,
+       "in",
+       0.984
+      ],
+      [
+       24160,
+       24240,
+       "your",
+       0.998
+      ],
+      [
+       24240,
+       24420,
+       "head.",
+       0.999
+      ]
+     ]
+    }
+   ]
+  },
+  "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+   "language": "en",
+   "language_probability": 0.467,
+   "duration_ms": 49622,
+   "cpu_s": 52.98,
+   "wall_s": 17.99,
+   "segments": [
+    {
+     "start_ms": 48200,
+     "end_ms": 49600,
+     "text": "Thanks for watching and I'll see you in the next video.",
+     "avg_logprob": -0.956,
+     "no_speech_prob": 0.726,
+     "words": [
+      [
+       48200,
+       49600,
+       "Thanks",
+       0.01
+      ],
+      [
+       49600,
+       49600,
+       "for",
+       0.901
+      ],
+      [
+       49600,
+       49600,
+       "watching",
+       0.935
+      ],
+      [
+       49600,
+       49600,
+       "and",
+       0.061
+      ],
+      [
+       49600,
+       49600,
+       "I'll",
+       0.194
+      ],
+      [
+       49600,
+       49600,
+       "see",
+       0.968
+      ],
+      [
+       49600,
+       49600,
+       "you",
+       0.974
+      ],
+      [
+       49600,
+       49600,
+       "in",
+       0.404
+      ],
+      [
+       49600,
+       49600,
+       "the",
+       0.753
+      ],
+      [
+       49600,
+       49600,
+       "next",
+       0.986
+      ],
+      [
+       49600,
+       49600,
+       "video.",
+       0.484
+      ]
+     ]
+    }
+   ]
+  },
+  "media/github/automate-release-notes-1123269653856922.mp4": {
+   "language": "en",
+   "language_probability": 0.736,
+   "duration_ms": 11969,
+   "cpu_s": 34.7,
+   "wall_s": 10.83,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 11140,
+     "text": "Thank you for watching!",
+     "avg_logprob": -1.127,
+     "no_speech_prob": 0.353,
+     "words": [
+      [
+       0,
+       1000,
+       "Thank",
+       0.001
+      ],
+      [
+       1000,
+       6600,
+       "you",
+       0.922
+      ],
+      [
+       6600,
+       7320,
+       "for",
+       0.557
+      ],
+      [
+       7320,
+       11140,
+       "watching!",
+       0.842
+      ]
+     ]
+    }
+   ]
+  },
+  "media/github/one-patch-every-repo-1029248403561261.mp4": {
+   "language": "en",
+   "language_probability": 0.527,
+   "duration_ms": 15041,
+   "cpu_s": 35.39,
+   "wall_s": 12.04,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 14960,
+     "text": "Thank you for watching!",
+     "avg_logprob": -1.096,
+     "no_speech_prob": 0.456,
+     "words": [
+      [
+       0,
+       1440,
+       "Thank",
+       0.002
+      ],
+      [
+       1440,
+       14960,
+       "you",
+       0.915
+      ],
+      [
+       14960,
+       14960,
+       "for",
+       0.554
+      ],
+      [
+       14960,
+       14960,
+       "watching!",
+       0.844
+      ]
+     ]
+    }
+   ]
+  },
+  "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+   "language": "en",
+   "language_probability": 0.917,
+   "duration_ms": 15041,
+   "cpu_s": 39.78,
+   "wall_s": 12.44,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2580,
+     "text": "I bet it goes like this.",
+     "avg_logprob": -0.499,
+     "no_speech_prob": 0.34,
+     "words": [
+      [
+       0,
+       1120,
+       "I",
+       0.348
+      ],
+      [
+       1120,
+       1300,
+       "bet",
+       0.953
+      ],
+      [
+       1300,
+       1540,
+       "it",
+       0.989
+      ],
+      [
+       1540,
+       1780,
+       "goes",
+       0.993
+      ],
+      [
+       1780,
+       2220,
+       "like",
+       0.995
+      ],
+      [
+       2220,
+       2580,
+       "this.",
+       0.991
+      ]
+     ]
+    },
+    {
+     "start_ms": 10920,
+     "end_ms": 14320,
+     "text": "New Hershey's Salted Caramel and Affogato Creme Bars.",
+     "avg_logprob": -0.499,
+     "no_speech_prob": 0.34,
+     "words": [
+      [
+       10920,
+       11640,
+       "New",
+       0.116
+      ],
+      [
+       11640,
+       12360,
+       "Hershey's",
+       0.794
+      ],
+      [
+       12360,
+       12640,
+       "Salted",
+       0.684
+      ],
+      [
+       12640,
+       13100,
+       "Caramel",
+       0.964
+      ],
+      [
+       13100,
+       13280,
+       "and",
+       0.689
+      ],
+      [
+       13280,
+       13780,
+       "Affogato",
+       0.612
+      ],
+      [
+       13780,
+       14000,
+       "Creme",
+       0.705
+      ],
+      [
+       14000,
+       14320,
+       "Bars.",
+       0.916
+      ]
+     ]
+    }
+   ]
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+   "language": "en",
+   "language_probability": 0.951,
+   "duration_ms": 6081,
+   "cpu_s": 41.31,
+   "wall_s": 13.5,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2480,
+     "text": "New Hershey's Salted Caramel and Affogato Creme Bars.",
+     "avg_logprob": -0.457,
+     "no_speech_prob": 0.387,
+     "words": [
+      [
+       0,
+       140,
+       "New",
+       0.329
+      ],
+      [
+       140,
+       580,
+       "Hershey's",
+       0.868
+      ],
+      [
+       580,
+       860,
+       "Salted",
+       0.648
+      ],
+      [
+       860,
+       1260,
+       "Caramel",
+       0.965
+      ],
+      [
+       1260,
+       1440,
+       "and",
+       0.718
+      ],
+      [
+       1440,
+       1900,
+       "Affogato",
+       0.551
+      ],
+      [
+       1900,
+       2120,
+       "Creme",
+       0.738
+      ],
+      [
+       2120,
+       2480,
+       "Bars.",
+       0.86
+      ]
+     ]
+    },
+    {
+     "start_ms": 2620,
+     "end_ms": 5400,
+     "text": "I love you, you love me, it's Hershey, we, we.",
+     "avg_logprob": -0.457,
+     "no_speech_prob": 0.387,
+     "words": [
+      [
+       2620,
+       2740,
+       "I",
+       0.512
+      ],
+      [
+       2740,
+       3000,
+       "love",
+       0.947
+      ],
+      [
+       3000,
+       3280,
+       "you,",
+       0.994
+      ],
+      [
+       3420,
+       3540,
+       "you",
+       0.978
+      ],
+      [
+       3540,
+       3800,
+       "love",
+       0.997
+      ],
+      [
+       3800,
+       4060,
+       "me,",
+       0.999
+      ],
+      [
+       4180,
+       4400,
+       "it's",
+       0.955
+      ],
+      [
+       4400,
+       4800,
+       "Hershey,",
+       0.995
+      ],
+      [
+       4900,
+       5080,
+       "we,",
+       0.774
+      ],
+      [
+       5400,
+       5400,
+       "we.",
+       0.977
+      ]
+     ]
+    }
+   ]
+  },
+  "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+   "language": "en",
+   "language_probability": 0.998,
+   "duration_ms": 43074,
+   "cpu_s": 167.47,
+   "wall_s": 49.51,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1940,
+     "text": "Being a long-distance sister is not for the week.",
+     "avg_logprob": -0.188,
+     "no_speech_prob": 0.077,
+     "words": [
+      [
+       0,
+       240,
+       "Being",
+       0.67
+      ],
+      [
+       240,
+       460,
+       "a",
+       0.995
+      ],
+      [
+       460,
+       620,
+       "long",
+       0.969
+      ],
+      [
+       620,
+       900,
+       "-distance",
+       0.812
+      ],
+      [
+       900,
+       1220,
+       "sister",
+       0.985
+      ],
+      [
+       1220,
+       1380,
+       "is",
+       0.968
+      ],
+      [
+       1380,
+       1520,
+       "not",
+       0.996
+      ],
+      [
+       1520,
+       1660,
+       "for",
+       0.996
+      ],
+      [
+       1660,
+       1740,
+       "the",
+       0.998
+      ],
+      [
+       1740,
+       1940,
+       "week.",
+       0.576
+      ]
+     ]
+    },
+    {
+     "start_ms": 2060,
+     "end_ms": 3480,
+     "text": "It should actually be illegal.",
+     "avg_logprob": -0.188,
+     "no_speech_prob": 0.077,
+     "words": [
+      [
+       2060,
+       2160,
+       "It",
+       0.982
+      ],
+      [
+       2160,
+       2280,
+       "should",
+       0.999
+      ],
+      [
+       2280,
+       2740,
+       "actually",
+       0.996
+      ],
+      [
+       2740,
+       2940,
+       "be",
+       0.999
+      ],
+      [
+       2940,
+       3480,
+       "illegal.",
+       0.976
+      ]
+     ]
+    },
+    {
+     "start_ms": 3580,
+     "end_ms": 5620,
+     "text": "So I will ask her to do the most random things with me",
+     "avg_logprob": -0.188,
+     "no_speech_prob": 0.077,
+     "words": [
+      [
+       3580,
+       3620,
+       "So",
+       0.921
+      ],
+      [
+       3620,
+       3800,
+       "I",
+       0.904
+      ],
+      [
+       3800,
+       3900,
+       "will",
+       0.959
+      ],
+      [
+       3900,
+       4140,
+       "ask",
+       0.997
+      ],
+      [
+       4140,
+       4240,
+       "her",
+       0.993
+      ],
+      [
+       4240,
+       4320,
+       "to",
+       0.991
+      ],
+      [
+       4320,
+       4440,
+       "do",
+       0.998
+      ],
+      [
+       4440,
+       4560,
+       "the",
+       0.99
+      ],
+      [
+       4560,
+       4740,
+       "most",
+       0.998
+      ],
+      [
+       4740,
+       4980,
+       "random",
+       0.998
+      ],
+      [
+       4980,
+       5220,
+       "things",
+       0.998
+      ],
+      [
+       5220,
+       5460,
+       "with",
+       0.998
+      ],
+      [
+       5460,
+       5620,
+       "me",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 5620,
+     "end_ms": 7540,
+     "text": "and you already know I'm bringing my JBL sound gear clips",
+     "avg_logprob": -0.188,
+     "no_speech_prob": 0.077,
+     "words": [
+      [
+       5620,
+       5720,
+       "and",
+       0.516
+      ],
+      [
+       5720,
+       5840,
+       "you",
+       0.991
+      ],
+      [
+       5840,
+       5980,
+       "already",
+       0.995
+      ],
+      [
+       5980,
+       6200,
+       "know",
+       0.999
+      ],
+      [
+       6200,
+       6360,
+       "I'm",
+       0.958
+      ],
+      [
+       6360,
+       6500,
+       "bringing",
+       0.989
+      ],
+      [
+       6500,
+       6680,
+       "my",
+       0.985
+      ],
+      [
+       6680,
+       6900,
+       "JBL",
+       0.796
+      ],
+      [
+       6900,
+       7160,
+       "sound",
+       0.429
+      ],
+      [
+       7160,
+       7320,
+       "gear",
+       0.655
+      ],
+      [
+       7320,
+       7540,
+       "clips",
+       0.943
+      ]
+     ]
+    },
+    {
+     "start_ms": 7540,
+     "end_ms": 8920,
+     "text": "because row trip with the sister.",
+     "avg_logprob": -0.283,
+     "no_speech_prob": 0.2,
+     "words": [
+      [
+       7540,
+       7820,
+       "because",
+       0.122
+      ],
+      [
+       7820,
+       8100,
+       "row",
+       0.163
+      ],
+      [
+       8100,
+       8380,
+       "trip",
+       0.895
+      ],
+      [
+       8380,
+       8580,
+       "with",
+       0.99
+      ],
+      [
+       8580,
+       8700,
+       "the",
+       0.927
+      ],
+      [
+       8700,
+       8920,
+       "sister.",
+       0.146
+      ]
+     ]
+    },
+    {
+     "start_ms": 9300,
+     "end_ms": 11600,
+     "text": "I was like, let's go to Salt Lake City and do a 5K.",
+     "avg_logprob": -0.283,
+     "no_speech_prob": 0.2,
+     "words": [
+      [
+       9300,
+       9340,
+       "I",
+       0.652
+      ],
+      [
+       9340,
+       9380,
+       "was",
+       0.962
+      ],
+      [
+       9380,
+       9440,
+       "like,",
+       0.987
+      ],
+      [
+       9500,
+       9640,
+       "let's",
+       0.829
+      ],
+      [
+       9640,
+       9740,
+       "go",
+       0.996
+      ],
+      [
+       9740,
+       9840,
+       "to",
+       0.995
+      ],
+      [
+       9840,
+       10040,
+       "Salt",
+       0.977
+      ],
+      [
+       10040,
+       10200,
+       "Lake",
+       0.993
+      ],
+      [
+       10200,
+       10480,
+       "City",
+       0.822
+      ],
+      [
+       10480,
+       10880,
+       "and",
+       0.962
+      ],
+      [
+       10880,
+       11060,
+       "do",
+       0.996
+      ],
+      [
+       11060,
+       11180,
+       "a",
+       0.989
+      ],
+      [
+       11180,
+       11600,
+       "5K.",
+       0.714
+      ]
+     ]
+    },
+    {
+     "start_ms": 11720,
+     "end_ms": 13140,
+     "text": "And then let's to a music festival after.",
+     "avg_logprob": -0.283,
+     "no_speech_prob": 0.2,
+     "words": [
+      [
+       11720,
+       11800,
+       "And",
+       0.911
+      ],
+      [
+       11800,
+       11880,
+       "then",
+       0.987
+      ],
+      [
+       11880,
+       12100,
+       "let's",
+       0.969
+      ],
+      [
+       12100,
+       12180,
+       "to",
+       0.001
+      ],
+      [
+       12180,
+       12340,
+       "a",
+       0.785
+      ],
+      [
+       12340,
+       12500,
+       "music",
+       0.98
+      ],
+      [
+       12500,
+       12760,
+       "festival",
+       0.998
+      ],
+      [
+       12760,
+       13140,
+       "after.",
+       0.939
+      ]
+     ]
+    },
+    {
+     "start_ms": 13320,
+     "end_ms": 13900,
+     "text": "And she was like okay.",
+     "avg_logprob": -0.283,
+     "no_speech_prob": 0.2,
+     "words": [
+      [
+       13320,
+       13320,
+       "And",
+       0.704
+      ],
+      [
+       13320,
+       13380,
+       "she",
+       0.995
+      ],
+      [
+       13380,
+       13480,
+       "was",
+       0.844
+      ],
+      [
+       13480,
+       13560,
+       "like",
+       0.985
+      ],
+      [
+       13560,
+       13900,
+       "okay.",
+       0.039
+      ]
+     ]
+    },
+    {
+     "start_ms": 14280,
+     "end_ms": 15860,
+     "text": "She also cooked with this hairstyle.",
+     "avg_logprob": -0.283,
+     "no_speech_prob": 0.2,
+     "words": [
+      [
+       14280,
+       14480,
+       "She",
+       0.872
+      ],
+      [
+       14480,
+       14740,
+       "also",
+       0.995
+      ],
+      [
+       14740,
+       15120,
+       "cooked",
+       0.987
+      ],
+      [
+       15120,
+       15260,
+       "with",
+       0.997
+      ],
+      [
+       15260,
+       15420,
+       "this",
+       0.947
+      ],
+      [
+       15420,
+       15860,
+       "hairstyle.",
+       0.983
+      ]
+     ]
+    },
+    {
+     "start_ms": 15860,
+     "end_ms": 18820,
+     "text": "Should I do stuff like this more? I feel like I'm so basic with my hair.",
+     "avg_logprob": -0.235,
+     "no_speech_prob": 0.269,
+     "words": [
+      [
+       15860,
+       16120,
+       "Should",
+       0.765
+      ],
+      [
+       16120,
+       16220,
+       "I",
+       0.973
+      ],
+      [
+       16220,
+       16360,
+       "do",
+       0.997
+      ],
+      [
+       16360,
+       16560,
+       "stuff",
+       0.994
+      ],
+      [
+       16560,
+       16760,
+       "like",
+       0.998
+      ],
+      [
+       16760,
+       16960,
+       "this",
+       0.996
+      ],
+      [
+       16960,
+       17160,
+       "more?",
+       0.979
+      ],
+      [
+       17300,
+       17300,
+       "I",
+       0.996
+      ],
+      [
+       17300,
+       17400,
+       "feel",
+       0.994
+      ],
+      [
+       17400,
+       17540,
+       "like",
+       0.993
+      ],
+      [
+       17540,
+       17760,
+       "I'm",
+       0.973
+      ],
+      [
+       17760,
+       18000,
+       "so",
+       0.993
+      ],
+      [
+       18000,
+       18260,
+       "basic",
+       0.993
+      ],
+      [
+       18260,
+       18440,
+       "with",
+       0.997
+      ],
+      [
+       18440,
+       18600,
+       "my",
+       0.999
+      ],
+      [
+       18600,
+       18820,
+       "hair.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 19020,
+     "end_ms": 22340,
+     "text": "But JBL actually had an activation at the festival, which was so much fun.",
+     "avg_logprob": -0.235,
+     "no_speech_prob": 0.269,
+     "words": [
+      [
+       19020,
+       19140,
+       "But",
+       0.112
+      ],
+      [
+       19140,
+       19400,
+       "JBL",
+       0.411
+      ],
+      [
+       19400,
+       19820,
+       "actually",
+       0.984
+      ],
+      [
+       19820,
+       20080,
+       "had",
+       0.995
+      ],
+      [
+       20080,
+       20240,
+       "an",
+       0.748
+      ],
+      [
+       20240,
+       20560,
+       "activation",
+       0.986
+      ],
+      [
+       20560,
+       20920,
+       "at",
+       0.996
+      ],
+      [
+       20920,
+       21060,
+       "the",
+       0.998
+      ],
+      [
+       21060,
+       21320,
+       "festival,",
+       0.965
+      ],
+      [
+       21440,
+       21560,
+       "which",
+       0.989
+      ],
+      [
+       21560,
+       21720,
+       "was",
+       0.998
+      ],
+      [
+       21720,
+       21940,
+       "so",
+       0.997
+      ],
+      [
+       21940,
+       22140,
+       "much",
+       0.999
+      ],
+      [
+       22140,
+       22340,
+       "fun.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 22440,
+     "end_ms": 24520,
+     "text": "We literally just played and quite literally danced the night away,",
+     "avg_logprob": -0.235,
+     "no_speech_prob": 0.269,
+     "words": [
+      [
+       22440,
+       22520,
+       "We",
+       0.981
+      ],
+      [
+       22520,
+       22740,
+       "literally",
+       0.996
+      ],
+      [
+       22740,
+       23020,
+       "just",
+       0.992
+      ],
+      [
+       23020,
+       23300,
+       "played",
+       0.828
+      ],
+      [
+       23300,
+       23420,
+       "and",
+       0.502
+      ],
+      [
+       23420,
+       23560,
+       "quite",
+       0.982
+      ],
+      [
+       23560,
+       23760,
+       "literally",
+       0.997
+      ],
+      [
+       23760,
+       24100,
+       "danced",
+       0.856
+      ],
+      [
+       24100,
+       24220,
+       "the",
+       0.978
+      ],
+      [
+       24220,
+       24360,
+       "night",
+       0.992
+      ],
+      [
+       24360,
+       24520,
+       "away,",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 24520,
+     "end_ms": 27340,
+     "text": "Which I feel like we both needed and then the next day it was the 5k",
+     "avg_logprob": -0.124,
+     "no_speech_prob": 0.113,
+     "words": [
+      [
+       24520,
+       24740,
+       "Which",
+       0.643
+      ],
+      [
+       24740,
+       24880,
+       "I",
+       0.957
+      ],
+      [
+       24880,
+       25000,
+       "feel",
+       0.992
+      ],
+      [
+       25000,
+       25100,
+       "like",
+       0.987
+      ],
+      [
+       25100,
+       25180,
+       "we",
+       0.999
+      ],
+      [
+       25180,
+       25480,
+       "both",
+       0.999
+      ],
+      [
+       25480,
+       25840,
+       "needed",
+       0.976
+      ],
+      [
+       25840,
+       26100,
+       "and",
+       0.874
+      ],
+      [
+       26100,
+       26200,
+       "then",
+       0.986
+      ],
+      [
+       26200,
+       26300,
+       "the",
+       0.999
+      ],
+      [
+       26300,
+       26480,
+       "next",
+       0.999
+      ],
+      [
+       26480,
+       26660,
+       "day",
+       0.991
+      ],
+      [
+       26660,
+       26740,
+       "it",
+       0.867
+      ],
+      [
+       26740,
+       26840,
+       "was",
+       0.999
+      ],
+      [
+       26840,
+       26960,
+       "the",
+       0.981
+      ],
+      [
+       26960,
+       27340,
+       "5k",
+       0.953
+      ]
+     ]
+    },
+    {
+     "start_ms": 27340,
+     "end_ms": 30820,
+     "text": "I was terrified because my sister is like really good at running and I'm definitely a beginner",
+     "avg_logprob": -0.124,
+     "no_speech_prob": 0.113,
+     "words": [
+      [
+       27340,
+       27560,
+       "I",
+       0.848
+      ],
+      [
+       27560,
+       27700,
+       "was",
+       0.997
+      ],
+      [
+       27700,
+       28000,
+       "terrified",
+       0.982
+      ],
+      [
+       28000,
+       28380,
+       "because",
+       0.983
+      ],
+      [
+       28380,
+       28560,
+       "my",
+       0.999
+      ],
+      [
+       28560,
+       28800,
+       "sister",
+       0.999
+      ],
+      [
+       28800,
+       29060,
+       "is",
+       0.994
+      ],
+      [
+       29060,
+       29180,
+       "like",
+       0.989
+      ],
+      [
+       29180,
+       29420,
+       "really",
+       0.993
+      ],
+      [
+       29420,
+       29620,
+       "good",
+       0.997
+      ],
+      [
+       29620,
+       29700,
+       "at",
+       0.997
+      ],
+      [
+       29700,
+       29900,
+       "running",
+       0.995
+      ],
+      [
+       29900,
+       30140,
+       "and",
+       0.474
+      ],
+      [
+       30140,
+       30240,
+       "I'm",
+       0.994
+      ],
+      [
+       30240,
+       30480,
+       "definitely",
+       0.972
+      ],
+      [
+       30480,
+       30600,
+       "a",
+       0.996
+      ],
+      [
+       30600,
+       30820,
+       "beginner",
+       0.974
+      ]
+     ]
+    },
+    {
+     "start_ms": 30820,
+     "end_ms": 35640,
+     "text": "But we were able to talk and listen to our music because of the open sound technology on the sound gear clips",
+     "avg_logprob": -0.152,
+     "no_speech_prob": 0.05,
+     "words": [
+      [
+       30820,
+       31060,
+       "But",
+       0.656
+      ],
+      [
+       31060,
+       31220,
+       "we",
+       0.964
+      ],
+      [
+       31220,
+       31340,
+       "were",
+       0.993
+      ],
+      [
+       31340,
+       31520,
+       "able",
+       0.997
+      ],
+      [
+       31520,
+       31720,
+       "to",
+       0.997
+      ],
+      [
+       31720,
+       32100,
+       "talk",
+       0.998
+      ],
+      [
+       32100,
+       32300,
+       "and",
+       0.993
+      ],
+      [
+       32300,
+       32440,
+       "listen",
+       0.996
+      ],
+      [
+       32440,
+       32580,
+       "to",
+       0.999
+      ],
+      [
+       32580,
+       32660,
+       "our",
+       0.99
+      ],
+      [
+       32660,
+       32860,
+       "music",
+       0.999
+      ],
+      [
+       32860,
+       33100,
+       "because",
+       0.971
+      ],
+      [
+       33100,
+       33220,
+       "of",
+       0.692
+      ],
+      [
+       33220,
+       33280,
+       "the",
+       0.965
+      ],
+      [
+       33280,
+       33520,
+       "open",
+       0.972
+      ],
+      [
+       33520,
+       33820,
+       "sound",
+       0.877
+      ],
+      [
+       33820,
+       34380,
+       "technology",
+       0.989
+      ],
+      [
+       34380,
+       34800,
+       "on",
+       0.987
+      ],
+      [
+       34800,
+       34980,
+       "the",
+       0.619
+      ],
+      [
+       34980,
+       35240,
+       "sound",
+       0.882
+      ],
+      [
+       35240,
+       35400,
+       "gear",
+       0.658
+      ],
+      [
+       35400,
+       35640,
+       "clips",
+       0.992
+      ]
+     ]
+    },
+    {
+     "start_ms": 35640,
+     "end_ms": 40840,
+     "text": "Which is why I'm obsessed with them and then sadly it was time to say goodbye my fiancee picked me up from the airport",
+     "avg_logprob": -0.152,
+     "no_speech_prob": 0.05,
+     "words": [
+      [
+       35640,
+       35880,
+       "Which",
+       0.341
+      ],
+      [
+       35880,
+       35980,
+       "is",
+       0.998
+      ],
+      [
+       35980,
+       36220,
+       "why",
+       0.999
+      ],
+      [
+       36220,
+       36420,
+       "I'm",
+       0.977
+      ],
+      [
+       36420,
+       36700,
+       "obsessed",
+       0.995
+      ],
+      [
+       36700,
+       37040,
+       "with",
+       0.999
+      ],
+      [
+       37040,
+       37220,
+       "them",
+       0.997
+      ],
+      [
+       37220,
+       37420,
+       "and",
+       0.615
+      ],
+      [
+       37420,
+       37540,
+       "then",
+       0.998
+      ],
+      [
+       37540,
+       37900,
+       "sadly",
+       0.995
+      ],
+      [
+       37900,
+       38140,
+       "it",
+       0.907
+      ],
+      [
+       38140,
+       38240,
+       "was",
+       0.999
+      ],
+      [
+       38240,
+       38440,
+       "time",
+       0.999
+      ],
+      [
+       38440,
+       38600,
+       "to",
+       0.995
+      ],
+      [
+       38600,
+       38760,
+       "say",
+       1.0
+      ],
+      [
+       38760,
+       38980,
+       "goodbye",
+       0.973
+      ],
+      [
+       38980,
+       39380,
+       "my",
+       0.602
+      ],
+      [
+       39380,
+       39920,
+       "fiancee",
+       0.751
+      ],
+      [
+       39920,
+       40000,
+       "picked",
+       0.936
+      ],
+      [
+       40000,
+       40160,
+       "me",
+       0.999
+      ],
+      [
+       40160,
+       40280,
+       "up",
+       0.988
+      ],
+      [
+       40280,
+       40440,
+       "from",
+       0.998
+      ],
+      [
+       40440,
+       40560,
+       "the",
+       0.998
+      ],
+      [
+       40560,
+       40840,
+       "airport",
+       0.988
+      ]
+     ]
+    },
+    {
+     "start_ms": 40840,
+     "end_ms": 42740,
+     "text": "Yeah, I'm just grateful I have a yes sister",
+     "avg_logprob": -0.193,
+     "no_speech_prob": 0.063,
+     "words": [
+      [
+       40840,
+       41260,
+       "Yeah,",
+       0.213
+      ],
+      [
+       41500,
+       41580,
+       "I'm",
+       0.979
+      ],
+      [
+       41580,
+       41700,
+       "just",
+       0.973
+      ],
+      [
+       41700,
+       41920,
+       "grateful",
+       0.997
+      ],
+      [
+       41920,
+       42100,
+       "I",
+       0.916
+      ],
+      [
+       42100,
+       42240,
+       "have",
+       0.998
+      ],
+      [
+       42240,
+       42320,
+       "a",
+       0.996
+      ],
+      [
+       42320,
+       42540,
+       "yes",
+       0.913
+      ],
+      [
+       42540,
+       42740,
+       "sister",
+       0.762
+      ]
+     ]
+    }
+   ]
+  },
+  "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+   "language": "en",
+   "language_probability": 0.997,
+   "duration_ms": 53941,
+   "cpu_s": 125.41,
+   "wall_s": 90.64,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1320,
+     "text": "You're wasting a lot of energy going like this.",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       0,
+       140,
+       "You're",
+       0.482
+      ],
+      [
+       140,
+       260,
+       "wasting",
+       0.995
+      ],
+      [
+       260,
+       480,
+       "a",
+       0.811
+      ],
+      [
+       480,
+       540,
+       "lot",
+       0.995
+      ],
+      [
+       540,
+       620,
+       "of",
+       0.989
+      ],
+      [
+       620,
+       800,
+       "energy",
+       0.995
+      ],
+      [
+       800,
+       1000,
+       "going",
+       0.97
+      ],
+      [
+       1000,
+       1140,
+       "like",
+       0.984
+      ],
+      [
+       1140,
+       1320,
+       "this.",
+       0.986
+      ]
+     ]
+    },
+    {
+     "start_ms": 1520,
+     "end_ms": 2900,
+     "text": "Tighten your core, shoulders back.",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       1520,
+       1720,
+       "Tighten",
+       0.951
+      ],
+      [
+       1720,
+       1820,
+       "your",
+       0.994
+      ],
+      [
+       1820,
+       2040,
+       "core,",
+       0.989
+      ],
+      [
+       2280,
+       2480,
+       "shoulders",
+       0.994
+      ],
+      [
+       2480,
+       2900,
+       "back.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 3080,
+     "end_ms": 4200,
+     "text": "Keep your arms closer to you.",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       3080,
+       3200,
+       "Keep",
+       0.987
+      ],
+      [
+       3200,
+       3360,
+       "your",
+       0.997
+      ],
+      [
+       3360,
+       3520,
+       "arms",
+       0.998
+      ],
+      [
+       3520,
+       3800,
+       "closer",
+       0.609
+      ],
+      [
+       3800,
+       4040,
+       "to",
+       0.992
+      ],
+      [
+       4040,
+       4200,
+       "you.",
+       0.994
+      ]
+     ]
+    },
+    {
+     "start_ms": 4420,
+     "end_ms": 5080,
+     "text": "Is that y'all sad?",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       4420,
+       4460,
+       "Is",
+       0.458
+      ],
+      [
+       4460,
+       4540,
+       "that",
+       0.995
+      ],
+      [
+       4540,
+       4720,
+       "y",
+       0.894
+      ],
+      [
+       4720,
+       4800,
+       "'all",
+       0.98
+      ],
+      [
+       4800,
+       5080,
+       "sad?",
+       0.377
+      ]
+     ]
+    },
+    {
+     "start_ms": 5460,
+     "end_ms": 8160,
+     "text": "We're in Salt Lake City, we're about to do a 5K.",
+     "avg_logprob": -0.23,
+     "no_speech_prob": 0.068,
+     "words": [
+      [
+       5460,
+       5600,
+       "We're",
+       0.789
+      ],
+      [
+       5600,
+       5720,
+       "in",
+       0.992
+      ],
+      [
+       5720,
+       5860,
+       "Salt",
+       0.994
+      ],
+      [
+       5860,
+       6040,
+       "Lake",
+       0.981
+      ],
+      [
+       6040,
+       6360,
+       "City,",
+       0.974
+      ],
+      [
+       6440,
+       6680,
+       "we're",
+       0.988
+      ],
+      [
+       6680,
+       6900,
+       "about",
+       0.998
+      ],
+      [
+       6900,
+       7060,
+       "to",
+       0.998
+      ],
+      [
+       7060,
+       7300,
+       "do",
+       0.996
+      ],
+      [
+       7300,
+       7580,
+       "a",
+       0.954
+      ],
+      [
+       7580,
+       8160,
+       "5K.",
+       0.63
+      ]
+     ]
+    },
+    {
+     "start_ms": 8160,
+     "end_ms": 12220,
+     "text": "I brought my sister. She's queen of running. I don't know about queen of runnin",
+     "avg_logprob": -0.348,
+     "no_speech_prob": 0.164,
+     "words": [
+      [
+       8160,
+       8400,
+       "I",
+       0.434
+      ],
+      [
+       8400,
+       8540,
+       "brought",
+       0.907
+      ],
+      [
+       8540,
+       8700,
+       "my",
+       0.994
+      ],
+      [
+       8700,
+       9040,
+       "sister.",
+       0.996
+      ],
+      [
+       9200,
+       9480,
+       "She's",
+       0.973
+      ],
+      [
+       9480,
+       9760,
+       "queen",
+       0.725
+      ],
+      [
+       9760,
+       9940,
+       "of",
+       0.925
+      ],
+      [
+       9940,
+       10120,
+       "running.",
+       0.938
+      ],
+      [
+       10180,
+       10300,
+       "I",
+       0.842
+      ],
+      [
+       10300,
+       10440,
+       "don't",
+       0.969
+      ],
+      [
+       10440,
+       10620,
+       "know",
+       0.993
+      ],
+      [
+       10620,
+       10860,
+       "about",
+       0.983
+      ],
+      [
+       10860,
+       11460,
+       "queen",
+       0.675
+      ],
+      [
+       11460,
+       11740,
+       "of",
+       0.978
+      ],
+      [
+       11740,
+       12220,
+       "runnin",
+       0.444
+      ]
+     ]
+    },
+    {
+     "start_ms": 14520,
+     "end_ms": 15240,
+     "text": "You're joking",
+     "avg_logprob": -0.348,
+     "no_speech_prob": 0.164,
+     "words": [
+      [
+       14520,
+       14880,
+       "You're",
+       0.572
+      ],
+      [
+       14880,
+       15240,
+       "joking",
+       0.971
+      ]
+     ]
+    },
+    {
+     "start_ms": 16180,
+     "end_ms": 19380,
+     "text": "Pray for us. Do I hurt her? She's the only one that needs your prayers right now",
+     "avg_logprob": -0.348,
+     "no_speech_prob": 0.164,
+     "words": [
+      [
+       16180,
+       16540,
+       "Pray",
+       0.263
+      ],
+      [
+       16540,
+       16720,
+       "for",
+       0.97
+      ],
+      [
+       16720,
+       17020,
+       "us.",
+       0.887
+      ],
+      [
+       17100,
+       17280,
+       "Do",
+       0.091
+      ],
+      [
+       17280,
+       17360,
+       "I",
+       0.559
+      ],
+      [
+       17360,
+       17520,
+       "hurt",
+       0.622
+      ],
+      [
+       17520,
+       17640,
+       "her?",
+       0.607
+      ],
+      [
+       17820,
+       17940,
+       "She's",
+       0.917
+      ],
+      [
+       17940,
+       18000,
+       "the",
+       0.914
+      ],
+      [
+       18000,
+       18120,
+       "only",
+       0.918
+      ],
+      [
+       18120,
+       18200,
+       "one",
+       0.989
+      ],
+      [
+       18200,
+       18300,
+       "that",
+       0.337
+      ],
+      [
+       18300,
+       18460,
+       "needs",
+       0.948
+      ],
+      [
+       18460,
+       18600,
+       "your",
+       0.828
+      ],
+      [
+       18600,
+       18820,
+       "prayers",
+       0.999
+      ],
+      [
+       18820,
+       19100,
+       "right",
+       0.981
+      ],
+      [
+       19100,
+       19380,
+       "now",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 19380,
+     "end_ms": 23620,
+     "text": "Okay Sass, I made sure to bring my JBL sound gear clips because I want to be able to yap saying",
+     "avg_logprob": -0.184,
+     "no_speech_prob": 0.059,
+     "words": [
+      [
+       19380,
+       19760,
+       "Okay",
+       0.603
+      ],
+      [
+       19760,
+       20080,
+       "Sass,",
+       0.401
+      ],
+      [
+       20200,
+       20280,
+       "I",
+       0.839
+      ],
+      [
+       20280,
+       20380,
+       "made",
+       0.501
+      ],
+      [
+       20380,
+       20560,
+       "sure",
+       0.998
+      ],
+      [
+       20560,
+       20680,
+       "to",
+       0.997
+      ],
+      [
+       20680,
+       20760,
+       "bring",
+       0.99
+      ],
+      [
+       20760,
+       20940,
+       "my",
+       0.974
+      ],
+      [
+       20940,
+       21240,
+       "JBL",
+       0.967
+      ],
+      [
+       21240,
+       21500,
+       "sound",
+       0.501
+      ],
+      [
+       21500,
+       21660,
+       "gear",
+       0.886
+      ],
+      [
+       21660,
+       21900,
+       "clips",
+       0.898
+      ],
+      [
+       21900,
+       22160,
+       "because",
+       0.786
+      ],
+      [
+       22160,
+       22320,
+       "I",
+       0.973
+      ],
+      [
+       22320,
+       22420,
+       "want",
+       0.82
+      ],
+      [
+       22420,
+       22500,
+       "to",
+       0.998
+      ],
+      [
+       22500,
+       22600,
+       "be",
+       0.997
+      ],
+      [
+       22600,
+       22740,
+       "able",
+       0.996
+      ],
+      [
+       22740,
+       22880,
+       "to",
+       0.999
+      ],
+      [
+       22880,
+       23200,
+       "yap",
+       0.271
+      ],
+      [
+       23200,
+       23620,
+       "saying",
+       0.724
+      ]
+     ]
+    },
+    {
+     "start_ms": 23620,
+     "end_ms": 49360,
+     "text": "we live hours away from each other now so it's so important to me that we still get to like",
+     "avg_logprob": -0.184,
+     "no_speech_prob": 0.059,
+     "words": [
+      [
+       23620,
+       23820,
+       "we",
+       0.425
+      ],
+      [
+       23820,
+       24020,
+       "live",
+       0.99
+      ],
+      [
+       24020,
+       24400,
+       "hours",
+       0.983
+      ],
+      [
+       24400,
+       24700,
+       "away",
+       0.998
+      ],
+      [
+       24700,
+       24880,
+       "from",
+       0.997
+      ],
+      [
+       24880,
+       25020,
+       "each",
+       0.999
+      ],
+      [
+       25020,
+       25180,
+       "other",
+       0.996
+      ],
+      [
+       25180,
+       25380,
+       "now",
+       0.981
+      ],
+      [
+       25380,
+       25560,
+       "so",
+       0.408
+      ],
+      [
+       25560,
+       25760,
+       "it's",
+       0.984
+      ],
+      [
+       25760,
+       25880,
+       "so",
+       0.994
+      ],
+      [
+       25880,
+       26240,
+       "important",
+       0.992
+      ],
+      [
+       26240,
+       26440,
+       "to",
+       0.991
+      ],
+      [
+       26440,
+       26520,
+       "me",
+       0.995
+      ],
+      [
+       26520,
+       26660,
+       "that",
+       0.991
+      ],
+      [
+       26660,
+       26800,
+       "we",
+       0.998
+      ],
+      [
+       26800,
+       26980,
+       "still",
+       0.989
+      ],
+      [
+       26980,
+       27120,
+       "get",
+       0.997
+      ],
+      [
+       27120,
+       49340,
+       "to",
+       0.999
+      ],
+      [
+       49340,
+       49360,
+       "like",
+       0.936
+      ]
+     ]
+    },
+    {
+     "start_ms": 49360,
+     "end_ms": 51580,
+     "text": "the activation of the anime, these cute little key chains.",
+     "avg_logprob": -0.353,
+     "no_speech_prob": 0.007,
+     "words": [
+      [
+       49360,
+       49360,
+       "the",
+       0.247
+      ],
+      [
+       49360,
+       49760,
+       "activation",
+       0.99
+      ],
+      [
+       49760,
+       49980,
+       "of",
+       0.905
+      ],
+      [
+       49980,
+       50080,
+       "the",
+       0.997
+      ],
+      [
+       50080,
+       50340,
+       "anime,",
+       0.961
+      ],
+      [
+       50460,
+       50580,
+       "these",
+       0.988
+      ],
+      [
+       50580,
+       50820,
+       "cute",
+       0.992
+      ],
+      [
+       50820,
+       51000,
+       "little",
+       0.99
+      ],
+      [
+       51000,
+       51280,
+       "key",
+       0.977
+      ],
+      [
+       51280,
+       51580,
+       "chains.",
+       0.665
+      ]
+     ]
+    },
+    {
+     "start_ms": 51640,
+     "end_ms": 53540,
+     "text": "Oh wow, we had so much freakin' fun.",
+     "avg_logprob": -0.353,
+     "no_speech_prob": 0.007,
+     "words": [
+      [
+       51640,
+       51760,
+       "Oh",
+       0.255
+      ],
+      [
+       51760,
+       51940,
+       "wow,",
+       0.749
+      ],
+      [
+       52080,
+       52180,
+       "we",
+       0.997
+      ],
+      [
+       52180,
+       52340,
+       "had",
+       0.988
+      ],
+      [
+       52340,
+       52760,
+       "so",
+       0.995
+      ],
+      [
+       52760,
+       53060,
+       "much",
+       0.986
+      ],
+      [
+       53060,
+       53280,
+       "freakin'",
+       0.507
+      ],
+      [
+       53460,
+       53540,
+       "fun.",
+       0.972
+      ]
+     ]
+    }
+   ]
+  },
+  "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+   "language": "en",
+   "language_probability": 0.638,
+   "duration_ms": 15041,
+   "cpu_s": 35.73,
+   "wall_s": 24.21,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 14620,
+     "text": "Thank you for watching!",
+     "avg_logprob": -1.207,
+     "no_speech_prob": 0.307,
+     "words": [
+      [
+       0,
+       1520,
+       "Thank",
+       0.002
+      ],
+      [
+       1520,
+       14620,
+       "you",
+       0.926
+      ],
+      [
+       14620,
+       14620,
+       "for",
+       0.466
+      ],
+      [
+       14620,
+       14620,
+       "watching!",
+       0.82
+      ]
+     ]
+    }
+   ]
+  },
+  "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+   "language": "en",
+   "language_probability": 0.999,
+   "duration_ms": 34622,
+   "cpu_s": 88.91,
+   "wall_s": 24.13,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 4220,
+     "text": "If you run a salon half of your clients are trying to book appointments after you've closed",
+     "avg_logprob": -0.156,
+     "no_speech_prob": 0.015,
+     "words": [
+      [
+       0,
+       260,
+       "If",
+       0.753
+      ],
+      [
+       260,
+       360,
+       "you",
+       0.992
+      ],
+      [
+       360,
+       540,
+       "run",
+       0.806
+      ],
+      [
+       540,
+       660,
+       "a",
+       0.993
+      ],
+      [
+       660,
+       900,
+       "salon",
+       1.0
+      ],
+      [
+       900,
+       1360,
+       "half",
+       0.383
+      ],
+      [
+       1360,
+       1520,
+       "of",
+       0.927
+      ],
+      [
+       1520,
+       1620,
+       "your",
+       0.983
+      ],
+      [
+       1620,
+       1980,
+       "clients",
+       0.803
+      ],
+      [
+       1980,
+       2100,
+       "are",
+       0.987
+      ],
+      [
+       2100,
+       2260,
+       "trying",
+       0.98
+      ],
+      [
+       2260,
+       2380,
+       "to",
+       0.998
+      ],
+      [
+       2380,
+       2540,
+       "book",
+       0.994
+      ],
+      [
+       2540,
+       3020,
+       "appointments",
+       0.992
+      ],
+      [
+       3020,
+       3560,
+       "after",
+       0.964
+      ],
+      [
+       3560,
+       3840,
+       "you've",
+       0.978
+      ],
+      [
+       3840,
+       4220,
+       "closed",
+       0.994
+      ]
+     ]
+    },
+    {
+     "start_ms": 4220,
+     "end_ms": 20020,
+     "text": "and by morning they've already booked somewhere else. So I built this on loveable. I asked it",
+     "avg_logprob": -0.156,
+     "no_speech_prob": 0.015,
+     "words": [
+      [
+       4220,
+       4680,
+       "and",
+       0.47
+      ],
+      [
+       4680,
+       4900,
+       "by",
+       0.984
+      ],
+      [
+       4900,
+       5180,
+       "morning",
+       0.982
+      ],
+      [
+       5180,
+       5560,
+       "they've",
+       0.918
+      ],
+      [
+       5560,
+       5840,
+       "already",
+       0.995
+      ],
+      [
+       5840,
+       6120,
+       "booked",
+       0.997
+      ],
+      [
+       6120,
+       6460,
+       "somewhere",
+       0.977
+      ],
+      [
+       6460,
+       6900,
+       "else.",
+       0.995
+      ],
+      [
+       7060,
+       7220,
+       "So",
+       0.937
+      ],
+      [
+       7220,
+       7460,
+       "I",
+       0.796
+      ],
+      [
+       7460,
+       7660,
+       "built",
+       0.978
+      ],
+      [
+       7660,
+       7840,
+       "this",
+       0.991
+      ],
+      [
+       7840,
+       8020,
+       "on",
+       0.979
+      ],
+      [
+       8020,
+       8500,
+       "loveable.",
+       0.62
+      ],
+      [
+       18880,
+       19360,
+       "I",
+       0.993
+      ],
+      [
+       19360,
+       19780,
+       "asked",
+       0.996
+      ],
+      [
+       19780,
+       20020,
+       "it",
+       0.753
+      ]
+     ]
+    },
+    {
+     "start_ms": 20020,
+     "end_ms": 24560,
+     "text": "a baleage and do you have anything for Thursday? It clearly understood my voice",
+     "avg_logprob": -0.229,
+     "no_speech_prob": 0.05,
+     "words": [
+      [
+       20020,
+       20280,
+       "a",
+       0.253
+      ],
+      [
+       20280,
+       20920,
+       "baleage",
+       0.543
+      ],
+      [
+       20920,
+       21280,
+       "and",
+       0.723
+      ],
+      [
+       21280,
+       21460,
+       "do",
+       0.304
+      ],
+      [
+       21460,
+       21520,
+       "you",
+       0.993
+      ],
+      [
+       21520,
+       21640,
+       "have",
+       0.995
+      ],
+      [
+       21640,
+       21980,
+       "anything",
+       0.995
+      ],
+      [
+       21980,
+       22280,
+       "for",
+       0.99
+      ],
+      [
+       22280,
+       22720,
+       "Thursday?",
+       0.951
+      ],
+      [
+       23120,
+       23280,
+       "It",
+       0.855
+      ],
+      [
+       23280,
+       23560,
+       "clearly",
+       0.993
+      ],
+      [
+       23560,
+       24020,
+       "understood",
+       0.997
+      ],
+      [
+       24020,
+       24260,
+       "my",
+       0.992
+      ],
+      [
+       24260,
+       24560,
+       "voice",
+       0.901
+      ]
+     ]
+    },
+    {
+     "start_ms": 24560,
+     "end_ms": 28160,
+     "text": "though, answered the prices and found a slot and sent the deposit link.",
+     "avg_logprob": -0.229,
+     "no_speech_prob": 0.05,
+     "words": [
+      [
+       24560,
+       24780,
+       "though,",
+       0.175
+      ],
+      [
+       24980,
+       25240,
+       "answered",
+       0.992
+      ],
+      [
+       25240,
+       25440,
+       "the",
+       0.504
+      ],
+      [
+       25440,
+       25860,
+       "prices",
+       0.878
+      ],
+      [
+       25860,
+       26260,
+       "and",
+       0.762
+      ],
+      [
+       26260,
+       26520,
+       "found",
+       0.961
+      ],
+      [
+       26520,
+       26660,
+       "a",
+       0.879
+      ],
+      [
+       26660,
+       26900,
+       "slot",
+       0.987
+      ],
+      [
+       26900,
+       27120,
+       "and",
+       0.981
+      ],
+      [
+       27120,
+       27360,
+       "sent",
+       0.987
+      ],
+      [
+       27360,
+       27500,
+       "the",
+       0.746
+      ],
+      [
+       27500,
+       27820,
+       "deposit",
+       0.988
+      ],
+      [
+       27820,
+       28160,
+       "link.",
+       0.996
+      ]
+     ]
+    },
+    {
+     "start_ms": 28520,
+     "end_ms": 32260,
+     "text": "And I just wake up to the booker. Your phone should not be your receptionist.",
+     "avg_logprob": -0.229,
+     "no_speech_prob": 0.05,
+     "words": [
+      [
+       28520,
+       28680,
+       "And",
+       0.901
+      ],
+      [
+       28680,
+       28880,
+       "I",
+       0.932
+      ],
+      [
+       28880,
+       29080,
+       "just",
+       0.929
+      ],
+      [
+       29080,
+       29300,
+       "wake",
+       0.799
+      ],
+      [
+       29300,
+       29500,
+       "up",
+       0.993
+      ],
+      [
+       29500,
+       29660,
+       "to",
+       0.987
+      ],
+      [
+       29660,
+       29760,
+       "the",
+       0.989
+      ],
+      [
+       29760,
+       30060,
+       "booker.",
+       0.481
+      ],
+      [
+       30120,
+       30220,
+       "Your",
+       0.797
+      ],
+      [
+       30220,
+       30640,
+       "phone",
+       0.995
+      ],
+      [
+       30640,
+       30880,
+       "should",
+       0.99
+      ],
+      [
+       30880,
+       31120,
+       "not",
+       0.993
+      ],
+      [
+       31120,
+       31300,
+       "be",
+       0.998
+      ],
+      [
+       31300,
+       31440,
+       "your",
+       0.99
+      ],
+      [
+       31440,
+       32260,
+       "receptionist.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 32260,
+     "end_ms": 34320,
+     "text": "Build One Unlovable. The link's down below.",
+     "avg_logprob": -0.359,
+     "no_speech_prob": 0.032,
+     "words": [
+      [
+       32260,
+       32520,
+       "Build",
+       0.723
+      ],
+      [
+       32520,
+       32740,
+       "One",
+       0.418
+      ],
+      [
+       32740,
+       33220,
+       "Unlovable.",
+       0.902
+      ],
+      [
+       33500,
+       33580,
+       "The",
+       0.948
+      ],
+      [
+       33580,
+       33900,
+       "link's",
+       0.792
+      ],
+      [
+       33900,
+       34040,
+       "down",
+       0.991
+      ],
+      [
+       34040,
+       34320,
+       "below.",
+       0.971
+      ]
+     ]
+    }
+   ]
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+   "language": "en",
+   "language_probability": 0.844,
+   "duration_ms": 6039,
+   "cpu_s": 35.58,
+   "wall_s": 10.25,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 3640,
+     "text": "Bring it on, it's Christmas time, it is Christmas time",
+     "avg_logprob": -0.574,
+     "no_speech_prob": 0.148,
+     "words": [
+      [
+       0,
+       300,
+       "Bring",
+       0.25
+      ],
+      [
+       300,
+       500,
+       "it",
+       0.98
+      ],
+      [
+       500,
+       700,
+       "on,",
+       0.983
+      ],
+      [
+       700,
+       1180,
+       "it's",
+       0.679
+      ],
+      [
+       1180,
+       1560,
+       "Christmas",
+       0.673
+      ],
+      [
+       1560,
+       2200,
+       "time,",
+       0.963
+      ],
+      [
+       2260,
+       2400,
+       "it",
+       0.723
+      ],
+      [
+       2400,
+       2580,
+       "is",
+       0.0
+      ],
+      [
+       2580,
+       2920,
+       "Christmas",
+       0.966
+      ],
+      [
+       2920,
+       3640,
+       "time",
+       0.994
+      ]
+     ]
+    }
+   ]
+  },
+  "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+   "language": "en",
+   "language_probability": 0.844,
+   "duration_ms": 6039,
+   "cpu_s": 34.52,
+   "wall_s": 9.18,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 3640,
+     "text": "Bring it on, it's Christmas time, it is Christmas time",
+     "avg_logprob": -0.574,
+     "no_speech_prob": 0.148,
+     "words": [
+      [
+       0,
+       300,
+       "Bring",
+       0.25
+      ],
+      [
+       300,
+       500,
+       "it",
+       0.98
+      ],
+      [
+       500,
+       700,
+       "on,",
+       0.983
+      ],
+      [
+       700,
+       1180,
+       "it's",
+       0.679
+      ],
+      [
+       1180,
+       1560,
+       "Christmas",
+       0.673
+      ],
+      [
+       1560,
+       2200,
+       "time,",
+       0.963
+      ],
+      [
+       2260,
+       2400,
+       "it",
+       0.723
+      ],
+      [
+       2400,
+       2580,
+       "is",
+       0.0
+      ],
+      [
+       2580,
+       2920,
+       "Christmas",
+       0.966
+      ],
+      [
+       2920,
+       3640,
+       "time",
+       0.994
+      ]
+     ]
+    }
+   ]
+  },
+  "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+   "language": "en",
+   "language_probability": 0.989,
+   "duration_ms": 15041,
+   "cpu_s": 62.52,
+   "wall_s": 16.45,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1080,
+     "text": "What's holding you back?",
+     "avg_logprob": -0.161,
+     "no_speech_prob": 0.381,
+     "words": [
+      [
+       0,
+       360,
+       "What's",
+       0.75
+      ],
+      [
+       360,
+       620,
+       "holding",
+       0.993
+      ],
+      [
+       620,
+       820,
+       "you",
+       0.995
+      ],
+      [
+       820,
+       1080,
+       "back?",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 1260,
+     "end_ms": 2920,
+     "text": "He's worried about being the green bubble guy.",
+     "avg_logprob": -0.161,
+     "no_speech_prob": 0.381,
+     "words": [
+      [
+       1260,
+       1420,
+       "He's",
+       0.957
+      ],
+      [
+       1420,
+       1600,
+       "worried",
+       0.995
+      ],
+      [
+       1600,
+       1820,
+       "about",
+       0.997
+      ],
+      [
+       1820,
+       2040,
+       "being",
+       0.908
+      ],
+      [
+       2040,
+       2260,
+       "the",
+       0.963
+      ],
+      [
+       2260,
+       2420,
+       "green",
+       0.714
+      ],
+      [
+       2420,
+       2660,
+       "bubble",
+       0.977
+      ],
+      [
+       2660,
+       2920,
+       "guy.",
+       0.992
+      ]
+     ]
+    },
+    {
+     "start_ms": 3040,
+     "end_ms": 5040,
+     "text": "No need to shame the green bubbles anymore.",
+     "avg_logprob": -0.161,
+     "no_speech_prob": 0.381,
+     "words": [
+      [
+       3040,
+       3160,
+       "No",
+       0.951
+      ],
+      [
+       3160,
+       3380,
+       "need",
+       0.97
+      ],
+      [
+       3380,
+       3540,
+       "to",
+       0.998
+      ],
+      [
+       3540,
+       3840,
+       "shame",
+       0.99
+      ],
+      [
+       3840,
+       4020,
+       "the",
+       0.996
+      ],
+      [
+       4020,
+       4220,
+       "green",
+       0.968
+      ],
+      [
+       4220,
+       4540,
+       "bubbles",
+       0.993
+      ],
+      [
+       4540,
+       5040,
+       "anymore.",
+       0.953
+      ]
+     ]
+    },
+    {
+     "start_ms": 5220,
+     "end_ms": 6700,
+     "text": "Photos and videos, they're clear.",
+     "avg_logprob": -0.161,
+     "no_speech_prob": 0.381,
+     "words": [
+      [
+       5220,
+       5500,
+       "Photos",
+       0.978
+      ],
+      [
+       5500,
+       5600,
+       "and",
+       0.984
+      ],
+      [
+       5600,
+       5880,
+       "videos,",
+       0.996
+      ],
+      [
+       6200,
+       6480,
+       "they're",
+       0.986
+      ],
+      [
+       6480,
+       6700,
+       "clear.",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 6980,
+     "end_ms": 7840,
+     "text": "Emoji reactions?",
+     "avg_logprob": -0.161,
+     "no_speech_prob": 0.381,
+     "words": [
+      [
+       6980,
+       7420,
+       "Emoji",
+       0.948
+      ],
+      [
+       7420,
+       7840,
+       "reactions?",
+       0.975
+      ]
+     ]
+    },
+    {
+     "start_ms": 7840,
+     "end_ms": 14480,
+     "text": "The three little dots at the bottom of my text dot dot dot welcome to the team buddy upgrade to a better phone keep the group jets",
+     "avg_logprob": -0.204,
+     "no_speech_prob": 0.33,
+     "words": [
+      [
+       7840,
+       8300,
+       "The",
+       0.46
+      ],
+      [
+       8300,
+       8680,
+       "three",
+       0.928
+      ],
+      [
+       8680,
+       8880,
+       "little",
+       0.996
+      ],
+      [
+       8880,
+       9160,
+       "dots",
+       0.99
+      ],
+      [
+       9160,
+       9280,
+       "at",
+       0.978
+      ],
+      [
+       9280,
+       9340,
+       "the",
+       0.999
+      ],
+      [
+       9340,
+       9540,
+       "bottom",
+       0.999
+      ],
+      [
+       9540,
+       9680,
+       "of",
+       0.996
+      ],
+      [
+       9680,
+       9800,
+       "my",
+       0.998
+      ],
+      [
+       9800,
+       10060,
+       "text",
+       0.939
+      ],
+      [
+       10060,
+       10280,
+       "dot",
+       0.326
+      ],
+      [
+       10280,
+       10480,
+       "dot",
+       0.68
+      ],
+      [
+       10480,
+       10660,
+       "dot",
+       0.896
+      ],
+      [
+       10660,
+       11200,
+       "welcome",
+       0.778
+      ],
+      [
+       11200,
+       11400,
+       "to",
+       0.998
+      ],
+      [
+       11400,
+       11520,
+       "the",
+       0.999
+      ],
+      [
+       11520,
+       11700,
+       "team",
+       0.987
+      ],
+      [
+       11700,
+       11960,
+       "buddy",
+       0.649
+      ],
+      [
+       11960,
+       12360,
+       "upgrade",
+       0.845
+      ],
+      [
+       12360,
+       12620,
+       "to",
+       0.978
+      ],
+      [
+       12620,
+       12720,
+       "a",
+       0.99
+      ],
+      [
+       12720,
+       12900,
+       "better",
+       0.994
+      ],
+      [
+       12900,
+       13300,
+       "phone",
+       0.986
+      ],
+      [
+       13300,
+       13760,
+       "keep",
+       0.687
+      ],
+      [
+       13760,
+       13940,
+       "the",
+       0.995
+      ],
+      [
+       13940,
+       14120,
+       "group",
+       0.98
+      ],
+      [
+       14120,
+       14480,
+       "jets",
+       0.657
+      ]
+     ]
+    }
+   ]
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+   "language": "en",
+   "language_probability": 0.996,
+   "duration_ms": 15041,
+   "cpu_s": 69.88,
+   "wall_s": 121.31,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1420,
+     "text": "You're afraid of switching your phone?",
+     "avg_logprob": -0.27,
+     "no_speech_prob": 0.117,
+     "words": [
+      [
+       0,
+       200,
+       "You're",
+       0.812
+      ],
+      [
+       200,
+       440,
+       "afraid",
+       0.994
+      ],
+      [
+       440,
+       600,
+       "of",
+       0.999
+      ],
+      [
+       600,
+       900,
+       "switching",
+       0.988
+      ],
+      [
+       900,
+       1120,
+       "your",
+       0.995
+      ],
+      [
+       1120,
+       1420,
+       "phone?",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 2040,
+     "end_ms": 2940,
+     "text": "It's hot in here.",
+     "avg_logprob": -0.27,
+     "no_speech_prob": 0.117,
+     "words": [
+      [
+       2040,
+       2440,
+       "It's",
+       0.73
+      ],
+      [
+       2440,
+       2620,
+       "hot",
+       0.993
+      ],
+      [
+       2620,
+       2740,
+       "in",
+       0.985
+      ],
+      [
+       2740,
+       2940,
+       "here.",
+       0.912
+      ]
+     ]
+    },
+    {
+     "start_ms": 3140,
+     "end_ms": 3980,
+     "text": "What's the deal?",
+     "avg_logprob": -0.27,
+     "no_speech_prob": 0.117,
+     "words": [
+      [
+       3140,
+       3540,
+       "What's",
+       0.979
+      ],
+      [
+       3540,
+       3740,
+       "the",
+       0.999
+      ],
+      [
+       3740,
+       3980,
+       "deal?",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 4220,
+     "end_ms": 6240,
+     "text": "I just want to be free to airdrop my friends.",
+     "avg_logprob": -0.27,
+     "no_speech_prob": 0.117,
+     "words": [
+      [
+       4220,
+       4220,
+       "I",
+       0.985
+      ],
+      [
+       4220,
+       4420,
+       "just",
+       0.783
+      ],
+      [
+       4420,
+       4560,
+       "want",
+       0.783
+      ],
+      [
+       4560,
+       4620,
+       "to",
+       0.997
+      ],
+      [
+       4620,
+       4700,
+       "be",
+       0.996
+      ],
+      [
+       4700,
+       5000,
+       "free",
+       0.997
+      ],
+      [
+       5000,
+       5200,
+       "to",
+       0.996
+      ],
+      [
+       5200,
+       5700,
+       "airdrop",
+       0.752
+      ],
+      [
+       5700,
+       5900,
+       "my",
+       0.959
+      ],
+      [
+       5900,
+       6240,
+       "friends.",
+       0.994
+      ]
+     ]
+    },
+    {
+     "start_ms": 6400,
+     "end_ms": 7640,
+     "text": "I want to free to share my photos.",
+     "avg_logprob": -0.27,
+     "no_speech_prob": 0.117,
+     "words": [
+      [
+       6400,
+       6440,
+       "I",
+       0.997
+      ],
+      [
+       6440,
+       6500,
+       "want",
+       0.937
+      ],
+      [
+       6500,
+       6560,
+       "to",
+       0.987
+      ],
+      [
+       6560,
+       6660,
+       "free",
+       0.002
+      ],
+      [
+       6660,
+       6820,
+       "to",
+       0.961
+      ],
+      [
+       6820,
+       7060,
+       "share",
+       0.997
+      ],
+      [
+       7060,
+       7240,
+       "my",
+       0.998
+      ],
+      [
+       7240,
+       7640,
+       "photos.",
+       0.996
+      ]
+     ]
+    },
+    {
+     "start_ms": 7640,
+     "end_ms": 11160,
+     "text": "But this has QuickShare, which is now compatible with AirDrop.",
+     "avg_logprob": -0.376,
+     "no_speech_prob": 0.067,
+     "words": [
+      [
+       7640,
+       8040,
+       "But",
+       0.69
+      ],
+      [
+       8040,
+       8220,
+       "this",
+       0.98
+      ],
+      [
+       8220,
+       8380,
+       "has",
+       0.833
+      ],
+      [
+       8380,
+       9080,
+       "QuickShare,",
+       0.69
+      ],
+      [
+       9220,
+       9360,
+       "which",
+       0.997
+      ],
+      [
+       9360,
+       9520,
+       "is",
+       0.996
+      ],
+      [
+       9520,
+       9840,
+       "now",
+       0.996
+      ],
+      [
+       9840,
+       10360,
+       "compatible",
+       0.99
+      ],
+      [
+       10360,
+       10720,
+       "with",
+       0.998
+      ],
+      [
+       10720,
+       11160,
+       "AirDrop.",
+       0.92
+      ]
+     ]
+    },
+    {
+     "start_ms": 11560,
+     "end_ms": 12280,
+     "text": "Okay, I'm ready.",
+     "avg_logprob": -0.376,
+     "no_speech_prob": 0.067,
+     "words": [
+      [
+       11560,
+       11960,
+       "Okay,",
+       0.265
+      ],
+      [
+       12060,
+       12120,
+       "I'm",
+       0.998
+      ],
+      [
+       12120,
+       12280,
+       "ready.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 12760,
+     "end_ms": 13580,
+     "text": "QuickShARE with anyone.",
+     "avg_logprob": -0.376,
+     "no_speech_prob": 0.067,
+     "words": [
+      [
+       12760,
+       13180,
+       "QuickShARE",
+       0.628
+      ],
+      [
+       13180,
+       13360,
+       "with",
+       0.983
+      ],
+      [
+       13360,
+       13580,
+       "anyone.",
+       0.935
+      ]
+     ]
+    },
+    {
+     "start_ms": 13840,
+     "end_ms": 14820,
+     "text": "I just needed my shirt off.",
+     "avg_logprob": -0.376,
+     "no_speech_prob": 0.067,
+     "words": [
+      [
+       13840,
+       13880,
+       "I",
+       0.972
+      ],
+      [
+       13880,
+       14020,
+       "just",
+       0.997
+      ],
+      [
+       14020,
+       14180,
+       "needed",
+       0.567
+      ],
+      [
+       14180,
+       14340,
+       "my",
+       0.999
+      ],
+      [
+       14340,
+       14600,
+       "shirt",
+       0.999
+      ],
+      [
+       14600,
+       14820,
+       "off.",
+       0.998
+      ]
+     ]
+    }
+   ]
+  },
+  "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+   "language": "en",
+   "language_probability": 0.786,
+   "duration_ms": 10007,
+   "cpu_s": 35.98,
+   "wall_s": 19.87,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1460,
+     "text": "Music",
+     "avg_logprob": -1.014,
+     "no_speech_prob": 0.246,
+     "words": [
+      [
+       0,
+       1460,
+       "Music",
+       0.024
+      ]
+     ]
+    }
+   ]
+  },
+  "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+   "language": "en",
+   "language_probability": 0.583,
+   "duration_ms": 10007,
+   "cpu_s": 33.23,
+   "wall_s": 10.79,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 9980,
+     "text": "Thank you so much for watching!",
+     "avg_logprob": -1.083,
+     "no_speech_prob": 0.359,
+     "words": [
+      [
+       0,
+       980,
+       "Thank",
+       0.001
+      ],
+      [
+       980,
+       9460,
+       "you",
+       0.939
+      ],
+      [
+       9460,
+       9980,
+       "so",
+       0.082
+      ],
+      [
+       9980,
+       9980,
+       "much",
+       0.985
+      ],
+      [
+       9980,
+       9980,
+       "for",
+       0.741
+      ],
+      [
+       9980,
+       9980,
+       "watching!",
+       0.812
+      ]
+     ]
+    }
+   ]
+  },
+  "media/stripe/get-paid-without-code-956203527035969.mp4": {
+   "language": "en",
+   "language_probability": 0.547,
+   "duration_ms": 25921,
+   "cpu_s": 34.7,
+   "wall_s": 11.32,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2120,
+     "text": "Music",
+     "avg_logprob": -1.35,
+     "no_speech_prob": 0.389,
+     "words": [
+      [
+       0,
+       2120,
+       "Music",
+       0.012
+      ]
+     ]
+    }
+   ]
+  },
+  "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+   "language": "en",
+   "language_probability": 1.0,
+   "duration_ms": 46316,
+   "cpu_s": 150.16,
+   "wall_s": 47.48,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 4200,
+     "text": "I was testing countless payment systems for my consulting business, and I finally found",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       0,
+       140,
+       "I",
+       0.907
+      ],
+      [
+       140,
+       260,
+       "was",
+       0.989
+      ],
+      [
+       260,
+       560,
+       "testing",
+       0.987
+      ],
+      [
+       560,
+       980,
+       "countless",
+       0.968
+      ],
+      [
+       980,
+       1280,
+       "payment",
+       0.979
+      ],
+      [
+       1280,
+       1660,
+       "systems",
+       0.989
+      ],
+      [
+       1660,
+       1960,
+       "for",
+       0.99
+      ],
+      [
+       1960,
+       2100,
+       "my",
+       0.997
+      ],
+      [
+       2100,
+       2440,
+       "consulting",
+       0.995
+      ],
+      [
+       2440,
+       2940,
+       "business,",
+       0.995
+      ],
+      [
+       3280,
+       3420,
+       "and",
+       0.98
+      ],
+      [
+       3420,
+       3540,
+       "I",
+       0.985
+      ],
+      [
+       3540,
+       3900,
+       "finally",
+       0.981
+      ],
+      [
+       3900,
+       4200,
+       "found",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 4200,
+     "end_ms": 6020,
+     "text": "something that actually changed how I work.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       4200,
+       4520,
+       "something",
+       0.996
+      ],
+      [
+       4520,
+       4720,
+       "that",
+       0.994
+      ],
+      [
+       4720,
+       5100,
+       "actually",
+       0.989
+      ],
+      [
+       5100,
+       5420,
+       "changed",
+       0.997
+      ],
+      [
+       5420,
+       5600,
+       "how",
+       0.996
+      ],
+      [
+       5600,
+       5740,
+       "I",
+       0.996
+      ],
+      [
+       5740,
+       6020,
+       "work.",
+       0.828
+      ]
+     ]
+    },
+    {
+     "start_ms": 6240,
+     "end_ms": 9460,
+     "text": "I use Stripe's payment links, and it literally takes like 30 seconds.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       6240,
+       6320,
+       "I",
+       0.987
+      ],
+      [
+       6320,
+       6520,
+       "use",
+       0.618
+      ],
+      [
+       6520,
+       6900,
+       "Stripe's",
+       0.789
+      ],
+      [
+       6900,
+       7100,
+       "payment",
+       0.862
+      ],
+      [
+       7100,
+       7500,
+       "links,",
+       0.991
+      ],
+      [
+       7660,
+       7740,
+       "and",
+       0.996
+      ],
+      [
+       7740,
+       7840,
+       "it",
+       0.996
+      ],
+      [
+       7840,
+       8140,
+       "literally",
+       0.993
+      ],
+      [
+       8140,
+       8520,
+       "takes",
+       0.994
+      ],
+      [
+       8520,
+       8700,
+       "like",
+       0.777
+      ],
+      [
+       8700,
+       9000,
+       "30",
+       0.923
+      ],
+      [
+       9000,
+       9460,
+       "seconds.",
+       0.99
+      ]
+     ]
+    },
+    {
+     "start_ms": 9460,
+     "end_ms": 13160,
+     "text": "Simply create a link, send it to the client and get paid instantly.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.114,
+     "words": [
+      [
+       9460,
+       10120,
+       "Simply",
+       0.465
+      ],
+      [
+       10120,
+       10540,
+       "create",
+       0.877
+      ],
+      [
+       10540,
+       10720,
+       "a",
+       0.993
+      ],
+      [
+       10720,
+       10900,
+       "link,",
+       0.996
+      ],
+      [
+       11140,
+       11300,
+       "send",
+       0.994
+      ],
+      [
+       11300,
+       11420,
+       "it",
+       0.992
+      ],
+      [
+       11420,
+       11520,
+       "to",
+       0.993
+      ],
+      [
+       11520,
+       11640,
+       "the",
+       0.967
+      ],
+      [
+       11640,
+       11920,
+       "client",
+       0.994
+      ],
+      [
+       11920,
+       12120,
+       "and",
+       0.702
+      ],
+      [
+       12120,
+       12320,
+       "get",
+       0.993
+      ],
+      [
+       12320,
+       12580,
+       "paid",
+       0.988
+      ],
+      [
+       12580,
+       13160,
+       "instantly.",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 13460,
+     "end_ms": 14900,
+     "text": "But here's the hidden feature I discovered.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.114,
+     "words": [
+      [
+       13460,
+       13540,
+       "But",
+       0.632
+      ],
+      [
+       13540,
+       13720,
+       "here's",
+       0.967
+      ],
+      [
+       13720,
+       13780,
+       "the",
+       0.649
+      ],
+      [
+       13780,
+       13960,
+       "hidden",
+       0.998
+      ],
+      [
+       13960,
+       14260,
+       "feature",
+       0.98
+      ],
+      [
+       14260,
+       14560,
+       "I",
+       0.948
+      ],
+      [
+       14560,
+       14900,
+       "discovered.",
+       0.958
+      ]
+     ]
+    },
+    {
+     "start_ms": 15280,
+     "end_ms": 16960,
+     "text": "You can embed these payment links anywhere.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.114,
+     "words": [
+      [
+       15280,
+       15280,
+       "You",
+       0.813
+      ],
+      [
+       15280,
+       15380,
+       "can",
+       0.998
+      ],
+      [
+       15380,
+       15640,
+       "embed",
+       0.996
+      ],
+      [
+       15640,
+       15860,
+       "these",
+       0.954
+      ],
+      [
+       15860,
+       16120,
+       "payment",
+       0.971
+      ],
+      [
+       16120,
+       16460,
+       "links",
+       0.996
+      ],
+      [
+       16460,
+       16960,
+       "anywhere.",
+       0.99
+      ]
+     ]
+    },
+    {
+     "start_ms": 17240,
+     "end_ms": 20240,
+     "text": "Your website, email signature or even social media bios.",
+     "avg_logprob": -0.179,
+     "no_speech_prob": 0.114,
+     "words": [
+      [
+       17240,
+       17300,
+       "Your",
+       0.9
+      ],
+      [
+       17300,
+       17640,
+       "website,",
+       0.97
+      ],
+      [
+       17880,
+       18080,
+       "email",
+       0.951
+      ],
+      [
+       18080,
+       18360,
+       "signature",
+       0.978
+      ],
+      [
+       18360,
+       18860,
+       "or",
+       0.579
+      ],
+      [
+       18860,
+       19140,
+       "even",
+       0.992
+      ],
+      [
+       19140,
+       19380,
+       "social",
+       0.986
+      ],
+      [
+       19380,
+       19720,
+       "media",
+       0.997
+      ],
+      [
+       19720,
+       20240,
+       "bios.",
+       0.89
+      ]
+     ]
+    },
+    {
+     "start_ms": 20240,
+     "end_ms": 25580,
+     "text": "Clients can pay with whatever method they prefer cards wallets or even local payment methods",
+     "avg_logprob": -0.162,
+     "no_speech_prob": 0.023,
+     "words": [
+      [
+       20240,
+       20900,
+       "Clients",
+       0.684
+      ],
+      [
+       20900,
+       21060,
+       "can",
+       0.993
+      ],
+      [
+       21060,
+       21280,
+       "pay",
+       0.966
+      ],
+      [
+       21280,
+       21520,
+       "with",
+       0.983
+      ],
+      [
+       21520,
+       21840,
+       "whatever",
+       0.989
+      ],
+      [
+       21840,
+       22200,
+       "method",
+       0.989
+      ],
+      [
+       22200,
+       22460,
+       "they",
+       0.993
+      ],
+      [
+       22460,
+       22860,
+       "prefer",
+       0.995
+      ],
+      [
+       22860,
+       23380,
+       "cards",
+       0.133
+      ],
+      [
+       23380,
+       23980,
+       "wallets",
+       0.842
+      ],
+      [
+       23980,
+       24180,
+       "or",
+       0.812
+      ],
+      [
+       24180,
+       24460,
+       "even",
+       0.996
+      ],
+      [
+       24460,
+       24760,
+       "local",
+       0.994
+      ],
+      [
+       24760,
+       25080,
+       "payment",
+       0.989
+      ],
+      [
+       25080,
+       25580,
+       "methods",
+       0.996
+      ]
+     ]
+    },
+    {
+     "start_ms": 25580,
+     "end_ms": 32680,
+     "text": "The dashboard shows everything in real time who paid when from where all the compliance and security stuff already built in",
+     "avg_logprob": -0.162,
+     "no_speech_prob": 0.023,
+     "words": [
+      [
+       25580,
+       26000,
+       "The",
+       0.599
+      ],
+      [
+       26000,
+       26320,
+       "dashboard",
+       0.965
+      ],
+      [
+       26320,
+       26740,
+       "shows",
+       0.994
+      ],
+      [
+       26740,
+       27220,
+       "everything",
+       0.997
+      ],
+      [
+       27220,
+       27560,
+       "in",
+       0.998
+      ],
+      [
+       27560,
+       27800,
+       "real",
+       0.997
+      ],
+      [
+       27800,
+       28280,
+       "time",
+       0.664
+      ],
+      [
+       28280,
+       28480,
+       "who",
+       0.868
+      ],
+      [
+       28480,
+       28820,
+       "paid",
+       0.993
+      ],
+      [
+       28820,
+       29240,
+       "when",
+       0.926
+      ],
+      [
+       29240,
+       29660,
+       "from",
+       0.909
+      ],
+      [
+       29660,
+       29980,
+       "where",
+       0.988
+      ],
+      [
+       29980,
+       30260,
+       "all",
+       0.961
+      ],
+      [
+       30260,
+       30360,
+       "the",
+       0.999
+      ],
+      [
+       30360,
+       30740,
+       "compliance",
+       0.982
+      ],
+      [
+       30740,
+       31020,
+       "and",
+       0.993
+      ],
+      [
+       31020,
+       31380,
+       "security",
+       0.992
+      ],
+      [
+       31380,
+       31760,
+       "stuff",
+       0.981
+      ],
+      [
+       31760,
+       32140,
+       "already",
+       0.955
+      ],
+      [
+       32140,
+       32420,
+       "built",
+       0.993
+      ],
+      [
+       32420,
+       32680,
+       "in",
+       0.851
+      ]
+     ]
+    },
+    {
+     "start_ms": 32680,
+     "end_ms": 35520,
+     "text": "I went from chasing payments to just receiving them.",
+     "avg_logprob": -0.155,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       32680,
+       32920,
+       "I",
+       0.956
+      ],
+      [
+       32920,
+       33040,
+       "went",
+       0.996
+      ],
+      [
+       33040,
+       33220,
+       "from",
+       0.996
+      ],
+      [
+       33220,
+       33620,
+       "chasing",
+       0.956
+      ],
+      [
+       33620,
+       34000,
+       "payments",
+       0.989
+      ],
+      [
+       34000,
+       34320,
+       "to",
+       0.921
+      ],
+      [
+       34320,
+       34640,
+       "just",
+       0.965
+      ],
+      [
+       34640,
+       35180,
+       "receiving",
+       0.975
+      ],
+      [
+       35180,
+       35520,
+       "them.",
+       0.987
+      ]
+     ]
+    },
+    {
+     "start_ms": 35700,
+     "end_ms": 38640,
+     "text": "Last quarter, I processed payments from 12 different countries.",
+     "avg_logprob": -0.155,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       35700,
+       35860,
+       "Last",
+       0.983
+      ],
+      [
+       35860,
+       36160,
+       "quarter,",
+       0.929
+      ],
+      [
+       36320,
+       36440,
+       "I",
+       0.977
+      ],
+      [
+       36440,
+       36800,
+       "processed",
+       0.977
+      ],
+      [
+       36800,
+       37200,
+       "payments",
+       0.996
+      ],
+      [
+       37200,
+       37440,
+       "from",
+       0.993
+      ],
+      [
+       37440,
+       37800,
+       "12",
+       0.939
+      ],
+      [
+       37800,
+       38100,
+       "different",
+       0.994
+      ],
+      [
+       38100,
+       38640,
+       "countries.",
+       0.992
+      ]
+     ]
+    },
+    {
+     "start_ms": 38980,
+     "end_ms": 40920,
+     "text": "Same simple workflow for each one.",
+     "avg_logprob": -0.155,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       38980,
+       39240,
+       "Same",
+       0.983
+      ],
+      [
+       39240,
+       39620,
+       "simple",
+       0.907
+      ],
+      [
+       39620,
+       40080,
+       "workflow",
+       0.969
+      ],
+      [
+       40080,
+       40360,
+       "for",
+       0.983
+      ],
+      [
+       40360,
+       40600,
+       "each",
+       0.998
+      ],
+      [
+       40600,
+       40920,
+       "one.",
+       0.995
+      ]
+     ]
+    },
+    {
+     "start_ms": 41180,
+     "end_ms": 44520,
+     "text": "If you're still juggling multiple payment tools, you're making it harder than it needs",
+     "avg_logprob": -0.155,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       41180,
+       41280,
+       "If",
+       0.991
+      ],
+      [
+       41280,
+       41460,
+       "you're",
+       0.96
+      ],
+      [
+       41460,
+       41580,
+       "still",
+       0.997
+      ],
+      [
+       41580,
+       41980,
+       "juggling",
+       0.994
+      ],
+      [
+       41980,
+       42280,
+       "multiple",
+       0.996
+      ],
+      [
+       42280,
+       42660,
+       "payment",
+       0.993
+      ],
+      [
+       42660,
+       43020,
+       "tools,",
+       0.996
+      ],
+      [
+       43220,
+       43300,
+       "you're",
+       0.986
+      ],
+      [
+       43300,
+       43540,
+       "making",
+       0.998
+      ],
+      [
+       43540,
+       43720,
+       "it",
+       0.997
+      ],
+      [
+       43720,
+       43940,
+       "harder",
+       0.996
+      ],
+      [
+       43940,
+       44180,
+       "than",
+       0.981
+      ],
+      [
+       44180,
+       44300,
+       "it",
+       0.997
+      ],
+      [
+       44300,
+       44520,
+       "needs",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 44520,
+     "end_ms": 44900,
+     "text": "to be.",
+     "avg_logprob": -0.155,
+     "no_speech_prob": 0.005,
+     "words": [
+      [
+       44520,
+       44660,
+       "to",
+       0.998
+      ],
+      [
+       44660,
+       44900,
+       "be.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 44900,
+     "end_ms": 46080,
+     "text": "Check out Stripe today.",
+     "avg_logprob": -0.51,
+     "no_speech_prob": 0.056,
+     "words": [
+      [
+       44900,
+       45280,
+       "Check",
+       0.741
+      ],
+      [
+       45280,
+       45440,
+       "out",
+       0.931
+      ],
+      [
+       45440,
+       45840,
+       "Stripe",
+       0.656
+      ],
+      [
+       45840,
+       46080,
+       "today.",
+       0.908
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

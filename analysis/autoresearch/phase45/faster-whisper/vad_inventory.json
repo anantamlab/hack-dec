@@ -1,0 +1,2417 @@
+[
+ {
+  "media_path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+  "ad_ids": [
+   "ad_170",
+   "ad_221",
+   "ad_81",
+   "ad_83"
+  ],
+  "sha256": "c021e5978c8fe6187f158eaabfed8836b9d3366dcaeb6012b95a94f7592bf8ce",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -19.2,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    15041
+   ]
+  ],
+  "speech_ms": 15041,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2229",
+    "start_ms": 4900,
+    "end_ms": 10500,
+    "speech_ms_in_window": 5600
+   },
+   {
+    "delivery_id": "delivery_2249",
+    "start_ms": 4900,
+    "end_ms": 10500,
+    "speech_ms_in_window": 5600
+   },
+   {
+    "delivery_id": "delivery_301",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_304",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_305",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_306",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_309",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_312",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_313",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   },
+   {
+    "delivery_id": "delivery_315",
+    "start_ms": 0,
+    "end_ms": 5339,
+    "speech_ms_in_window": 5339
+   }
+  ]
+ },
+ {
+  "media_path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+  "ad_ids": [
+   "ad_220",
+   "ad_82",
+   "ad_84"
+  ],
+  "sha256": "8f8286d80b648766fcab7d8ff07627f511356f1cd05ffc18fbbdb550243bf95d",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -19.3,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    15041
+   ]
+  ],
+  "speech_ms": 15041,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2230",
+    "start_ms": 4900,
+    "end_ms": 10500,
+    "speech_ms_in_window": 5600
+   },
+   {
+    "delivery_id": "delivery_2250",
+    "start_ms": 4900,
+    "end_ms": 10500,
+    "speech_ms_in_window": 5600
+   },
+   {
+    "delivery_id": "delivery_302",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_303",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_307",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_308",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_310",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_311",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_314",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   },
+   {
+    "delivery_id": "delivery_316",
+    "start_ms": 0,
+    "end_ms": 4838,
+    "speech_ms_in_window": 4838
+   }
+  ]
+ },
+ {
+  "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+  "ad_ids": [
+   "ad_196",
+   "ad_197",
+   "ad_29",
+   "ad_30"
+  ],
+  "sha256": "ec49adf55a0bb8fd3909f1a644a63b9ef5e7ff88ba9f06535c49ca80f28147a0",
+  "video_duration_ms": 12000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 44100,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 12006,
+  "rms_dbfs": -17.3,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_103",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_104",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_106",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_107",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_109",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_112",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_114",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_115",
+    "start_ms": 0,
+    "end_ms": 4133,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2018",
+    "start_ms": 1700,
+    "end_ms": 5400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2019",
+    "start_ms": 7200,
+    "end_ms": 11600,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2360",
+    "start_ms": 1700,
+    "end_ms": 5400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2361",
+    "start_ms": 7200,
+    "end_ms": 11600,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+  "ad_ids": [
+   "ad_51",
+   "ad_53"
+  ],
+  "sha256": "24dcb1dc7c3a13ee9bc232efc0e5181a6590c9436124182ac2cc628a6a5a3317",
+  "video_duration_ms": 30000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 30017,
+  "rms_dbfs": -23.1,
+  "vad_speech_spans_ms": [
+   [
+    208,
+    1776
+   ],
+   [
+    3024,
+    30017
+   ]
+  ],
+  "speech_ms": 28561,
+  "speech_ratio": 0.951,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_185",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_186",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_189",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_191",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_193",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_194",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_198",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   },
+   {
+    "delivery_id": "delivery_199",
+    "start_ms": 0,
+    "end_ms": 5120,
+    "speech_ms_in_window": 3664
+   }
+  ]
+ },
+ {
+  "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+  "ad_ids": [
+   "ad_159",
+   "ad_50",
+   "ad_52"
+  ],
+  "sha256": "ec83bda8a98502fabaaee871c05d1130a55c3dd1cadb47668f8a8b4f521ff1b3",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -24.5,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    1232
+   ],
+   [
+    2928,
+    15041
+   ]
+  ],
+  "speech_ms": 13345,
+  "speech_ratio": 0.887,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_187",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_188",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_190",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_192",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_195",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_196",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_197",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   },
+   {
+    "delivery_id": "delivery_200",
+    "start_ms": 0,
+    "end_ms": 5105,
+    "speech_ms_in_window": 3409
+   }
+  ]
+ },
+ {
+  "media_path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+  "ad_ids": [
+   "ad_124",
+   "ad_126"
+  ],
+  "sha256": "8cb7d7203b3bbdac35a47a4a9ddc0f239b4279b04f3c8df212de08aea75f4108",
+  "video_duration_ms": 13067,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 13164,
+  "rms_dbfs": -19.4,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_437",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_438",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_441",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_443",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_445",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_448",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_450",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_452",
+    "start_ms": 0,
+    "end_ms": 5533,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+  "ad_ids": [
+   "ad_22"
+  ],
+  "sha256": "12af1ba85ebe371b4356165a317805f5e7af113a23e1a01d10037cc26efc2a16",
+  "video_duration_ms": 15000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -16.1,
+  "vad_speech_spans_ms": [
+   [
+    1712,
+    5936
+   ],
+   [
+    8528,
+    10800
+   ]
+  ],
+  "speech_ms": 6496,
+  "speech_ratio": 0.432,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_67",
+    "start_ms": 0,
+    "end_ms": 7860,
+    "speech_ms_in_window": 4224
+   },
+   {
+    "delivery_id": "delivery_70",
+    "start_ms": 0,
+    "end_ms": 7860,
+    "speech_ms_in_window": 4224
+   },
+   {
+    "delivery_id": "delivery_79",
+    "start_ms": 0,
+    "end_ms": 7860,
+    "speech_ms_in_window": 4224
+   },
+   {
+    "delivery_id": "delivery_82",
+    "start_ms": 0,
+    "end_ms": 7860,
+    "speech_ms_in_window": 4224
+   }
+  ]
+ },
+ {
+  "media_path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+  "ad_ids": [
+   "ad_147",
+   "ad_148",
+   "ad_18",
+   "ad_19",
+   "ad_21"
+  ],
+  "sha256": "e47e8774b9d1cbdabbbac1aae158265b39e4bcfcf1b9834c13ca4d5617160b8f",
+  "video_duration_ms": 6040,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 6081,
+  "rms_dbfs": -15.3,
+  "vad_speech_spans_ms": [
+   [
+    1072,
+    6081
+   ]
+  ],
+  "speech_ms": 5009,
+  "speech_ratio": 0.824,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2100",
+    "start_ms": 0,
+    "end_ms": 6059,
+    "speech_ms_in_window": 4987
+   },
+   {
+    "delivery_id": "delivery_2363",
+    "start_ms": 0,
+    "end_ms": 6059,
+    "speech_ms_in_window": 4987
+   },
+   {
+    "delivery_id": "delivery_65",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_68",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_69",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_71",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_73",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_74",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_76",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_77",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_78",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_80",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_81",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   },
+   {
+    "delivery_id": "delivery_83",
+    "start_ms": 0,
+    "end_ms": 4700,
+    "speech_ms_in_window": 3628
+   }
+  ]
+ },
+ {
+  "media_path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+  "ad_ids": [
+   "ad_23"
+  ],
+  "sha256": "0f208dc3891e03ea92f3716ff3e1435044383fc7f8a93c04929cf004a8ba8824",
+  "video_duration_ms": 10000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 10007,
+  "rms_dbfs": -240.0,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2101",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2364",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_66",
+    "start_ms": 0,
+    "end_ms": 4240,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_72",
+    "start_ms": 0,
+    "end_ms": 4240,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_75",
+    "start_ms": 0,
+    "end_ms": 4240,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_84",
+    "start_ms": 0,
+    "end_ms": 4240,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/cursor/demo-first-review-1533986461599660.mp4",
+  "ad_ids": [
+   "ad_136",
+   "ad_137",
+   "ad_207"
+  ],
+  "sha256": "10992cfb1827925cf34289d6e01a79e6822657451ac396ec366e75e441a21367",
+  "video_duration_ms": 26360,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 26391,
+  "rms_dbfs": -24.9,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    23728
+   ]
+  ],
+  "speech_ms": 23728,
+  "speech_ratio": 0.899,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2114",
+    "start_ms": 0,
+    "end_ms": 3000,
+    "speech_ms_in_window": 3000
+   },
+   {
+    "delivery_id": "delivery_2220",
+    "start_ms": 0,
+    "end_ms": 3000,
+    "speech_ms_in_window": 3000
+   },
+   {
+    "delivery_id": "delivery_486",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_487",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_491",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_492",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_493",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_496",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_497",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   },
+   {
+    "delivery_id": "delivery_499",
+    "start_ms": 0,
+    "end_ms": 10260,
+    "speech_ms_in_window": 10260
+   }
+  ]
+ },
+ {
+  "media_path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+  "ad_ids": [
+   "ad_135",
+   "ad_138",
+   "ad_185",
+   "ad_186",
+   "ad_206"
+  ],
+  "sha256": "a450e4b6986e41abbc189f42bc1f6349a63299963027c97182cbab11582fe971",
+  "video_duration_ms": 27861,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 27884,
+  "rms_dbfs": -22.5,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    24912
+   ]
+  ],
+  "speech_ms": 24912,
+  "speech_ratio": 0.893,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2113",
+    "start_ms": 0,
+    "end_ms": 2900,
+    "speech_ms_in_window": 2900
+   },
+   {
+    "delivery_id": "delivery_2219",
+    "start_ms": 0,
+    "end_ms": 2900,
+    "speech_ms_in_window": 2900
+   },
+   {
+    "delivery_id": "delivery_485",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_488",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_489",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_490",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_494",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_495",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_498",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   },
+   {
+    "delivery_id": "delivery_500",
+    "start_ms": 0,
+    "end_ms": 7132,
+    "speech_ms_in_window": 7132
+   }
+  ]
+ },
+ {
+  "media_path": "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+  "ad_ids": [
+   "ad_32",
+   "ad_35"
+  ],
+  "sha256": "0bb5980ebb8ecd6ab90d6a18b0fa9778d97421cef638836192f6cf65fda084e6",
+  "video_duration_ms": 49633,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 44100,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 49622,
+  "rms_dbfs": -16.7,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_117",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_119",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_122",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_126",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_128",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_130",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_132",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_135",
+    "start_ms": 0,
+    "end_ms": 5367,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+  "ad_ids": [
+   "ad_139",
+   "ad_142",
+   "ad_187",
+   "ad_202",
+   "ad_203"
+  ],
+  "sha256": "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0",
+  "video_duration_ms": 11967,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 11969,
+  "rms_dbfs": -11.1,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2122",
+    "start_ms": 2700,
+    "end_ms": 6200,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2123",
+    "start_ms": 8700,
+    "end_ms": 11600,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2369",
+    "start_ms": 2700,
+    "end_ms": 6200,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2370",
+    "start_ms": 8700,
+    "end_ms": 11600,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_502",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_503",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_507",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_508",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_510",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_512",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_515",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_516",
+    "start_ms": 0,
+    "end_ms": 3090,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/github/one-patch-every-repo-1029248403561261.mp4",
+  "ad_ids": [
+   "ad_140",
+   "ad_141"
+  ],
+  "sha256": "675195c2cee0da7203f326f271a0c349f4ca1180d344e294f5f83c8ba9a2c58b",
+  "video_duration_ms": 15000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -11.4,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_501",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_504",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_505",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_506",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_509",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_511",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_513",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_514",
+    "start_ms": 0,
+    "end_ms": 4160,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+  "ad_ids": [
+   "ad_127",
+   "ad_130",
+   "ad_183",
+   "ad_208"
+  ],
+  "sha256": "116610e31f2f5d22c3b6e6781e068460926638439a6e620c106fab9414bb4299",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -25.5,
+  "vad_speech_spans_ms": [
+   [
+    2416,
+    3344
+   ],
+   [
+    11664,
+    15041
+   ]
+  ],
+  "speech_ms": 4305,
+  "speech_ratio": 0.286,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_1995",
+    "start_ms": 0,
+    "end_ms": 3100,
+    "speech_ms_in_window": 684
+   },
+   {
+    "delivery_id": "delivery_2232",
+    "start_ms": 0,
+    "end_ms": 3100,
+    "speech_ms_in_window": 684
+   },
+   {
+    "delivery_id": "delivery_454",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_455",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_458",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_459",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_461",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_463",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_467",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   },
+   {
+    "delivery_id": "delivery_468",
+    "start_ms": 0,
+    "end_ms": 6006,
+    "speech_ms_in_window": 928
+   }
+  ]
+ },
+ {
+  "media_path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+  "ad_ids": [
+   "ad_128",
+   "ad_129",
+   "ad_209"
+  ],
+  "sha256": "c73eeb90b9393caca7372697777019d19b84211e37c38349ddc7308bb369f92f",
+  "video_duration_ms": 6048,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 6081,
+  "rms_dbfs": -26.2,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    6081
+   ]
+  ],
+  "speech_ms": 6081,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_1996",
+    "start_ms": 0,
+    "end_ms": 3100,
+    "speech_ms_in_window": 3100
+   },
+   {
+    "delivery_id": "delivery_2233",
+    "start_ms": 0,
+    "end_ms": 3100,
+    "speech_ms_in_window": 3100
+   },
+   {
+    "delivery_id": "delivery_453",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_456",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_457",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_460",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_462",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_464",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_465",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   },
+   {
+    "delivery_id": "delivery_466",
+    "start_ms": 0,
+    "end_ms": 4213,
+    "speech_ms_in_window": 4213
+   }
+  ]
+ },
+ {
+  "media_path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+  "ad_ids": [
+   "ad_117",
+   "ad_121",
+   "ad_181"
+  ],
+  "sha256": "4b736c58689f025cc7bbd5288845167dfdccc734f601bd87d1fef7f49fd187a6",
+  "video_duration_ms": 43067,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 44100,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 43074,
+  "rms_dbfs": -22.3,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    43074
+   ]
+  ],
+  "speech_ms": 43074,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_421",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_423",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_425",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_427",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_429",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_432",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_433",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   },
+   {
+    "delivery_id": "delivery_434",
+    "start_ms": 0,
+    "end_ms": 4367,
+    "speech_ms_in_window": 4367
+   }
+  ]
+ },
+ {
+  "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+  "ad_ids": [
+   "ad_118",
+   "ad_120",
+   "ad_200",
+   "ad_201"
+  ],
+  "sha256": "091501a2a5173d7235facd65a23b7415700d96cecfc9ac07d485c5f61906bca5",
+  "video_duration_ms": 53933,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 44100,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 53941,
+  "rms_dbfs": -23.9,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    12816
+   ],
+   [
+    14096,
+    53941
+   ]
+  ],
+  "speech_ms": 52661,
+  "speech_ratio": 0.976,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_1978",
+    "start_ms": 400,
+    "end_ms": 4400,
+    "speech_ms_in_window": 4000
+   },
+   {
+    "delivery_id": "delivery_1979",
+    "start_ms": 31700,
+    "end_ms": 35800,
+    "speech_ms_in_window": 4100
+   },
+   {
+    "delivery_id": "delivery_2072",
+    "start_ms": 400,
+    "end_ms": 4400,
+    "speech_ms_in_window": 4000
+   },
+   {
+    "delivery_id": "delivery_2073",
+    "start_ms": 31700,
+    "end_ms": 35800,
+    "speech_ms_in_window": 4100
+   },
+   {
+    "delivery_id": "delivery_422",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_424",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_426",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_428",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_430",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_431",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_435",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   },
+   {
+    "delivery_id": "delivery_436",
+    "start_ms": 0,
+    "end_ms": 10200,
+    "speech_ms_in_window": 10200
+   }
+  ]
+ },
+ {
+  "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+  "ad_ids": [
+   "ad_113",
+   "ad_114",
+   "ad_116",
+   "ad_179",
+   "ad_180",
+   "ad_198",
+   "ad_199"
+  ],
+  "sha256": "a92f1ba9e1a3db4ebc15e0053fc2cae7af5c3bc5e84a3b3cedd7a7efaa7ef669",
+  "video_duration_ms": 15000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -18.8,
+  "vad_speech_spans_ms": [
+   [
+    16,
+    912
+   ]
+  ],
+  "speech_ms": 896,
+  "speech_ratio": 0.06,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2015",
+    "start_ms": 0,
+    "end_ms": 5200,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_2016",
+    "start_ms": 6300,
+    "end_ms": 11500,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2090",
+    "start_ms": 0,
+    "end_ms": 5200,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_2091",
+    "start_ms": 6300,
+    "end_ms": 11500,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_405",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_407",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_408",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_409",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_410",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_411",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_414",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_415",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_416",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_417",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_418",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   },
+   {
+    "delivery_id": "delivery_420",
+    "start_ms": 0,
+    "end_ms": 5733,
+    "speech_ms_in_window": 896
+   }
+  ]
+ },
+ {
+  "media_path": "media/lovable/tools-that-fit-35s-1553684446562893.mp4",
+  "ad_ids": [
+   "ad_115"
+  ],
+  "sha256": "4d4ffa953653f0c338b81774ad1360b25f5186e9999007dd8874d0af227369c2",
+  "video_duration_ms": 34633,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 44100,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 34622,
+  "rms_dbfs": -24.4,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    34622
+   ]
+  ],
+  "speech_ms": 34622,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_406",
+    "start_ms": 0,
+    "end_ms": 8667,
+    "speech_ms_in_window": 8667
+   },
+   {
+    "delivery_id": "delivery_412",
+    "start_ms": 0,
+    "end_ms": 8667,
+    "speech_ms_in_window": 8667
+   },
+   {
+    "delivery_id": "delivery_413",
+    "start_ms": 0,
+    "end_ms": 8667,
+    "speech_ms_in_window": 8667
+   },
+   {
+    "delivery_id": "delivery_419",
+    "start_ms": 0,
+    "end_ms": 8667,
+    "speech_ms_in_window": 8667
+   }
+  ]
+ },
+ {
+  "media_path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+  "ad_ids": [
+   "ad_166",
+   "ad_67",
+   "ad_69"
+  ],
+  "sha256": "46610e58607f57a96862153b7f4da939d22b9127288c64ecdc7800546e414e4d",
+  "video_duration_ms": 6000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 6039,
+  "rms_dbfs": -19.1,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    6038
+   ]
+  ],
+  "speech_ms": 6038,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_254",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_255",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_257",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_260",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_261",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_263",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_265",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_266",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   }
+  ]
+ },
+ {
+  "media_path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+  "ad_ids": [
+   "ad_68",
+   "ad_70"
+  ],
+  "sha256": "839b3cad17a961f1a5c10ff2384af13cab0d05c8695c50530e16f360e20b1690",
+  "video_duration_ms": 6000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 6039,
+  "rms_dbfs": -19.1,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    6038
+   ]
+  ],
+  "speech_ms": 6038,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_253",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_256",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_258",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_259",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_262",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_264",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_267",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   },
+   {
+    "delivery_id": "delivery_268",
+    "start_ms": 0,
+    "end_ms": 4260,
+    "speech_ms_in_window": 4260
+   }
+  ]
+ },
+ {
+  "media_path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+  "ad_ids": [
+   "ad_156",
+   "ad_41",
+   "ad_43"
+  ],
+  "sha256": "7b7320fd2f14dcc723438f5b8254759cc2cc4be4d7c6f519fd823e148af2f990",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -27.2,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    15041
+   ]
+  ],
+  "speech_ms": 15041,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_154",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_155",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_158",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_159",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_161",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_162",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_165",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   },
+   {
+    "delivery_id": "delivery_167",
+    "start_ms": 0,
+    "end_ms": 4963,
+    "speech_ms_in_window": 4963
+   }
+  ]
+ },
+ {
+  "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+  "ad_ids": [
+   "ad_194",
+   "ad_195",
+   "ad_42",
+   "ad_45"
+  ],
+  "sha256": "54c9fbf06c627531fa7a4b52a754c8ad416efc8b4ed2190eb8fdc20a3f2db9da",
+  "video_duration_ms": 15015,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 15041,
+  "rms_dbfs": -28.0,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    15041
+   ]
+  ],
+  "speech_ms": 15041,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_153",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_156",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_157",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_160",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_163",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_164",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_166",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_168",
+    "start_ms": 0,
+    "end_ms": 7799,
+    "speech_ms_in_window": 7799
+   },
+   {
+    "delivery_id": "delivery_2083",
+    "start_ms": 0,
+    "end_ms": 5200,
+    "speech_ms_in_window": 5200
+   },
+   {
+    "delivery_id": "delivery_2084",
+    "start_ms": 7800,
+    "end_ms": 12000,
+    "speech_ms_in_window": 4200
+   },
+   {
+    "delivery_id": "delivery_2268",
+    "start_ms": 0,
+    "end_ms": 5200,
+    "speech_ms_in_window": 5200
+   },
+   {
+    "delivery_id": "delivery_2269",
+    "start_ms": 7800,
+    "end_ms": 12000,
+    "speech_ms_in_window": 4200
+   }
+  ]
+ },
+ {
+  "media_path": "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+  "ad_ids": [
+   "ad_14",
+   "ad_16"
+  ],
+  "sha256": "869e6a69e8571ad6eb748102ef91bf9dced9531971b6b808edfc743379d7406a",
+  "video_duration_ms": 10000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 10007,
+  "rms_dbfs": -9.7,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_45",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_46",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_52",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_53",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_58",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_59",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_61",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_64",
+    "start_ms": 0,
+    "end_ms": 6400,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+  "ad_ids": [
+   "ad_13",
+   "ad_146",
+   "ad_15",
+   "ad_192",
+   "ad_193"
+  ],
+  "sha256": "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23",
+  "video_duration_ms": 10000,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 10007,
+  "rms_dbfs": -11.0,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_03",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_1531",
+    "start_ms": 0,
+    "end_ms": 3900,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_1532",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_1689",
+    "start_ms": 0,
+    "end_ms": 3900,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_1690",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2097",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2312",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_47",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_48",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_50",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_520",
+    "start_ms": 0,
+    "end_ms": 10005,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_54",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_55",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_57",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_60",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_62",
+    "start_ms": 0,
+    "end_ms": 4033,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_756",
+    "start_ms": 0,
+    "end_ms": 4000,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_759",
+    "start_ms": 0,
+    "end_ms": 4000,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+  "ad_ids": [
+   "ad_108",
+   "ad_112",
+   "ad_204"
+  ],
+  "sha256": "4d89c7306b0ab1fcb8847b9d7f18fb6b16f530e39adfe587e215def6095a5378",
+  "video_duration_ms": 25900,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 25921,
+  "rms_dbfs": -16.1,
+  "vad_speech_spans_ms": [],
+  "speech_ms": 0,
+  "speech_ratio": 0.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2213",
+    "start_ms": 20700,
+    "end_ms": 24500,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_2310",
+    "start_ms": 20700,
+    "end_ms": 24500,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_389",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_391",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_393",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_395",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_398",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_400",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_401",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   },
+   {
+    "delivery_id": "delivery_403",
+    "start_ms": 0,
+    "end_ms": 6300,
+    "speech_ms_in_window": 0
+   }
+  ]
+ },
+ {
+  "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+  "ad_ids": [
+   "ad_107",
+   "ad_111",
+   "ad_177",
+   "ad_178",
+   "ad_191",
+   "ad_205"
+  ],
+  "sha256": "9ca1992e45a042047f27da99b46e4973bcd38536222882194b446ad2dce296df",
+  "video_duration_ms": 46296,
+  "video_start_ms": 0,
+  "audio": {
+   "codec": "aac",
+   "rate": 48000,
+   "channels": 2,
+   "start_ms": 0
+  },
+  "audio_len_ms": 46316,
+  "rms_dbfs": -22.0,
+  "vad_speech_spans_ms": [
+   [
+    0,
+    46315
+   ]
+  ],
+  "speech_ms": 46315,
+  "speech_ratio": 1.0,
+  "played_windows": [
+   {
+    "delivery_id": "delivery_2212",
+    "start_ms": 21000,
+    "end_ms": 25800,
+    "speech_ms_in_window": 4800
+   },
+   {
+    "delivery_id": "delivery_2309",
+    "start_ms": 21000,
+    "end_ms": 25800,
+    "speech_ms_in_window": 4800
+   },
+   {
+    "delivery_id": "delivery_390",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_392",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_394",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_396",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_397",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_399",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_402",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   },
+   {
+    "delivery_id": "delivery_404",
+    "start_ms": 0,
+    "end_ms": 8133,
+    "speech_ms_in_window": 8133
+   }
+  ]
+ }
+]

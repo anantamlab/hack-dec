@@ -1,0 +1,579 @@
+{
+ "summary": {
+  "secondary_limit": {
+   "pass": 9,
+   "fail": 0
+  },
+  "conflicting_evidence": {
+   "pass": 6,
+   "fail": 0
+  },
+  "counterfactual_budget": {
+   "pass": 6,
+   "fail": 0
+  },
+  "net_value": {
+   "pass": 5,
+   "fail": 0
+  },
+  "invariance": {
+   "pass": 7,
+   "fail": 0
+  }
+ },
+ "cases": [
+  {
+   "category": "secondary_limit",
+   "case": "A1 sec 10% vs <=10 (equal)",
+   "expected": {
+    "legal": true
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A2 sec 20% vs <=10",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "secondary_fails_limit"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A3 sec 10% vs <=9.99",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "secondary_fails_limit"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A4 sec 10% vs >=10 (equal)",
+   "expected": {
+    "legal": true
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A5 sec 10% vs >=10.01",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "secondary_fails_limit"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A6 pending secondary unproven",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "secondary_pending"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A7 audit wrong metric",
+   "expected": {
+    "legal": false,
+    "reason": "bounded_audit_invalid"
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "bounded_audit_invalid:O1"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A8 audit worst case == limit",
+   "expected": {
+    "legal": true
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "secondary_limit",
+   "case": "A9 pooled cell, one delivery pending",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "secondary_pending"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B0 base: best rate a1",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B1 superseded high count ignored",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B2 superseded failing secondary ignored",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B3 funnel count not a settled outcome",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B4 pending outcomes not counted",
+   "expected": {
+    "alloc": {
+     "s1|a2": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a2": 10.0
+    },
+    "excluded": {
+     "s1|a1": "no_objective_support"
+    },
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "conflicting_evidence",
+   "case": "B5 contested-only outcome not used",
+   "expected": {
+    "a1_alloc": 0
+   },
+   "actual": {
+    "alloc": {
+     "s1|a2": 10.0
+    },
+    "excluded": {
+     "s1|a1": "no_objective_support"
+    },
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C1 budget 10 under cap",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C2 budget 15 == cap",
+   "expected": {
+    "alloc": {
+     "s1|a1": 15.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 15.0
+    },
+    "excluded": {},
+    "total": 15.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C3 budget 16 crosses cap",
+   "expected": {
+    "alloc": {
+     "s1|a1": 15.0,
+     "s2|a2": 1.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 15.0,
+     "s2|a2": 1.0
+    },
+    "excluded": {},
+    "total": 16.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C4 budget 40 both caps",
+   "expected": {
+    "alloc": {
+     "s1|a1": 15.0,
+     "s2|a2": 20.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 15.0,
+     "s2|a2": 20.0
+    },
+    "excluded": {},
+    "total": 35.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C5 total respects caps (35 of 40)",
+   "expected": {
+    "total": 35.0
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 15.0,
+     "s2|a2": 20.0
+    },
+    "excluded": {},
+    "total": 35.0
+   },
+   "pass": true
+  },
+  {
+   "category": "counterfactual_budget",
+   "case": "C6 ad limit 8 binds",
+   "expected": {
+    "alloc": {
+     "s1|a1": 8.0,
+     "s2|a2": 12.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 8.0,
+     "s2|a2": 12.0
+    },
+    "excluded": {},
+    "total": 20.0
+   },
+   "pass": true
+  },
+  {
+   "category": "net_value",
+   "case": "D1 value 3 net 0 not positive",
+   "expected": {
+    "legal": false
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "net_value_not_positive:O1"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "net_value",
+   "case": "D2 value 3.01 net +0.05",
+   "expected": {
+    "legal": true
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0
+    },
+    "excluded": {},
+    "total": 10.0
+   },
+   "pass": true
+  },
+  {
+   "category": "net_value",
+   "case": "D3 no unit value -> no allocation, no crash",
+   "expected": {
+    "alloc": {},
+    "error": null
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "net_value_not_positive:O1"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "net_value",
+   "case": "D4 no unit value, max_net_value without obligation",
+   "expected": {
+    "alloc": {},
+    "error": null
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "no_objective_support"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "net_value",
+   "case": "D5 future UnitEconomics ignored",
+   "expected": {
+    "alloc": {}
+   },
+   "actual": {
+    "alloc": {},
+    "excluded": {
+     "s1|a1": "no_objective_support"
+    },
+    "total": 0.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E0 reference",
+   "expected": {
+    "alloc": {
+     "s1|a1": 10.0,
+     "s3|a3": 10.0,
+     "s2|a2": 5.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0,
+     "s2|a2": 5.0,
+     "s3|a3": 10.0
+    },
+    "excluded": {},
+    "total": 25.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E1 row order reversed",
+   "expected": {
+    "s1|a1": 10.0,
+    "s2|a2": 5.0,
+    "s3|a3": 10.0
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0,
+     "s2|a2": 5.0,
+     "s3|a3": 10.0
+    },
+    "excluded": {},
+    "total": 25.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E2 identifiers renamed",
+   "expected": {
+    "zz_s9|ad_z": 10.0,
+    "aa_s0|ad_a": 5.0,
+    "mm_s5|ad_m": 10.0
+   },
+   "actual": {
+    "alloc": {
+     "aa_s0|ad_a": 5.0,
+     "mm_s5|ad_m": 10.0,
+     "zz_s9|ad_z": 10.0
+    },
+    "excluded": {},
+    "total": 25.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E3 impressions/clicks/brand changed",
+   "expected": {
+    "s1|a1": 10.0,
+    "s2|a2": 5.0,
+    "s3|a3": 10.0
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 10.0,
+     "s2|a2": 5.0,
+     "s3|a3": 10.0
+    },
+    "excluded": {},
+    "total": 25.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E4 meaningful rate change flips choice",
+   "expected": {
+    "alloc": {
+     "s2|a2": 25.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s2|a2": 25.0
+    },
+    "excluded": {},
+    "total": 25.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E5 superseded ad limit ignored",
+   "expected": {
+    "alloc": {
+     "s1|a1": 20.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 20.0
+    },
+    "excluded": {},
+    "total": 20.0
+   },
+   "pass": true
+  },
+  {
+   "category": "invariance",
+   "case": "E6 announced-not-effective limit ignored",
+   "expected": {
+    "alloc": {
+     "s1|a1": 20.0
+    }
+   },
+   "actual": {
+    "alloc": {
+     "s1|a1": 20.0
+    },
+    "excluded": {},
+    "total": 20.0
+   },
+   "pass": true
+  }
+ ]
+}

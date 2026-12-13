@@ -1,0 +1,7 @@
+{
+ "cases": 1,
+ "by_verdict": {
+  "pass": 1
+ },
+ "by_code": {}
+}

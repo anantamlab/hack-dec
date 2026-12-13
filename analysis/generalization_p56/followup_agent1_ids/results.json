@@ -1,0 +1,202 @@
+{
+ "scope": {
+  "dev_rows": 300,
+  "cases_run": 337,
+  "base_errors": {}
+ },
+ "variants": {
+  "opaque_all": {
+   "briefs_loaded": 0,
+   "errors": 0,
+   "error_samples": {},
+   "per_case_primary_cause": {
+    "brief_parse": 337
+   },
+   "per_objective_cause": {
+    "min_blended_cost:brief_parse": 337,
+    "max_projected_outcomes:brief_parse": 337,
+    "max_total_spend:brief_parse": 337
+   },
+   "legality_of_alloc_diffs": {},
+   "example_case": {
+    "brief_parse": "dev:case_36"
+   }
+  },
+  "opaque_keep_camp": {
+   "briefs_loaded": 30,
+   "errors": 0,
+   "error_samples": {},
+   "per_case_primary_cause": {
+    "unchanged": 175,
+    "tie": 133,
+    "list_order": 25,
+    "metrics": 4
+   },
+   "per_objective_cause": {
+    "max_total_spend:tie": 133,
+    "min_blended_cost:list_order": 45,
+    "max_projected_outcomes:list_order": 45,
+    "max_total_spend:list_order": 25,
+    "min_blended_cost:tie": 14,
+    "max_projected_outcomes:tie": 14,
+    "min_blended_cost:metrics": 4,
+    "max_projected_outcomes:metrics": 4,
+    "max_total_spend:metrics": 4
+   },
+   "legality_of_alloc_diffs": {
+    "legal_cells_only=True": 161,
+    "no_negative_headroom=True": 161,
+    "within_budget=True": 161,
+    "unknown_cells_vs_base_metrics=True": 161,
+    "objective_equal=True": 161,
+    "total_equal=True": 161
+   },
+   "example_case": {
+    "unchanged": "dev:case_36",
+    "tie": "dev:case_41",
+    "list_order": "dev:case_50",
+    "metrics": "dev:case_107"
+   }
+  },
+  "opaque_patched": {
+   "briefs_loaded": 30,
+   "errors": 0,
+   "error_samples": {},
+   "per_case_primary_cause": {
+    "unchanged": 182,
+    "tie": 134,
+    "list_order": 18,
+    "metrics": 3
+   },
+   "per_objective_cause": {
+    "max_total_spend:tie": 134,
+    "min_blended_cost:list_order": 42,
+    "max_projected_outcomes:list_order": 42,
+    "max_total_spend:list_order": 18,
+    "min_blended_cost:tie": 14,
+    "max_projected_outcomes:tie": 14,
+    "min_blended_cost:metrics": 3,
+    "max_projected_outcomes:metrics": 3,
+    "max_total_spend:metrics": 3
+   },
+   "legality_of_alloc_diffs": {
+    "legal_cells_only=True": 162,
+    "no_negative_headroom=True": 162,
+    "within_budget=True": 162,
+    "unknown_cells_vs_base_metrics=True": 162,
+    "objective_equal=True": 162,
+    "total_equal=True": 162
+   },
+   "example_case": {
+    "unchanged": "dev:case_36",
+    "tie": "dev:case_41",
+    "list_order": "dev:case_50",
+    "metrics": "dev:case_107"
+   }
+  },
+  "perm": {
+   "briefs_loaded": 30,
+   "errors": 0,
+   "error_samples": {},
+   "per_case_primary_cause": {
+    "unchanged": 182,
+    "tie": 134,
+    "list_order": 18,
+    "metrics": 3
+   },
+   "per_objective_cause": {
+    "max_total_spend:tie": 134,
+    "min_blended_cost:list_order": 42,
+    "max_projected_outcomes:list_order": 42,
+    "max_total_spend:list_order": 18,
+    "min_blended_cost:tie": 14,
+    "max_projected_outcomes:tie": 14,
+    "min_blended_cost:metrics": 3,
+    "max_projected_outcomes:metrics": 3,
+    "max_total_spend:metrics": 3
+   },
+   "legality_of_alloc_diffs": {
+    "legal_cells_only=True": 162,
+    "no_negative_headroom=True": 162,
+    "within_budget=True": 162,
+    "unknown_cells_vs_base_metrics=True": 162,
+    "objective_equal=True": 162,
+    "total_equal=True": 162
+   },
+   "example_case": {
+    "unchanged": "dev:case_36",
+    "tie": "dev:case_41",
+    "list_order": "dev:case_50",
+    "metrics": "dev:case_107"
+   }
+  }
+ },
+ "metrics_diff_detail": {
+  "opaque_keep_camp": {
+   "dev:case_107": [
+    "scope_160|ad_156/delivery_ids",
+    "scope_160|ad_156/primary",
+    "scope_160|ad_156/qualifying_outcomes",
+    "scope_160|ad_156/secondary"
+   ],
+   "dev:case_412": [
+    "scope_135|ad_146/delivery_ids",
+    "scope_135|ad_146/primary",
+    "scope_135|ad_146/qualifying_outcomes",
+    "scope_135|ad_146/secondary"
+   ],
+   "dev:case_457": [
+    "scope_189|ad_167/delivery_ids",
+    "scope_189|ad_167/primary",
+    "scope_189|ad_167/qualifying_outcomes",
+    "scope_189|ad_167/secondary"
+   ],
+   "dev:case_565": [
+    "scope_239|ad_184/delivery_ids",
+    "scope_239|ad_184/primary",
+    "scope_239|ad_184/qualifying_outcomes",
+    "scope_239|ad_184/secondary"
+   ]
+  },
+  "opaque_patched": {
+   "dev:case_107": [
+    "scope_160|ad_156/delivery_ids",
+    "scope_160|ad_156/primary",
+    "scope_160|ad_156/qualifying_outcomes",
+    "scope_160|ad_156/secondary"
+   ],
+   "dev:case_412": [
+    "scope_135|ad_146/delivery_ids",
+    "scope_135|ad_146/primary",
+    "scope_135|ad_146/qualifying_outcomes",
+    "scope_135|ad_146/secondary"
+   ],
+   "dev:case_457": [
+    "scope_189|ad_167/delivery_ids",
+    "scope_189|ad_167/primary",
+    "scope_189|ad_167/qualifying_outcomes",
+    "scope_189|ad_167/secondary"
+   ]
+  },
+  "perm": {
+   "dev:case_107": [
+    "scope_160|ad_156/delivery_ids",
+    "scope_160|ad_156/primary",
+    "scope_160|ad_156/qualifying_outcomes",
+    "scope_160|ad_156/secondary"
+   ],
+   "dev:case_412": [
+    "scope_135|ad_146/delivery_ids",
+    "scope_135|ad_146/primary",
+    "scope_135|ad_146/qualifying_outcomes",
+    "scope_135|ad_146/secondary"
+   ],
+   "dev:case_457": [
+    "scope_189|ad_167/delivery_ids",
+    "scope_189|ad_167/primary",
+    "scope_189|ad_167/qualifying_outcomes",
+    "scope_189|ad_167/secondary"
+   ]
+  }
+ }
+}

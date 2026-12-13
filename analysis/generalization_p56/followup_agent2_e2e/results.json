@@ -1,0 +1,221 @@
+{
+ "c01_base": {
+  "base": "case_01",
+  "budget": 180.0,
+  "limit": 10.0,
+  "alloc": {
+   "ad_12@scope_110": 55.0,
+   "ad_13@scope_29": 110.0
+  },
+  "total": 165.0,
+  "unalloc": 15.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 12,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_base\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_base\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_base\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_base\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_base\\cases\\case_01.json"
+  ]
+ },
+ "c01_para1": {
+  "base": "case_01",
+  "budget": 180.0,
+  "limit": 10.0,
+  "alloc": {
+   "ad_13@scope_29": 110.0,
+   "ad_12@scope_110": 55.0
+  },
+  "total": 165.0,
+  "unalloc": 15.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 19,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para1\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para1\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para1\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para1\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para1\\cases\\case_01.json"
+  ]
+ },
+ "c01_para2": {
+  "base": "case_01",
+  "budget": 180.0,
+  "limit": 10.0,
+  "alloc": {
+   "ad_12@scope_110": 55.0,
+   "ad_13@scope_29": 110.0
+  },
+  "total": 165.0,
+  "unalloc": 15.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 13,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para2\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para2\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para2\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para2\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_para2\\cases\\case_01.json"
+  ]
+ },
+ "c01_cf_budget": {
+  "base": "case_01",
+  "budget": 60.0,
+  "limit": 10.0,
+  "alloc": {
+   "ad_13@scope_29": 60.0
+  },
+  "total": 60.0,
+  "unalloc": 0.0,
+  "budget_ok": true,
+  "matches_gold": false,
+  "n_refs": 14,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_budget\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_budget\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_budget\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_budget\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_budget\\cases\\case_01.json"
+  ]
+ },
+ "c01_cf_limit": {
+  "base": "case_01",
+  "budget": 180.0,
+  "limit": 13.0,
+  "alloc": {
+   "ad_13@scope_110": 70.0,
+   "ad_13@scope_29": 110.0
+  },
+  "total": 180.0,
+  "unalloc": 0.0,
+  "budget_ok": true,
+  "matches_gold": false,
+  "n_refs": 14,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_limit\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_limit\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_limit\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_limit\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_cf_limit\\cases\\case_01.json"
+  ]
+ },
+ "c01_combo": {
+  "base": "case_01",
+  "budget": 120.0,
+  "limit": 13.0,
+  "alloc": {
+   "ad_13@scope_110": 70.0,
+   "ad_13@scope_29": 50.0
+  },
+  "total": 120.0,
+  "unalloc": 0.0,
+  "budget_ok": true,
+  "matches_gold": false,
+  "n_refs": 15,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_combo\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_combo\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_combo\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_combo\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c01_combo\\cases\\case_01.json"
+  ]
+ },
+ "c02_base": {
+  "base": "case_02",
+  "budget": 171.0,
+  "limit": 8.0,
+  "alloc": {
+   "ad_04@scope_40": 77.0,
+   "ad_05@scope_54": 77.0
+  },
+  "total": 154.0,
+  "unalloc": 17.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 15,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_base\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_base\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_base\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_base\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_base\\cases\\case_02.json"
+  ]
+ },
+ "c02_para1": {
+  "base": "case_02",
+  "budget": 171.0,
+  "limit": 8.0,
+  "alloc": {
+   "ad_05@scope_54": 77.0,
+   "ad_04@scope_40": 77.0
+  },
+  "total": 154.0,
+  "unalloc": 17.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 15,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\cases\\case_02.json"
+  ]
+ },
+ "c02_cf_budget": {
+  "base": "case_02",
+  "budget": 100.0,
+  "limit": 8.0,
+  "alloc": {
+   "ad_05@scope_54": 77.0,
+   "ad_04@scope_40": 23.0
+  },
+  "total": 100.0,
+  "unalloc": 0.0,
+  "budget_ok": true,
+  "matches_gold": false,
+  "n_refs": 13,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_budget\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_budget\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_budget\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_budget\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_budget\\cases\\case_02.json"
+  ]
+ },
+ "c02_cf_limit": {
+  "base": "case_02",
+  "budget": 171.0,
+  "limit": 5.0,
+  "alloc": {
+   "ad_04@scope_40": 77.0,
+   "ad_05@scope_54": 77.0
+  },
+  "total": 154.0,
+  "unalloc": 17.0,
+  "budget_ok": true,
+  "matches_gold": true,
+  "n_refs": 16,
+  "eval_tail": "{\n \"cases\": 1,\n \"by_verdict\": {\n  \"pass\": 1\n },\n \"by_code\": {}\n}\n",
+  "trace_files": [
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_limit\\evaluation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_limit\\invocation.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_limit\\run.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_limit\\usage.json",
+   "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_cf_limit\\cases\\case_02.json"
+  ]
+ }
+}

@@ -44,3 +44,15 @@ def test_fits_deadline_uses_the_registered_deadline():
 def test_prompt_has_test_safety_lines():
     assert "A proposed test stays inside the clearances in force" in SYSTEM_PROMPT
     assert "request.decision_deadline" in SYSTEM_PROMPT
+
+
+def test_prompt_sorts_binding_context_and_hypothetical_statements():
+    """P5-02: an opinion is context and a what-if is reported, never funded on, unless the request binds it."""
+    import re
+    from orchestrate.agent.prompts import PROMPT_VERSION
+    assert PROMPT_VERSION == "p5.0"
+    line = next(x for x in SYSTEM_PROMPT.splitlines() if x.startswith("Sort each sentence before you register it."))
+    for part in ("Binding:", "Context:", "never overrides a request field, the request operator or an in-force row",
+                 "Hypothetical:", "fund on the current values unless the request makes it a funding condition"):
+        assert part in line
+    assert not re.search(r"\b(case|scope|ad|campaign)_\d+", line)   # policy only, no case or row id

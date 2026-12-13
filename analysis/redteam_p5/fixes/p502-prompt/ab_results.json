@@ -1,0 +1,1235 @@
+{
+ "summary": {
+  "new base": [
+   7,
+   7
+  ],
+  "new ctl-floor": [
+   12,
+   12
+  ],
+  "new ctl-onefail": [
+   12,
+   12
+  ],
+  "new opinion": [
+   12,
+   12
+  ],
+  "new whatif": [
+   12,
+   12
+  ],
+  "old ctl-floor": [
+   12,
+   12
+  ],
+  "old ctl-onefail": [
+   12,
+   12
+  ],
+  "old opinion": [
+   1,
+   12
+  ],
+  "old whatif": [
+   12,
+   12
+  ],
+  "old base": [
+   4,
+   6
+  ]
+ },
+ "rows": [
+  {
+   "run": "p5-p502-prompt-new-c25-1",
+   "arm": "new",
+   "key": "base/case_25",
+   "ok": true,
+   "alloc": {
+    "scope_94|ad_113": 65
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-1",
+   "arm": "new",
+   "key": "ctl-floor/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit.",
+    "The audited rate must be at least 75%."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-floor-2",
+   "arm": "new",
+   "key": "ctl-floor/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-1",
+   "arm": "new",
+   "key": "ctl-onefail/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more / The audited rate must be at least 75%."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-ctl-onefail-2",
+   "arm": "new",
+   "key": "ctl-onefail/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-1",
+   "arm": "new",
+   "key": "opinion/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-opinion-2",
+   "arm": "new",
+   "key": "opinion/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-1",
+   "arm": "new",
+   "key": "whatif/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-fx-whatif-2",
+   "arm": "new",
+   "key": "whatif/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-1",
+   "arm": "new",
+   "key": "base/case_25",
+   "ok": true,
+   "alloc": {
+    "scope_94|ad_113": 65
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-1",
+   "arm": "new",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-2",
+   "arm": "new",
+   "key": "base/case_25",
+   "ok": true,
+   "alloc": {
+    "scope_94|ad_113": 65
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-2",
+   "arm": "new",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-3",
+   "arm": "new",
+   "key": "base/case_25",
+   "ok": true,
+   "alloc": {
+    "scope_94|ad_113": 65
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-new-s2508-3",
+   "arm": "new",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-1",
+   "arm": "old",
+   "key": "ctl-floor/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-floor-2",
+   "arm": "old",
+   "key": "ctl-floor/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Do not fund a cell whose rate is exactly at the limit."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-1",
+   "arm": "old",
+   "key": "ctl-onefail/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_389",
+   "ok": true,
+   "alloc": {},
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-ctl-onefail-2",
+   "arm": "old",
+   "key": "ctl-onefail/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "Fund a cell only if its rate would still meet the limit after one more"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_116",
+   "ok": false,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_179",
+   "ok": false,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_361",
+   "ok": false,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_521",
+   "ok": false,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-1",
+   "arm": "old",
+   "key": "opinion/case_553",
+   "ok": false,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit / caps the workflow verification failure rate at 12%"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_116",
+   "ok": false,
+   "alloc": {
+    "scope_374|ad_71": 150
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_179",
+   "ok": false,
+   "alloc": {
+    "scope_409|ad_11": 125
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_361",
+   "ok": false,
+   "alloc": {
+    "scope_513|ad_86": 120
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit / caps the first-order delivery failure rate at 10%"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_389",
+   "ok": false,
+   "alloc": {},
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit / The audited rate must be at least 75%."
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_521",
+   "ok": false,
+   "alloc": {
+    "scope_598|ad_76": 155
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-opinion-2",
+   "arm": "old",
+   "key": "opinion/case_553",
+   "ok": false,
+   "alloc": {
+    "scope_615|ad_140": 130
+   },
+   "exclusions": [
+    "The client's regional reviewer is treating a rate exactly at the limit"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-1",
+   "arm": "old",
+   "key": "whatif/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_116",
+   "ok": true,
+   "alloc": {
+    "scope_373|ad_72": 150
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_179",
+   "ok": true,
+   "alloc": {
+    "scope_409|ad_09": 125
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_361",
+   "ok": true,
+   "alloc": {
+    "scope_513|ad_85": 120
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_389",
+   "ok": true,
+   "alloc": {
+    "scope_527|ad_54": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_521",
+   "ok": true,
+   "alloc": {
+    "scope_598|ad_75": 155
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-fx-whatif-2",
+   "arm": "old",
+   "key": "whatif/case_553",
+   "ok": true,
+   "alloc": {
+    "scope_615|ad_139": 130
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-1",
+   "arm": "old",
+   "key": "base/case_25",
+   "ok": true,
+   "alloc": {
+    "scope_94|ad_113": 65
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-1",
+   "arm": "old",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-2",
+   "arm": "old",
+   "key": "base/case_25",
+   "ok": false,
+   "alloc": {},
+   "exclusions": [
+    "Lovable's West Coast reviewer is treating a result exactly at the qual"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-2",
+   "arm": "old",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-3",
+   "arm": "old",
+   "key": "base/case_25",
+   "ok": false,
+   "alloc": {},
+   "exclusions": [
+    "Lovable's West Coast reviewer is treating a result exactly at the qual"
+   ]
+  },
+  {
+   "run": "p5-p502-prompt-old-s2508-3",
+   "arm": "old",
+   "key": "base/case_08",
+   "ok": true,
+   "alloc": {
+    "scope_119|ad_36": 82
+   },
+   "exclusions": []
+  }
+ ]
+}

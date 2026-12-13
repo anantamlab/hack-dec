@@ -1,0 +1,42 @@
+{
+ "dev": {
+  "n": 300,
+  "opinion": {
+   "count": 0,
+   "ids": []
+  },
+  "hypothetical": {
+   "count": 0,
+   "ids": []
+  },
+  "stress_test": {
+   "count": 0,
+   "ids": []
+  }
+ },
+ "samples": {
+  "n": 37,
+  "opinion": {
+   "count": 3,
+   "ids": [
+    "case_14",
+    "case_25",
+    "case_32"
+   ]
+  },
+  "hypothetical": {
+   "count": 3,
+   "ids": [
+    "case_08",
+    "case_25",
+    "case_27"
+   ]
+  },
+  "stress_test": {
+   "count": 1,
+   "ids": [
+    "case_08"
+   ]
+  }
+ }
+}

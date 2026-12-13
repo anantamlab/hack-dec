@@ -40,6 +40,18 @@ Other commands:
 | `python main.py inspect-case case_01 --requests ../dataset/sample_marketing_requests.csv` | Prints the dossier that the agent sees |
 | `python main.py probe` | Live capability test of the configured model and ScaleDown |
 | `pytest -q -m "not live"` | Offline tests (no network) |
+| `python scripts/stage_submission.py --run-id <id>` | Stages `../submission-stage/`, builds `../code.zip` and verifies it (see below) |
+
+### Build and check `code.zip`
+
+After `python main.py evaluate --run-id <id>` on the final run, run `python scripts/stage_submission.py --run-id <id>` from `code/`.
+
+- The archive root is the content of `code/`. Extract it into a `code/` folder beside the kickoff `dataset/` folder; the commands above then work unchanged.
+- The run adds `evaluation/evaluation.md`, `evaluation/usage_report.md`, the scored traces (`evaluation/traces/`) and the run manifests (`evaluation/run/`).
+- The script leaves out virtual environments, caches, `runs/`, the dataset, local `config.toml`, `.env` files and archives.
+- It then reads the ZIP and checks: required files, no nested archive, no dataset copy, no configured key value (from `ORCH_ENV_FILE`), no key, token, private-key or email pattern, no absolute local path or user name, one verdict per scored case, the usage report request count, and this README's setup and reproduce command.
+- On a violation it prints `file:line: rule` only and exits 1. `--verify ../code.zip` checks an existing archive.
+- Run manifests and reports record paths relative to the repository or the working folder, so they do not contain the local profile path.
 
 ## How it works
 
@@ -130,4 +142,5 @@ The evaluator was frozen as tag `harness-v1` before the first agent run.
 | `orchestrate/agent/`, `orchestrate/tools/` | Prompts, dossier, agent loop, the 8 tools |
 | `evaluation/` | Independent evaluator, fixtures, mutations, probes, reports |
 | `configs/`, `config.example.toml` | Runtime configuration (no secrets) |
+| `scripts/stage_submission.py` | Stages, builds and verifies `code.zip` |
 | `CONTRACTS.md`, `DEPENDENCIES.md` | Frozen interfaces and metric definitions; dependency notes |

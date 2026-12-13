@@ -98,6 +98,23 @@ class Settings(_S):
         return os.environ.get(env_name) or None
 
 
+def repo_relative(path: str | Path, base: str | Path = REPO_ROOT) -> str:
+    """POSIX path of `path` relative to `base` (default: the repository root), for files that go
+    into code.zip: run manifests and reports must not record the local profile path. A path on
+    another drive cannot be relative; it is kept absolute (the submission scan reports it)."""
+    p = Path(path).resolve()
+    try:
+        return Path(os.path.relpath(p, Path(base).resolve())).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def from_repo(recorded: str | Path) -> Path:
+    """Inverse of `repo_relative` for a recorded manifest path (absolute legacy paths pass through)."""
+    p = Path(recorded)
+    return p if p.is_absolute() else (REPO_ROOT / p).resolve()
+
+
 def _merge(a: dict, b: dict) -> dict:
     out = dict(a)
     for k, v in b.items():
@@ -118,6 +135,9 @@ def load_env_file() -> None:
 
 def load_settings(path: str | Path | None = None) -> Settings:
     load_env_file()
+    if path and not Path(path).is_file():
+        # a mistyped or cwd-relative --config would otherwise run silently with the default model
+        raise FileNotFoundError(f"config file not found: {path} (run from code/ or give an absolute path)")
     data: dict = {}
     for p in [CODE_DIR / "config.example.toml", CODE_DIR / "config.toml",
               path or os.environ.get("ORCH_CONFIG")]:

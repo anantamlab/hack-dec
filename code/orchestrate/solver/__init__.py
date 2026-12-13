@@ -182,8 +182,9 @@ def analyse(sb: Sandbox, metrics: dict | None, obligations: list[RegisteredOblig
         cand = [_cref(c) for c in candidates]
         cells = list(dict.fromkeys(cand))
     verdicts: dict[str, str] = {}
-    for j in judgments:  # the latest judgment on a subject wins
-        verdicts[j.subject] = j.verdict
+    for j in judgments:  # the latest creative_compliance judgment on a subject wins (same rule as verify)
+        if j.kind == "creative_compliance":
+            verdicts[j.subject] = j.verdict
 
     # group caps: latest effective version per family binds
     fam: dict[str, tuple] = {}

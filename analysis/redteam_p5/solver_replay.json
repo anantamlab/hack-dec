@@ -1,0 +1,284 @@
+{
+  "cents": {
+    "integer_fixtures": 200,
+    "integer_differences": 0,
+    "example": {
+      "10": {
+        "before": {
+          "allocation": [
+            {
+              "scope_id": "s1",
+              "ad_id": "a1",
+              "allocation_usd": 10
+            }
+          ],
+          "objective": [
+            10,
+            1
+          ],
+          "proved_optimal": true
+        },
+        "after": {
+          "allocation": [
+            {
+              "scope_id": "s1",
+              "ad_id": "a1",
+              "allocation_usd": 10
+            }
+          ],
+          "objective": [
+            10,
+            1
+          ],
+          "proved_optimal": true
+        }
+      },
+      "10.01": {
+        "before": {
+          "allocation": [
+            {
+              "scope_id": "s0",
+              "ad_id": "a0",
+              "allocation_usd": 10
+            }
+          ],
+          "objective": [
+            5,
+            1
+          ],
+          "proved_optimal": true
+        },
+        "after": {
+          "allocation": [
+            {
+              "scope_id": "s1",
+              "ad_id": "a1",
+              "allocation_usd": 10
+            }
+          ],
+          "objective": [
+            10,
+            1
+          ],
+          "proved_optimal": true
+        }
+      }
+    }
+  },
+  "replay": {
+    "case_runs": 863,
+    "trace_attempts_with_solve": 859,
+    "collision_calls": 11,
+    "collision_fidelity": 11,
+    "changed_solve_allocations": 11
+  },
+  "compliance_case_runs": {
+    "int-p41-1-d": 42,
+    "int-p41-1-s": 1,
+    "int-p41-2-d": 42,
+    "int-p41-2-s": 1,
+    "cmp-p41-1": 30,
+    "cmp-p41-2": 30,
+    "cmp-p41-3": 30,
+    "int-rep581-1": 2,
+    "int-rep581-2": 2,
+    "int-rep581-3": 2,
+    "int-rep581-4": 2,
+    "int-rep581-5": 2,
+    "p45-int-cmp": 30,
+    "p45-int-s": 1,
+    "rt-clearance-1": 3,
+    "rt-clearance-2": 3,
+    "rt-control-1": 3,
+    "rt-control-2": 3
+  },
+  "changed": [
+    {
+      "run": "int-p41-1-d",
+      "case": "case_268",
+      "call_id": "call_846e64f2-f2a6-413b-8a14-5d62ad8beebe",
+      "subjects": [
+        "scope_1196|ad_202"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1196",
+          "ad_id": "ad_202",
+          "allocation_usd": 130
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "int-p41-1-d",
+      "case": "case_268",
+      "call_id": "call_905efa44-fdab-43a9-a8ab-f8b652ab521c",
+      "subjects": [
+        "scope_1196|ad_202"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1196",
+          "ad_id": "ad_202",
+          "allocation_usd": 130
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "int-p41-1-d",
+      "case": "case_268",
+      "call_id": "call_e3523e5f-a9dc-4c73-b530-f6fb26a2335a",
+      "subjects": [
+        "scope_1196|ad_202"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1196",
+          "ad_id": "ad_202",
+          "allocation_usd": 130
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "int-p41-1-d",
+      "case": "case_610",
+      "call_id": "call_ee146855-89d1-4ac8-9f69-cdd476870d99",
+      "subjects": [
+        "scope_1369|ad_123"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1369",
+          "ad_id": "ad_123",
+          "allocation_usd": 155
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "int-p41-1-d",
+      "case": "case_610",
+      "call_id": "call_6918fafa-d62b-4ca7-b404-53976812f8ac",
+      "subjects": [
+        "scope_1369|ad_123"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1369",
+          "ad_id": "ad_123",
+          "allocation_usd": 155
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "cmp-p41-1",
+      "case": "case_216",
+      "call_id": "call_091e0db5-c252-44e8-b6fd-38fa58f488e6",
+      "subjects": [
+        "scope_1169|ad_195"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1169",
+          "ad_id": "ad_195",
+          "allocation_usd": 160
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "cmp-p41-2",
+      "case": "case_456",
+      "call_id": "call_70507922-82ad-4667-a049-a44e115e60f5",
+      "subjects": [
+        "scope_1303|ad_194"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1303",
+          "ad_id": "ad_194",
+          "allocation_usd": 160
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "cmp-p41-3",
+      "case": "case_536",
+      "call_id": "call_d7455c18-8b88-459b-ab2d-b875fa998c8d",
+      "subjects": [
+        "scope_1333|ad_204"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1333",
+          "ad_id": "ad_204",
+          "allocation_usd": 140
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "cmp-p41-3",
+      "case": "case_536",
+      "call_id": "call_f8f643ed-eb48-49f1-921a-0df0f2758e61",
+      "subjects": [
+        "scope_1333|ad_204"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1333",
+          "ad_id": "ad_204",
+          "allocation_usd": 140
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "cmp-p41-3",
+      "case": "case_536",
+      "call_id": "call_029f1ab2-9136-467a-8a57-ef8265c776c1",
+      "subjects": [
+        "scope_1333|ad_204"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1333",
+          "ad_id": "ad_204",
+          "allocation_usd": 140
+        }
+      ],
+      "z3_agrees_with_solver": true
+    },
+    {
+      "run": "int-rep581-1",
+      "case": "case_451",
+      "call_id": "call_70d98e5e-c464-4ff5-a30a-a731c7a8e6ec",
+      "subjects": [
+        "scope_1294|ad_50"
+      ],
+      "solver": [],
+      "kind_filtered": [
+        {
+          "scope_id": "scope_1294",
+          "ad_id": "ad_50",
+          "allocation_usd": 125
+        }
+      ],
+      "z3_agrees_with_solver": true
+    }
+  ]
+}

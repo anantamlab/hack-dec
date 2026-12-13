@@ -1,0 +1,34 @@
+{
+  "keys_checked": 3,
+  "files": {
+    "code_source": 140,
+    "traces": 875,
+    "cases": 875,
+    "reports": 142
+  },
+  "matches": {
+    "reports": {
+      "local_profile_path": 75
+    },
+    "traces": {
+      "phone_shape": 3
+    }
+  },
+  "examples": {
+    "local_profile_path": [
+      "reports/int-p41-1-d/run.json",
+      "reports/int-p41-1-d/invocation.json",
+      "reports/int-p41-1-s/run.json",
+      "reports/int-p41-1-s/invocation.json",
+      "reports/int-p41-2-d/run.json",
+      "reports/int-p41-2-d/invocation.json"
+    ],
+    "phone_shape": [
+      "traces/traces/case_451.jsonl",
+      "traces/traces/case_451.jsonl",
+      "traces/traces/case_451.jsonl"
+    ]
+  },
+  "zip_exists": false,
+  "stage_exists": false
+}

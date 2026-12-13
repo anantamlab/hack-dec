@@ -252,6 +252,18 @@ def test_placement_requirement_needs_compliant_judgment():
     assert not legal_cell_bounds(sb, {}, obs, j)  # the latest verdict wins
 
 
+def test_placement_judgment_not_replaced_by_other_kind():
+    # Red team P5-01: a later judgment of another kind on the same cell must not erase the
+    # creative_compliance verdict (verify reads creative_compliance only; the solver must agree).
+    sb = make_sb([("s1", "a1", 10, 5, 1, 20)], budget=10)
+    obs = reg(ob.PlacementRequirement(spans=SP, cells=[C("s1", "a1")], requirement="show the logo"))
+    j = [ob.Judgment(kind="creative_compliance", subject="s1|a1", verdict="compliant"),
+         ob.Judgment(kind="definition_compatibility", subject="s1|a1", verdict="compatible")]
+    assert C("s1", "a1") in legal_cell_bounds(sb, {}, obs, j)
+    j2 = [ob.Judgment(kind="other", subject="s1|a1", verdict="compliant")]
+    assert not legal_cell_bounds(sb, {}, obs, j2)  # only a creative_compliance judgment proves placement
+
+
 def test_bounded_audit_proves_pending_secondary():
     cells = [("s1", "a1", 10, 5, None, 100)]
     sb = make_sb(cells, budget=10, limit_pct=2)

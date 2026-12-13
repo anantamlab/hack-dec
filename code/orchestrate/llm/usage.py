@@ -109,3 +109,109 @@ class UsageMeter:
 
     def dumps(self) -> str:
         return json.dumps(self.to_json(), indent=1, sort_keys=True)
+
+
+# ---------------------------------------------------------------- reconciliation (Phase 5.7 MEDIUM-3)
+#
+# The runner keeps usage records in memory and writes them (usage_records.jsonl, usage.json) only when
+# the session ends. An abrupt kill keeps the accepted case files and traces but loses that session's
+# usage, and a resume skips the accepted cases, so their usage is never written. Reconciliation finds
+# this gap from what is on disk: every agent model call is also in the case trace ("assistant" event
+# with the provider usage, "llm_error" / "llm_capability" event for a failed call), so the per-case
+# agent usage can be rebuilt from the traces and compared with the persisted records.
+# Advisor calls (purpose "advisor") are not in the traces; they are reported, not reconciled.
+
+_COMPARED = ("calls", "cached_calls", "errors", *_TOKEN_FIELDS)
+_COST_TOLERANCE = 1e-6
+
+
+def _trace_records(path) -> list[dict[str, Any]]:
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            e = json.loads(line)
+            kind = e.get("kind") or e.get("event")
+            if kind == "assistant":
+                u = {f: 0 for f in _TOKEN_FIELDS} | {"cost_usd": 0.0} | (e.get("usage") or {})
+                out.append({"usage": u, "cached": bool(e.get("cached")), "error": None,
+                            "latency_s": float(e.get("latency_s") or 0.0)})
+            elif kind in ("llm_error", "llm_capability"):  # llm_capability: the forced tool_choice call failed
+                out.append({"usage": Usage().model_dump(), "cached": False, "error": kind, "latency_s": 0.0})
+    return out
+
+
+def trace_usage(run_dir) -> dict[str, dict[str, Any]]:
+    """Agent usage per case rebuilt from runs/<id>/traces/*.jsonl (all attempts)."""
+    from pathlib import Path
+    return {p.stem: _aggregate(_trace_records(p)) for p in sorted(Path(run_dir, "traces").glob("*.jsonl"))}
+
+
+def _gap(a: dict[str, Any], b: dict[str, Any]) -> dict[str, list]:
+    g = {k: [a[k], b[k]] for k in _COMPARED if a[k] != b[k]}
+    if abs(a["cost_usd"] - b["cost_usd"]) > _COST_TOLERANCE:
+        g["est_cost_usd"] = [a["cost_usd"], b["cost_usd"]]
+    return g
+
+
+def reconcile(run_dir) -> dict[str, Any]:
+    """Compare the agent usage in the traces with the persisted usage records and usage.json.
+
+    Returns {"ok", "traces", "records", "per_case_gaps" (case -> field -> [traces, records]), "problems",
+    "notes"}. Token counts must match exactly; cost (an estimate from the configured price table) within
+    1e-6 USD. A mismatch means the persisted usage is incomplete: use a fresh complete run."""
+    from pathlib import Path
+    run_dir = Path(run_dir)
+    problems: list[str] = []
+    notes: list[str] = []
+    rec_path = run_dir / "usage_records.jsonl"
+    records = ([json.loads(x) for x in rec_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+               if rec_path.is_file() else [])
+    agent = [r for r in records if r.get("purpose") == "agent"]
+    other = len(records) - len(agent)
+    if other:
+        notes.append(f"{other} non-agent (advisor) call record(s) are not in the traces and are not reconciled")
+    from_traces = trace_usage(run_dir)
+    by_case: dict[str, list] = {}
+    for r in agent:
+        by_case.setdefault(str(r.get("case_id")), []).append(r)
+    gaps = {}
+    for cid in sorted(set(from_traces) | set(by_case)):
+        t = from_traces.get(cid) or _aggregate([])
+        g = _gap(t, _aggregate(by_case.get(cid, [])))
+        if g:
+            gaps[cid] = g
+    if gaps:
+        problems.append(f"agent usage differs from the traces in {len(gaps)} case(s): "
+                        + ", ".join(sorted(gaps)[:10]) + (" ..." if len(gaps) > 10 else ""))
+    uj = run_dir / "usage.json"
+    if uj.is_file():
+        persisted = json.loads(uj.read_text(encoding="utf-8")).get("overall", {})
+        rebuilt = _aggregate(records)
+        diff = {k: [persisted.get(k), rebuilt[k]] for k in _COMPARED if persisted.get(k) != rebuilt[k]}
+        if diff:
+            problems.append(f"usage.json overall differs from usage_records.jsonl: {diff}")
+    elif records or any(v["calls"] for v in from_traces.values()):
+        problems.append("usage.json is missing")
+    t_all = _aggregate([r for p in sorted(Path(run_dir, "traces").glob("*.jsonl")) for r in _trace_records(p)])
+    keep = ("calls", "cached_calls", "errors", "input_tokens", "output_tokens", "cost_usd")
+    summary = lambda a: {("est_cost_usd" if k == "cost_usd" else k): a[k] for k in keep}  # noqa: E731
+    return {"ok": not problems, "traces": summary(t_all), "records": summary(_aggregate(agent)),
+            "per_case_gaps": gaps, "problems": problems, "notes": notes}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """python -m orchestrate.llm.usage <run_dir> ...: reconcile each run; exit 1 on any mismatch."""
+    import sys
+    ok = True
+    for d in (argv if argv is not None else sys.argv[1:]):
+        r = reconcile(d)
+        ok &= r["ok"]
+        print(json.dumps({"run_dir": str(d), **r}, indent=1))
+        print(f"{'MATCH' if r['ok'] else 'MISMATCH'}: {d} (cost is an estimate from the configured price table)")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

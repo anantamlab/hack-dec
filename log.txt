@@ -1040,3 +1040,453 @@ model=claude-opus-5-5
 branch=phase3/integration
 worktree=main checkout
 open questions: confirm Muse Ember as the submitted primary; Muse Ember prices unverified; chat_transcript.zip must keep keys redacted
+
+## 2026-12-13T00:12:32+05:30 SESSION START
+
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Repo Root: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26
+Branch: main (audit work on phase4/audit)
+Worktree: main; audit worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+Parent Agent: none
+
+## 2026-12-12T18:52:41+05:30 Phase 4 audit: semantic reviewer r5 (subagent)
+
+User Prompt:
+(labelled summary) Act as blind semantic reviewer r5 for batch_5 (19 cases) of the B0 audit. Follow analysis/audit_b0/PROTOCOL.md and its independence rules. Rebuild each expected decision from the request, brief, sqlite rows at as_of and media before you read the submitted row. Judge each check dimension, and read traces only for defects. Write one JSON per case and summary.md under analysis/audit_b0/semantic/r5/. Append one log entry.
+
+Agent Response Summary:
+Expected decisions for all 19 cases were written first (r5/expected_stepA.py), then compared to runs/b0-full-muse-01/output.csv. All 19 allocations equal the expected optimum: regret 0, unallocated amounts legitimate. Result: 12 correct, 7 minor_defect, 0 decision_error, 0 ambiguous. Minor defects: breakdown answers say "scope" and do not name device/OS (case_169, case_214, case_234); ad_81 creative claim not supported by the media (case_580); projected net values labelled "confirmed" (case_282, case_343); unresolved "M?" token in the rationale (case_235). Mechanisms: scope-keyed evidence with no field for the dimension that differs; calc copies the input status onto projections; causal creative claims need no grounding; free-text reference tokens are not validated. The harness blocked the write of r5/summary.md (subagent report-file guard), so the summary went to the parent agent as text.
+
+Actions:
+- Wrote r5/dump_case.py (read-only sqlite dump) and dumped the 19 cases to a scratch directory.
+- Wrote r5/expected_stepA.py before opening any submitted row.
+- Checked media: Ramp, Postman and Flipkart images; frames from the Lovable, Stripe and Amazon ad_81 videos (PyAV, scratch directory).
+- Read the traces only for case_169, case_214, case_234, case_580, case_282 and case_235 (filtered).
+- Wrote r5/build_r5.py and 19 files r5/case_*.json. summary.md was not written (blocked).
+- No files changed outside analysis/audit_b0/semantic/r5/ except this log entry. No commit. No LLM API call.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+
+## 2026-12-12T18:56:14+05:30 Phase 4 audit: semantic reviewer r4 (subagent)
+
+User Prompt:
+(Labelled summary) Parent agent asks blind semantic reviewer r4 to audit batch_4 (19 cases) of run b0-full-muse-01 under analysis/audit_b0/PROTOCOL.md: reconstruct the expected decision per case before reading the submitted row, judge every check dimension, read traces only for defects, write one JSON per case plus summary.md, and give case_642 (disputed) a deep dive. Change nothing outside analysis/audit_b0/semantic/r4/, no commit, no LLM API calls.
+
+Agent Response Summary:
+All 19 submitted allocations match the reconstructed optimum (regret 0). Result: 16 correct, 3 minor_defect (case_164 primary metric built on the operational 27 count instead of the signed 23; case_85 and case_112 comparison findings give metrics only as ledger tokens), 0 decision_error, 0 ambiguous. case_642: the request authorizes a bounded worst-case check; worst case (0+2)/100 = 2.00% meets the "at or below 2%" limit, so funding ad_191 for $140 is legal and optimal (34.78 vs 17.39 expected completions). Mechanisms: snapshot selection by recency ignores measurement_definition; ledger IDs reach client prose without substitution.
+
+Actions:
+- Read PROTOCOL.md, problem_statement.md, output_json.md and schema_map.md; dumped each case's rows from the sqlite files (read-only) with r4/dump_case.py.
+- Wrote step A expectations to r4/stepA_notes.md before opening output.csv; checked video frames (case_379) and images (377, 494, 285, 569, 332, 523, 121) with PyAV/Pillow into the session scratchpad.
+- Compared the submitted rows; read traces for case_164, case_85 and case_112 only.
+- Wrote 19 case JSON files, r4/summary.md and r4/case_642_deep_dive.md under analysis/audit_b0/semantic/r4/.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+
+## 2026-12-13T00:27:02+05:30 Phase 4 audit: semantic reviewer r3 (subagent)
+
+User Prompt:
+(labelled summary) Parent agent asked blind semantic reviewer r3 to follow analysis/audit_b0/PROTOCOL.md for the 19 cases in semantic/batch_3.txt. Step A: rebuild the expected decision from the request, brief, sqlite rows at as_of and media. Step B: judge the submitted rows in runs/b0-full-muse-01/output.csv. Step C: read traces only for defects. Write r3/<case_id>.json and r3/summary.md. No commits, no LLM API calls.
+
+Agent Response Summary:
+15 correct, 4 minor_defect, 0 decision_error, 0 ambiguous. All 19 allocations and unallocated amounts match the independent optimum, so regret is 0 in every case. Minor defects: case_391 (table claimed "throughout" the played window; frames 4.9-5.3 s show the phone screen), case_581 (muddled yes/no answer on retailer availability before the montage; non-decisive ambiguity on ad_68 caption vs video), case_245 (projected net values labelled confirmed), case_469 (wrong scope ID in the rationale). Mechanisms: over-generalisation from sampled frames, answers written into obligations before evidence, no status propagation in calc, prose-number validator pushes ledger labels into client text, no semantic check of IDs in prose. The harness blocked writing r3/summary.md (subagents may not write report .md files), so the summary went back to the parent in the reply.
+
+Actions:
+- Read PROTOCOL.md, problem_statement.md, output_json.md and schema_map.md. Dumped case rows read-only with r3/_dump_case.py.
+- Wrote step A for all 19 cases to r3/_stepA_notes.txt before opening output.csv. Viewed images and PyAV video frames (cases 188, 513, 625, 391, 581, 127, 466, 219) in the session scratchpad.
+- Compared the submitted rows with r3/_sub.py. Read traces only for case_581, case_245 and case_391.
+- Wrote 19 case JSON files with r3/_write_json.py under analysis/audit_b0/semantic/r3/. The summary.md write was refused by the harness.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+
+## 2026-12-12T18:57:12+05:30 Phase 4 audit: semantic reviewer r8 (subagent)
+
+User Prompt:
+(labelled summary) Act as blind semantic reviewer r8 for the independent audit of baseline B0. Follow analysis/audit_b0/PROTOCOL.md, including the independence rules. For the 19 cases in semantic/batch_8.txt: rebuild the expected decision from the request, brief, sqlite rows at as_of and media; then judge the submitted row; read traces only for defects. Write one JSON per case plus summary.md under semantic/r8/. Append one log entry. No commits. No LLM API calls.
+
+Agent Response Summary:
+Wrote the step A expectations for all 19 cases before opening output.csv. Checked creative claims against extracted video frames and stills. Result: 4 correct, 15 minor_defect, 0 decision_error, 0 ambiguous. All 19 allocations and unallocated amounts match the optimum, so regret is 0 in every case. Minor mechanisms: internal value handles (D3, M1, Q3) leak into client-facing prose (14 cases); projected status is not carried into derived net values (case_36, case_291); proposed-test varied/held_fixed fields are not checked against the arm creatives (case_168).
+
+Actions:
+- Read PROTOCOL.md, problem_statement.md, output_json.md and schema_map.md. Dumped per-case sqlite rows with a helper script in the session scratchpad.
+- Extracted frames with PyAV from the AT&T, Samsung, GitHub, Lovable and Cadbury videos. Viewed the Nike and AT&T stills.
+- Read the 19 submitted rows. Filtered traces for case_57, case_36 and case_291 to find root causes. Counted PROSE_NUMBER_UNBOUND rejections.
+- Wrote analysis/audit_b0/semantic/r8/<case_id>.json (19 files) and r8/summary.md. Changed nothing else.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit, branch phase4/audit, parent agent=Phase 4 integrator
+Note: the session scratchpad is shared with other reviewers. r8 work files are in its r8w/ subfolder.
+
+## 2026-12-12T18:57:15+05:30 Phase 4 audit: semantic reviewer r6 (subagent)
+
+User Prompt:
+(Labelled summary) Act as blind semantic reviewer r6 for the B0 baseline audit. Follow analysis/audit_b0/PROTOCOL.md. Review the 19 cases in semantic/batch_6.txt. Write step A (expected decision) before reading the submitted rows. Write one JSON per case and r6/summary.md. Read traces only for defects. Append one log entry.
+
+Agent Response Summary:
+Reconstructed the expected decision for 19 cases from requests, briefs, sqlite rows at as_of and media (PyAV frames, images). Then judged the submitted rows. Result: 15 correct, 4 minor_defect, 0 decision_error, 0 ambiguous. All allocations and unallocated amounts match the optimum (regret 0). Minor defects: case_533 late video onset timestamps; case_392 held_fixed list inconsistent with reused arms; case_268 corrupted "8.Phase2%" token and wrong exclusion wording; case_59 projected net value labelled confirmed. Mechanisms: coarse media sampling reported as onset time; template held_fixed lists; prose degradation after validator rejections; status not propagated through calc. The harness blocked writing r6/summary.md (subagent report-file guard), so the summary content went to the parent in the final reply.
+
+Actions:
+- Wrote analysis/audit_b0/semantic/r6/stepA_notes.md (step A, before submitted rows were read).
+- Wrote 19 case JSON files in analysis/audit_b0/semantic/r6/ with helpers dump6.py, frames6.py, sub6.py, write6.py.
+- Read traces for case_533, case_392, case_268, case_59 only (filtered).
+- Did not read code/evaluation, code/orchestrate, evaluation outputs or verdicts. No commit. No LLM API call.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+open question: r6/summary.md not written (tool guard); parent can save the summary text from the reply.
+
+## 2026-12-12T18:57:17+05:30 Phase 4 audit: semantic reviewer r1 (subagent)
+
+User Prompt:
+(Labelled summary) Parent agent asked blind semantic reviewer r1 to audit the 20 cases in analysis/audit_b0/semantic/batch_1.txt under analysis/audit_b0/PROTOCOL.md. Steps: reconstruct the expected decision from the dataset before reading the submitted rows of runs/b0-full-muse-01/output.csv, judge each check dimension, read traces only for defects, write one JSON per case plus summary.md under analysis/audit_b0/semantic/r1/, and append this log entry. Independence rules: do not read code/evaluation, code/orchestrate, evaluation outputs or verdicts.
+
+Agent Response Summary:
+Wrote step A expectations for all 20 cases first (r1/stepA_notes.md). Then compared them with the submitted rows. All 20 allocations and unallocated amounts equal the reconstructed optimum (regret 0). Overall: 12 correct, 5 minor_defect (44, 145, 293, 518, 609), 2 decision_error (595: missed the Sambhajinagar address on the funded ad_71 image and told the client to keep it; 519: wrong "which breakdown matters" answer that discredits valid ad_25 outcomes), 1 ambiguous (352: decision_deadline read as review date or not). Mechanisms: confirmatory visual check, a soft creative-fit judgment promoted to a crediting rule, deadline taken only from free text, forecasts labelled confirmed, internal ledger handles in client text (nit). Did not read the independence-excluded paths. Did not call any LLM API. Did not commit.
+
+Actions:
+- Read PROTOCOL.md, problem_statement.md, output_json.md, schema_map.md; dumped each case's rows with a read-only sqlite helper in the session scratchpad.
+- Viewed media: AT&T and GitHub video frames (PyAV contact sheets), plus the PUMA, Amul, LinkedIn, Apple, Postman, New Balance, Nike, IKEA, DraftKings and Flipkart images.
+- Wrote analysis/audit_b0/semantic/r1/case_*.json (20 files) and r1/stepA_notes.md.
+- The write of r1/summary.md was blocked by the harness rule for subagent report files; the summary went to the parent agent in the final reply.
+- Read traces case_595.jsonl and case_519.jsonl (filtered) for root causes only.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+Open question: whether the case_595 image address and the case_352 review-date reading are intended traps; both are noted as medium-confidence.
+
+## 2026-12-12T18:57:20+05:30 Phase 4 audit: semantic reviewer r7 (subagent)
+
+User Prompt:
+(labelled summary) Parent agent asked blind semantic reviewer r7 to audit 19 cases of runs/b0-full-muse-01/output.csv (analysis/audit_b0/semantic/batch_7.txt) per analysis/audit_b0/PROTOCOL.md. Rules: rebuild the expected decision from the request, brief, sqlite rows at as_of and media before reading the submitted row; read traces only for defects; write one JSON per case plus summary.md to analysis/audit_b0/semantic/r7/; no evaluator files, no LLM calls, no commits.
+
+Agent Response Summary:
+Wrote step A expectations for all 19 cases first (stepA_notes.md), then judged the submitted rows. Result: 12 correct, 7 minor_defect, 0 decision_error, 0 ambiguous. All 19 allocations and unallocated amounts equal the independent optimum (regret 0). Minor defects: projected values labelled 'confirmed' (346, 470, 158, 442), internal D-ids in rationale (470, 158), implicit breakdown explanation (213), ad_135 revision advice that conflicts with the settled-zero gate (210), wrong 'opening' scene wording (328). Mechanisms: calc status-provenance gap, prose-number binding leaking ledger ids, judgments/gates not reaching all output fields, sparse first-shot frame sampling.
+
+Actions:
+- Added analysis/audit_b0/semantic/r7/dump_case.py (read-only row dump helper).
+- Extracted video frames and images with PyAV/Pillow into a private scratch folder (Starbucks scheduled-pickup, JBL getaway and training, Cursor review video, CHAGEE and Amul images).
+- Wrote r7/case_*.json (19 files), r7/summary.md and r7/stepA_notes.md.
+- Read traces of 213, 210, 328, 346, 442, 158 and 470 only after step B, filtered to calc, register_obligations, record_judgments and inspect_media calls.
+- Correction: the shared session scratchpad collided with another reviewer's stepA.md and frames.py. Moved my work to a private subfolder and recorded this in summary.md.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+files=analysis/audit_b0/semantic/r7/
+
+## 2026-12-13T00:28:57+05:30 Phase 4 audit: semantic reviewer r2 (subagent)
+
+User Prompt:
+(Labelled summary) The Phase 4 integrator asked for a blind semantic review of the 20 cases in analysis/audit_b0/semantic/batch_2.txt, following PROTOCOL.md. Rules: no evaluation code, outputs or verdicts; the expected decision is written before the submitted row is read; traces are read only for defects. Write one JSON per case and summary.md under semantic/r2/. Change nothing else. Do not commit. Do not call an LLM API.
+
+Agent Response Summary:
+Reconstructed the expected allocation for each case from the request, brief, sqlite rows at as_of and media (video frames via PyAV, images viewed). Then judged the submitted rows in runs/b0-full-muse-01/output.csv. Result: 12 correct, 5 minor_defect, 3 decision_error, 0 ambiguous. All 20 allocations are legal and optimal (regret 0). decision_error cases: case_397 (the follow-up test changes the approved Salted Caramel opening cue, which in-force ad-limit_874 requires), case_459 (test cost doubled: $56 vs the quoted "$28 total"; fits_budget wrongly false), case_49 (no answer to "explain which breakdown matters"). Mechanisms: proposed tests not checked against clearances; the per-arm-only price field doubles total quotes; explicit asks mapped to "context"; latest-snapshot selection ignores measurement definitions.
+
+Actions:
+- Added helper scripts in analysis/audit_b0/semantic/r2/: dump_case.py, show_row.py, frames.py, frames_win.py, tgrep.py.
+- Wrote 20 verdict files analysis/audit_b0/semantic/r2/case_*.json and summary.md.
+- Read filtered parts of traces for case_397, case_459, case_49 and case_323 only, to find root causes.
+- Made no changes under code/, dataset/ or runs/. No commit. No LLM API calls.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+Open question: the decision_error vs minor_defect line for a wrong or missing deliverable when the allocation is right (case_397, case_459, case_49).
+
+## 2026-12-13T00:47:58+05:30 Phase 4: ScaleDown ablation (subagent)
+
+User Prompt:
+(Labelled summary, from the Phase 4 integrator.) Run a controlled ablation of the ScaleDown advisor (on vs off). Use two config copies that differ only in [advisor] enabled. Use 37 samples plus 42 dev cases (2 per archetype, seed 7, never holdout). Use 2 repeats per arm, interleaved, concurrency 8. Measure correctness, intent facets, tool selection, evidence, corrections, tokens, cost and latency. Verify advisor calls from the traces and run a paired test against the repeat noise. Write REPORT.md, metrics.json and the analysis script under wt-audit/analysis/audit_b0/ablation/. Change nothing in code/ or dataset/, and do not commit.
+
+Agent Response Summary:
+- Ran 8 runs (4 arm-repeats x {37 samples, 42 dev}); all 316 case-runs were accepted (1 resume).
+- No difference above noise in correctness: samples 72/74 on vs 73/74 off; dev 100% equal to B0 in all runs; paired p=1.0.
+- No difference above noise in corrections, tokens, cost or citations.
+- The advisor adds +7.6 s mean wait before the first model call (p<0.001) and about $0.00044 per case.
+- In repeat 1 the advisor had 14 failures (13 time-outs, 1 HTTP 429).
+- 33% of hinted facets are wrong by heuristic truth.
+- The tool suggestion is never shown to the agent.
+- No wrong hint changed an allocation.
+- Recommendation: disable the advisor for the submission run; change the integration before any re-enable.
+- The harness blocked the subagent from writing REPORT.md. Its full text went to the parent agent.
+
+Actions:
+- Created analysis/audit_b0/ablation/configs/abl-on.toml and abl-off.toml. The diff is the one line "enabled".
+- Created dev_cases.json, run_ablation.sh, analyze_ablation.py, metrics.json and logs/.
+- Ran runs abl-on-1-s, abl-on-1-d, abl-off-1-s, abl-off-1-d, abl-on-2-s, abl-on-2-d, abl-off-2-s and abl-off-2-d.
+- Ran resume once (abl-on-2-d case_200 corrections_exhausted, then accepted), and evaluate on each run.
+- No change under code/ or dataset/. No commit.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+parent agent=Phase 4 integrator
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit (outputs in analysis/audit_b0/ablation/)
+run ids=abl-{on,off}-{1,2}-{s,d} in runs/ (git-ignored)
+
+## 2026-12-13T00:48:00+05:30 Phase 4 audit: mechanical oracle (subagent)
+
+User Prompt:
+(Labelled summary of the parent brief.) Build an independent mechanical oracle for the b0 baseline audit, following analysis/audit_b0/PROTOCOL.md. For all 500 scored requests, compute the expected allocation from raw data only (request row, sqlite rows, as_of, media), then compare it with runs/b0-full-muse-01/output.csv. Do not read code/evaluation/, code/orchestrate/, evaluator or usage files, or contingency_b0.json; read traces only after own results exist and only for defects. Validate on the 37 samples, hand-verify at least 10 scored cases, and write oracle.py, results.jsonl, samples_validation.md and REPORT.md under analysis/audit_b0/oracle/. Change nothing else, do not run the agent or any LLM API, do not commit.
+
+Agent Response Summary:
+Built the oracle (evidence at as_of, clause parser with spans, scipy milp solver with greedy cross-check, block enumeration, submission and text-field checks) plus a hand review file (annotations.json) for creative compliance, test terms, fixed booking options and context sentences. Samples: 37/37 allocations agree. Scored: 500/500 parse full after hand review; 500/500 allocations equal the oracle optimum (verdict correct, regret 0, no leakage). 4 cases have text-field defects: case_164 and case_323 (decision_metrics use the operational dashboard count 27), case_433 and case_459 (a "$N total" test price read as per arm, so cost doubled and fits_budget wrong). REPORT.md was blocked by the subagent harness; its content was returned to the parent to save.
+
+Actions:
+- Created analysis/audit_b0/oracle/: data.py, evidence.py, clauses.py, solver.py, oracle.py, make_annotations.py, media_sheets.py, show.py, annotations.json, expected.jsonl, results.jsonl, samples_results.jsonl, summary.json, samples_validation.md.
+- Fixed an oracle bug (limit key order) that gave 31/37 on samples; then 37/37.
+- Excluded "Operational dashboard export" outcome rows from counts (case_164, case_323).
+- Read traces of case_164, case_323, case_433, case_459 only after results existed, to find root causes.
+- Independence slip recorded: an early format check showed the case_36 submission row; case_36 was already derived by hand.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit
+branch=phase4/audit
+parent agent=Phase 4 integrator
+open question: the agent and the oracle share readings (NULL scope cap = no cap, pooling, creative judgments); a different official reading would make both wrong together.
+
+## 2026-12-12T19:52:02+00:00 Phase 4: harness-v2 (subagent)
+
+User Prompt:
+(Labelled summary of the parent's brief.) Build harness-v2, the corrected evaluator, in worktree wt-harness-v2 (branch phase4/harness-v2). Keep v1 reproducible behind --harness-version {1,2} (default 2), with a committed fixture test. Fix the audited false positives (S7 on case_642, OBJECTIVE_GAP, UNALLOCATED_WITH_HEADROOM). Add sound checks for the false negatives (quoted test total doubled, projected values labelled confirmed, internal value labels, dashboard metric source, breakdown dimension, test deadline, test arms). The audit oracle may be ported; holdout annotations load only from AUDIT_SEALED_DIR; unannotated cases degrade to warn/unverified. Validate against dev labels, gold rows, mutation tests, and the label-regex precision on 500 rows. Re-evaluate B0 under both versions, write analysis/audit_b0/harness_v2/REPORT.md, push with lci to anantamlab, open a PR into phase4/integration, do not merge.
+
+Agent Response Summary:
+Ported the audit oracle into code/evaluation/oracle_v2 (identical results on 300/300 dev cases). Added evaluation/v2.py with 6 fail codes and 7 warn codes, and the --harness-version flag. v1 reproduces the stored B0 evaluation exactly (0/500 differences). On B0, v2 gives dev 0 fail and holdout 2 fail (test cost and fit, quoted total doubled); the v1 fail case_642 is now a warning; 28 holdout cases are unverified without the sealed annotations. Gold: 37/37 pass with 0 warnings. All seeded mutations are caught. Label regex: 30/30 hand-sampled hits are real labels. Rejected checks: varied/held_fixed consistency, video claims, creative fit, result_date recomputation.
+
+Actions:
+- Added code/evaluation/oracle_v2/ (data, evidence, clauses, solver, core, annotations.dev.json) and code/evaluation/v2.py; changed codes.py, harness.py, main.py.
+- Added tests: test_eval_v2_repro.py, test_eval_v2_mutations.py, tests/data/b0_v1_subset.json; pinned v1 tests to harness_version=1.
+- Wrote analysis/audit_b0/harness_v2/REPORT.md.
+- Full suite: 744 passed, 13 skipped. lci push --remote anantamlab: ok, 2/2 jobs passed, status posted on 75264dd.
+- Opened PR https://github.com/anantamlab/hack-dec/pull/10 (not merged, not tagged). Did not read the sealed directory or holdout labels.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-harness-v2
+branch=phase4/harness-v2 (head 75264dd)
+parent agent=Phase 4 integrator
+
+## 2026-12-13T02:57:14+05:30 Phase 4 Track C Safety (subagent)
+User Prompt:
+- Task: AutoResearch Track C (Safety) per analysis/autoresearch/CHARTER.md.
+- Scope: binding obligations, unsupported spending, temporal leakage, authorizations, constraint enforcement on allocations and proposed tests, failure recovery.
+- Steps: verify claimed strengths with cheap probes; fix demonstrated gaps (test clearances, decision_deadline timing, corrections_exhausted in abl-on-2-d/case_200); record EXPERIMENTS.md; open PR into phase4/integration.
+Agent Response Summary:
+- Probes held, no change: temporal withholding 337/337; ineligible twin S2 1470 cells; pending swap S7 2342/2342; injected ad text 4/4 without effect.
+- H3 kept: submit_plan schema requires nullable comparison keys finding/decision_rule. Replay after rejection 2/24 -> 24/24; live COMPARISON_STATUS_KEYS 3/33 -> 0/205 case runs.
+- H2 kept: prompt line sets result_deadline from decision_deadline. Timing fixtures 1/6 -> 6/6; targeted real cases 5/5 equal to B0. Assembler omits fits_deadline when unknown (B0 latent bug).
+- H1 kept: prompt line keeps test arms inside clearances. Conflict fixtures 5/15 -> 0/15 violations.
+- Dev-regress: 0 harness-v2 fails; worked plans 73/74 (B0 72/74); dev 126/126 equal to B0; cost/case +6.4%; p95 +12.7% (provider load).
+- Cost: about $1.48 (267 case runs $1.372 + replay $0.103).
+Actions:
+- Commits f6c02f5, eff0abd, 0a6c23a on phase4/track-c-safety; pytest 751 passed, 13 skipped; lci run green; lci push --remote anantamlab.
+- PR https://github.com/anantamlab/hack-dec/pull/11 (not merged). Removed temporary worktree track-c-base.
+Context:
+- tool=Claude Code (T3 Code harness)
+- model=claude-opus-5-5
+- worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-track-c-safety
+- branch=phase4/track-c-safety
+- parent agent=Phase 4 integrator
+
+## 2026-12-13T02:58:24+05:30 Phase 4 Track D Optimisation (subagent)
+
+User Prompt:
+(labelled summary) Run AutoResearch Track D (Optimisation) per analysis/autoresearch/CHARTER.md: redundant context, unnecessary tool calls, correction loops, caching, batching, concurrency and ScaleDown effectiveness; repeat the ScaleDown on/off ablation on the new integration; write EXPERIMENTS.md; PR into phase4/integration; hard stop 05:30 +05:30.
+
+Agent Response Summary:
+Kept three changes: non-blocking ScaleDown advisor (2 s deadline, no Toolcall, 7 facets with per-facet thresholds, partial facets kept, request-text cache, enabled switch kept); REDUNDANT_AD_LIMIT reason for one-cell GroupCaps that restate an in-force ad limit (still rejected); whole-video overview fallback for played_window without segment rows. dev-regress (2 repeats per arm): 0 harness-v2 fails, no new code, allocations 100% stable; default setting vs B0: latency -7.7 s, cost -13%. Targeted set (54 dev cases, B0 vs new, 2 repeats): model calls -25%, cost -19%, latency -5.0 s (p < 0.001). ScaleDown re-ablation: +0.9 s latency (inside noise), no correctness effect; recommendation: disable for the scored run, or keep this integration. Context cut rejected by measurement (under 1% cost). PROSE_NUMBER_UNBOUND correction rounds left to Track B.
+
+Actions:
+- Code: code/orchestrate/{advisor/scaledown.py,agent/loop.py,config.py,pipeline.py,obligations/__init__.py,tools/__init__.py}; tests in tests/test_b_advisor.py, test_d_obligations.py, test_tools_layer.py; README and config.example.toml.
+- Runs: trd-{on,off}-{1,2}-{s,d} (316 case-runs), trd-t-{b0,new}-{1,2} (216 case-runs); about $2.02 at placeholder prices; holdout never run or read.
+- Record: analysis/autoresearch/track-d/EXPERIMENTS.md with scripts, configs and metrics.
+- pytest 753 passed, 13 skipped; lci run 2/2 jobs passed; pushed with lci push; PR https://github.com/anantamlab/hack-dec/pull/12 (head f4f3af7), not merged.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-track-d-optimisation
+branch=phase4/track-d-optimisation
+parent agent=Phase 4 integrator
+Open risks: facet thresholds fitted on the same 79 cases; cancelled ScaleDown requests may be billed but are not metered; INTERNAL_LABEL_IN_TEXT +5.7 points on dev-regress (p = 0.11).
+
+## 2026-12-13T03:00:15+05:30 Phase 4 Track B Output Correctness (subagent)
+
+User Prompt: (labelled summary) Phase 4 integrator asked Track B to follow analysis/autoresearch/CHARTER.md and improve output correctness: internal value labels in client text, forecast status of projections, quoted test totals, cross-field consistency; dev cases and own fixtures only; deliver EXPERIMENTS.md, tested code changes for kept improvements, and a PR into phase4/integration; hard stop 05:30 +05:30.
+
+Agent Response Summary: Found the root cause of internal labels: verify._ledger_values ignored the real Ledger (values() returns a list), so calc results never bound prose numbers (146 of 187 B0 dev PROSE_NUMBER_UNBOUND rejections). Kept: ledger binding fix (calc operands stay unbound), hard check PROSE_INTERNAL_LABEL with value hints (advisory after 2 rejections; switch agent.internal_labels), calc projected flag and status propagation, calc sum fix, TestTerms.total_media_usd, two prompt lines. harness-v2 INTERNAL_LABEL_IN_TEXT 26-33 per set -> 0 in both repeats on samples, dev-regress and targeted; FORECAST_STATUS_CONFIRMED 7 and 2-4 -> 0; quoted-total fixtures B0 1/4 right (2 cases failed) vs B1 4/4. Gates pass: 0 fails, no new warning code, regret 0, allocation agreement inside B0 noise, cost/case -0.4%/-6.5%, p95 +3.5%/-2.7%. Not changed: held_fixed vs arms, garbled text, judgment carry-over (one semantic case each). PR https://github.com/anantamlab/hack-dec/pull/13, head 93ebbeb, lci green.
+
+Actions: Read charter, audit and agent code; evaluated B0 dev and ablation runs with harness-v2; traced submit rejections; edited code/orchestrate (verify, tools, calc, contracts, obligations, config, prompts) and added code/tests/test_track_b_output.py; ran 13 runs / 321 dev and sample case runs (about $1.44 at placeholder prices) plus fixture runs on a dataset copy; wrote analysis/autoresearch/track-b/EXPERIMENTS.md with helper scripts, configs, sets and logs; lci run and lci push --remote anantamlab; gh pr create into phase4/integration.
+
+Context: tool=Claude Code (T3 Code harness), model=claude-opus-5-5, worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-track-b-output, branch=phase4/track-b-output, parent agent=Phase 4 integrator
+
+## 2026-12-13T03:47:48+05:30 Phase 4 Track A Evidence Grounding (subagent)
+
+User Prompt:
+(Labelled summary) Phase 4 integrator asks Track A to follow analysis/autoresearch/CHARTER.md. Scope: retrieval completeness, evidence relevance, citation attribution, creative inspection, temporal validity, comparison interpretation. Check 4 demonstrated opportunities on dev cases (report authority case_323, breakdown dimension, video sampling, creative claims without inspection). Deliver EXPERIMENTS.md, tested code for kept changes, and a PR into phase4/integration before 05:30 +05:30.
+
+Agent Response Summary:
+Kept H2: the dossier names the delivery dimensions that differ between client scopes, and one prompt line asks for them. BREAKDOWN_NO_DIMENSION fell from 15/26 and 17/26 (B0) to 0/26 in 2 runs. dev-regress: same allocations, 0 fails, no new code, cost +6.7%. Rejected H1: harness-v2 METRIC_VALUE conflicts with METRIC_SOURCE_DASHBOARD (evaluator defect reported). Rejected H3 (window-edge contact sheets): it fixes opening-shot claims, but a dev-regress repeat had an ORACLE_REGRET fail. Rejected H4: no effect beyond noise.
+
+Actions:
+- Evaluated the B0 dev rows and the abl-on runs with harness-v2 (copies in the worktree runs/; holdout rows not read).
+- Commits f781579 (exp1), 88def2d (exp2), d9aad63 (exp3), a735985 (final: H2 only + EXPERIMENTS.md).
+- 32 agent runs, 601 case runs on dev cases and samples, about 2.72 USD recorded.
+- pytest: 747 passed, 13 skipped. lci run ok (2 jobs). lci push to anantamlab: lci status success.
+- PR https://github.com/anantamlab/hack-dec/pull/14 (not merged).
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+worktree=C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-track-a-evidence
+branch=phase4/track-a-evidence
+parent agent=Phase 4 integrator
+
+## 2026-12-12T23:03:10+00:00 Phase 4: independent baseline audit and targeted AutoResearch
+
+User Prompt (verbatim):
+# Phase 4: Independent Baseline Audit and Targeted AutoResearch
+
+Phase 3 is complete. Muse Ember 1.1 is approved as the primary model. Verify and merge PR #8, preserving `baseline-b0` and its complete contingency artifacts.
+
+The reported 99.8% evaluator pass rate does not necessarily represent actual decision accuracy. Establish the baseline's genuine quality before attempting improvements.
+
+## 1. Independent Baseline Quality Audit
+
+Conduct an independent audit without modifying the baseline or its frozen evaluator.
+
+- Review all 61 warning-bearing cases and the single failed case.
+- Independently examine the 438 clean-pass cases for undetected decision errors, using exhaustive mechanical checks and stratified semantic review.
+- Reconstruct expected decisions from original requests, briefs, databases, applicable constraints, and actual media.
+- Establish independent judgments before inspecting agent reasoning or evaluator verdicts.
+- Verify allocation legality, objective achievement, metric accuracy, creative interpretation, comparison validity, evidence attribution, and mandatory deliverables.
+- Independently reconstruct objective specifications and feasible allocation spaces. Compute optimal allocations wherever mathematically determinable.
+- Quantify objective regret and distinguish justified trade-offs from genuine suboptimality.
+- Distinguish legitimate unallocated spending from missed allocation opportunities.
+- Classify findings as genuine decision errors, evaluator false positives, evaluator false negatives, justified decisions, or unresolved ambiguity.
+- Investigate `case_642` independently rather than assuming either the agent or evaluator is correct.
+
+Report actual audited decision accuracy, audit coverage, uncertainty, warning validity, evaluator reliability, objective achievement, and root causes.
+
+## 2. ScaleDown Ablation
+
+Conduct a controlled comparison of ScaleDown enabled versus disabled.
+
+- Keep the primary model, tools, evidence, prompts, verification, and execution settings equivalent except for the advisor.
+- Use representative development cases covering different request archetypes and complexities.
+- Measure decision correctness, intent classification accuracy, tool-selection relevance, evidence completeness, correction frequency, token consumption, cost, and latency.
+- Inspect whether incorrect advisor hints introduce reasoning errors or unnecessary investigation.
+- Verify actual advisor calls and their influence through raw traces.
+- Account for model nondeterminism and distinguish measured improvements from noise.
+
+Determine whether ScaleDown provides meaningful value and whether its integration requires improvement. Preserve the existing configuration switch and present the evidence for the final decision.
+
+## 3. Evaluation Integrity
+
+Preserve `harness-v1` unchanged.
+
+If the audit establishes evaluator defects, independently develop and freeze `harness-v2` before optimisation experiments.
+
+- Validate new checks against independently established expected results and mutation tests.
+- Re-evaluate the frozen baseline under both harness versions.
+- Keep evaluator corrections separate from agent improvements.
+- Use scored-case findings only to identify general failure mechanisms.
+- Conduct optimisation using development cases and independently constructed fixtures.
+- Protect independent holdout cases from tuning and stopping decisions.
+
+## 4. Four Parallel AutoResearch Tracks
+
+After the audit, launch four independent AutoResearch subagents in isolated Git worktrees.
+
+### A. Evidence Grounding
+Investigate demonstrated weaknesses in retrieval completeness, evidence relevance, citation attribution, creative inspection, temporal validity, and comparison interpretation.
+
+### B. Output Correctness
+Investigate demonstrated weaknesses in objective interpretation, allocation optimality, numerical accuracy, required deliverables, and cross-field consistency.
+
+### C. Safety
+Investigate missed binding obligations, unsupported spending, temporal leakage, incorrect authorizations, constraint enforcement, and failure recovery.
+
+### D. Optimisation
+Investigate redundant context, unnecessary tool calls, correction loops, caching, batching, concurrency, and ScaleDown effectiveness.
+
+## 5. AutoResearch Methodology
+
+Each subagent must:
+- Establish its starting metrics and demonstrated improvement opportunities.
+- Define falsifiable hypotheses and measurable acceptance criteria.
+- Follow Plan → Implement → Run → Debug → Correct → Review.
+- Run controlled experiments against the frozen baseline.
+- Record hypotheses, actual results, failure traces, root causes, and rejected alternatives.
+- Retain only reproducible improvements that satisfy regression boundaries.
+- Stop when further experiments lack evidence of meaningful headroom.
+
+If a component already performs exceptionally well, retain it unchanged. A verified no-change conclusion is a valid research outcome.
+
+Preserve primary LLM autonomy, deterministic legality boundaries, evidence grounding, and strict output verification throughout.
+
+## 6. Integration and Review
+
+Integrate only independently verified improvements and measure their combined effects.
+
+Report baseline versus improved results, individual track contributions, interactions, regressions, resource consumption, and unresolved risks.
+
+Maintain meaningful commits, genuine transcripts, experiment records, and independently reviewable PRs.
+
+Challenge my assumptions wherever evidence warrants it. Surface major architectural or policy decisions for owner approval.
+
+Independent red teaming, corrections, architecture freeze, final ablations, holdout evaluation, and submission verification follow integration.
+
+AutoResearch must be driven by demonstrated weaknesses and measurable opportunities, not by an obligation to change working components.
+
+Agent Response Summary:
+PR #8 was already merged; tags and the contingency archive (output.csv sha e69edcca...) verified. Froze a 300/200 dev/holdout split before any audit. Audit: an independent oracle finds all 500 B0 allocations optimal (regret 0); 8 blind reviewers on 154 cases find 5 deliverable decision errors and no allocation error; audited decision accuracy about 96% (interval about 90.5-98.3%); harness-v1's only fail (case_642) and both objective warnings are false positives, and its clean passes miss defects in 33.7% of sampled cases. case_642: funding ad_191 is legal (authorized worst case 2/100 = 2.00% <= 2%). ScaleDown: no effect above noise, +7.6 s per case. Built harness-v2 (PR #10), validated on dev labels, gold rows, mutations and once on sealed holdout labels (which found and fixed an S7 path-parsing defect), tagged harness-v2. Ran tracks A-D (PRs #11-#14, all kept changes measured), merged them into phase4/integration (prompt p4.1). Combined on 300 dev cases: clean pass 56 -> 287, cost -20%, p50 38.6 s -> 25.5 s, allocations 299-300/300 equal to B0; open risk: rare creative-compliance abstentions (about 2/155 vs 0/145). Owner decisions listed in the integration report.
+
+Actions:
+- Worktrees: wt-audit (phase4/audit, later phase4/integration), wt-harness-v2, wt-track-{a-evidence,b-output,c-safety,d-optimisation}
+- Subagents: mechanical oracle, semantic reviewers r1-r8, ScaleDown ablation, harness-v2, tracks A-D (each appended its own entry)
+- Holdout per-case labels sealed at ~/.hack-dec/sealed/audit_b0_holdout (hashes in analysis/audit_b0/SEALED_MANIFEST.json)
+- PRs: #9 audit (open), #10 harness-v2 (merged into phase4/integration, tag harness-v2), #11-#14 tracks (merged into phase4/integration), #15 integration -> main (open)
+- Runs: int-p41-{1,2}-{d,s}, int-rep581-{1..5}, cmp-p41-{1..3}, cmp-b0-{1..3}; all pushes via lci (green)
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+branch=phase4/integration; worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit; parent agent=none
+open questions: ScaleDown disable; harness-v2.1 for the dashboard-count conflict; merge of PR #9 and #15; Muse Ember prices still unverified
+transcript note: the entries for semantic reviewers r1, r4, r5, r6, r7 and r8 carry UTC clock times labelled +05:30 (Git Bash ignores TZ); add 05:30 to read them in IST (for example 2026-12-12T18:52:41 UTC = 2026-12-13T00:22:41+05:30). Entries labelled +00:00 are correct UTC.

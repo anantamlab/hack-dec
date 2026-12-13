@@ -1,0 +1,180 @@
+{
+ "all_sheet_calls": {
+  "calls": 372,
+  "calls_with_miss": 149,
+  "shots_in_scope": 2288,
+  "shots_missed": 769,
+  "uniform12_missed": 519,
+  "shot8_missed": 652,
+  "calls_scope_gt8": 71,
+  "missed_shot_ms_median": 933,
+  "check_uniform8_equals_trace": 372
+ },
+ "played_window_with_window": {
+  "calls": 150,
+  "calls_with_miss": 20,
+  "shots_in_scope": 377,
+  "shots_missed": 20,
+  "uniform12_missed": 20,
+  "shot8_missed": 0,
+  "calls_scope_gt8": 0,
+  "missed_shot_ms_median": 67.0,
+  "check_uniform8_equals_trace": 150
+ },
+ "whole_video": {
+  "calls": 222,
+  "calls_with_miss": 129,
+  "shots_in_scope": 1911,
+  "shots_missed": 749,
+  "uniform12_missed": 499,
+  "shot8_missed": 652,
+  "calls_scope_gt8": 71,
+  "missed_shot_ms_median": 933,
+  "check_uniform8_equals_trace": 222
+ },
+ "compliance_runs": {
+  "calls": 120,
+  "calls_with_miss": 39,
+  "shots_in_scope": 535,
+  "shots_missed": 105,
+  "uniform12_missed": 51,
+  "shot8_missed": 80,
+  "calls_scope_gt8": 20,
+  "missed_shot_ms_median": 1440,
+  "check_uniform8_equals_trace": 120
+ },
+ "case_run_union": {
+  "case_runs": 289,
+  "with_miss": 118,
+  "shots": 1899,
+  "missed": 669,
+  "used_times_or_crop": 24
+ },
+ "per_video_calls_scope_missed": {
+  "automate-release-notes-11232696538": [
+   19,
+   19,
+   0
+  ],
+  "bring-your-phone-video-10014348860": [
+   15,
+   45,
+   0
+  ],
+  "calico-critters-country-home-15895": [
+   20,
+   300,
+   140
+  ],
+  "calico-critters-cozy-cottage-15407": [
+   18,
+   162,
+   36
+  ],
+  "coastal-quietcomfort-headphones-45": [
+   10,
+   60,
+   0
+  ],
+  "creme-bars-15s-1419606686685883.mp": [
+   10,
+   75,
+   25
+  ],
+  "creme-bars-6s-1071196952278470.mp4": [
+   11,
+   34,
+   6
+  ],
+  "demo-first-review-1533986461599660": [
+   14,
+   47,
+   0
+  ],
+  "festive-plans-1-1141689365129194.m": [
+   18,
+   72,
+   0
+  ],
+  "festive-plans-2-4732549503647523.m": [
+   20,
+   80,
+   0
+  ],
+  "fold8-keep-group-chats-11270730498": [
+   12,
+   100,
+   24
+  ],
+  "fold8-quick-share-2640137879781161": [
+   29,
+   188,
+   27
+  ],
+  "get-paid-without-code-956203527035": [
+   19,
+   65,
+   28
+  ],
+  "grocery-feeding-a-household-107596": [
+   16,
+   65,
+   11
+  ],
+  "grocery-fiber-staples-165159221650": [
+   13,
+   71,
+   8
+  ],
+  "one-patch-every-repo-1029248403561": [
+   4,
+   4,
+   0
+  ],
+  "payment-and-rewards-11548332369436": [
+   2,
+   4,
+   0
+  ],
+  "review-agent-work-faster-159476678": [
+   14,
+   71,
+   0
+  ],
+  "scheduled-pickup-1094349916323568.": [
+   24,
+   82,
+   0
+  ],
+  "secret-santa-jeff-6s-1654608049659": [
+   6,
+   6,
+   0
+  ],
+  "secret-santa-shushing-santa-10s-44": [
+   3,
+   3,
+   0
+  ],
+  "share-a-payment-link-1683921193299": [
+   18,
+   74,
+   24
+  ],
+  "soundgear-sisters-getaway-11485977": [
+   5,
+   250,
+   210
+  ],
+  "soundgear-sisters-training-1022795": [
+   26,
+   332,
+   214
+  ],
+  "tools-that-fit-15s-267135284326791": [
+   26,
+   79,
+   16
+  ]
+ }
+}

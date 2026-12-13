@@ -1,0 +1,444 @@
+{
+ "hard_25": {
+  "fps": "25",
+  "n_frames": 168,
+  "truth": [
+   {
+    "frame": 40,
+    "kind": "hard"
+   },
+   {
+    "frame": 70,
+    "kind": "hard"
+   },
+   {
+    "frame": 125,
+    "kind": "hard"
+   },
+   {
+    "frame": 128,
+    "kind": "hard"
+   }
+  ],
+  "pts_vs_index_ms_max": 0.0,
+  "numpy": {
+   "cuts": [
+    40,
+    70,
+    125
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1600.0,
+     "found_ms": 1600.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2800.0,
+     "found_ms": 2800.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5000.0,
+     "found_ms": 5000.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5120.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.223
+  },
+  "content": {
+   "cuts": [
+    40,
+    70,
+    125
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1600.0,
+     "found_ms": 1600.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2800.0,
+     "found_ms": 2800.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5000.0,
+     "found_ms": 5000.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5120.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 9.75,
+   "timecode_minus_pts_ms": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "adaptive": {
+   "cuts": [
+    40,
+    70,
+    125
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1600.0,
+     "found_ms": 1600.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2800.0,
+     "found_ms": 2800.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5000.0,
+     "found_ms": 5000.0,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 5120.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.275,
+   "timecode_minus_pts_ms": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "hard_2997": {
+  "fps": "30000/1001",
+  "n_frames": 156,
+  "truth": [
+   {
+    "frame": 45,
+    "kind": "hard"
+   },
+   {
+    "frame": 65,
+    "kind": "hard"
+   },
+   {
+    "frame": 126,
+    "kind": "hard"
+   }
+  ],
+  "pts_vs_index_ms_max": 0.0,
+  "numpy": {
+   "cuts": [
+    65,
+    126
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1501.5,
+     "found_ms": null,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2168.833,
+     "found_ms": 2168.833,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 4204.2,
+     "found_ms": 4204.2,
+     "err_ms": 0.0,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.517
+  },
+  "content": {
+   "cuts": [
+    45,
+    65,
+    126
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1501.5,
+     "found_ms": 1501.5,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2168.833,
+     "found_ms": 2168.833,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 4204.2,
+     "found_ms": 4204.2,
+     "err_ms": 0.0,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.365,
+   "timecode_minus_pts_ms": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  "adaptive": {
+   "cuts": [
+    45,
+    65,
+    126
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1501.5,
+     "found_ms": 1501.5,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 2168.833,
+     "found_ms": 2168.833,
+     "err_ms": 0.0,
+     "kind": "hard"
+    },
+    {
+     "truth_ms": 4204.2,
+     "found_ms": 4204.2,
+     "err_ms": 0.0,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.316,
+   "timecode_minus_pts_ms": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  }
+ },
+ "xfade_30": {
+  "fps": "30",
+  "n_frames": 153,
+  "truth": [
+   {
+    "frame": 52,
+    "kind": "gradual",
+    "range": [
+     45,
+     60
+    ]
+   },
+   {
+    "frame": 109,
+    "kind": "gradual",
+    "range": [
+     105,
+     113
+    ]
+   }
+  ],
+  "pts_vs_index_ms_max": 0.0,
+  "numpy": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1733.333,
+     "found_ms": null,
+     "kind": "gradual"
+    },
+    {
+     "truth_ms": 3633.333,
+     "found_ms": null,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 0.291
+  },
+  "content": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1733.333,
+     "found_ms": null,
+     "kind": "gradual"
+    },
+    {
+     "truth_ms": 3633.333,
+     "found_ms": null,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 0.641,
+   "timecode_minus_pts_ms": []
+  },
+  "adaptive": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1733.333,
+     "found_ms": null,
+     "kind": "gradual"
+    },
+    {
+     "truth_ms": 3633.333,
+     "found_ms": null,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 1.76,
+   "timecode_minus_pts_ms": []
+  }
+ },
+ "fadeblack_30": {
+  "fps": "30",
+  "n_frames": 110,
+  "truth": [
+   {
+    "frame": 55,
+    "kind": "gradual",
+    "range": [
+     45,
+     65
+    ]
+   }
+  ],
+  "pts_vs_index_ms_max": 0.0,
+  "numpy": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1833.333,
+     "found_ms": null,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 0.241
+  },
+  "content": {
+   "cuts": [
+    54
+   ],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1833.333,
+     "found_ms": 1800.0,
+     "err_ms": -33.333,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 0.189,
+   "timecode_minus_pts_ms": [
+    0.0
+   ]
+  },
+  "adaptive": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 1833.333,
+     "found_ms": null,
+     "kind": "gradual"
+    }
+   ],
+   "wall_s": 0.218,
+   "timecode_minus_pts_ms": []
+  }
+ },
+ "flash_motion_30": {
+  "fps": "30",
+  "n_frames": 141,
+  "truth": [
+   {
+    "frame": 81,
+    "kind": "hard"
+   }
+  ],
+  "pts_vs_index_ms_max": 0.0,
+  "numpy": {
+   "cuts": [
+    40
+   ],
+   "false_pos": [
+    40
+   ],
+   "hits": [
+    {
+     "truth_ms": 2700.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.275
+  },
+  "content": {
+   "cuts": [
+    40
+   ],
+   "false_pos": [
+    40
+   ],
+   "hits": [
+    {
+     "truth_ms": 2700.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.33,
+   "timecode_minus_pts_ms": [
+    0.0
+   ]
+  },
+  "adaptive": {
+   "cuts": [],
+   "false_pos": [],
+   "hits": [
+    {
+     "truth_ms": 2700.0,
+     "found_ms": null,
+     "kind": "hard"
+    }
+   ],
+   "wall_s": 0.456,
+   "timecode_minus_pts_ms": []
+  }
+ }
+}

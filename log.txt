@@ -2092,3 +2092,47 @@ model=claude-opus-5-5
 Branch: phase5/integration (main checkout). Worktree: main. Children: Claude worktree agents (entries above) and Codex read-only reviewers via delegate_task.
 Holdout (200 cases) not run, not read, not used. Secrets referenced only through ORCH_ENV_FILE; no values in this log.
 Open for the owner: freeze approval; placement-judgment variance (about 1 fail per 300-600 case-runs); render line left out; ScaleDown disable; harness-v2.1; unverified prices.
+
+## [2026-12-13T12:19:58+05:30] harness-v2.1 dashboard-export correction (worktree agent)
+
+User Prompt:
+(Summary of the parent brief.) Implement harness-v2.1 (owner-approved evaluator correction; agent code unchanged): a visible "Operational dashboard export" row is not the current settled count when a visible settled row exists, as in the oracle; apply to METRIC_VALUE and CITATION_SUPERSEDED, decide every other "newest row = current" place; add version 2.1 (--harness-version, EVAL_HARNESS_VERSION), default if clean, v1/v2 unchanged; tests; re-evaluate recorded dev/sample runs with v2 and v2.1 (dev ids only, no holdout, no model calls); EXPERIMENTS.md; commit on phase5/harness-v21, no push.
+
+Agent Response Summary:
+Moved the oracle prefix to oracle_v2.evidence (DASHBOARD_PREFIX, is_dashboard_export) and reused it in evaluation.data (settled_first), harness.py and v2.py. Version 2.1 (string "2.1", default) uses the settled count for every cell check and compares a cited outcome row only with rows of the same kind for CITATION_SUPERSEDED. Versions 1 and 2 match tag harness-v2 on 52 dev/sample rows. Re-evaluation of 7 runs: only dev case_323 changes, pass_with_warnings -> fail (METRIC_VALUE 13 vs 27), because every agent run reports the dashboard count 27. Agent fix is out of scope and open.
+
+Actions:
+- Edited code/evaluation/{data,harness,v2}.py, code/evaluation/oracle_v2/evidence.py, code/main.py, .gitignore; added code/tests/test_eval_v21_dashboard.py (12 items), code/tests/data/harness_v1_v2_snapshot.json, analysis/harness_v21/{EXPERIMENTS.md,reeval.py,snapshot_v1_v2.py}.
+- Suite: before 815 passed, 13 skipped, 1 xfailed; after 827 passed, 13 skipped, 1 xfailed.
+- Re-evaluated p5-int-{1,2}-{d,s}, b0-full-muse-01 (300 dev of 500), int-p41-{1,2}-d; v2 re-evaluation equals stored evaluation.json (0 differences on 6 non-B0 runs). Output only in the worktree analysis/harness_v21/_eval (gitignored).
+- Commit 27bc2a5 on phase5/harness-v21. Not pushed. No model call; runs/ not changed; sealed directory not opened.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Worktree: .claude/worktrees/agent-a80fa653a52440f9c
+Branch: phase5/harness-v21
+Parent Agent: Phase 5 parent session
+Open: agent (code/orchestrate) still takes the newest outcome row, so case_323 fails under v2.1; harness keeps a dashboard row as current when no settled row exists (oracle says unavailable; no such delivery in the dataset).
+
+## [2026-12-13T12:52:06+05:30] Freeze preparation: approved owner decisions (parent agent)
+
+User Prompt:
+The owner approved: p5.0 with the timestamp fix (c67b934) as the freeze candidate; the documented placement-judgment risk; excluding the render prompt line; ScaleDown off by default (subject to official challenge requirements, integration kept configurable); implementing and independently validating the harness-v2.1 dashboard-export correction; reporting API costs as estimates until pricing is verified; merging PR #22 after final diff verification. Concern: the longest cited video's duration could permit invalid timestamps attributed to shorter assets; verify asset-specific attribution and correct any demonstrated defect. Complete the approved changes, verify regression results, report the integrated commit SHA and remaining limitations. Do not freeze or start the final evaluation; cleanup and documentation reconciliation come first.
+
+Agent Response Summary:
+Merged PR #22 after diff verification (hosted CI first failed on 3 path tests: repository on D:, temp on C:; fixed the tests). Demonstrated the timestamp defect with a failing test and fixed it with attribution by the nearest named ad; an independent Codex review found four more wording cases, fixed. Turned ScaleDown off by default. A worktree agent implemented harness-v2.1; the review found a holdout-exposure risk in its test fixture and two small gaps, fixed. harness-v2.1 exposed an agent defect (case_323 metric row used the dashboard count); fixed in the sandbox snapshot rule (only case_323 changes among 337 dev+sample sandboxes; 3/3 live runs pass). Regression (2 repeats): 300/300 equal to B0, 0 fails under v2, samples 37/37, repeat agreement 100%. Integrated head 145831c on phase5/freeze-prep. Did not freeze or start the final evaluation.
+
+Actions:
+- PR #22 merged (459e5fa). Branch phase5/freeze-prep: 6408516, 1c69837, 5e6b916, 67a2841, df8fb61, 32573c1, merges of phase5/harness-v21 (27bc2a5, ecf9619, 893ab88) → 145831c.
+- Runs (dev and sample ids only): p5f-{1,2}-{d,s}; p5-dash-1..3 (case_323). Replay: 1894 and 1889 recorded plans, 0 differences.
+- Tests: full suite 832 passed, 13 skipped, 1 xfailed on 145831c.
+- Records: analysis/redteam_p5/freeze_prep/, analysis/redteam_p5/dashboard_rows/, analysis/redteam_p5/review_freeze_prep/REVIEW.md, analysis/harness_v21/.
+- Corrections: compare script treated harness exit 1 (fail or missing case) as an error; parity test depended on checkout line endings.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Branch: phase5/freeze-prep (main checkout). Worktrees: C:/Users/arsat/.hack-dec/p5/wt-dash (phase5/dashboard-rows), .claude/worktrees/agent-a80fa653a52440f9c (phase5/harness-v21, child agent). Codex reviewer: read-only, shared checkout.
+Holdout not run or used. The review noted that its first fixture check parsed one holdout record without use; the older test_eval_v2_repro.py still evaluates one holdout B0 row (open for cleanup).
+Open: owner review of the dashboard-row agent change; full live run of 145831c is the final run after the freeze.

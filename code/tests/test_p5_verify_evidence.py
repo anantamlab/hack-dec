@@ -169,6 +169,32 @@ def test_timestamp_bound_uses_the_cited_source_video():
                        {"ad_13": 10005.0}).accepted
 
 
+def test_timestamp_attributed_to_a_shorter_named_video_is_checked_against_it():
+    """Owner concern after blocker 2: the longest cited video must not cover a time that the text attributes
+    to a shorter video. A time bound to one named ad (within three words, same clause) uses that ad's length."""
+    c = Case("case_01")
+    c.reg.add([Deliverable(kind="timestamp_citation", description="Cite the video timing", spans=SPAN)])
+    seg = SegmentRow(segment_report_id="video-segment_99001", delivery_id="delivery_02", start_ms=10000, end_ms=18000,
+                     playbacks_at_start=10, playbacks_at_end=5, cta_clicks=0, reported_on=c.sb.request.as_of)
+    c.sb = c.sb.model_copy(update={"segments": [*c.sb.segments, seg]})
+    dur = {"ad_13": 10005.0, "ad_12": 18000.0}
+    src = ["video-segment_99001"]
+    for ref in ("Extend ad_13 at 00:14; borrow the ad_12 scene at 00:05",   # ad_13 is 10 s long
+                "00:14 in ad_13 shows the end card; use the ad_12 opening",
+                "ad_13's 00:14 end card"):
+        v = verify_with(c, _rec(c, reference=ref, source_ids=src), dur)
+        assert "CITATION_UNKNOWN" in {x.code for x in v.violations}, ref
+    for ref in ("Borrow the scene from ad_12 at 00:14",          # bound to the 18 s source: valid
+                "00:14 in ad_12, moved into ad_13 at 00:03",
+                "ad_13 at 00:08 and ad_12 at 00:14",
+                # bound to nothing (the ad is far away): the longest candidate video, as before
+                "00:14 in the played window shows the scene that contrasts with the ad_13 opening"):
+        assert verify_with(c, _rec(c, reference=ref, source_ids=src), dur).accepted, ref
+    # a time bound to two ads at once is checked against the longer one; past the shorter one is an advisory
+    v = verify_with(c, _rec(c, reference="ad_13/ad_12 at 00:14", source_ids=src), dur)
+    assert v.accepted and any(x.code == "CITATION_UNKNOWN" for x in v.advisories)
+
+
 def test_timestamp_deliverable_needs_a_parseable_timestamp():
     """Review P5: '00:61' and '10:01 AM' are not video timestamps and do not satisfy timestamp_citation."""
     c = Case("case_01")

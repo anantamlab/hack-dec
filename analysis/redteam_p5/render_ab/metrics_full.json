@@ -1,0 +1,55 @@
+{
+ "agreement with p5.0 dev 1": 0.9933333333333333,
+ "agreement with p5.0 dev 2": 0.9966666666666667,
+ "render dev": {
+  "b0_alloc_agree": 299,
+  "b0_disagree": [
+   "case_451"
+  ],
+  "codes": {
+   "CITATION_SUPERSEDED": 1,
+   "FORECAST_STATUS_CONFIRMED": 1,
+   "METRIC_SOURCE_DASHBOARD": 1,
+   "METRIC_UNVERIFIED": 10,
+   "ORACLE_ILLEGAL": 1
+  },
+  "fails": [
+   "case_451"
+  ],
+  "rows": 300,
+  "unallocated_vs_b0": [],
+  "usage": {
+   "cached_input_per_case": 61099.52,
+   "calls_per_case": 7.653333333333333,
+   "cases": 300,
+   "cost_per_case": 0.0034364877,
+   "input_tokens_per_case": 67092.85666666667,
+   "output_tokens_per_case": 4474.376666666667,
+   "wall_p50_s": 26.0855,
+   "wall_p95_s": 59.922
+  },
+  "verdicts": {
+   "fail": 1,
+   "pass": 287,
+   "pass_with_warnings": 12
+  }
+ },
+ "render samples": {
+  "codes": {},
+  "gold_agree": 37,
+  "gold_disagree": [],
+  "usage": {
+   "cached_input_per_case": 64023.89189189189,
+   "calls_per_case": 7.351351351351352,
+   "cases": 37,
+   "cost_per_case": 0.0037992335135135133,
+   "input_tokens_per_case": 72323.51351351352,
+   "output_tokens_per_case": 4686.378378378378,
+   "wall_p50_s": 27.437,
+   "wall_p95_s": 41.813
+  },
+  "verdicts": {
+   "pass": 37
+  }
+ }
+}

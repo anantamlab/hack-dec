@@ -51,7 +51,7 @@ $private = Join-Path $HOME '.hack-dec/phase6'
 $run = 'final-p50-01'
 if ((git rev-parse "$tag^{commit}") -ne 'c88f1de24b59246b506fb41172e2db312034fc33') { throw 'Tag mismatch' }
 if ((git branch --show-current) -ne 'main' -or (git status --porcelain)) { throw 'Check main' }
-git diff --exit-code --quiet $tag HEAD -- . ':(exclude)PHASE6.md' ':(exclude)phase6-manifest.json'
+git diff --exit-code --quiet $tag HEAD -- . ':(exclude)PHASE6.md' ':(exclude)phase6-manifest.json' ':(exclude)log.txt'
 if ($LASTEXITCODE) { throw 'Source drift' }
 if (Test-Path code/config.toml) { throw 'Unexpected override' }
 if (Test-Path "runs/$run") { throw 'Inspect existing run for recovery' }
@@ -73,6 +73,7 @@ assert sys.version.split()[0]==m['python'] and os.getenv('MUSE_API_KEY') and not
 assert s.model_dump(mode='json')==m['settings'] and build_digest()==m['build_digest'] and config_digest(s)==m['config_digest']
 assert all(md.version(k)==v for k,v in m['pins']['requirements.txt'].items())
 for f,h in m['sha256'].items():
+    if f=='log.txt': continue  # The submission log includes later review entries.
     assert hashlib.sha256((Path('..')/f).read_bytes()).hexdigest() in (h,m['local_CRLF_sha256'].get(f)),f
 '@ | & $py -B -
 if ($LASTEXITCODE) { throw 'Preflight failed' }

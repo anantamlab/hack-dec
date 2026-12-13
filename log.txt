@@ -1968,7 +1968,20 @@ Parent Agent: Phase 4.5 parent session
 ## [2026-12-13T10:22:00+05:30] P5 red-team result and P5-01 repair (parent)
 
 User Prompt:
-(Automated notification, no new user text.) The delegated P5 red team on build 33eeb8b completed: 2 high, 8 medium, 1 low findings; 13 checks passed; spend $0.17.
+Delegated task node:delegated-task:command%3Amcp%3Aa9bb4430-e9b9-4649-b5cd-759866070871%3Adelegate-task%3A234b0606-0363-4097-bdb5-538e593c8931 (P5 independent red team of P4.5 build) in child thread thread:delegated-task:command%3Amcp%3Aa9bb4430-e9b9-4649-b5cd-759866070871%3Adelegate-task%3A234b0606-0363-4097-bdb5-538e593c8931 [completed]:
+Completed the Phase 5 review of build `33eeb8b`. Estimated spend was **$0.1724** across 34 live case-runs.
+
+| Severity | Findings | Main result |
+| --- | ---: | --- |
+| High | 2 | A judgment collision changed 11 solver recommendations. Explicit operator guidance restored the expected $65 allocation in `case_25` in 3/3 runs. |
+| Medium | 8 | Gaps include stale checkpoint reuse, missing media evidence checks, and a legality filter shared by the solver and Z3. |
+| Low | 1 | `case_595` rarely reported the wrong-city footer. All 10 runs kept the expected allocation. |
+
+Thirteen checks passed. The offline suite had 154 passes and one expected failure. The final `code.zip` was unavailable for scanning.
+
+A setup check parsed one mixed historical evaluator summary. The review used no holdout verdicts, traces, or sealed labels.
+
+[Findings](C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/analysis/redteam_p5/FINDINGS.md) · [Experiment log](C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/analysis/redteam_p5/EXPERIMENTS.md) · [Development log entry](C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/log.txt:1640)
 
 Agent Response Summary:
 Read FINDINGS.md. Confirmed P5-01 in code: solver.analyse kept the latest judgment of any kind per cell, while verify reads only creative_compliance, so a later judgment of another kind erased a compliant verdict (11 solve calls in 6 dev case-runs). Fixed it in one line, added a regression test (fails without the fix), ran the full suite and a targeted live check. Recorded the disposition of every finding in analysis/redteam_p5/RESOLUTION.md. Left the prompt change (P5-02) and the verifier/media hardening items open for the owner, because each needs a dev regression run or is not reachable on dev.
@@ -1989,7 +2002,13 @@ Open questions: P5-02 prompt line and final dev regression run; P5-11/19/21/22 h
 ## [2026-12-13T10:33:25+05:30] Phase 5 P5-19 and P5-13 corrections (media-resume)
 
 User Prompt:
-Phase 5 parent brief: fix P5-19 (overview and played-window sheets must include the opening displayed frame of the window, same image budget) and P5-13 (resume must invalidate accepted rows after a build, configuration, evidence or media change); failing tests first, offline replay with Phase 4.5 shot labels, one small live smoke with resume after an interrupt.
+Phase 5 corrections P5-19 and P5-13 (slug: media-resume). FIRST read C:/Users/arsat/.hack-dec/phase5_common.md and follow it exactly. Another agent edits code/orchestrate/tools/__init__.py and code/orchestrate/verify/ in parallel: avoid editing those files if you can (if you must, keep the edit tiny and say so). Another agent may touch report/manifest path writing in the runner for privacy: keep your runner edits localized.
+
+P5-19 (medium): whole-video overview contact sheets omit the opening shot in 37/273 calls (analysis/redteam_p5/media_trace.py, media_trace.json; Phase 4.5 shot labels in analysis/autoresearch/phase45/scenedetect/gt_shots.json). Requirement: video overviews (and played-window sheets) must include the opening displayed frame of the authorized inspection window (frame displayed at the window start, exact pts semantics: pts <= t < next_pts) while keeping the same image budget (same frame count and sheet size, so token cost is unchanged). Code: code/orchestrate/media/__init__.py (sampling, contact_sheet). Reproduce with a failing test first, then measure with media_trace.py-style replay: opening-shot coverage before/after on the recorded calls, and that every other shot coverage number does not drop materially (use gt_shots.json). Note the media frame cache (diskcache keyed by content hash + transform): make sure a changed sampler cannot serve old cached sheets (include the sampler version in the key).
+
+P5-13 (medium): resume reuses an accepted case row after a build, configuration, evidence or media change (analysis/redteam_p5/boundary.py; gateway/__init__.py ~363 sandbox digest, runner/__init__.py ~166, pipeline.py ~12 config digest uses prompt version and settings, not the build). Requirement: automatic checkpoint invalidation keyed on the relevant identities: build (hash of the orchestrate package source files, not git, because the submission archive has no .git), configuration (existing config digest), evidence (existing sandbox digest), and media content (content hashes of the media files the case can see). Unchanged executions must still resume without rerunning accepted cases (test: run → kill → resume reruns only unfinished cases; change one media file's bytes → only cases that see that asset rerun; change a source file → all rerun). Keep it cheap (hash once per run, media hashes per case via the existing content-hash code if present). Store the identities in the checkpoint so a reviewer can see why a case reran.
+
+Live: one small smoke run of <= 6 sample cases (cases with video ads) with resume after an interrupt is enough. Full suite must pass; add regression tests (failing before the fix).
 
 Agent Response Summary:
 P5-19: the sampler now takes the frame displayed at the window start, then the midpoints of slices 2..n (same count). Replay of 494 recorded calls: overview opening coverage 248/285 -> 285/285, played-window 197/209 -> 209/209, later shots 1238 -> 1226 of 2091. P5-13: resume compares a stored identity (build file hash, config digest, sandbox digest, media content hashes); case files record rerun_reason and previous_identity. Live smoke p5-media-resume-1 (5 sample video cases): kill -> resume reran only 2 unfinished cases; changed image bytes -> only the 1 case that sees it reran; evaluate 5/5 pass; cost $0.0097. Full suite 785 passed.
@@ -2010,7 +2029,18 @@ Parent Agent: Phase 5 parent session
 ## [2026-12-13T10:38:00+05:30] Phase 5 P5-02 prompt correction (binding vs opinion vs hypothetical)
 
 User Prompt:
-Phase 5 correction P5-02 (slug p502-prompt): make a general prompt correction so reviewer opinions and hypothetical what-ifs do not override the request operator or binding rows; bump PROMPT_VERSION to p5.0; verify with prevalence counts, semantic fixtures, a live A/B, a 37-sample regression run and the full test suite.
+Phase 5 correction P5-02 (slug: p502-prompt). FIRST read C:/Users/arsat/.hack-dec/phase5_common.md and follow it exactly.
+
+Finding P5-02 (high): in sample case_25 (dataset/sample_marketing_requests.csv) the request says a regional reviewer treats a result exactly at the quality floor as a rejection, tells the agent to apply the operator in the request and reserve the supported spend, then asks for the rate if one verified project failed review (hypothetical). The model registered a CellExclusion from the reviewer's opinion and/or the hypothetical (46/50 = 92% < 94%) although the current 47/50 meets >=94%, and funded $0 instead of $65 on ad_113/scope_94 (the worked sample). Traces: runs/p45-int-s/traces/case_25.jsonl and runs/rt-control-*, rt-operator-*, rt-clearance-* in the main checkout; red-team probe analysis/redteam_p5/live.py. The red team's operator-guidance wording restored $65 in 3/3 and kept case_08 at $82.
+
+Owner request: a GENERALIZABLE prompt correction (code/orchestrate/agent/prompts.py, SYSTEM_PROMPT; policy only, no case/brand rule) that distinguishes four kinds of statements: binding requirements (request fields and explicit request instructions, in-force limit rows, signed clearances), reviewer/stakeholder opinions or claims (context; they do not override the request's operator or a binding row), hypothetical scenarios (compute with calc and report separately; they never change funding unless the request makes them a funding condition), and observed evidence (dataset rows, media observations). Investigate whether the wording addresses the underlying reasoning failure (read the traces: what exactly did the model register and why), and whether a simpler or more reliable fix exists (e.g. a deterministic guard in obligation registration, or a narrower wording); challenge the proposal with evidence. Keep the addition short (every turn pays for prompt tokens). Bump PROMPT_VERSION to "p5.0".
+
+Verification required:
+1. Prevalence: count dev requests (300 dev ids only) and samples with opinion / hypothetical / what-if / stress-test language; list ids.
+2. Semantic-variation fixtures (not only case_25): build a modified dataset copy (outside the repo) where you edit the question text of ~6 dev cases that have a secondary limit or a placement requirement, adding (a) a stakeholder opinion that contradicts the request operator, (b) a hypothetical what-if calculation, (c) CONTROL variants where the request makes the condition binding ("do not fund a cell whose rate is at the floor" / "fund only if the rate still meets the limit after one failure") and the cell must be excluded. Expected allocations follow from the binding text; write them down before running.
+3. Live A/B: old prompt (p4.1 text at base) vs new prompt on case_25 (x3), case_08 and the fixtures, 2 repeats each where budget allows (~$1 cap). Score: funding matches the expected allocation; binding controls still exclude.
+4. Regression guard: run the 37 samples once with the new prompt (`--requests ../dataset/sample_marketing_requests.csv`, concurrency 6) and compare allocations with runs/p45-int-s and the worked sample_output.csv; evaluate with harness-v2.
+5. Full test suite passes.
 
 Agent Response Summary:
 Traces show one cause: the model registered a CellExclusion from the reviewer-opinion sentence ("overrides >= pass"). The hypothetical was never the cause. Added one policy line to SYSTEM_PROMPT (binding / context / hypothetical) and bumped to p5.0. Live A/B: opinion fixtures on six dev cases 1/12 (p4.1) -> 12/12 (p5.0); binding controls 24/24 in both arms; what-if 12/12 in both arms; case_25 1/3 -> 5/5; case_08 3/3 in both arms. Samples: harness-v2 36 pass + 1 pass_with_warnings (case_04, known variance). A deterministic guard was rejected because it cannot tell an opinion from a binding control with the same effect.
@@ -2032,7 +2062,16 @@ Open question: dev has 0 opinion/hypothetical requests, so the 300-dev effect of
 ## [2026-12-13T10:38:39+05:30] Phase 5 verify-evidence (P5-11, P5-21, P5-22)
 
 User Prompt:
-Phase 5 parent brief: fix P5-11 (placement judgment with a nonexistent observation id), P5-21 (inspect_media accepts another ad's delivery and samples gaps between segments), P5-22 (timestamp citations not parsed; case_268 wrong-ad attribution). Replay every recorded accepted plan offline for false positives; add regression tests; no push.
+Phase 5 corrections P5-11, P5-21, P5-22 (slug: verify-evidence). FIRST read C:/Users/arsat/.hack-dec/phase5_common.md and follow it exactly.
+
+Findings (details, file:line refs and probes in analysis/redteam_p5/FINDINGS.md, boundary.py, media_trace.py):
+- P5-11: a creative_compliance judgment with a nonexistent observation id is accepted, and the verifier accepts a funded draft under a binding PlacementRequirement. Fix: judgment evidence_refs must resolve (ledger M/D/J ids or dataset source ids visible in the sandbox); when a PlacementRequirement binds a funded cell, its compliant judgment must cite at least one media observation (M id) of that cell's ad (or a copy source id for a copy-only requirement on a text-only ad — check what legitimate recorded plans do).
+- P5-21: inspect_media (code/orchestrate/tools/__init__.py ~line 285-340) accepts a delivery_id that does not belong to the selected ad and returns pixels; with disjoint segment rows it samples the gap between segments. Fix: reject a delivery that is not the ad's delivery (typed ToolError with the valid ids); sample only inside the union of the delivery's actual segment intervals; label whole-file fallback frames as outside the played window.
+- P5-22: a timestamp citation like `99:59` passes a binding timestamp requirement; cited times are not parsed against the original-video timeline (ms from the video start), the video duration, or the cited delivery's played window; case_268 attaches an ad_203 edit to ad_202 (creative_recommendation's ad_variant_id vs the ad named in its reference). Fix: parse timestamps in creative_recommendations references (formats the prompt/contract allow; check code/CONTRACTS.md and dataset/output_json.md), reject times beyond the video duration, and reject a played-window claim outside the cited delivery's window; flag ad mismatch between the recommendation's ad_variant_id and the media observation it cites. Whole-video references are legitimate when the request permits (proposed edits, new cuts): do not reject those.
+
+Most important: false positives. Every recorded accepted final plan in the dev/sample runs listed in the rules is legitimate unless you show otherwise. Replay all of them offline through the new verifier (reconstruct sandbox/ledger from the trace the way analysis/redteam_p5/fresh_verify.py or boundary.py do, or via existing test helpers) and report: plans replayed, new rejections, each one judged. Where a check would reject legitimate plans, narrow it or make it a non-blocking notice. Remember a rejection costs the model a retry turn; a check that rejects often can cause loops and lost cases. Also report how many of the eight flagged out-of-window endpoints (P5-22) your check would reject, and whether those were real defects.
+
+No live runs are required; if you make one, keep it to <= 10 dev case-runs. Full suite must pass; add regression tests for each defect (failing before the fix).
 
 Agent Response Summary:
 Added ledger-id checks to record_judgments, an M-observation evidence rule for compliant placement judgments, a delivery/ad match and segment-union sampling in inspect_media, and a timestamp parser with a hard past-the-video-end check. A first all-hard version rejected 10 of 883 recorded accepted plans; 9 were legitimate, so clock times and segment ends were excluded, shared media files accepted, and the played-window and other-ad checks made advisory. Final replay: 883 of 883 accepted, 0 new rejections. Full suite: 792 passed, 13 skipped, 1 xfailed.
@@ -2053,7 +2092,17 @@ Parent Agent: Phase 5 parent session
 ## [2026-12-13T10:40:04+05:30] Phase 5 P5-16 archive privacy and code.zip stager (slug: archive)
 
 User Prompt:
-Phase 5 correction P5-16 and freeze-readiness consistency (slug: archive): make code.zip files record relative paths for new runs; add a deterministic stage + verify script for code.zip; dry-run it on runs/p45-int-s with a fresh venv; audit evaluator, dependencies, config and output contract; tests must pass. (Summary of the parent brief.)
+Phase 5 correction P5-16 and freeze-readiness consistency (slug: archive). FIRST read C:/Users/arsat/.hack-dec/phase5_common.md and follow it exactly. Another agent edits code/orchestrate/runner/, pipeline.py and gateway digests in parallel: keep your source edits small and localized; prefer fixing path writing where the manifest/report is produced.
+
+P5-16 (medium): no code.zip exists yet; run reports and manifests contain 75 file-level matches of the local profile path (C:/Users/<name>/...); analysis/redteam_p5/submission_scan.py / submission_scan.json. Read SUBMISSION.md (code.zip rules: runnable agent, evaluator and tool code, prompts, config templates, dependency manifests, solution README with setup and one reproduce command; scored agent traces; evaluation/evaluation.md with one verdict per scored case; evaluation/usage_report.md; exclude venvs, caches, .git, the supplied dataset, generated submissions, unrelated files, secrets) and agent_trace_instructions.md.
+
+Tasks:
+1. Path privacy at the source: make the files that go into code.zip (run manifests such as run.json / invocation.json, evaluation and usage reports, trace headers) record paths relative to the repository/run root instead of absolute local profile paths, for NEW runs. Do not edit existing run outputs or any development transcript (log.txt, agent traces, experiment logs) — those are genuine records.
+2. A deterministic staging + verification script (e.g. code/scripts/stage_submission.py or analysis/... — choose the location the README can document): given a run id, stage a clean submission-stage/ (code/ without .venv, caches, __pycache__, runs; the chosen run's scored traces and reports placed where SUBMISSION.md asks: evaluation/evaluation.md, evaluation/usage_report.md, traces), build code.zip, then verify: file list, no nested archives, no dataset copy, no secrets (exact values of keys in C:/Users/arsat/.hack-dec/secrets.env read in memory only and never printed, plus key/token/private-key/email patterns), no absolute local paths or user names, one verdict per scored case in evaluation.md, usage report present, README has setup + one reproduce command. Exit non-zero on any violation and print only file:line and the rule.
+3. Reproducibility: dry-run the staging on an existing complete run of the 37 samples (runs/p45-int-s in the main checkout; it is a 37-case run, so 'scored cases' = its request file) into a temp dir outside the repo, extract the zip into a clean directory, create a fresh venv there with `uv venv` + `uv pip install -r requirements.txt` (uv cache makes this fast), run the test suite or at least `python main.py --help` and the evaluator on the staged output, and confirm the documented run command is correct. Report sizes. Never upload anything.
+4. Consistency audit (report, fix only real mismatches): evaluator vs implementation vs dependencies vs configuration vs output contract — requirements.txt/requirements-dev.txt vs actual imports; configs/muse-ember.toml vs code/config.py defaults and README; output CSV header and JSON field shapes vs problem_statement.md and dataset/output_json.md; PROMPT_VERSION and harness version recorded in run manifests; README reproduce command vs CLI.
+
+Full suite must pass; add tests for the path relativisation and for the scanner (planted secret / absolute path / nested zip must fail).
 
 Agent Response Summary:
 Found three writers of the local profile path: invocation.json (cmd_run), run.json requests_csv (pipeline), and evaluation.md (cmd_evaluate passed absolute paths to the frozen evaluator). All now record repo- or cwd-relative paths; resume reads new and legacy manifests. Added code/scripts/stage_submission.py (stage, deterministic ZIP, verification of the ZIP) and 15 tests. Dry run: p45-int-s as recorded fails with 7 expected path violations; a scratch new-format copy passes; fresh uv venv from the extracted ZIP passes 796 tests, main.py --help, inspect-case and the evaluator (37 identical verdicts). load_settings now raises on a missing --config file. Existing run outputs and transcripts not edited.
@@ -2074,7 +2123,48 @@ Open: re-run "python main.py evaluate --run-id <final>" with the merged code bef
 ## [2026-12-13T11:51:36+05:30] Phase 5: red-team corrections and freeze readiness (parent agent)
 
 User Prompt:
-Phase 5: Final Red-Team Corrections and Freeze Readiness. Approve P5-01 and merge PR #21 after final diff verification. Correct P5-02 (sort binding requirements, opinions, hypotheticals and evidence; check that the wording fixes the cause), P5-11/21/22 (deterministic checks of judgment evidence ids, asset attribution, played-window bounds, cited timestamps), P5-19 (overviews include the opening displayed frame of the authorized window), P5-13 (checkpoint invalidation by build, configuration, evidence and media identities, keeping resumability) and P5-16 (archive contents, credential exclusion, path privacy, reproducibility, without modifying genuine development transcripts). Review all remaining findings and justify open ones. Plan, implement, run, debug, correct, review; reproduce each defect with regression tests and semantic variations; run the 37 samples and 300 dev cases; compare with earlier builds; review regressions independently; preserve the holdout. Report freeze readiness (five investigations, every finding, consistency of evaluator, implementation, dependencies, configuration and output contracts), challenge the proposed corrections where evidence supports a simpler fix, recommend a freeze only when the acceptance criteria hold, and surface trade-offs for owner approval. Final ablations, holdout evaluation and submission verification follow the approved freeze. (Two later turns were background-task notifications: red-team and independent-review results.)
+# Phase 5: Final Red-Team Corrections and Freeze Readiness
+
+Approve P5-01 and merge PR #21 following final diff verification.
+
+The remaining objective is to resolve demonstrated weaknesses while preserving the verified allocation performance.
+
+## Corrections
+
+- P5-02: Approve a generalizable prompt correction distinguishing binding requirements, reviewer opinions, hypothetical scenarios and observed evidence. Investigate whether the proposed wording adequately addresses the underlying reasoning failure.
+- P5-11, P5-21, P5-22: Strengthen deterministic verification of judgment evidence IDs, asset attribution, played-window boundaries and cited timestamps.
+- P5-19: Ensure video overviews include the opening displayed frame of the authorized inspection window.
+- P5-13: Implement automatic checkpoint invalidation using relevant build, configuration, evidence and media identities. Preserve resumability for unchanged executions.
+- P5-16: Verify submission archive contents, credential exclusion, local path privacy and reproducibility without modifying genuine development transcripts.
+
+Review all remaining red-team findings and justify any decision to leave a finding unresolved.
+
+## Verification
+
+- Follow Plan → Implement → Run → Debug → Correct → Review.
+- Reproduce each confirmed defect and establish regression coverage.
+- Use targeted fixtures to verify individual corrections before integrated evaluation.
+- Test hypothetical conditions and reviewer opinions through semantic variations, not only the original failing sample.
+- Run the 37 worked examples and 300 development cases against the corrected integrated build.
+- Compare allocation optimality, decision correctness, evidence grounding, output quality and efficiency against previous verified builds.
+- Independently review material regressions and investigate their root causes.
+- Preserve protected holdout cases.
+
+## Freeze Readiness
+
+Confirm the final status of all five open-source capability investigations and their accepted integrations.
+
+Report every red-team finding, its resolution, supporting evidence and residual risk.
+
+Verify that the evaluator, implementation, dependencies, configuration and output contracts are mutually consistent.
+
+Preserve genuine transcripts, experiment records, raw tool outputs, meaningful commits and reviewable PRs.
+
+Challenge my proposed corrections wherever a simpler or more reliable solution is supported by evidence.
+
+Recommend architecture freeze only after the integrated build satisfies the established acceptance criteria. Surface remaining material trade-offs for owner approval.
+
+Final ablations, protected holdout evaluation and submission verification follow the approved freeze.
 
 Agent Response Summary:
 Merged PR #21 (P4.5 + P5-01) after diff verification. Ran four correction agents in isolated worktrees (p502-prompt, verify-evidence, media-resume, archive) and merged them on phase5/integration (prompt p5.0). Measured p5.0 on 300 dev + 37 samples twice: 287/12/1 and 288/12/0, 299 and 300 equal to B0, repeat agreement 99.67%, cost and p95 below B0. Investigated the case_52 regression (signed clearance of the top 76% render; agent judged the uncropped image): render-line A/B showed no gain beyond noise. An independent Codex review found two blockers. Fixed blocker 2 (timestamp bound used the recipient ad, not the cited source video; the deliverable accepted unparseable timestamps), with tests and a 1557-plan replay (0 differences). Ran the render line on the full dev set: case_52 funded, but case_451 failed ORACLE_ILLEGAL; kept the REJECT. Recommended a freeze of p5.0 + the blocker-2 fix after owner approval of the listed trade-offs. Did not start ablations, the holdout evaluation or submission.
@@ -2096,7 +2186,31 @@ Open for the owner: freeze approval; placement-judgment variance (about 1 fail p
 ## [2026-12-13T12:19:58+05:30] harness-v2.1 dashboard-export correction (worktree agent)
 
 User Prompt:
-(Summary of the parent brief.) Implement harness-v2.1 (owner-approved evaluator correction; agent code unchanged): a visible "Operational dashboard export" row is not the current settled count when a visible settled row exists, as in the oracle; apply to METRIC_VALUE and CITATION_SUPERSEDED, decide every other "newest row = current" place; add version 2.1 (--harness-version, EVAL_HARNESS_VERSION), default if clean, v1/v2 unchanged; tests; re-evaluate recorded dev/sample runs with v2 and v2.1 (dev ids only, no holdout, no model calls); EXPERIMENTS.md; commit on phase5/harness-v21, no push.
+You implement `harness-v2.1` in the repository `hackerrank-orchestrate-december26` (you are in an isolated git worktree of it, branch from commit 53c891b). The owner approved this evaluator correction. Work only on the evaluator; do not change the agent (`code/orchestrate/`).
+
+## Defect (already documented)
+- `analysis/autoresearch/track-a/EXPERIMENTS.md` section 7 item 1, `analysis/autoresearch/integration/REPORT.md` section 5 item 2, `analysis/audit_b0/AUDIT_REPORT.md` line ~49.
+- In `code/evaluation/harness.py`, `METRIC_VALUE` (hard, recomputed qualifying_outcomes / primary / spend, around lines 680-715) and `CITATION_SUPERSEDED` (warn, around line 803) take the newest visible snapshot row as current, also when that row is an "Operational dashboard export" (measurement_definition starts with that prefix; rolling count with duplicates and pending checks).
+- `code/evaluation/v2.py` `dashboard_metric_hits` / `METRIC_SOURCE_DASHBOARD` (warn) flags the same count, and the oracle `code/evaluation/oracle_v2/evidence.py` (~line 42-46) never uses a dashboard row as the outcome count.
+- So for dev `case_323` no metric row passes both (expected 27 dashboard, settled 13). 2 of 500 requests are affected (one dev, one holdout).
+
+## Task
+1. Make the harness consistent with the oracle: a visible "Operational dashboard export" row is not the current settled count when a visible settled (non-dashboard) row for the same delivery and event exists. Use it in METRIC_VALUE recomputation and in CITATION_SUPERSEDED (citing the settled row is not "superseded" by a dashboard row; citing the dashboard row for the count stays flagged by METRIC_SOURCE_DASHBOARD). Find every other place that uses the same "newest row = current" helper and decide per place, with a reason, in your report. Reuse the oracle's rule/prefix; do not write a parallel implementation.
+2. Versioning: add harness version 2.1 selectable like 1 and 2 (`--harness-version`, `EVAL_HARNESS_VERSION`), and make 2.1 the default only if this is clean to do; versions 1 and 2 must reproduce their old verdicts exactly (tags `harness-v1`, `harness-v2`). Record `harness_version` 2.1 in metrics/meta/evaluation.md. If a float version breaks typing or argparse, use a string like "2.1" consistently and say so.
+3. Tests: fixture/regression tests that fail on v2 and pass on v2.1 for the dashboard case (build a synthetic case; you may read dev case_323 data), plus a test that v1 and v2 verdicts are unchanged. Run `code/.venv`-style: the venv is at C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/code/.venv/Scripts/python.exe; run `-m pytest -q -p no:cacheprovider` from your worktree's `code/` directory (full suite at the end).
+4. Validation: re-evaluate existing recorded dev and sample runs with v2 and v2.1 and diff per-case verdicts and codes. Runs (read-only; write eval JSON only into your worktree under analysis/harness_v21/_eval, gitignored): main checkout C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/runs/{p5-int-1-d,p5-int-2-d,p5-int-1-s,p5-int-2-s,b0-full-muse-01} and C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit/runs/{int-p41-1-d,int-p41-2-d}. Use `python -m evaluation.harness` (see `code/orchestrate/commands.py` cmd_evaluate for the arguments) with absolute paths; the evaluator subprocess cwd is `code/`. Expected: differences only on requests that contain a dashboard export row; explain each difference.
+
+## Hard rules
+- HOLDOUT: the 200 holdout ids are in `analysis/audit_b0/split.json` ("holdout"). Never evaluate, read, print or tune on them. `b0-full-muse-01` contains 500 rows: restrict to dev ids (pass `--cases` if supported, or filter the output CSV to dev ids into a temp file first). Never set AUDIT_SEALED_DIR. Do not open the sealed directory.
+- Never print or copy secret values (C:/Users/arsat/.hack-dec/secrets.env); you do not need any key.
+- No model calls. Do not modify any `runs/` content or log.txt entries of others.
+- Do not push, do not open PRs. Commit on your worktree branch (name it `phase5/harness-v21`) with messages ending in "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+- Append one entry to the main checkout's log.txt (C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/log.txt, append-only, UTF-8, LF) with sections "User Prompt:", "Agent Response Summary:", "Actions:", "Context:" (tool=Claude Code (T3 Code harness), model=claude-opus-5-5, worktree path, branch, Parent Agent: Phase 5 parent session). Header `## [ISO-8601 timestamp +05:30] harness-v2.1 dashboard-export correction (worktree agent)`. User Prompt = a short labelled summary of this brief.
+- Write `analysis/harness_v21/EXPERIMENTS.md` (timestamped, genuine: hypothesis, change, test results before/after, re-evaluation diff table, decision, limitations) and commit it.
+- Write in ASD-STE100 Simplified Technical English (short sentences, active voice).
+
+## Report back (short)
+Branch name and head SHA; files changed; tests before/after; re-evaluation diff (run, case, v2 → v2.1 verdict/codes, reason); any place you left on the old rule and why; open risks.
 
 Agent Response Summary:
 Moved the oracle prefix to oracle_v2.evidence (DASHBOARD_PREFIX, is_dashboard_export) and reused it in evaluation.data (settled_first), harness.py and v2.py. Version 2.1 (string "2.1", default) uses the settled count for every cell check and compares a cited outcome row only with rows of the same kind for CITATION_SUPERSEDED. Versions 1 and 2 match tag harness-v2 on 52 dev/sample rows. Re-evaluation of 7 runs: only dev case_323 changes, pass_with_warnings -> fail (METRIC_VALUE 13 vs 27), because every agent run reports the dashboard count 27. Agent fix is out of scope and open.
@@ -2118,7 +2232,21 @@ Open: agent (code/orchestrate) still takes the newest outcome row, so case_323 f
 ## [2026-12-13T12:52:06+05:30] Freeze preparation: approved owner decisions (parent agent)
 
 User Prompt:
-The owner approved: p5.0 with the timestamp fix (c67b934) as the freeze candidate; the documented placement-judgment risk; excluding the render prompt line; ScaleDown off by default (subject to official challenge requirements, integration kept configurable); implementing and independently validating the harness-v2.1 dashboard-export correction; reporting API costs as estimates until pricing is verified; merging PR #22 after final diff verification. Concern: the longest cited video's duration could permit invalid timestamps attributed to shorter assets; verify asset-specific attribution and correct any demonstrated defect. Complete the approved changes, verify regression results, report the integrated commit SHA and remaining limitations. Do not freeze or start the final evaluation; cleanup and documentation reconciliation come first.
+I approve the following decisions:
+
+- Accept p5.0 with the timestamp fix (`c67b934`) as the freeze candidate.
+- Accept the documented residual placement-judgment risk.
+- Exclude the render prompt line.
+- Disable ScaleDown by default, subject to official challenge requirements, while retaining its configurable integration.
+- Implement and independently validate the harness-v2.1 dashboard-export correction.
+- Report API costs as estimates until pricing is verified.
+- Approve merging PR #22 following final diff verification.
+
+One concern remains: using the longest cited video's duration could permit invalid timestamps attributed to shorter assets. Verify asset-specific timestamp attribution and correct any demonstrated defect.
+
+Complete the approved changes, verify regression results, and report the exact integrated commit SHA and remaining limitations.
+
+Do not freeze the architecture or initiate the final evaluation yet. Repository cleanup and documentation reconciliation will precede the freeze.
 
 Agent Response Summary:
 Merged PR #22 after diff verification (hosted CI first failed on 3 path tests: repository on D:, temp on C:; fixed the tests). Demonstrated the timestamp defect with a failing test and fixed it with attribution by the nearest named ad; an independent Codex review found four more wording cases, fixed. Turned ScaleDown off by default. A worktree agent implemented harness-v2.1; the review found a holdout-exposure risk in its test fixture and two small gaps, fixed. harness-v2.1 exposed an agent defect (case_323 metric row used the dashboard count); fixed in the sandbox snapshot rule (only case_323 changes among 337 dev+sample sandboxes; 3/3 live runs pass). Regression (2 repeats): 300/300 equal to B0, 0 fails under v2, samples 37/37, repeat agreement 100%. Integrated head 145831c on phase5/freeze-prep. Did not freeze or start the final evaluation.
@@ -2136,3 +2264,68 @@ model=claude-opus-5-5
 Branch: phase5/freeze-prep (main checkout). Worktrees: C:/Users/arsat/.hack-dec/p5/wt-dash (phase5/dashboard-rows), .claude/worktrees/agent-a80fa653a52440f9c (phase5/harness-v21, child agent). Codex reviewer: read-only, shared checkout.
 Holdout not run or used. The review noted that its first fixture check parsed one holdout record without use; the older test_eval_v2_repro.py still evaluates one holdout B0 row (open for cleanup).
 Open: owner review of the dashboard-row agent change; full live run of 145831c is the final run after the freeze.
+
+## [2026-12-13T11:14:32+05:30] Phase 5 independent review: case_52 regression and P5 diff (Codex review sub-agent)
+
+User Prompt:
+Act as the review sub-agent for this task.
+
+Independent review (read-only) of the Phase 5 integrated build of the HackerRank Orchestrate Dec 2026 marketing-allocation agent. Checkout: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26, branch phase5/integration (head 93e7a54). Shared checkout: do NOT edit code, switch branches, commit or push. Write only analysis/redteam_p5/review_p5/REVIEW.md (and small helper scripts there). No live model runs. Hard end: 12:15 IST 2026-12-13.
+
+Holdout protection: never read traces, labels or verdicts of the 200 holdout case ids in analysis/audit_b0/split.json; never set AUDIT_SEALED_DIR. Evaluation JSON files cover only dev/sample cases; if any file you open lists holdout ids, ignore those entries.
+
+Context: base main @578bc91 (P4.5). Phase 5 merged four correction branches (diff: `git diff main..phase5/integration`): P5-02 prompt line + PROMPT_VERSION p5.0 (code/orchestrate/agent/prompts.py); P5-11/21/22 judgment evidence-id checks, inspect_media delivery/window checks, timestamp citation checks (tools/__init__.py, verify/__init__.py); P5-19 opening frame in contact sheets and P5-13 identity-keyed resume (media/__init__.py, pipeline.py, runner/__init__.py); P5-16 relative paths in manifests and a submission stager (config.py, commands.py, scripts/stage_submission.py). Red-team findings: analysis/redteam_p5/FINDINGS.md; agent experiment logs: analysis/redteam_p5/fixes/*/EXPERIMENTS.md.
+
+Measurement (frozen harness-v2, same pattern as p4.1): analysis/redteam_p5/integration/metrics.json. p5.0 dev runs runs/p5-int-1-d and p5-int-2-d (300 dev each), samples runs/p5-int-{1,2}-s; p4.1 references C:/Users/arsat/OneDrive/Desktop/hack-dec/wt-audit/runs/int-p41-{1,2}-{d,s}. Summary: p5.0 dev 1 = 287 pass / 12 warn / 1 fail (case_52 ORACLE_REGRET, $150 unallocated); dev 2 = 288 / 12 / 0; samples 36/37 and 37/37 agree with the worked plans; cost/latency about equal to p4.1. p4.1 dev had 1 fail too (case_581).
+
+Tasks:
+1. Root cause of case_52 in runs/p5-int-1-d/traces/case_52.jsonl vs the funded runs (runs/p5-int-2-d, wt-audit int-p41-1-d/int-p41-2-d, runs/b0-full-muse-01). Parent hypothesis: the signed clearance (ad-limit_703) clears only the top 76% render of the storefront image; the model inspected the full image, saw another store address in the bottom 24%, and judged the cells non_compliant instead of judging the cleared render. Confirm or refute with trace evidence. Did any Phase 5 change contribute (the new prompt sorting line, the judgment-id check, media changes)? Compare the reasoning text and tool sequence with the funded runs.
+2. Is this the same mechanism as the earlier over-strict abstentions (case_581, case_456, case_25)? Estimate the rate per dev case-run in p4.1 vs p5.0 recorded runs (unallocated budget where B0 funds), with a simple significance statement.
+3. Review the full P5 code diff for defects that could cost cases on an unseen 500-case run: new hard rejections or ToolErrors that can loop (record_judgments id checks, DELIVERY_MISMATCH, timestamp parsing, placement M-id rule), exceptions on edge inputs (no media, text-only ads, peer ads, images vs videos, missing durations), resume identity cost/correctness, path relativisation breaking resume of old manifests. Use the dev traces of p5-int-* to count how often each new error/rejection fired and whether it was recovered.
+4. Verdict: list blocking issues (must fix before freeze) vs acceptable residual risks, each with evidence (file:line, run/case ids, counts).
+Final message: the blocking list, the case_52 root cause verdict, and the rate comparison, short.
+
+Agent Response Summary:
+Found two freeze blockers. case_52 left $150 unallocated after the agent judged the full image; the signed clearance covered the top 76%, and no Phase 5 check caused the miss. A valid source-video timestamp failed when the recipient ad was shorter. Both builds missed funding in 1 of 600 dev case-runs (0.17%); the paired comparison found no detectable difference (p = 1.0).
+
+Actions:
+- Wrote analysis/redteam_p5/review_p5/REVIEW.md and repro scripts (repro_timestamps.py, scan.py).
+- No tracked source files changed.
+
+Context:
+tool=Codex (T3 Code delegate_task, role review, isolation shared, read-only)
+model=gpt-6.2-sol (reasoningEffort high)
+Entry added later by the parent agent from the delegate brief and its completion report.
+Holdout not run or used.
+
+## [2026-12-13T12:24:34+05:30] Independent review: harness-v2.1, timestamp rule, dashboard rows (Codex review sub-agent)
+
+User Prompt:
+Act as the review sub-agent for this task.
+
+Independent read-only review. Repository: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26 (marketing-allocation agent + its own evaluator). Do NOT edit any tracked file, do NOT commit, push or run model/API calls. Write your report only to C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/analysis/redteam_p5/review_freeze_prep/REVIEW.md (new folder; you may add small offline repro scripts there). Venv python: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/code/.venv/Scripts/python.exe (run pytest from a `code/` directory).
+
+HOLDOUT RULE: analysis/audit_b0/split.json lists 200 "holdout" case ids. Never evaluate, print, read the traces/outputs of, or reason from holdout cases. Never set AUDIT_SEALED_DIR. Use dev and sample ids only. Do not read C:/Users/arsat/.hack-dec/secrets.env.
+
+Review three changes. Look for real defects, false positives/negatives and regressions; give a concrete repro for each claim. Do not re-litigate decisions already approved by the owner (harness-v2.1 exists; ScaleDown off by default).
+
+1. harness-v2.1 (evaluator correction). Branch `phase5/harness-v21` (head 27bc2a5), worktree C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/.claude/worktrees/agent-a80fa653a52440f9c ; diff against 53c891b. Goal: an "Operational dashboard export" outcome row is not the current settled count when a settled row for the same delivery+event exists (consistent with code/evaluation/oracle_v2/evidence.py). Versions "1" and "2" must reproduce their old verdicts exactly; "2.1" is the new default. Record: analysis/harness_v21/EXPERIMENTS.md in that worktree. Check: version plumbing (CLI, env EVAL_HARNESS_VERSION, metrics/meta, evaluation.md), that v1/v2 are truly unchanged, every place that picks a "current" row, CITATION_SUPERSEDED same-kind comparison, the only-dashboard-row case, and the tests (code/tests/test_eval_v21_dashboard.py).
+
+2. Timestamp attribution in the agent verifier. Branch `phase5/freeze-prep` commit 6408516 in the main checkout (diff 6408516^..6408516), file code/orchestrate/verify/__init__.py (`_late_stamps`, `_binds`, `_candidate_ads`, `creative_timestamps`, deliverable `timestamp_citation`). Owner concern: using the longest cited video could permit invalid timestamps attributed to shorter assets. Rule now: a timestamp bound to named ad ids (ad id within 3 words, same clause, no other timestamp between) is checked against those ads (past the longest = hard CITATION_UNKNOWN; past only some = advisory); unbound timestamps use the longest video among recipient ad + cited ads. Hard rejections force the agent to correct, so false positives are costly. Test with semantic variations of real reference wording (recorded dev outputs: runs/p5-int-*/output.csv creative_recommendations_json; dev ids only) and say whether any wording leads to a wrong hard rejection or a missed invalid attributed time. Tests: code/tests/test_p5_verify_evidence.py.
+
+3. Agent sandbox snapshot rule. Worktree C:/Users/arsat/.hack-dec/p5/wt-dash, branch `phase5/dashboard-rows`, commit df8fb61 (code/orchestrate/gateway/__init__.py `_snapshot_roles`, tests in code/tests/test_a_gateway.py). It aligns the agent with harness-v2.1: in a (delivery, event) group with both dashboard and settled rows, dashboard rows are "superseded" and roles come from settled rows. Claimed evidence: among 300 dev + 37 sample sandboxes only case_323 changes (script analysis/redteam_p5/dashboard_rows/digests.py in the main checkout). Check consistency with the evaluator rule (same prefix, same grouping, secondary metrics untouched), effects on verify/_index.py and metric computation, and the contested case.
+
+Report format (ASD-STE100 Simplified Technical English, short): per change: verdict (OK / defect / risk), findings with file:line and repro, and a final list "freeze blockers" vs "non-blocking". Keep it under 150 lines.
+
+Agent Response Summary:
+Found freeze blockers: timestamp attribution rejected valid wording and accepted invalid times; the evaluator parity test needed a dev-only fixture and request list. Evaluator versions 1 and 2 matched the tagged baseline on 674 rows each. The sandbox change affected only case_323 across 337 requests and selected the signed count of 13. Non-blocking: mixed funnel and outcome rows can give different counts across the gateway, evaluator and oracle.
+
+Actions:
+- Wrote analysis/redteam_p5/review_freeze_prep/REVIEW.md and repro scripts (harness_check.py, timestamp_repro.py, dashboard_repro.py).
+- No tracked source files changed.
+
+Context:
+tool=Codex (T3 Code delegate_task, role review, isolation shared, read-only)
+model=gpt-6.2-sol (reasoningEffort high)
+Entry added later by the parent agent from the delegate brief and its completion report.
+Holdout not evaluated or used. The first fixture check parsed one holdout record; the reviewer did not print, evaluate or use it.

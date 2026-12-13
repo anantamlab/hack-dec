@@ -2439,7 +2439,35 @@ Open for the owner: tag for harness-v2.1; personal paths in historical records; 
 ## [2026-12-13T13:25:00+05:30] Phase 5.5 documentation audit (read-only sub-agent)
 
 User Prompt:
-(Summary of the brief from the parent agent; the full brief is not copied.) Read-only audit. Task A: list every wrong, stale or missing claim in code/README.md, code/CONTRACTS.md, code/DEPENDENCIES.md, the config files and analysis/analysis_scripts/README.md against the code. Task B: a fact sheet of the current implementation (modules, data flow, tools, gateway, media, solver, verifier, configuration, evaluator, runner, tests) with file:line anchors. No file change, no model or network call, no sealed data.
+Read-only audit. Do NOT modify, create or delete any file in the repository. Do not run the model, the network, or any live command. Do not read anything under `~/.hack-dec/sealed` and do not open, print or evaluate holdout labels.
+
+Repository: `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26` (branch `phase55/cleanup`, a Python 3.11 project; solution code in `code/`, package `code/orchestrate/`, independent evaluator in `code/evaluation/`, tests in `code/tests/`). A venv exists at `code/.venv` (use `code/.venv/Scripts/python.exe` if you need Python). Shell is Git Bash on Windows.
+
+Context: the project is an LLM agent that turns marketing requests into budget allocation rows. I am about to rewrite the solution documentation so it matches the actual integrated implementation before an architecture freeze. The current `code/README.md` still describes "baseline B0" and is known to be stale (e.g. it says the evaluator is "frozen as harness-v1", lists B0 results, and its layout table may miss modules). Later phases added: harness-v2 and harness-v2.1 (`--harness-version`), prompt version p5.0, identity-keyed resume, evidence-id checks on judgments, timestamp attribution checks, dashboard-row supersession in the gateway, ScaleDown advisor off by default, a Z3 test-only oracle, and `scripts/stage_submission.py`.
+
+Task A — discrepancy list. Compare these documents against the actual code and report every factual claim that is wrong, stale or missing something material:
+- `code/README.md`
+- `code/CONTRACTS.md`
+- `code/DEPENDENCIES.md` (versus `code/requirements.in`, `requirements.txt`, `requirements-dev.in`, `requirements-dev.txt`, and actual imports in `code/orchestrate`, `code/evaluation`, `code/tests`, `code/scripts`, `code/main.py`)
+- comments and values in `code/config.example.toml` and `code/configs/*.toml` versus the defaults in the config loader (find it under `code/orchestrate/`)
+- `analysis/analysis_scripts/README.md`
+For each: `doc file:line` | what the doc says | what the code does (`code file:line`). Check in particular: number and names of agent tools and their input/output shapes; verifier rule list (S1..S7 and others); correction rounds / recovery attempts / max turns; CLI subcommands and flags (run every documented command's argument parser by reading `orchestrate/cli.py`, not by executing live commands; `python main.py --help` style calls are fine); what `evaluate` writes; harness versions and the default; resume identity rule; where ScaleDown is consulted; file names in the layout table versus real directories; the commands in the README (do the referenced files exist?).
+
+Task B — fact sheet of the current implementation, which I will use to write the new documentation. Keep it compact and exact, with `file:line` anchors:
+1. Modules under `code/orchestrate/` and `code/evaluation/`: one line each on responsibility.
+2. Data flow of one case from request row to CSV row (function names).
+3. What the primary LLM decides versus what deterministic code decides.
+4. Each agent tool: name, main input fields, what it returns.
+5. Evidence gateway rules (as_of visibility, snapshot roles, dashboard vs settled rows, limits classification, peers).
+6. Retrieval / `get_evidence` views; multimodal `inspect_media` behaviour (frames, sheets, played windows, limits per case).
+7. Solver behaviour (CP-SAT, objective, units, determinism settings, advisory status).
+8. Deterministic validation: complete list of verifier checks and error codes families; obligation types; judgment kinds and their evidence requirements; the correction loop (rounds, recovery, what is fed back); timestamp citation rules.
+9. Configuration: every config section/key with its default, env vars, config overrides (`--config`, `ORCH_ENV_FILE`, etc.), model configs available in `code/configs/`.
+10. Evaluator: harness versions "1", "2", "2.1" — what differs, default, how selected, where the oracle lives, semantic mode, sealed-holdout handling (`AUDIT_SEALED_DIR`), outputs.
+11. Runner: checkpoints, resume identity, run directory contents, usage/cost reporting.
+12. Test suite: count of test files, markers (`live` etc.), and what `tests/z3_oracle.py` is used for.
+
+Report format: plain markdown, short sentences, under 260 lines total. Put Task A first as a table. Mark anything you could not verify as "unverified". Do not paste large code blocks.
 
 Agent Response Summary:
 Gave a discrepancy table (about 60 items; for example: the README still described baseline B0 and harness-v1, the resume rule, the missing CLI flags, numpy's role, config keys that no code reads) and the fact sheet. It also listed the README rules that scripts/stage_submission.py checks.
@@ -2455,7 +2483,25 @@ Parent Agent: Phase 5.5 parent (this session). Entry added by the parent agent f
 ## [2026-12-13T14:02:00+05:30] Phase 5.5 independent review of the cleanup commit bd217c8 (read-only sub-agent)
 
 User Prompt:
-(Summary of the brief from the parent agent; the full brief is not copied.) Independent read-only review of commit bd217c8 against b72e6d3: behaviour neutrality, test quality and holdout use in tests, documentation accuracy claim by claim, integrity of historical records. The brief gave the stated intent of the commit, not the parent's conclusions.
+Independent, read-only review of one commit. Do NOT modify, create or delete any file inside the repository, do not commit, do not push, do not run live/model/network commands, and do not run the full test suite (another process is running it now; running single test files is fine). Do not read anything under `~/.hack-dec/sealed`. Do not open, print or evaluate holdout labels. You may write scratch files only under `C:/Users/arsat/AppData/Local/Temp/claude/a8c7704c902ea9bf/202edd6d-3a88-44a6-9577-3af56141d530/scratchpad/review/`.
+
+Repository: `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26` (Git Bash on Windows; Python at `code/.venv/Scripts/python.exe`; run pytest from `code/` as `.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/<file>`). Use `git grep`, never recursive `grep -r` on the repo root (it has large ignored folders).
+
+Commit under review: `bd217c8` on branch `phase55/cleanup`; its parent is `b72e6d3` (`anantamlab/main`). See it with `git show --stat bd217c8` and `git diff b72e6d3 bd217c8 -- <path>`.
+
+Background: the project is an LLM agent (package `code/orchestrate/`) that turns marketing requests into budget-allocation CSV rows, plus an independent evaluator (`code/evaluation/`, versions "1", "2", "2.1"). The 500 scored requests are split into 300 development and 200 holdout cases (`analysis/audit_b0/split.json` holds only the ids). Holdout cases must never be loaded or evaluated by tests or used for tuning. The commit is a repository cleanup before an "architecture freeze". Its stated intent: (a) the old evaluator regression test `code/tests/test_eval_v2_repro.py` loaded a fixture with one holdout row (`case_642`) and evaluated the full request CSV; it must now use only development fixtures; the fixture file with the holdout row was deleted; (b) rewrite the solution documentation so it matches the code; (c) add index files that mark `architecture/` as historical design proposals and `analysis/` as research records; (d) comment-only config changes; (e) no behaviour change of the agent or the evaluator. The official challenge documents (`README.md`, `problem_statement.md`, `AGENTS.md`, `SUBMISSION.md`, `agent_trace_instructions.md` at the repository root, and `dataset/`) must not be changed.
+
+Please check, and report what you find rather than what the commit message says:
+
+1. Behaviour neutrality. Does the commit change anything that can alter agent decisions, evaluator results, the run/resume identity, or the submission interface? Look at every non-markdown file in the diff (`code/config.example.toml`, `code/configs/muse-ember.toml`, `code/requirements.in`, `code/scripts/stage_submission.py`, the two test files, the two `analysis/harness_v21/*.py` scripts). For the TOML files confirm that loaded settings are unchanged (the loader is `code/orchestrate/config.py`; digests are `config_digest` and `build_digest` in `code/orchestrate/pipeline.py`). Confirm `requirements.txt` / `requirements-dev.txt` do not need recompiling.
+
+2. Test quality. Read the old and new `code/tests/test_eval_v2_repro.py` and the change to `code/tests/test_eval_v2_mutations.py`. Did the rewrite lose meaningful coverage (list exactly what assertion coverage was dropped and whether something else in `code/tests/` still covers it)? Does any test in `code/tests/` still load or evaluate a holdout record or holdout label (check fixtures in `code/tests/data/` against the ids in `analysis/audit_b0/split.json` by id only)? Is the new guard test sound, including in the `code.zip` layout where `analysis/` is absent? Is anything else still referencing the deleted file `code/tests/data/b0_v1_subset.json` in a way that now breaks at run time?
+
+3. Documentation accuracy. Verify the new `code/README.md` against the code, claim by claim where a claim is checkable: commands and flags (`code/orchestrate/cli.py`, `commands.py`), exit codes, the tools table (`code/orchestrate/contracts/tools.py`, `code/orchestrate/tools/__init__.py`), gateway rules (`code/orchestrate/gateway/__init__.py`), media limits, solver behaviour (`code/orchestrate/solver/__init__.py`), verifier checks (`code/orchestrate/verify/`), the correction loop numbers (`code/orchestrate/agent/loop.py`), configuration layers/keys/defaults (`code/orchestrate/config.py`, `code/config.example.toml`), evaluator versions (`code/evaluation/harness.py`, `v2.py`, `data.py`), resume identity (`code/orchestrate/pipeline.py`, `runner/__init__.py`), and the results table against `analysis/redteam_p5/freeze_prep/EXPERIMENTS.md` and `analysis/redteam_p5/FREEZE_READINESS.md`. Do the same for section 8 of `code/CONTRACTS.md`, for `code/DEPENDENCIES.md` (pins versus `requirements*.txt`, imports via `git grep`), and for the difference table in `architecture/README.md` (against `architecture/final_architecture.md` and `architecture/tooling_report.md`). Also check: `code/scripts/stage_submission.py` has a `_readme_checks` function with rules the README must keep; relative links and paths in the three new/rewritten index files resolve; nothing presents a superseded proposal as current.
+
+4. Integrity. Did the commit delete or rewrite any historical record, raw tool output, evidence ledger, baseline artifact or transcript other than the stated fixture? Is deleting `b0_v1_subset.json` defensible, or does it destroy something needed for reproducibility? Does the diff add any credential, personal absolute path, user name or e-mail?
+
+Report format: short sentences, under 120 lines. Per section: verdict (OK / defect / risk) and findings with `file:line` and, where useful, the command that shows it. End with two lists: "must fix before merge" and "non-blocking". Say explicitly which checks you could not perform.
 
 Agent Response Summary:
 Behaviour neutrality: OK (settings and digests equal; config.example.toml adds two keys with their default values, so it is not comment-only). Test quality: risk (lost coverage of evaluator exit code 1 and of a real fail row; AUDIT_SEALED_DIR not removed in every test). Documentation: defect (the statements "the holdout is not evaluated" were wrong: B0 was evaluated on all 500 cases and harness-v2 was validated once against the sealed labels; the Phase 2 records name no model). Integrity: OK; the removal of b0_v1_subset.json is defensible. Must fix: the holdout statements, the Phase 2 model row, the log.txt entry, and a note in the pull request about the two added config keys.

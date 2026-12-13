@@ -55,3 +55,8 @@ Comparisons linked to any holdout case are skipped. No holdout trace was read. N
 - REJECT statsmodels as a runtime dependency and as a dev (test-only) dependency. Keep `calc/stats.py`, `calc/testplan.py` and the SciPy test oracle.
 - Committed: one library-independent regression test (`test_wilson_default_z_matches_newcombe_1998_table`, 4 published intervals) for the default z path that the `calc` tool uses; the corrected `code/DEPENDENCIES.md` scipy row; these scripts and small JSON results.
 - No agent-visible change, so no live run.
+
+## 2026-12-13 08:59 IST — Test suite
+
+- Command: `cd code && .venv/Scripts/python.exe -m pytest -q` (venv also had statsmodels; nothing imports it).
+- Result: 770 passed, 13 skipped, 3 failed in 20 min 47 s, with four other agents on the host. The 3 failures are time limits: `test_c_media.py::test_all_88_media_files_open` (104 s against a 60 s limit), a hypothesis deadline in `test_a_solver.py::test_solve_equals_brute_force_random`, and `test_c_runner.py::test_exception_timeout_and_failed_result`. The last two pass when run alone (2 passed, 15 s). None touches `calc/stats.py`. The new Wilson test passes (`tests/test_a_recipes.py`: 17 passed).

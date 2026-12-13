@@ -2,6 +2,10 @@
 
 Review finding (analysis/redteam_p5/review_freeze_prep/REVIEW.md): the v2.1 tests must not load or evaluate
 a holdout record. Holdout ids are dropped by id before any row is read into the new file.
+
+Phase 5.5 note: code/tests/data/b0_v1_subset.json was removed from the repository (it held one holdout row).
+Its 15 development rows are code/tests/data/b0_dev_subset.json. To run this script again, take the removed
+file from the commit b72e6d3.
 """
 import json
 from pathlib import Path

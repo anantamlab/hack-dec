@@ -1,7 +1,9 @@
-# Phase 3 contract freeze (baseline B0)
+# Module contracts (Phase 3 freeze, with later changes)
 
-Status: frozen on 2026-12-12 by the integrator. Change a contract only through the integrator branch `phase3/integration`.
-Design source: `architecture/final_architecture.md` (v3.1) and `architecture/implementation_dag.md` section 7. Where this file is narrower, this file applies to B0.
+**How to read this file.** Sections 1 to 7 are the contract freeze of Phase 3 (2026-12-12, baseline B0). They are kept as the integrator wrote them. Section 8 lists every point where the current integrated build (prompt `p5.0`, evaluator default `harness-v2.1`) differs. Where they disagree, section 8 and the code apply. `README.md` describes the current behaviour.
+
+Phase 3 status line: frozen on 2026-12-12 by the integrator; changes went through the integrator branch `phase3/integration`.
+Design source at that time: `architecture/final_architecture.md` (v3.1) and `architecture/implementation_dag.md` section 7 (repository only; historical design proposals). Where this file is narrower, this file applied to B0.
 
 ## 1. Fixed facts
 
@@ -205,3 +207,29 @@ runs/<run_id>/
 | C | 88/88 media files open; displayed frame `pts <= t < next_pts`; window sampling stays inside windows; missing file gives `MEDIA_UNAVAILABLE`; `build_row` re-serialises the 37 worked plans' allocations and metrics equivalently; CSV round trip valid; kill-and-resume keeps accepted cases |
 | D | All 37 worked plans (converted to `PlanDraft` + permissive coverage) pass hard checks S1-S7 and obligations; each G1 mutation gives its exact code: ineligible scope, over cap, future limit, pending secondary, split block, group cap + 1 dollar, funded cell with `inconclusive` placement verdict, prose number outside the bound set, empty plan against a rollout duty, missing comparison disposition; a legal alternative plan with equal total and a plan with cents pass |
 | E | Hard checks pass the 37 worked plans; every seeded mutation fails with a named check; legal alternatives pass; fixtures for the six unseen families (minimum evidence, reference extract, shared cap, audited floor, block projection, draft creative question) plus bounded audit and rollout-before-test, each with hand-written expected results; report writers produce one verdict per case |
+
+## 8. Changes since the Phase 3 freeze (current build)
+
+| Section | Phase 3 text | Current build |
+| --- | --- | --- |
+| 1, primary model | `subq-savant-1.4` | Still the default in `orchestrate/config.py`. All measured runs use `configs/muse-ember.toml` (`muse-ember-1.1`) because the default returned HTTP 429 |
+| 1, advisor | ScaleDown | Off by default since Phase 5 (`[advisor] enabled = false`) |
+| 1, scored requests | never used for tuning | Since Phase 4: 300 development cases of the scored set are used for development; 200 holdout cases are not (`analysis/audit_b0/split.json`). Development annotations: `evaluation/oracle_v2/annotations.dev.json`, `tests/data/b0_dev_subset.json` |
+| 3 A, `bounded_audit` | 6 keys | Also `best_case_exact`, `worst_case_exact` |
+| 3 A, solver | CP-SAT, integer dollars | Greedy fill, exact greedy, or CP-SAT (only for coupled cells); 1 worker, fixed seed, 30 s limit; cents when a money input has cents |
+| 3 A, `solve` keys | 7 keys | Also `objective_exact`, `status`, `method` |
+| 3 B, `ResponseCache` | diskcache under `runs/cache` | The model response cache has no config key and is never on. The advisor cache (`runs/advisor_cache`) uses the same class when the advisor is on |
+| 3 C, `Ledger` | 8 methods | Also `has`, `observation`, `values`, `ids`, `surfaced_by` |
+| 3 C, `MediaService` | 5 methods | `frame_at(..., crop)`, `sample(..., long_edge)`, `contact_sheet(..., cell_long_edge=256)`; also `probe`, `content_sha256`, `frame_times`. The first sheet frame is the frame displayed at the window start |
+| 3 C, `run_cases` | `solve: Callable[[str], ...]`; resume on `config_digest` and `sandbox_digest` | `solve` gets a `CaseContext`; keyword arguments `config_digest`, `sandbox_digest`, `meter`, `run_meta`, `case_identity`. Resume reuses an accepted case only when the identity (`build`, `config`, `evidence`, `media`, `media_files`) is equal |
+| 3 D, `verify` | 6 parameters | Also `max_total_fn`, `labels`, `media_durations` |
+| 3 D, `BoundedAudit` | `known + unresolved = denominator` | `adjudicated + unresolved == denominator`, checked only when `adjudicated` is given |
+| 3 D, checks | list in the paragraph | Also `PROSE_INTERNAL_LABEL`, `COMPARISON_STATUS_KEYS`, `REPORTED_CELL_UNKNOWN`, `FUNDED_CELL_NOT_REPORTED`, `UNREPRESENTED_NOT_SATISFIED`; an `analyzed` comparison needs the disposition `used`; `record_judgments` rejects an evidence id that is not in the ledger, not registered or not surfaced. Timestamps: a time bound to named ads is checked against those ads; an unbound time against the longest candidate video |
+| 3 E, `evaluate_rows` | 4 parameters | Also `obligations`, `reference_csv`, `oracle`, `view`, `harness_version` (default `"2.1"`) |
+| 3 E, files | `harness.py`, `fixtures/`, `mutations.py`, `semantic.py` | Also `v2.py`, `oracle_v2/`, `data.py`, `codes.py`, `report.py`, `probes.py` |
+| 4, visible row and current snapshot | latest `reported_on` | Also: a dashboard export row is `superseded` when a settled row of the same delivery and event exists (gateway, and evaluator version 2.1) |
+| 4, test cost | `arms * media_per_arm + setup_fee` | `total_media_usd + setup_fee` when the terms give `total_media_usd` |
+| 5, run directory | 5 entries | Also `invocation.json`, `usage_records.jsonl`, `output.partial.csv` (only with `--partial`), and after `evaluate`: `evaluation.md`, `evaluation.json`, `usage_report.md`. `run.json` holds the sessions, the prompt version and the build digest. Paths are relative to the repository |
+| 5, case file | accepted `PlanDraft`, surfaced ids, tool calls | `row` holds the accepted `OutputRow`; `draft` is null (the pipeline does not store it); `detail` holds counters, verdicts, obligations and usage. New keys: `identity`, `rerun_reason`, `previous_identity`, `history`, `state`. The trace file holds every message and tool result |
+| 6, `OBJECTIVE_GAP` | off in B0 | Evaluator versions 2 and 2.1 do not report `OBJECTIVE_GAP`; they use the request-aware oracle |
+| 7 E, fixtures | 8 families | 11 families: added `omitted_comparison`, `superseded_citation`, `swapped_contribution` |

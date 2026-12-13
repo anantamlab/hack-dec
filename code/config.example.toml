@@ -24,21 +24,23 @@ api_key_env = "SCALEDOWN_API_KEY"
 timeout_s = 20
 price_input_per_m = 0.05
 deadline_s = 2.0           # the first model call waits at most this long; later facet batches are dropped
-toolcall = false           # Toolcall suggestion (never shown to the agent); probe still tests it
+toolcall = false           # Toolcall suggestion (never shown to the agent); probe tests it only when the advisor is on
 cache = true               # answers cached by request text in <runs>/advisor_cache
 
 [agent]
-max_turns = 14             # model turns before the reserved submit turns; set from measurement
+max_turns = 14             # total model turns of a case; the last (1 + max_correction_rounds) offer only submit_plan
 max_correction_rounds = 2  # reserved turns = 1 + this value
 case_timeout_s = 1200
 case_token_cap = 600000
 case_cost_cap_usd = 0.50
 max_images_per_case = 24
+internal_labels = "reject"  # internal ids (D12, M1, O2, Q3) in client text: "reject" | "advisory" | "off"
+max_label_rejections = 2   # hard rejections for internal ids before the check becomes an advisory
 
-[policy]
+[policy]                   # accepted and part of the config identity, but no code reads these two keys
 null_scope_cap = "no_ceiling"   # H-1
 allocation_unit_usd = 1
 
 [run]
 concurrency = 8
-seed = 0
+seed = 0                   # not read; the solver uses a fixed seed in orchestrate/solver

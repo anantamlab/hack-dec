@@ -7,6 +7,10 @@ Run it on the evaluator code of tag `harness-v2` (equal to commit 53c891b for co
 
 Rows: the dev rows of code/tests/data/b0_v1_subset.json (holdout ids from analysis/audit_b0/split.json
 are removed before evaluation) and dataset/sample_output.csv. No model call; AUDIT_SEALED_DIR is unset.
+
+Phase 5.5 note: code/tests/data/b0_v1_subset.json was removed from the repository (it held one holdout row).
+Its 15 development rows are code/tests/data/b0_dev_subset.json. To run this script again, take the removed
+file from the commit b72e6d3.
 """
 from __future__ import annotations
 

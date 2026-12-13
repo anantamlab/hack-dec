@@ -30,6 +30,7 @@ from typing import Any
 
 from .oracle_v2 import core as OC
 from .oracle_v2 import data as OD
+from .oracle_v2.evidence import is_dashboard_export
 
 # --------------------------------------------------------------------------------------------
 # context (one per evaluate_rows call)
@@ -143,8 +144,6 @@ def forecast_status_hits(row: dict, request: dict | None = None) -> list[str]:
     return hits
 
 
-DASHBOARD_PREFIX = "Operational dashboard export"
-
 
 def dashboard_metric_hits(ctx: V2Context, request: dict, row: dict) -> list[tuple[str, int, int]]:
     """(cell, reported count, settled count) where a metric row reports an operational dashboard count
@@ -163,7 +162,7 @@ def dashboard_metric_hits(ctx: V2Context, request: dict, row: dict) -> list[tupl
         dash, settled = 0, 0
         for x in dels:
             rows = [o for o in d.out_by_del[x["delivery_id"]] if o["event"] == ev and o["reported_on"] <= as_of]
-            db = [o for o in rows if (o["measurement_definition"] or "").startswith(DASHBOARD_PREFIX)]
+            db = [o for o in rows if is_dashboard_export(o)]
             st = [o for o in rows if o not in db]
             if not db or not st:
                 dash = settled = None

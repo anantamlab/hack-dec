@@ -1,6 +1,6 @@
 """Entry point: `python code/main.py <command>` (no command means `run`). See orchestrate/cli.py.
 
-`evaluate --harness-version {1,2}` (default 2) selects the evaluator version; the flag is read here and
+`evaluate --harness-version {1,2,2.1}` (default 2.1) selects the evaluator version; the flag is read here and
 passed to evaluation.harness through env EVAL_HARNESS_VERSION, so the agent CLI stays unchanged.
 """
 from __future__ import annotations
@@ -22,8 +22,8 @@ def _harness_version(argv: list[str]) -> list[str]:
         if a == "--harness-version" or a.startswith("--harness-version="):
             val = a.split("=", 1)[1] if "=" in a else (argv[i + 1] if i + 1 < len(argv) else "")
             i += 1 if "=" in a else 2
-            if val not in ("1", "2"):
-                raise SystemExit("--harness-version must be 1 or 2")
+            if val not in ("1", "2", "2.1"):
+                raise SystemExit("--harness-version must be 1, 2 or 2.1")
             os.environ["EVAL_HARNESS_VERSION"] = val
             continue
         out.append(a)

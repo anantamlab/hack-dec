@@ -10,6 +10,15 @@ Rules (problem statement + output_json.md):
 """
 from fractions import Fraction
 
+# An outcome row whose measurement_definition starts with this text is an operational dashboard
+# export (rolling count with duplicates and pending checks), not a settled count. Shared with the
+# harness (evaluation.data, harness-v2.1) and evaluation.v2 (METRIC_SOURCE_DASHBOARD).
+DASHBOARD_PREFIX = "Operational dashboard export"
+
+
+def is_dashboard_export(row) -> bool:
+    return (row.get("measurement_definition") or "").startswith(DASHBOARD_PREFIX)
+
 
 def latest(rows, as_of):
     vis = [r for r in rows if r["reported_on"] <= as_of]
@@ -42,8 +51,7 @@ def delivery_evidence(data, d, req):
     # An "Operational dashboard export" row is not a settled count; the requests that contain one
     # (case_164, case_323) say the latest signed reconciliation replaces earlier signed snapshots
     # and the dashboard only explains demand.  It is never used as the outcome count.
-    orow = latest([o for o in data.out_by_del[did] if o["event"] == ev
-                   and not (o["measurement_definition"] or "").startswith("Operational dashboard export")], as_of)
+    orow = latest([o for o in data.out_by_del[did] if o["event"] == ev and not is_dashboard_export(o)], as_of)
     if orow is None:
         o_status, o_count = "unavailable", None
     elif orow["count"] is None:

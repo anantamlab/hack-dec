@@ -39,10 +39,13 @@ from orchestrate.verify._index import DATASET_ID_RE, Index
 from orchestrate.verify.prose import (CALC_FORMULAS, BoundSet, id_tokens, internal_ids, pair_closure, record_numbers, unbound_numbers,
                                       value_numbers)
 
-__all__ = ["verify", "LedgerView"]
+__all__ = ["verify", "LedgerView", "parse_timestamps"]
 
 Cell = tuple[str, str]
 _TS_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
+# mm:ss, mm:ss.mmm or h:mm:ss on the original-video timeline (ms from the video start)
+_TS_PARSE_RE = re.compile(r"(?<![\d:.,])(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?(?![\d:])(?!\s*[AaPp]\.?[Mm]\b)")
+_LEDGER_ID_RE = re.compile(r"^[MDJ]\d+$")
 _DELIVERABLE_KINDS = {"completed_test_report", "proposed_test", "test_cost_and_timing", "creative_brief",
                       "timestamp_citation", "reference_disposition", "bounds", "other"}
 
@@ -51,6 +54,25 @@ class LedgerView(Protocol):
     def surfaced(self) -> set[str]: ...
     def value(self, value_id: str) -> DerivedValue: ...
     def judgments(self) -> list[Judgment]: ...
+
+
+def parse_timestamps(text: str | None) -> list[tuple[int, int]]:
+    """(ms from the start of the original video, rounding slack in ms) of each timestamp in `text`.
+
+    The slack is the precision of the written time: 1000 ms for whole seconds, 100 ms for one decimal."""
+    return [(t, slack) for _, t, slack in _stamps(text)]
+
+
+def _stamps(text: str | None) -> list[tuple[str, int, int]]:
+    out = []
+    for m in _TS_PARSE_RE.finditer(text or ""):
+        h, mm, sec, frac = m.groups()
+        frac = frac or ""
+        if int(sec) >= 60 or (h and int(mm) >= 60):
+            continue
+        ms = ((int(h or 0) * 60 + int(mm)) * 60 + int(sec)) * 1000 + (int(frac.ljust(3, "0")) if frac else 0)
+        out.append((m.group(0), ms, 10 ** (3 - len(frac)) if frac else 1000))
+    return out
 
 
 def _key(c: Cell) -> str:
@@ -79,8 +101,9 @@ def _covered(cells, alloc: dict[Cell, Decimal], universe: list[Cell]) -> list[Ce
 
 
 class _Verifier:
-    def __init__(self, sb, draft, register, ledger, metrics, max_total_fn):
+    def __init__(self, sb, draft, register, ledger, metrics, max_total_fn, media_durations=None):
         self.sb, self.d, self.reg, self.ledger, self.metrics = sb, draft, register, ledger, metrics
+        self.durations: dict[str, float] = dict(media_durations or {})  # ad id -> longest video duration (ms)
         self.req = sb.request
         self.ix = Index(sb)
         self.fn = max_total_fn
@@ -322,6 +345,13 @@ class _Verifier:
                                f"'{b.requirement}'. Inspect the creative and record the verdict, or remove the allocation.",
                                expected="compliant", observed=verdict or "no judgment",
                                evidence=ev + ([js[-1].judgment_id] if js else []))
+                    elif why := self._compliance_evidence_gap(c, js[-1]):
+                        self.v("OBL_PLACEMENT_COMPLIANCE", self.alloc_path[c],
+                               f"{oid}: the compliant judgment {js[-1].judgment_id} on funded {_key(c)} {why}. Record a "
+                               f"new judgment with that evidence, or remove the allocation.",
+                               expected="compliant judgment with evidence of the creative",
+                               observed=",".join(js[-1].evidence_refs) or "no evidence refs",
+                               evidence=ev + [js[-1].judgment_id])
             elif isinstance(b, PositiveNetValueRequired):
                 for c in _covered(b.cells, self.alloc, universe):
                     if self.a(c) <= 0:
@@ -342,6 +372,29 @@ class _Verifier:
                 self._rollout(r)
             elif isinstance(b, Deliverable):
                 self._deliverable(r)
+
+    def _compliance_evidence_gap(self, c: Cell, j: Judgment) -> str | None:
+        """Why a compliant judgment does not show the cell's creative, or None.
+
+        Ledger ids (M/D/J) must exist. A creative with media needs an inspect_media observation (M id) of that
+        ad; the copy of a text-only ad is shown by its source row, so any resolving ref is enough there."""
+        has = getattr(self.ledger, "has", None)
+        observation = getattr(self.ledger, "observation", None)
+        refs = list(j.evidence_refs)
+        if has is not None:
+            missing = [r for r in refs if _LEDGER_ID_RE.match(r) and not has(r)]
+            if missing:
+                return f"cites {missing}, which are not in the ledger"
+        ad = self.ix.ads.get(c[1])
+        if ad is None or not ad.media or has is None or observation is None:
+            return None
+        paths = {m.path for m in ad.media}  # an observation of the same media file shows the same creative
+        seen = [r for r in refs if r.startswith("M") and _LEDGER_ID_RE.match(r) and has(r)
+                and (observation(r).get("ad_id") == c[1] or observation(r).get("path") in paths)]
+        if not seen:
+            return (f"cites no inspect_media observation (M id) of {c[1]}; inspect the creative of {c[1]} and cite "
+                    f"the observation id")
+        return None
 
     def _net_value(self, c: Cell) -> tuple[Fraction | None, str]:
         m = self.metrics.get(c)
@@ -409,8 +462,10 @@ class _Verifier:
             ok = bool(d.creative_recommendations)
             need = "a creative recommendation"
         elif k == "timestamp_citation":
-            ok = any(c.reference and _TS_RE.search(c.reference) for c in d.creative_recommendations)
-            need = "a creative recommendation whose reference holds an mm:ss timestamp"
+            ok = any(_stamps(c.reference) and not self._beyond_video(c)
+                     for c in d.creative_recommendations)
+            need = ("a creative recommendation whose reference holds an mm:ss timestamp inside the video "
+                    "(ms from the start of the original video)")
         elif k == "reference_disposition":
             ok = any(x.item == b.subject for x in d.inventory_dispositions) if b.subject else bool(d.inventory_dispositions)
             need = f"an inventory disposition for {b.subject or 'the named reference'}"
@@ -505,6 +560,72 @@ class _Verifier:
                 self.v("CITATION_MISSING_REQUIRED", "evidence_refs", f"Funded {_key(c)}: cite {miss} (current outcome "
                        f"and secondary reports and the in-force limit) in evidence_refs.", expected=",".join(need),
                        observed=",".join(x for x in need if x in have), evidence=miss)
+
+    # ---------- creative timestamps ----------
+    def _beyond_video(self, rec) -> list[str]:
+        """Timestamps of the reference past the end of every video the recommendation can refer to: the
+        recommendation ad and each ad it cites (segment, delivery or ad ids in source_ids, ad ids named in the
+        reference). A borrowed scene from a longer source video is legitimate (review P5, blocker 2), so the
+        bound is the longest of these videos. Known durations only; an unknown duration disables the check."""
+        ix = self.ix
+        ads = {rec.ad_variant_id} if rec.ad_variant_id else set()
+        for s in rec.source_ids or []:
+            if s in ix.segments and ix.segments[s].delivery_id in ix.deliveries:
+                ads.add(ix.deliveries[ix.segments[s].delivery_id].ad_id)
+            elif s in ix.deliveries:
+                ads.add(ix.deliveries[s].ad_id)
+            elif s.startswith("ad_"):
+                ads.add(s)
+        ads |= set(re.findall(r"\bad_\d+\b", rec.reference or ""))
+        if not ads or any(a not in self.durations for a in ads):
+            return []
+        dur = self._video_bound(ads)
+        return [txt for txt, t, slack in _stamps(rec.reference) if t > dur + slack - 1]
+
+    def _video_bound(self, ads: set[str]) -> int:
+        """Longest known length (ms) among the videos of these ads, including segment rows that end later."""
+        dids = {d for d, x in self.ix.deliveries.items() if x.ad_id in ads}
+        return max([self.durations[a] for a in ads if a in self.durations]
+                   + [g.end_ms for g in self.sb.segments if g.delivery_id in dids])
+
+    def creative_timestamps(self):
+        """Cited times use the original-video timeline. A time past the end of the recommendation ad's video is
+        a hard violation. A time outside the played windows of the cited segments, or segments of another ad
+        only, are advisories: recorded plans use both legitimately (proposed edits on the whole master video,
+        an element borrowed from another ad's video), so they must not cost a correction round."""
+        ix = self.ix
+        for i, rec in enumerate(self.d.creative_recommendations):
+            stamps = _stamps(rec.reference)
+            if not stamps or not rec.ad_variant_id:
+                continue
+            p = f"creative_recommendations[{i}].reference"
+            late = self._beyond_video(rec)
+            if late:
+                self.v("CITATION_UNKNOWN", p, f"{late} lie after the end of the {rec.ad_variant_id} video and of "
+                       f"every video it cites; timestamps are mm:ss from the start of the original video.",
+                       expected=f"<= {self.durations[rec.ad_variant_id]} ms for {rec.ad_variant_id}",
+                       observed=",".join(late), evidence=[rec.ad_variant_id])
+            segs = [ix.segments[s] for s in rec.source_ids if s in ix.segments]
+            if not segs:
+                continue
+            own = [g for g in segs if ix.deliveries.get(g.delivery_id) and ix.deliveries[g.delivery_id].ad_id == rec.ad_variant_id]
+            if not own:
+                ads = sorted({ix.deliveries[g.delivery_id].ad_id for g in segs if g.delivery_id in ix.deliveries})
+                self.v("CITATION_UNKNOWN", p, f"The timestamp is attached to {rec.ad_variant_id}, but every cited "
+                       f"segment ({[g.segment_report_id for g in segs]}) belongs to {ads}. Check that ad_variant_id is the "
+                       f"ad the change is for and that the reference names the video the time is in.",
+                       expected=rec.ad_variant_id, observed=",".join(ads), evidence=[g.segment_report_id for g in segs],
+                       severity="advisory")
+                continue
+            dids = {g.delivery_id for g in segs}
+            window = sorted((g.start_ms, g.end_ms) for g in self.sb.segments if g.delivery_id in dids)
+            outside = [txt for txt, t, slack in stamps if not any(a <= t + slack - 1 and t - slack + 1 <= b for a, b in window)]
+            if outside:
+                self.v("CITATION_NOT_VISIBLE", p, f"{outside} lie outside the played window {window} ms of "
+                       f"{sorted(dids)}, which the cited segments report. If the reference claims what played, cite a "
+                       f"time inside it; a whole-video reference (a proposed edit) is fine.",
+                       expected=str(window), observed=",".join(outside), evidence=[g.segment_report_id for g in segs],
+                       severity="advisory")
 
     # ---------- prose numbers ----------
     def bound_set(self) -> BoundSet:
@@ -791,16 +912,19 @@ class _Verifier:
 
 def verify(sb: Sandbox, draft: PlanDraft, register: Register, ledger: LedgerView,
            metrics: dict[Cell, CellMetrics], row: OutputRow | None = None,
-           max_total_fn: Callable[..., Decimal] | None = None, labels: str = "hard") -> Verdict:
+           max_total_fn: Callable[..., Decimal] | None = None, labels: str = "hard",
+           media_durations: dict[str, float] | None = None) -> Verdict:
     """Check a draft against every hard rule, binding obligation, coverage, inventory, citation and prose rule.
 
-    `labels`: severity of internal ids in client text ("hard" rejects, "advisory" only reports, "off" skips)."""
-    v = _Verifier(sb, draft, register, ledger, metrics, max_total_fn)
+    `labels`: severity of internal ids in client text ("hard" rejects, "advisory" only reports, "off" skips).
+    `media_durations`: ad id -> video duration in ms; timestamps past the end are checked only when given."""
+    v = _Verifier(sb, draft, register, ledger, metrics, max_total_fn, media_durations)
     v.structural()
     v.obligations()
     v.coverage()
     v.inventory()
     v.citations()
+    v.creative_timestamps()
     v.prose()
     if labels != "off":
         v.labels(labels)

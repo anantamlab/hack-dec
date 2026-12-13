@@ -7,6 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .agent.prompts import PROMPT_VERSION
+from .config import repo_relative
 
 
 def config_digest(settings) -> str:
@@ -16,6 +17,27 @@ def config_digest(settings) -> str:
     d.get("run", {}).pop("concurrency", None)
     d["prompt_version"] = PROMPT_VERSION
     return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def build_digest(root: Path | None = None) -> str:
+    """Digest of the orchestrate package source (every file except bytecode; CRLF read as LF).
+    A file hash, not git: the submission archive has no .git. Computed once per run."""
+    root = Path(root) if root is not None else Path(__file__).resolve().parent
+    h = hashlib.sha256()
+    for f in sorted(root.rglob("*")):
+        if not f.is_file() or "__pycache__" in f.parts or f.suffix in (".pyc", ".pyo"):
+            continue
+        h.update(f.relative_to(root).as_posix().encode() + b"\0")
+        h.update(f.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()[:16]
+
+
+def media_identity(sb, media) -> dict:
+    """Content hashes of every media file the case can see (all ads in its sandbox)."""
+    paths = sorted({m.path for ad in sb.ads for m in ad.media})
+    files = {path: (media.content_sha256(path) or "MISSING")[:16] for path in paths}
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:16]
+    return {"media": digest, "media_files": files}
 
 
 def build_services(settings, run_dir: Path):
@@ -73,10 +95,18 @@ async def run(settings, requests_csv: Path, run_id: str, case_ids: list[str] | N
         return CaseResult(case_id=ctx.case_id, status=out.status, config_digest=digest, sandbox_digest=sb.digest,
                           row=out.row, error=out.reason, detail=detail)
 
+    build = build_digest()
+
+    def identity(cid: str) -> dict:  # P5-13: an accepted row is reused only when all of these match
+        sb = sandbox(cid)
+        return {"build": build, "config": digest, "evidence": sb.digest, **media_identity(sb, media)}
+
     summary = await run_cases(order, solve, run_dir, concurrency, settings.agent.case_timeout_s,
                               config_digest=digest, sandbox_digest=lambda c: sandbox(c).digest, meter=meter,
-                              run_meta={"requests_csv": str(requests_csv), "prompt_version": PROMPT_VERSION,
-                                        "model": settings.primary.model, "partial": partial})
+                              run_meta={"requests_csv": repo_relative(requests_csv), "prompt_version": PROMPT_VERSION,
+                                        "model": settings.primary.model, "partial": partial,
+                                        "build_digest": build},
+                              case_identity=identity)
     result = {"summary": summary.to_dict(), "output": None, "problems": []}
     try:
         out_rows = collect_rows(run_dir, order)

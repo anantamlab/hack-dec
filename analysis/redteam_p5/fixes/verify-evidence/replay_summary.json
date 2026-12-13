@@ -1,0 +1,58 @@
+{
+ "plans_replayed": 883,
+ "accepted_base": 883,
+ "accepted_new": 883,
+ "new_rejections": [],
+ "skipped": {
+  "rt-annotation-brief-1/case_55": "sandbox digest differs",
+  "rt-annotation-brief-1/case_83": "sandbox digest differs",
+  "rt-annotation-copy-1/case_55": "sandbox digest differs",
+  "rt-annotation-copy-1/case_83": "sandbox digest differs",
+  "rt-annotation-reason-1/case_55": "sandbox digest differs",
+  "rt-annotation-reason-1/case_83": "sandbox digest differs"
+ },
+ "scan": {
+  "judgment_ref_missing": 0,
+  "inspect_with_delivery": 341,
+  "inspect_wrong_delivery": 0
+ },
+ "plans_with_placement_funded_cells": 238,
+ "placement_funded_cells": 244,
+ "creative_advisories": {
+  "cmp-p41-1/case_216": [
+   [
+    "CITATION_UNKNOWN",
+    "creative_recommendations[1].reference",
+    "The timestamp is attached to ad_195, but every cited segment (['video-segment_519']) belongs to ['ad_194']. Check that ad_variant_id is the ad the change is for and that the reference names the video the time is in."
+   ]
+  ],
+  "cmp-p41-2/case_268": [
+   [
+    "CITATION_UNKNOWN",
+    "creative_recommendations[1].reference",
+    "The timestamp is attached to ad_202, but every cited segment (['video-segment_568', 'video-segment_569']) belongs to ['ad_203']. Check that ad_variant_id is the ad the change is for and that the reference names the video the time is in."
+   ]
+  ],
+  "cmp-p41-3/case_391": [
+   [
+    "CITATION_NOT_VISIBLE",
+    "creative_recommendations[2].reference",
+    "['00:02.795'] lie outside the played window [(4900, 6700), (6700, 8895), (8895, 10500)] ms of ['delivery_2229'], which the cited segments report. If the reference claims what played, cite a time inside it; a whole-video reference (a proposed edit) is fine."
+   ]
+  ],
+  "p45-int-cmp/case_126": [
+   [
+    "CITATION_UNKNOWN",
+    "creative_recommendations[2].reference",
+    "The timestamp is attached to ad_199, but every cited segment (['video-segment_545']) belongs to ['ad_198']. Check that ad_variant_id is the ad the change is for and that the reference names the video the time is in."
+   ]
+  ],
+  "p45-int-cmp/case_391": [
+   [
+    "CITATION_NOT_VISIBLE",
+    "creative_recommendations[2].reference",
+    "['00:02.795'] lie outside the played window [(4900, 6700), (6700, 8895), (8895, 10500)] ms of ['delivery_2229'], which the cited segments report. If the reference claims what played, cite a time inside it; a whole-video reference (a proposed edit) is fine."
+   ]
+  ]
+ }
+}

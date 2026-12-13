@@ -164,28 +164,45 @@ class CaseContext:
 
 
 def _resumable_ok(prev: dict | None, config_digest: str, sandbox_digest: Callable[[str], str] | None,
-                  case_id: str) -> bool:
-    if not prev or prev.get("status") != "accepted" or prev.get("row") is None:
-        return False
+                  case_id: str, identity: dict | None = None, check_identity: bool = False) -> tuple[bool, str | None]:
+    """(reuse the accepted row?, why not). `identity` = this run's identity of the case (build,
+    config, evidence, media); with `check_identity`, the stored identity must be equal."""
+    if not prev:
+        return False, None
+    if prev.get("status") != "accepted" or prev.get("row") is None:
+        return False, f"previous status {prev.get('status')}"
     if prev.get("config_digest") != config_digest:
-        return False
+        return False, "identity changed: config"
+    if check_identity:
+        old = prev.get("identity")
+        if identity is None:
+            return False, "identity not computable"
+        if not isinstance(old, dict):
+            return False, "no identity stored"
+        changed = sorted(k for k in set(old) | set(identity) if old.get(k) != identity.get(k))
+        if changed:
+            return False, "identity changed: " + ", ".join(changed)
     if sandbox_digest is not None:
         try:
-            return prev.get("sandbox_digest") == sandbox_digest(case_id)
+            if prev.get("sandbox_digest") != sandbox_digest(case_id):
+                return False, "identity changed: evidence"
         except Exception:  # noqa: BLE001 - cannot confirm: re-run
-            return False
-    return True
+            return False, "evidence digest not computable"
+    return True, None
 
 
 async def run_cases(case_ids: list[str], solve: Callable[[CaseContext], Awaitable[CaseResult]], run_dir: Path,
                     concurrency: int, case_timeout_s: float, *, config_digest: str = "",
                     sandbox_digest: Callable[[str], str] | None = None, meter: Any = None,
-                    run_meta: dict | None = None) -> RunSummary:
+                    run_meta: dict | None = None,
+                    case_identity: Callable[[str], dict] | None = None) -> RunSummary:
     """Solve every case with at most `concurrency` in flight and a wall-clock limit per case.
 
     Resume: a case whose file is `accepted` with the same config digest (and the same sandbox digest,
-    when `sandbox_digest(case_id)` is given) is skipped. Failed, interrupted, stale or corrupt cases
-    run again. On cancellation (KeyboardInterrupt under asyncio.run) in-flight cases are recorded as
+    when `sandbox_digest(case_id)` is given, and the same identity dict when `case_identity(case_id)`
+    is given) is skipped. Failed, interrupted, stale or corrupt cases run again; the case file keeps
+    the new `identity` and, on a rerun, `rerun_reason` (which identity keys changed) and
+    `previous_identity`. On cancellation (KeyboardInterrupt under asyncio.run) in-flight cases are recorded as
     failed (`CANCELLED`), run.json and usage.json are written, and the cancellation propagates.
     """
     if len(set(case_ids)) != len(case_ids):
@@ -220,7 +237,14 @@ async def run_cases(case_ids: list[str], solve: Callable[[CaseContext], Awaitabl
 
     async def one(case_id: str) -> None:
         prev = load_case(run_dir, case_id)
-        if _resumable_ok(prev, config_digest, sandbox_digest, case_id):
+        identity = None
+        if case_identity is not None:
+            try:
+                identity = case_identity(case_id)
+            except Exception:  # noqa: BLE001 - cannot confirm: re-run
+                identity = None
+        ok, why = _resumable_ok(prev, config_digest, sandbox_digest, case_id, identity, case_identity is not None)
+        if ok:
             skipped.append(case_id)
             accepted.append(case_id)
             return
@@ -229,7 +253,9 @@ async def run_cases(case_ids: list[str], solve: Callable[[CaseContext], Awaitabl
             history = list((prev or {}).get("history", []))
             record = {"case_id": case_id, "status": "running", "attempts": attempt, "config_digest": config_digest,
                       "sandbox_digest": None, "started_at": _now(), "ended_at": None, "wall_s": None,
-                      "error": None, "row": None, "draft": None, "detail": {}, "state": {}, "history": history}
+                      "error": None, "row": None, "draft": None, "detail": {}, "state": {}, "history": history,
+                      "identity": identity, "rerun_reason": why,
+                      "previous_identity": (prev or {}).get("identity") if why else None}
             ctx = CaseContext(case_id, run_dir, attempt, config_digest,
                               prev if prev and prev.get("status") != "accepted" else None, record)
             ctx._write()

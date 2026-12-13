@@ -25,7 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--run-id")
     e.add_argument("--output-csv", help="evaluate this CSV instead of a run's output")
     e.add_argument("--requests")
-    e.add_argument("--report", help="markdown path (default code/evaluation/evaluation.md)")
+    e.add_argument("--report", help="markdown path (default runs/<id>/evaluation.md; code/evaluation.md without --run-id)")
     e.add_argument("--semantic", action="store_true", help="also run the model-graded rubric")
 
     u = sub.add_parser("report", help="write evaluation/usage_report.md for a run")

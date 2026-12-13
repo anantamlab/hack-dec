@@ -7,7 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from orchestrate.config import CODE_DIR, load_settings
+from orchestrate.config import CODE_DIR, from_repo, load_settings, repo_relative
 
 
 def cmd_probe(args) -> int:
@@ -46,9 +46,12 @@ def cmd_run(args) -> int:
     output = Path(args.output).resolve() if args.output else settings.output_path()
     concurrency = args.concurrency or settings.run.concurrency
     run_dir.mkdir(parents=True, exist_ok=True)
+    config = getattr(args, "config", None)
+    # Paths are recorded relative to the repository root (no local profile path in code.zip).
     (run_dir / "invocation.json").write_text(json.dumps(
-        {"requests": str(requests_csv), "cases": cases, "output": str(output), "concurrency": concurrency,
-         "partial": bool(args.partial), "config": getattr(args, "config", None)}, indent=1), encoding="utf-8")
+        {"requests": repo_relative(requests_csv), "cases": cases, "output": repo_relative(output),
+         "concurrency": concurrency, "partial": bool(args.partial),
+         "config": repo_relative(config) if config else None}, indent=1), encoding="utf-8")
     return _run(settings, requests_csv, run_id, cases, output, concurrency, bool(args.partial))
 
 
@@ -61,8 +64,10 @@ def cmd_resume(args) -> int:
         return 1
     inv = json.loads(inv_path.read_text(encoding="utf-8"))
     if inv.get("config"):
-        settings = load_settings(inv["config"])
-    return _run(settings, Path(inv["requests"]), args.run_id, inv["cases"], Path(inv["output"]),
+        cfg = from_repo(inv["config"])
+        # legacy manifests recorded the config relative to the working directory (code/)
+        settings = load_settings(cfg if cfg.is_file() else inv["config"])
+    return _run(settings, from_repo(inv["requests"]), args.run_id, inv["cases"], from_repo(inv["output"]),
                 inv["concurrency"], inv["partial"])
 
 
@@ -84,13 +89,16 @@ def cmd_evaluate(args) -> int:
         return 1
     requests_csv = _requests_path(settings, args.requests)
     report = Path(args.report) if args.report else (run_dir or CODE_DIR) / "evaluation.md"
-    argv = ["--requests", str(requests_csv), "--output-csv", str(out_csv), "--dataset", str(settings.dataset_dir()),
-            "--report", str(report)]
+    # The evaluator prints these paths into evaluation.md; pass them relative to the working
+    # directory so the report carries no local profile path.
+    cwd = Path.cwd()
+    argv = ["--requests", repo_relative(requests_csv, cwd), "--output-csv", repo_relative(out_csv, cwd),
+            "--dataset", repo_relative(settings.dataset_dir(), cwd), "--report", str(report)]
     if run_dir is not None:
-        argv += ["--run-dir", str(run_dir), "--json", str(run_dir / "evaluation.json"),
+        argv += ["--run-dir", repo_relative(run_dir, cwd), "--json", str(run_dir / "evaluation.json"),
                  "--usage-report", str(run_dir / "usage_report.md")]
     if requests_csv.name.startswith("sample_"):
-        argv += ["--reference-csv", str(settings.dataset_dir() / "sample_output.csv")]
+        argv += ["--reference-csv", repo_relative(settings.dataset_dir() / "sample_output.csv", cwd)]
     if args.semantic:
         argv += ["--semantic", "all"]
     return eval_main(argv)

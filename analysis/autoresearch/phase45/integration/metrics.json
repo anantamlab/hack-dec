@@ -1,0 +1,238 @@
+{
+ "compliance": {
+  "alloc_equal_to_ref": {
+   "cmp-p41-1": 30,
+   "cmp-p41-2": 29,
+   "cmp-p41-3": 30
+  },
+  "cmp-p41-1": {
+   "codes": {},
+   "usage": {
+    "cached_input_per_case": 91733.86666666667,
+    "calls_per_case": 8.7,
+    "cases": 30,
+    "cost_per_case": 0.005343398666666666,
+    "input_tokens_per_case": 99301.4,
+    "output_tokens_per_case": 7361.033333333334,
+    "wall_p50_s": 57.453,
+    "wall_p95_s": 91.156
+   },
+   "verdicts": {
+    "pass": 30
+   }
+  },
+  "cmp-p41-2": {
+   "codes": {
+    "INTERNAL_LABEL_IN_TEXT": 1,
+    "ORACLE_UNCERTAIN": 1
+   },
+   "usage": {
+    "cached_input_per_case": 109882,
+    "calls_per_case": 9.7,
+    "cases": 30,
+    "cost_per_case": 0.005785358333333333,
+    "input_tokens_per_case": 119623.4,
+    "output_tokens_per_case": 7472.7,
+    "wall_p50_s": 58.1085,
+    "wall_p95_s": 103.187
+   },
+   "verdicts": {
+    "pass": 28,
+    "pass_with_warnings": 2
+   }
+  },
+  "cmp-p41-3": {
+   "codes": {},
+   "usage": {
+    "cached_input_per_case": 101072.66666666667,
+    "calls_per_case": 9.2,
+    "cases": 30,
+    "cost_per_case": 0.005485078333333333,
+    "input_tokens_per_case": 109331.56666666667,
+    "output_tokens_per_case": 7317.266666666666,
+    "wall_p50_s": 60.695,
+    "wall_p95_s": 93.36
+   },
+   "verdicts": {
+    "pass": 30
+   }
+  },
+  "n": 30,
+  "p45-int-cmp": {
+   "codes": {},
+   "usage": {
+    "cached_input_per_case": 90113.73333333334,
+    "calls_per_case": 9.066666666666666,
+    "cases": 30,
+    "cost_per_case": 0.005706354,
+    "input_tokens_per_case": 101587.73333333334,
+    "output_tokens_per_case": 7315.633333333333,
+    "wall_p50_s": 40.601,
+    "wall_p95_s": 57.359
+   },
+   "verdicts": {
+    "pass": 30
+   }
+  },
+  "unallocated_cases": {
+   "cmp-p41-1": [],
+   "cmp-p41-2": [
+    "case_456"
+   ],
+   "cmp-p41-3": [],
+   "p45-int-cmp": []
+  }
+ },
+ "samples": {
+  "alloc_equal_to_ref": {
+   "int-p41-1-s": 36,
+   "int-p41-2-s": 35
+  },
+  "int-p41-1-s": {
+   "codes": {
+    "FORECAST_STATUS_CONFIRMED": 1
+   },
+   "usage": {
+    "cached_input_per_case": 72985.2972972973,
+    "calls_per_case": 7.864864864864865,
+    "cases": 37,
+    "cost_per_case": 0.004272846216216216,
+    "input_tokens_per_case": 82840.62162162163,
+    "output_tokens_per_case": 5165.216216216216,
+    "wall_p50_s": 28.406,
+    "wall_p95_s": 51.5
+   },
+   "verdicts": {
+    "pass": 36,
+    "pass_with_warnings": 1
+   }
+  },
+  "int-p41-2-s": {
+   "codes": {
+    "FORECAST_STATUS_CONFIRMED": 1,
+    "ORACLE_UNVERIFIED": 1
+   },
+   "usage": {
+    "cached_input_per_case": 77164,
+    "calls_per_case": 7.8108108108108105,
+    "cases": 37,
+    "cost_per_case": 0.003736048108108108,
+    "input_tokens_per_case": 81203.4054054054,
+    "output_tokens_per_case": 5144.459459459459,
+    "wall_p50_s": 30.125,
+    "wall_p95_s": 50.391
+   },
+   "verdicts": {
+    "pass": 35,
+    "pass_with_warnings": 2
+   }
+  },
+  "n": 37,
+  "p45-int-s": {
+   "codes": {
+    "FORECAST_STATUS_CONFIRMED": 1,
+    "ORACLE_UNVERIFIED": 1
+   },
+   "usage": {
+    "cached_input_per_case": 74661.18918918919,
+    "calls_per_case": 8.027027027027026,
+    "cases": 37,
+    "cost_per_case": 0.004298683513513513,
+    "input_tokens_per_case": 84009.13513513513,
+    "output_tokens_per_case": 5235.2972972972975,
+    "wall_p50_s": 25.36,
+    "wall_p95_s": 44.312
+   },
+   "verdicts": {
+    "pass": 36,
+    "pass_with_warnings": 1
+   }
+  },
+  "unallocated_cases": {
+   "int-p41-1-s": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05",
+    "case_07",
+    "case_08",
+    "case_09",
+    "case_11",
+    "case_13",
+    "case_14",
+    "case_15",
+    "case_16",
+    "case_18",
+    "case_19",
+    "case_20",
+    "case_22",
+    "case_23",
+    "case_25",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_30",
+    "case_35",
+    "case_636",
+    "case_637"
+   ],
+   "int-p41-2-s": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05",
+    "case_07",
+    "case_08",
+    "case_09",
+    "case_11",
+    "case_13",
+    "case_14",
+    "case_15",
+    "case_16",
+    "case_18",
+    "case_19",
+    "case_20",
+    "case_22",
+    "case_23",
+    "case_25",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_30",
+    "case_35",
+    "case_636",
+    "case_637"
+   ],
+   "p45-int-s": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_04",
+    "case_05",
+    "case_07",
+    "case_08",
+    "case_09",
+    "case_11",
+    "case_13",
+    "case_14",
+    "case_15",
+    "case_16",
+    "case_18",
+    "case_19",
+    "case_20",
+    "case_22",
+    "case_23",
+    "case_25",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_30",
+    "case_35",
+    "case_636",
+    "case_637"
+   ]
+  }
+ }
+}

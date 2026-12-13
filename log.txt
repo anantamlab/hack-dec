@@ -1816,7 +1816,46 @@ Open risks: transcripts hallucinate on silence and music; spoken text is not vis
 ## [2026-12-13T10:05:00+05:30] Phase 4.5 targeted open-source capability enhancement (parent)
 
 User Prompt:
-Phase 4.5: investigate PaddleOCR, Faster Whisper, PySceneDetect, Statsmodels and Z3 in parallel in isolated git worktrees; install and test them on development cases and independent fixtures; compare with p4.1 under equivalent settings (correctness, evidence completeness, reliability, overhead); verify asset identity, timestamps, delivery-window bounds, provenance, statistical assumptions and constraint semantics; integrate only meaningful improvements through the existing typed tools, preserving LLM autonomy and deterministic legality; pin dependencies, check licences; run targeted and integrated regression with the frozen evaluator; preserve the holdout; document results, rejected alternatives and limitations with experiment logs and reviewable PRs; then proceed to independent red teaming. (Summary of the full prompt.)
+# Phase 4.5: Targeted Open-Source Capability Enhancement
+
+Investigate five high-value open-source tools :
+
+- PaddleOCR: Creative text, disclaimers, offers, CTAs and multilingual content.
+- Faster Whisper: Timestamped speech and audio evidence.
+- PySceneDetect: Video scene detection and visual evidence coverage.
+- Statsmodels: Statistical comparisons, uncertainty, A/B testing and experiment design.
+- Z3 Solver: Independent constraint verification and contradiction detection.
+
+## Execution
+
+- Investigate the five tools in parallel using isolated Git worktrees.
+- Inspect existing capabilities and identify concrete improvement opportunities.
+- Install, configure and test suitable tools using representative development cases and independent fixtures.
+- Prioritize multimodal evidence gaps and creative-compliance correctness.
+- Assess Statsmodels and Z3 against existing SciPy and CP-SAT capabilities. Retain existing implementations wherever they are sufficient.
+- Compare measurable improvements against p4.1 under equivalent execution settings.
+- Measure correctness, evidence completeness, reliability and computational overhead.
+- Verify asset identity, timestamps, delivery-window boundaries and evidence provenance.
+- Validate statistical assumptions, constraint semantics and numerical correctness.
+
+## Integration
+
+- Integrate only capabilities demonstrating meaningful improvements.
+- Expose validated capabilities through existing typed tool interfaces.
+- Preserve primary LLM autonomy and deterministic legality boundaries.
+- Pin dependencies and verify licensing, reproducibility and submission compatibility.
+- Run targeted and integrated regression tests using the frozen evaluator and independent fixtures.
+- Preserve protected holdout cases.
+
+Stop investigating candidates when evidence establishes insufficient practical value. Retain existing components that already perform exceptionally well.
+
+
+
+Document measured results, accepted integrations, rejected alternatives and remaining limitations. Maintain genuine experiment logs and reviewable PRs.
+
+
+
+Proceed to independent red teaming after verified integration.
 
 Agent Response Summary:
 Mapped the gaps first (all 28 videos have audio; placement rules in ad_limits.reason depend on visible text and shots; no request asks for statistics). Ran five parallel investigations, one agent per candidate in its own worktree and venv. Decisions: PaddleOCR REJECT, Faster Whisper REJECT, PySceneDetect REJECT, Statsmodels REJECT (keep existing code), Z3 TEST-ONLY (accepted; it found and the agent fixed a cents-mode block-weight bug in solver._cp_sat). Merged all five into phase45/integration with an integration record. Verified: pytest 780 passed / 13 skipped / 1 xfailed; live regression vs p4.1 on 30 compliance dev cases (30/30 pass, no abstention) and 37 samples (36 pass + 1 warning; case_25 abstained once, model variance, not the solver change). lci green; PR #21 opened. Started an independent red team (Codex gpt-6.2-sol) on the integrated build.

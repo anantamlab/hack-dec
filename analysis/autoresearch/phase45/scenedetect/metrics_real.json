@@ -1,0 +1,50 @@
+{
+ "numpy": {
+  "tp": 208,
+  "fp": 4,
+  "fn": 32,
+  "precision": 0.981,
+  "recall": 0.867,
+  "f1": 0.92,
+  "gradual_found": 2,
+  "gradual_missed": 19,
+  "hard_err_ms_mean": 0.0,
+  "hard_err_ms_max": 0.0,
+  "hard_exact_frame": 206,
+  "cpu_s_total": 32.3
+ },
+ "content": {
+  "tp": 204,
+  "fp": 9,
+  "fn": 36,
+  "precision": 0.958,
+  "recall": 0.85,
+  "f1": 0.901,
+  "gradual_found": 3,
+  "gradual_missed": 18,
+  "hard_err_ms_mean": 0.5,
+  "hard_err_ms_max": 41.7,
+  "hard_exact_frame": 198,
+  "cpu_s_total": 54.7
+ },
+ "adaptive": {
+  "tp": 204,
+  "fp": 19,
+  "fn": 36,
+  "precision": 0.915,
+  "recall": 0.85,
+  "f1": 0.881,
+  "gradual_found": 3,
+  "gradual_missed": 18,
+  "hard_err_ms_mean": 0.3,
+  "hard_err_ms_max": 33.3,
+  "hard_exact_frame": 199,
+  "cpu_s_total": 55.8
+ },
+ "_gt": {
+  "videos": 28,
+  "boundaries": 240,
+  "gradual": 21,
+  "shots": 268
+ }
+}

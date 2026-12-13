@@ -1,0 +1,27 @@
+{
+ "n_sig_cases": 38,
+ "n_nonsig_cases": 20,
+ "int-p41-1-d": {
+  "all_dev": {
+   "correct": 300
+  },
+  "comparison_significant": {
+   "correct": 38
+  },
+  "comparison_not_significant": {
+   "correct": 20
+  }
+ },
+ "int-p41-2-d": {
+  "all_dev": {
+   "correct": 299,
+   "suboptimal": 1
+  },
+  "comparison_significant": {
+   "correct": 38
+  },
+  "comparison_not_significant": {
+   "correct": 20
+  }
+ }
+}

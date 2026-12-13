@@ -1,0 +1,276 @@
+{
+ "int-p41-1-d": {
+  "tool_calls": {
+   "get_evidence": 872,
+   "submit_plan": 394,
+   "calc": 347,
+   "solve_allocation": 306,
+   "inspect_media": 305,
+   "register_obligations": 266,
+   "record_judgments": 160,
+   "plan_test": 11
+  },
+  "calc_ops": {
+   "projection_floor": 149,
+   "difference": 68,
+   "ratio": 38,
+   "net_value": 30,
+   "cell_metrics": 28,
+   "rate": 24,
+   "pooled_metrics": 5,
+   "stress_test": 2,
+   "sum": 2,
+   "per_100": 1
+  },
+  "calc_op_cases": {
+   "projection_floor": [
+    "case_107",
+    "case_111",
+    "case_113",
+    "case_116",
+    "case_119",
+    "case_123",
+    "case_133",
+    "case_135",
+    "case_142",
+    "case_156",
+    "..."
+   ],
+   "difference": [
+    "case_107",
+    "case_112",
+    "case_113",
+    "case_118",
+    "case_124",
+    "case_180",
+    "case_184",
+    "case_196",
+    "case_197",
+    "case_199",
+    "..."
+   ],
+   "ratio": [
+    "case_112",
+    "case_116",
+    "case_160",
+    "case_170",
+    "case_176",
+    "case_179",
+    "case_184",
+    "case_231",
+    "case_243",
+    "case_249",
+    "..."
+   ],
+   "cell_metrics": [
+    "case_115",
+    "case_119",
+    "case_131",
+    "case_179",
+    "case_211",
+    "case_227",
+    "case_285",
+    "case_291",
+    "case_364",
+    "case_384",
+    "..."
+   ],
+   "stress_test": [
+    "case_116",
+    "case_553"
+   ],
+   "rate": [
+    "case_131",
+    "case_135",
+    "case_160",
+    "case_176",
+    "case_199",
+    "case_323",
+    "case_339",
+    "case_359",
+    "case_406",
+    "case_442",
+    "..."
+   ],
+   "net_value": [
+    "case_158",
+    "case_245",
+    "case_282",
+    "case_291",
+    "case_296",
+    "case_343",
+    "case_36",
+    "case_470",
+    "case_492",
+    "case_518",
+    "..."
+   ],
+   "pooled_metrics": [
+    "case_176",
+    "case_331",
+    "case_412",
+    "case_601"
+   ],
+   "per_100": [
+    "case_359"
+   ],
+   "sum": [
+    "case_374",
+    "case_598"
+   ]
+  },
+  "calc_op_case_counts": {
+   "projection_floor": 109,
+   "difference": 51,
+   "ratio": 31,
+   "cell_metrics": 15,
+   "stress_test": 2,
+   "rate": 14,
+   "net_value": 13,
+   "pooled_metrics": 4,
+   "per_100": 1,
+   "sum": 2
+  },
+  "cases_with_comparisons_json": 106,
+  "cases_with_analyzed_comparison": 58,
+  "output_rows_with_stat_terms": {
+   "directional": 1
+  }
+ },
+ "int-p41-2-d": {
+  "tool_calls": {
+   "get_evidence": 992,
+   "submit_plan": 403,
+   "calc": 311,
+   "inspect_media": 310,
+   "solve_allocation": 300,
+   "register_obligations": 264,
+   "record_judgments": 173,
+   "plan_test": 11
+  },
+  "calc_ops": {
+   "projection_floor": 136,
+   "difference": 51,
+   "rate": 31,
+   "net_value": 31,
+   "cell_metrics": 26,
+   "ratio": 21,
+   "sum": 6,
+   "pooled_metrics": 5,
+   "per_100": 4
+  },
+  "calc_op_cases": {
+   "projection_floor": [
+    "case_103",
+    "case_107",
+    "case_113",
+    "case_124",
+    "case_131",
+    "case_133",
+    "case_135",
+    "case_142",
+    "case_143",
+    "case_152",
+    "..."
+   ],
+   "difference": [
+    "case_107",
+    "case_123",
+    "case_135",
+    "case_156",
+    "case_158",
+    "case_184",
+    "case_210",
+    "case_216",
+    "case_233",
+    "case_263",
+    "..."
+   ],
+   "ratio": [
+    "case_107",
+    "case_116",
+    "case_160",
+    "case_201",
+    "case_210",
+    "case_274",
+    "case_306",
+    "case_323",
+    "case_392",
+    "case_422",
+    "..."
+   ],
+   "rate": [
+    "case_124",
+    "case_131",
+    "case_135",
+    "case_160",
+    "case_170",
+    "case_190",
+    "case_199",
+    "case_306",
+    "case_339",
+    "case_359",
+    "..."
+   ],
+   "pooled_metrics": [
+    "case_131",
+    "case_331",
+    "case_384",
+    "case_412"
+   ],
+   "cell_metrics": [
+    "case_156",
+    "case_160",
+    "case_179",
+    "case_211",
+    "case_274",
+    "case_285",
+    "case_331",
+    "case_339",
+    "case_364",
+    "case_460",
+    "..."
+   ],
+   "net_value": [
+    "case_158",
+    "case_199",
+    "case_245",
+    "case_282",
+    "case_291",
+    "case_296",
+    "case_343",
+    "case_36",
+    "case_451",
+    "case_470",
+    "..."
+   ],
+   "sum": [
+    "case_374",
+    "case_442",
+    "case_52",
+    "case_58",
+    "case_598",
+    "case_88"
+   ],
+   "per_100": [
+    "case_384",
+    "case_52",
+    "case_601"
+   ]
+  },
+  "calc_op_case_counts": {
+   "projection_floor": 104,
+   "difference": 39,
+   "ratio": 16,
+   "rate": 18,
+   "pooled_metrics": 4,
+   "cell_metrics": 13,
+   "net_value": 13,
+   "sum": 6,
+   "per_100": 3
+  },
+  "cases_with_comparisons_json": 106,
+  "cases_with_analyzed_comparison": 58,
+  "output_rows_with_stat_terms": {}
+ }
+}

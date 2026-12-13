@@ -138,6 +138,7 @@ Every tool result is `{"ok": true, ...}` or `{"ok": false, "error": {code, messa
 - Method: a greedy fill for the fill objectives, an exact greedy for uncoupled linear objectives, and CP-SAT when blocks, group caps, at-most-k or linear clauses couple the cells.
 - Unit: whole dollars, or cents when a money input has cents. Results are scored again with exact fractions.
 - CP-SAT uses 1 worker, a fixed seed and a 30 s limit. A timed-out solve returns a feasible result with `proved_optimal = false`.
+- The result is optimal only when `proved_optimal = true` (exact greedy, or CP-SAT status `OPTIMAL`). The greedy fill for `priority_fill` and `min_blended_cost` has no optimality proof. The system prompt calls the solver result "the legal optimum"; that wording is kept unchanged at the freeze. Read it together with `proved_optimal`.
 
 ### Deterministic validation
 
@@ -260,7 +261,9 @@ Rows 1 and 2 are development measurements of the current line of builds; they ho
 - A wrong-ad timestamp citation is an advisory only, so it can go out.
 - A group with a signed funnel row and a dashboard outcome row can be counted differently by the gateway, the evaluator and the oracle. No development or sample request has this pattern.
 - The Z3 oracle checks optimisation, not legality.
-- Prices are not verified.
+- Prices are not verified. All costs in the reports are estimates.
+- Optimality is claimed only where `proved_optimal = true` (see [Solver](#solver)). Two of the p5f-2-d solver calls returned a feasible greedy fill with no proof.
+- Deferred (review LOW-1): the model sometimes gives `calc` a rounded display value (for example $5.62) instead of a D id. A forecast can then differ by 0.01 from the exact value. No allocation error came from this on the development runs.
 - The evaluator oracle reads a fixed set of request sentence patterns. A request with other wording is unverified: it cannot fail on the oracle's account, and a possible allocation issue becomes a warning.
 - `scripts/redact_transcript.py` applies patterns (configured secrets, key and token shapes, e-mail addresses, user names). It is not a full privacy review; read the copies before the upload.
 

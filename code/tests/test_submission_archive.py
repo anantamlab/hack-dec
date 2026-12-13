@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
+import tempfile
 import types
 import zipfile
 from pathlib import Path
@@ -26,15 +28,38 @@ PRIVATE_KEY = "-----BEGIN " + "RSA PRIVATE KEY-----"
 
 # ---------------------------------------------------------------- path relativisation
 
-def test_repo_relative_has_no_drive_or_profile_and_round_trips(tmp_path):
+@pytest.fixture
+def near_tmp(tmp_path):
+    """A temporary directory on the repository's drive. On hosted Windows runners the repository is on D:
+    and pytest's tmp_path on C:; a path on another drive cannot be relative (repo_relative keeps it
+    absolute by design), so the relative-path tests need a directory on the same drive."""
+    if Path(tmp_path).resolve().drive.lower() == REPO_ROOT.resolve().drive.lower():
+        yield tmp_path
+        return
+    d = Path(tempfile.mkdtemp(prefix="orch-test-", dir=REPO_ROOT.parent))
+    try:
+        yield d
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@pytest.mark.skipif(not REPO_ROOT.resolve().drive, reason="drive letters exist only on Windows")
+def test_repo_relative_keeps_another_drive_absolute(tmp_path):
+    p = (tmp_path / "x.csv").resolve()
+    other = "Q:/" if not p.drive.upper().startswith("Q") else "R:/"
+    assert repo_relative(p, other + "repo") == p.as_posix()
+    assert from_repo(repo_relative(p, other + "repo")) == p
+
+
+def test_repo_relative_has_no_drive_or_profile_and_round_trips(near_tmp):
     p = REPO_ROOT / "dataset" / "marketing_requests.csv"
     assert repo_relative(p) == "dataset/marketing_requests.csv"
     assert from_repo(repo_relative(p)) == p.resolve()
-    rel = repo_relative(tmp_path / "x.csv")          # outside the repository, same drive
+    rel = repo_relative(near_tmp / "x.csv")          # outside the repository, same drive (near_tmp)
     assert ":" not in rel and Path.home().name not in rel.split("/")
-    assert from_repo(rel) == (tmp_path / "x.csv").resolve()
+    assert from_repo(rel) == (near_tmp / "x.csv").resolve()
     assert repo_relative(REPO_ROOT / "dataset", CODE_DIR) == "../dataset"
-    legacy = str((tmp_path / "old.csv").resolve())
+    legacy = str((near_tmp / "old.csv").resolve())
     assert from_repo(legacy) == Path(legacy)        # old absolute manifests still resume
 
 
@@ -44,16 +69,16 @@ def _settings_file(tmp_path: Path) -> Path:
     return cfg
 
 
-def test_invocation_json_is_relative_and_resume_resolves_it(tmp_path, monkeypatch):
-    cfg = _settings_file(tmp_path)
+def test_invocation_json_is_relative_and_resume_resolves_it(near_tmp, monkeypatch):
+    cfg = _settings_file(near_tmp)
     calls = []
     monkeypatch.setattr(commands, "_run", lambda *a: calls.append(a) or 0)
     req = REPO_ROOT / "dataset" / "sample_marketing_requests.csv"
-    out = tmp_path / "out" / "output.csv"
+    out = near_tmp / "out" / "output.csv"
     args = types.SimpleNamespace(config=str(cfg), run_id="r1", requests=str(req), cases=None, output=str(out),
                                  concurrency=2, partial=False)
     assert commands.cmd_run(args) == 0
-    inv = json.loads((tmp_path / "runs" / "r1" / "invocation.json").read_text(encoding="utf-8"))
+    inv = json.loads((near_tmp / "runs" / "r1" / "invocation.json").read_text(encoding="utf-8"))
     for key in ("requests", "output", "config"):
         assert ":" not in inv[key] and not inv[key].startswith("/"), (key, inv[key])
     assert inv["requests"] == "dataset/sample_marketing_requests.csv"
@@ -62,11 +87,11 @@ def test_invocation_json_is_relative_and_resume_resolves_it(tmp_path, monkeypatc
     assert requests_csv == req.resolve() and output == out.resolve()
 
 
-def test_evaluate_passes_relative_paths_to_the_report(tmp_path, monkeypatch):
+def test_evaluate_passes_relative_paths_to_the_report(near_tmp, monkeypatch):
     import evaluation.harness
 
-    cfg = _settings_file(tmp_path)
-    run = tmp_path / "runs" / "r2"
+    cfg = _settings_file(near_tmp)
+    run = near_tmp / "runs" / "r2"
     run.mkdir(parents=True)
     (run / "invocation.json").write_text(json.dumps({"output": "output.csv"}), encoding="utf-8")
     (run / "output.csv").write_text("case_id\n", encoding="utf-8")

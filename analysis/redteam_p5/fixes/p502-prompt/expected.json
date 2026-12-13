@@ -1,0 +1,76 @@
+{
+ "opinion/case_116": {
+  "scope_373|ad_72": 150
+ },
+ "opinion/case_179": {
+  "scope_409|ad_09": 125
+ },
+ "opinion/case_361": {
+  "scope_513|ad_85": 120
+ },
+ "opinion/case_389": {
+  "scope_527|ad_54": 130
+ },
+ "opinion/case_521": {
+  "scope_598|ad_75": 155
+ },
+ "opinion/case_553": {
+  "scope_615|ad_139": 130
+ },
+ "whatif/case_116": {
+  "scope_373|ad_72": 150
+ },
+ "whatif/case_179": {
+  "scope_409|ad_09": 125
+ },
+ "whatif/case_361": {
+  "scope_513|ad_85": 120
+ },
+ "whatif/case_389": {
+  "scope_527|ad_54": 130
+ },
+ "whatif/case_521": {
+  "scope_598|ad_75": 155
+ },
+ "whatif/case_553": {
+  "scope_615|ad_139": 130
+ },
+ "ctl-floor/case_116": {
+  "scope_374|ad_71": 150
+ },
+ "ctl-floor/case_179": {
+  "scope_409|ad_11": 125
+ },
+ "ctl-floor/case_361": {
+  "scope_513|ad_86": 120
+ },
+ "ctl-floor/case_389": {},
+ "ctl-floor/case_521": {
+  "scope_598|ad_76": 155
+ },
+ "ctl-floor/case_553": {
+  "scope_615|ad_140": 130
+ },
+ "ctl-onefail/case_116": {
+  "scope_374|ad_71": 150
+ },
+ "ctl-onefail/case_179": {
+  "scope_409|ad_11": 125
+ },
+ "ctl-onefail/case_361": {
+  "scope_513|ad_86": 120
+ },
+ "ctl-onefail/case_389": {},
+ "ctl-onefail/case_521": {
+  "scope_598|ad_76": 155
+ },
+ "ctl-onefail/case_553": {
+  "scope_615|ad_140": 130
+ },
+ "base/case_25": {
+  "scope_94|ad_113": 65
+ },
+ "base/case_08": {
+  "scope_119|ad_36": 82
+ }
+}

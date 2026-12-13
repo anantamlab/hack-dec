@@ -1,0 +1,632 @@
+[
+{
+"run": "cmp-p41-1",
+"case": "case_216",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_216",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"phrase": "financial services",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_268",
+"phrase": "highlights",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_376",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_456",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_456",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"phrase": "parbhani",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"phrase": "nashik",
+"ocr": false,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"phrase": "same phones",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"phrase": "25",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"phrase": "4 lines",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-1",
+"case": "case_86",
+"phrase": "salted caramel",
+"ocr": false,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_216",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_216",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"phrase": "financial services",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_268",
+"phrase": "highlights",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_376",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 18,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 18,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_536",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"phrase": "parbhani",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"phrase": "nashik",
+"ocr": false,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"phrase": "same phones",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"phrase": "25",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"phrase": "4 lines",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-2",
+"case": "case_86",
+"phrase": "salted caramel",
+"ocr": true,
+"model": true,
+"frames": 32,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_216",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_216",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"phrase": "financial services",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_268",
+"phrase": "highlights",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_376",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"phrase": "parbhani",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"phrase": "nashik",
+"ocr": false,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_612",
+"phrase": "same phones",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_612",
+"phrase": "25",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_612",
+"phrase": "4 lines",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "cmp-p41-3",
+"case": "case_86",
+"phrase": "salted caramel",
+"ocr": false,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_216",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_216",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"phrase": "financial services",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_268",
+"phrase": "highlights",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_376",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_456",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_456",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_536",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"phrase": "parbhani",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"phrase": "nashik",
+"ocr": false,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"phrase": "same phones",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"phrase": "25",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"phrase": "4 lines",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-1-d",
+"case": "case_86",
+"phrase": "salted caramel",
+"ocr": false,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_216",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_216",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"phrase": "financial services",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_268",
+"phrase": "highlights",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_376",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_456",
+"phrase": "quick share",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_456",
+"phrase": "samsung presents",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_536",
+"phrase": "payment links",
+"ocr": true,
+"model": true,
+"frames": 24,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"phrase": "parbhani",
+"ocr": true,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"phrase": "nashik",
+"ocr": false,
+"model": true,
+"frames": 2,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_612",
+"phrase": "same phones",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_612",
+"phrase": "25",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_612",
+"phrase": "4 lines",
+"ocr": true,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+},
+{
+"run": "int-p41-2-d",
+"case": "case_86",
+"phrase": "salted caramel",
+"ocr": false,
+"model": true,
+"frames": 16,
+"frames_missing_ocr": 0
+}
+]

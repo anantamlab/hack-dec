@@ -1,0 +1,883 @@
+{
+ "script": "telugu",
+ "summary": {
+  "native|8": {
+   "recall": 0.357,
+   "precision": 0.357,
+   "image_all_found": 0.333,
+   "s_p50": 1.862
+  },
+  "native|10": {
+   "recall": 1.0,
+   "precision": 0.769,
+   "image_all_found": 1.0,
+   "s_p50": 1.966
+  },
+  "native|12": {
+   "recall": 0.833,
+   "precision": 0.714,
+   "image_all_found": 0.333,
+   "s_p50": 1.724
+  },
+  "native|16": {
+   "recall": 0.667,
+   "precision": 0.138,
+   "image_all_found": 0.667,
+   "s_p50": 2.003
+  },
+  "native|22": {
+   "recall": 0.75,
+   "precision": 0.162,
+   "image_all_found": 0.667,
+   "s_p50": 1.566
+  },
+  "native|30": {
+   "recall": 0.643,
+   "precision": 0.188,
+   "image_all_found": 0.333,
+   "s_p50": 2.16
+  },
+  "thumb256|8": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.851
+  },
+  "thumb256|10": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.889
+  },
+  "thumb256|12": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.856
+  },
+  "thumb256|16": {
+   "recall": 0.5,
+   "precision": 0.107,
+   "image_all_found": 0.333,
+   "s_p50": 2.097
+  },
+  "thumb256|22": {
+   "recall": 1.0,
+   "precision": 0.25,
+   "image_all_found": 1.0,
+   "s_p50": 1.572
+  },
+  "thumb256|30": {
+   "recall": 0.571,
+   "precision": 0.211,
+   "image_all_found": 0.333,
+   "s_p50": 2.198
+  }
+ },
+ "rows": [
+  {
+   "h": 8,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "జలం వరం",
+    "కల వరం",
+    "సమయం జలం"
+   ],
+   "pred": [
+    "జలం వదం",
+    "Give the gifti whoa!",
+    "COROOSS"
+   ],
+   "hit": 1,
+   "n_gt": 6,
+   "n_pred": 7,
+   "s": 6.418
+  },
+  {
+   "h": 8,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "జలం వరం",
+    "కల వరం",
+    "సమయం జలం"
+   ],
+   "pred": [
+    "Give the gifi oi whoa!"
+   ],
+   "hit": 0,
+   "n_gt": 6,
+   "n_pred": 5,
+   "s": 1.795
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "మనం అమల",
+    "నగరం అమల"
+   ],
+   "pred": [
+    "దగదం అముల"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 3,
+   "s": 1.641
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "మనం అమల",
+    "నగరం అమల"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 1.851
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "సమయం వరం",
+    "మనం పదం"
+   ],
+   "pred": [
+    "సమయం వరం",
+    "మనం పదం"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.862
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "సమయం వరం",
+    "మనం పదం"
+   ],
+   "pred": [
+    "P"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 1,
+   "s": 2.031
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "మనం కల",
+    "మనం నగరం"
+   ],
+   "pred": [
+    "Save $250",
+    "మనం కల్",
+    "మనం నగరం"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 6,
+   "s": 1.395
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "మనం కల",
+    "మనం నగరం"
+   ],
+   "pred": [
+    "Save $250",
+    "zoto కe",
+    "2odo afdo"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 6,
+   "s": 1.763
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "జలం పదం",
+    "వరం అమల"
+   ],
+   "pred": [
+    "జలం పదం",
+    "వరం అమల"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 2.544
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "జలం పదం",
+    "వరం అమల"
+   ],
+   "pred": [
+    "000 260",
+    "•",
+    "aoweboe"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 3,
+   "s": 2.053
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "మనం జలం"
+   ],
+   "pred": [
+    "మనం జలం",
+    "O"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 3,
+   "s": 1.966
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "మనం జలం"
+   ],
+   "pred": [
+    "168",
+    "Zelioess"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 2,
+   "s": 1.889
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "వరం జలం",
+    "వరం నగరం",
+    "సమయం జలం"
+   ],
+   "pred": [
+    "వరం జలం",
+    "వరం నగరం",
+    "నమయం జలం"
+   ],
+   "hit": 5,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 1.57
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "వరం జలం",
+    "వరం నగరం",
+    "సమయం జలం"
+   ],
+   "pred": [
+    "ao nt0",
+    "Adinto wto"
+   ],
+   "hit": 0,
+   "n_gt": 6,
+   "n_pred": 4,
+   "s": 1.856
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "పదం వరం"
+   ],
+   "pred": [
+    "వడం వరం",
+    "The Anker"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 4,
+   "s": 1.749
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "పదం వరం"
+   ],
+   "pred": [
+    "The atS"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 2,
+   "s": 2.02
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "మనం పదం",
+    "వరం పదం"
+   ],
+   "pred": [
+    "మనం పదం",
+    "వరం పదం"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.724
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "మనం పదం",
+    "వరం పదం"
+   ],
+   "pred": [
+    "26ం ఏదం"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 2,
+   "s": 1.791
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "వరం అమల"
+   ],
+   "pred": [
+    "D",
+    " Csratio",
+    "Printed Crcut Board",
+    "Silicone Coating"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 7,
+   "s": 2.003
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "వరం అమల"
+   ],
+   "pred": [
+    "Alays hn Cమరg eముల",
+    "Iutie Cames Coreol for (f",
+    "10011",
+    "D"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 12,
+   "s": 2.097
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "సమయం వరం"
+   ],
+   "pred": [
+    " సమయం వరం",
+    "RENAULTKANGOO",
+    "E-TECHELECTRIC"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 5,
+   "s": 1.624
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "సమయం వరం"
+   ],
+   "pred": [
+    " సమయం వరం",
+    "RENAULTKANGOO",
+    "E-TECHELECTRIC"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 5,
+   "s": 1.443
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "నగరం వరం"
+   ],
+   "pred": [
+    "Amu1",
+    " నగరం వరం",
+    "SLS",
+    "Tat",
+    "YOUR FAVOURITE",
+    "FLAVOURS,",
+    "NOW CLOSER TO YOU.",
+    "WALUD MAHANAGAR SAMBHASINAGAR,MAHARASHTRA-SSLLSG"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 17,
+   "s": 2.932
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "నగరం వరం"
+   ],
+   "pred": [
+    "Am",
+    "Pవగరం వరం",
+    "310",
+    "+=",
+    "NOW CLOSER TO YOU.",
+    "YOUR FAVOURITE",
+    "FLAVOURS,"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 11,
+   "s": 2.951
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "జలం సమయం"
+   ],
+   "pred": [
+    "POSTMAN",
+    "O O",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "From APt Sprawl to",
+    "API footprint.",
+    "Govermed by Default",
+    "Read the guide"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 28,
+   "s": 1.566
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "జలం సమయం"
+   ],
+   "pred": [
+    "POSTMAN",
+    "జలం సమయం",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "API footprint.",
+    "Frgm.APt Sipramal to",
+    "lovemnedby",
+    "Deftault"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 23,
+   "s": 1.572
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "మనం వరం",
+    "వరం జలం"
+   ],
+   "pred": [
+    "మనం వరం",
+    "వరం జలం"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.137
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "మనం వరం",
+    "వరం జలం"
+   ],
+   "pred": [
+    "మనం వరం",
+    "వరం జలం"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.323
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "అమల నగరం"
+   ],
+   "pred": [
+    "అమల నగరం",
+    "REAPY SEY GM"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 5,
+   "s": 1.809
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "అమల నగరం"
+   ],
+   "pred": [
+    "అమల నగరం",
+    "READY SET GM"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 5,
+   "s": 1.866
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "సమయం వరం",
+    "సమయం మనం",
+    "పదం జలం"
+   ],
+   "pred": [
+    "1సమియం వరం",
+    "CLOCKIN",
+    "FULY CHARGED",
+    "పదం జలం",
+    "Discover more today",
+    "ALL-ELECTRIC FORD",
+    "READY SET Ford",
+    "E-TRANSIT CUSTOM"
+   ],
+   "hit": 3,
+   "n_gt": 6,
+   "n_pred": 20,
+   "s": 2.16
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "సమయం వరం",
+    "సమయం మనం",
+    "పదం జలం"
+   ],
+   "pred": [
+    "1సమ్యం వఠం",
+    "CLOCKIN",
+    "FULLY CHARGED",
+    "దం జలం",
+    "Discover more today",
+    "ALL-ELECTRIC FORD",
+    "E-TRANSIT CUSTOM\"",
+    "READY SET Ford"
+   ],
+   "hit": 1,
+   "n_gt": 6,
+   "n_pred": 20,
+   "s": 2.304
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "సమయం మనం"
+   ],
+   "pred": [
+    "Amul",
+    "Amu1",
+    "ONCOCOCE",
+    "Frenleneis",
+    "YOUR FAVOURITE",
+    "FLAVOURS,",
+    "NOW CLOSER TOYOU.",
+    "PLOT NO.-29.GUTTA NO-17O,MAHAVEER NAGAR CIDCO",
+    "WALUJ MAHANAGAR.SAMBHAJINAGAR,MAHARASHTRA-431136"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 22,
+   "s": 3.204
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "సమయం మనం"
+   ],
+   "pred": [
+    "Amw",
+    "Amul",
+    "3ాకరసయంమనం",
+    ":+=",
+    "NOW CLOSER TO YOU.",
+    "YOUR FAVOURITE",
+    "FLAVOURS,"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 12,
+   "s": 2.198
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "కల మనం",
+    "కల మనం",
+    "వరం కల"
+   ],
+   "pred": [
+    "కల మనం",
+    "కల మనం",
+    "వరం కల"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 1.467
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "కల మనం",
+    "కల మనం",
+    "వరం కల"
+   ],
+   "pred": [
+    "కల మనం",
+    "కల మనం",
+    "వరం కల"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 1.255
+  }
+ ]
+}

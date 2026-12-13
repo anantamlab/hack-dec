@@ -1,0 +1,486 @@
+{
+ "case_36": [
+  {
+   "scope": "scope_1379",
+   "ad": "ad_09",
+   "status_ds": "confirmed",
+   "n_ds": 280,
+   "spend_ds": 1340.64,
+   "n_out": 280,
+   "spend_out": 1340.64,
+   "prim_status": "confirmed",
+   "prim_value": 4819.36,
+   "unit_value_in_question": 22.0,
+   "incentive": 0.0,
+   "implied_unit_value": 22.0,
+   "expected": 4819.36,
+   "match": true
+  },
+  {
+   "scope": "scope_1379",
+   "ad": "ad_11",
+   "status_ds": "confirmed",
+   "n_ds": 224,
+   "spend_ds": 1340.64,
+   "n_out": 224,
+   "spend_out": 1340.64,
+   "prim_status": "confirmed",
+   "prim_value": 4259.36,
+   "unit_value_in_question": 25.0,
+   "incentive": 0.0,
+   "implied_unit_value": 25.0,
+   "expected": 4259.36,
+   "match": true
+  }
+ ],
+ "case_158": [
+  {
+   "scope": "scope_1387",
+   "ad": "ad_123",
+   "status_ds": "confirmed",
+   "n_ds": 220,
+   "spend_ds": 996.93,
+   "n_out": 220,
+   "spend_out": 996.93,
+   "prim_status": "confirmed",
+   "prim_value": 3843.07,
+   "unit_value_in_question": 22.0,
+   "incentive": 0.0,
+   "implied_unit_value": 22.0,
+   "expected": 3843.07,
+   "match": true
+  },
+  {
+   "scope": "scope_1387",
+   "ad": "ad_124",
+   "status_ds": "confirmed",
+   "n_ds": 176,
+   "spend_ds": 996.93,
+   "n_out": 176,
+   "spend_out": 996.93,
+   "prim_status": "confirmed",
+   "prim_value": 3403.07,
+   "unit_value_in_question": 25.0,
+   "incentive": 0.0,
+   "implied_unit_value": 25.0,
+   "expected": 3403.07,
+   "match": true
+  }
+ ],
+ "case_245": [
+  {
+   "scope": "scope_449",
+   "ad": "ad_33",
+   "status_ds": "confirmed",
+   "n_ds": 90,
+   "spend_ds": 661.25,
+   "n_out": 90,
+   "spend_out": 661.25,
+   "prim_status": "confirmed",
+   "prim_value": 216.25,
+   "unit_value_in_question": null,
+   "incentive": 0.75,
+   "implied_unit_value": 10.5,
+   "expected": 216.25,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_743"
+   ],
+   "signed_unit_value": [
+    10.5
+   ]
+  },
+  {
+   "scope": "scope_449",
+   "ad": "ad_34",
+   "status_ds": "confirmed",
+   "n_ds": 110,
+   "spend_ds": 661.25,
+   "n_out": 110,
+   "spend_out": 661.25,
+   "prim_status": "confirmed",
+   "prim_value": 70.25,
+   "unit_value_in_question": null,
+   "incentive": 0.75,
+   "implied_unit_value": 7.4,
+   "expected": 70.25,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_745"
+   ],
+   "signed_unit_value": [
+    7.4
+   ]
+  },
+  {
+   "scope": "scope_450",
+   "ad": "ad_33",
+   "status_ds": "confirmed",
+   "n_ds": 165,
+   "spend_ds": 661.25,
+   "n_out": 165,
+   "spend_out": 661.25,
+   "prim_status": "unavailable",
+   "prim_value": null,
+   "unit_value_in_question": null,
+   "incentive": 0.75,
+   "implied_unit_value": null,
+   "expected": null,
+   "match": null,
+   "signed_rows": [],
+   "signed_unit_value": []
+  }
+ ],
+ "case_282": [
+  {
+   "scope": "scope_471",
+   "ad": "ad_34",
+   "status_ds": "confirmed",
+   "n_ds": 154,
+   "spend_ds": 904.12,
+   "n_out": 154,
+   "spend_out": 904.12,
+   "prim_status": "confirmed",
+   "prim_value": 443.38,
+   "unit_value_in_question": null,
+   "incentive": 0.65,
+   "implied_unit_value": 9.4,
+   "expected": 443.38,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_748"
+   ],
+   "signed_unit_value": [
+    9.4
+   ]
+  },
+  {
+   "scope": "scope_471",
+   "ad": "ad_33",
+   "status_ds": "confirmed",
+   "n_ds": 196,
+   "spend_ds": 904.12,
+   "n_out": 196,
+   "spend_out": 904.12,
+   "prim_status": "confirmed",
+   "prim_value": 144.48,
+   "unit_value_in_question": null,
+   "incentive": 0.65,
+   "implied_unit_value": 6.0,
+   "expected": 144.48,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_746"
+   ],
+   "signed_unit_value": [
+    6.0
+   ]
+  }
+ ],
+ "case_291": [
+  {
+   "scope": "scope_475",
+   "ad": "ad_128",
+   "status_ds": "confirmed",
+   "n_ds": 242,
+   "spend_ds": 1059.52,
+   "n_out": 242,
+   "spend_out": 1059.52,
+   "prim_status": "confirmed",
+   "prim_value": 610.28,
+   "unit_value_in_question": null,
+   "incentive": 0.65,
+   "implied_unit_value": 7.55,
+   "expected": 610.28,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_763"
+   ],
+   "signed_unit_value": [
+    7.55
+   ]
+  },
+  {
+   "scope": "scope_475",
+   "ad": "ad_127",
+   "status_ds": "confirmed",
+   "n_ds": 308,
+   "spend_ds": 1059.52,
+   "n_out": 308,
+   "spend_out": 1059.52,
+   "prim_status": "confirmed",
+   "prim_value": 341.88,
+   "unit_value_in_question": null,
+   "incentive": 0.65,
+   "implied_unit_value": 5.2,
+   "expected": 341.88,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_761"
+   ],
+   "signed_unit_value": [
+    5.2
+   ]
+  },
+  {
+   "scope": "scope_476",
+   "ad": "ad_127",
+   "status_ds": "confirmed",
+   "n_ds": 363,
+   "spend_ds": 1059.52,
+   "n_out": 363,
+   "spend_out": 1059.52,
+   "prim_status": "unavailable",
+   "prim_value": null,
+   "unit_value_in_question": null,
+   "incentive": 0.65,
+   "implied_unit_value": null,
+   "expected": null,
+   "match": null,
+   "signed_rows": [],
+   "signed_unit_value": []
+  }
+ ],
+ "case_296": [
+  {
+   "scope": "scope_1402",
+   "ad": "ad_124",
+   "status_ds": "confirmed",
+   "n_ds": 192,
+   "spend_ds": 1090.08,
+   "n_out": 192,
+   "spend_out": 1090.08,
+   "prim_status": "confirmed",
+   "prim_value": 3709.92,
+   "unit_value_in_question": 25.0,
+   "incentive": 0.0,
+   "implied_unit_value": 25.0,
+   "expected": 3709.92,
+   "match": true
+  },
+  {
+   "scope": "scope_1402",
+   "ad": "ad_123",
+   "status_ds": "confirmed",
+   "n_ds": 240,
+   "spend_ds": 1090.08,
+   "n_out": 240,
+   "spend_out": 1090.08,
+   "prim_status": "confirmed",
+   "prim_value": 3229.92,
+   "unit_value_in_question": 18.0,
+   "incentive": 0.0,
+   "implied_unit_value": 18.0,
+   "expected": 3229.92,
+   "match": true
+  }
+ ],
+ "case_343": [
+  {
+   "scope": "scope_500",
+   "ad": "ad_82",
+   "status_ds": "confirmed",
+   "n_ds": 128,
+   "spend_ds": 683.04,
+   "n_out": 128,
+   "spend_out": 683.04,
+   "prim_status": "confirmed",
+   "prim_value": 417.76,
+   "unit_value_in_question": null,
+   "incentive": 0.8,
+   "implied_unit_value": 9.4,
+   "expected": 417.76,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_757"
+   ],
+   "signed_unit_value": [
+    9.4
+   ]
+  },
+  {
+   "scope": "scope_500",
+   "ad": "ad_81",
+   "status_ds": "confirmed",
+   "n_ds": 176,
+   "spend_ds": 683.04,
+   "n_out": 176,
+   "spend_out": 683.04,
+   "prim_status": "confirmed",
+   "prim_value": 249.76,
+   "unit_value_in_question": null,
+   "incentive": 0.8,
+   "implied_unit_value": 6.1,
+   "expected": 249.76,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_755"
+   ],
+   "signed_unit_value": [
+    6.1
+   ]
+  },
+  {
+   "scope": "scope_501",
+   "ad": "ad_81",
+   "status_ds": "confirmed",
+   "n_ds": 216,
+   "spend_ds": 683.04,
+   "n_out": 216,
+   "spend_out": 683.04,
+   "prim_status": "unavailable",
+   "prim_value": null,
+   "unit_value_in_question": null,
+   "incentive": 0.8,
+   "implied_unit_value": null,
+   "expected": null,
+   "match": null,
+   "signed_rows": [],
+   "signed_unit_value": []
+  }
+ ],
+ "case_470": [
+  {
+   "scope": "scope_564",
+   "ad": "ad_101",
+   "status_ds": "confirmed",
+   "n_ds": 144,
+   "spend_ds": 988.47,
+   "n_out": 144,
+   "spend_out": 988.47,
+   "prim_status": "confirmed",
+   "prim_value": -232.47,
+   "unit_value_in_question": null,
+   "incentive": 0.6,
+   "implied_unit_value": 5.85,
+   "expected": -232.47,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_740"
+   ],
+   "signed_unit_value": [
+    5.85
+   ]
+  },
+  {
+   "scope": "scope_564",
+   "ad": "ad_102",
+   "status_ds": "confirmed",
+   "n_ds": 108,
+   "spend_ds": 988.47,
+   "n_out": 108,
+   "spend_out": 988.47,
+   "prim_status": "confirmed",
+   "prim_value": -286.47,
+   "unit_value_in_question": null,
+   "incentive": 0.6,
+   "implied_unit_value": 7.1,
+   "expected": -286.47,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_742"
+   ],
+   "signed_unit_value": [
+    7.1
+   ]
+  }
+ ],
+ "case_518": [
+  {
+   "scope": "scope_594",
+   "ad": "ad_127",
+   "status_ds": "confirmed",
+   "n_ds": 126,
+   "spend_ds": 630.14,
+   "n_out": 126,
+   "spend_out": 630.14,
+   "prim_status": "confirmed",
+   "prim_value": 308.56,
+   "unit_value_in_question": null,
+   "incentive": 0.7,
+   "implied_unit_value": 8.15,
+   "expected": 308.56,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_764"
+   ],
+   "signed_unit_value": [
+    8.15
+   ]
+  },
+  {
+   "scope": "scope_594",
+   "ad": "ad_128",
+   "status_ds": "confirmed",
+   "n_ds": 154,
+   "spend_ds": 630.14,
+   "n_out": 154,
+   "spend_out": 630.14,
+   "prim_status": "confirmed",
+   "prim_value": 201.46,
+   "unit_value_in_question": null,
+   "incentive": 0.7,
+   "implied_unit_value": 6.1,
+   "expected": 201.46,
+   "match": true,
+   "signed_rows": [
+    "ad-limit_766"
+   ],
+   "signed_unit_value": [
+    6.1
+   ]
+  },
+  {
+   "scope": "scope_595",
+   "ad": "ad_127",
+   "status_ds": "confirmed",
+   "n_ds": 231,
+   "spend_ds": 630.14,
+   "n_out": 231,
+   "spend_out": 630.14,
+   "prim_status": "unavailable",
+   "prim_value": null,
+   "unit_value_in_question": null,
+   "incentive": 0.7,
+   "implied_unit_value": null,
+   "expected": null,
+   "match": null,
+   "signed_rows": [],
+   "signed_unit_value": []
+  }
+ ],
+ "case_569": [
+  {
+   "scope": "scope_1444",
+   "ad": "ad_51",
+   "status_ds": "confirmed",
+   "n_ds": 208,
+   "spend_ds": 921.05,
+   "n_out": 208,
+   "spend_out": 921.05,
+   "prim_status": "confirmed",
+   "prim_value": 4278.95,
+   "unit_value_in_question": 25.0,
+   "incentive": 0.0,
+   "implied_unit_value": 25.0,
+   "expected": 4278.95,
+   "match": true
+  },
+  {
+   "scope": "scope_1444",
+   "ad": "ad_50",
+   "status_ds": "confirmed",
+   "n_ds": 260,
+   "spend_ds": 921.05,
+   "n_out": 260,
+   "spend_out": 921.05,
+   "prim_status": "confirmed",
+   "prim_value": 3758.95,
+   "unit_value_in_question": 18.0,
+   "incentive": 0.0,
+   "implied_unit_value": 18.0,
+   "expected": 3758.95,
+   "match": true
+  }
+ ]
+}

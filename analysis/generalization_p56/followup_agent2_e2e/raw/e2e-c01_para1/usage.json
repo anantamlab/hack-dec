@@ -1,0 +1,64 @@
+{
+ "overall": {
+  "calls": 5,
+  "cached_calls": 0,
+  "errors": 0,
+  "input_tokens": 86599,
+  "cached_input_tokens": 66768,
+  "output_tokens": 5903,
+  "reasoning_tokens": 2791,
+  "image_tokens": 0,
+  "cost_usd": 0.00560228,
+  "latency_s": 36.455,
+  "latency_p50_s": 6.267,
+  "latency_p95_s": 13.505
+ },
+ "per_model": {
+  "openai_compatible/muse-ember-1.1": {
+   "calls": 5,
+   "cached_calls": 0,
+   "errors": 0,
+   "input_tokens": 86599,
+   "cached_input_tokens": 66768,
+   "output_tokens": 5903,
+   "reasoning_tokens": 2791,
+   "image_tokens": 0,
+   "cost_usd": 0.00560228,
+   "latency_s": 36.455,
+   "latency_p50_s": 6.267,
+   "latency_p95_s": 13.505
+  }
+ },
+ "per_purpose": {
+  "agent": {
+   "calls": 5,
+   "cached_calls": 0,
+   "errors": 0,
+   "input_tokens": 86599,
+   "cached_input_tokens": 66768,
+   "output_tokens": 5903,
+   "reasoning_tokens": 2791,
+   "image_tokens": 0,
+   "cost_usd": 0.00560228,
+   "latency_s": 36.455,
+   "latency_p50_s": 6.267,
+   "latency_p95_s": 13.505
+  }
+ },
+ "per_case": {
+  "case_01": {
+   "calls": 5,
+   "cached_calls": 0,
+   "errors": 0,
+   "input_tokens": 86599,
+   "cached_input_tokens": 66768,
+   "output_tokens": 5903,
+   "reasoning_tokens": 2791,
+   "image_tokens": 0,
+   "cost_usd": 0.00560228,
+   "latency_s": 36.455,
+   "latency_p50_s": 6.267,
+   "latency_p95_s": 13.505
+  }
+ }
+}

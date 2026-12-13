@@ -1,0 +1,286 @@
+{
+ "n_cases": 500,
+ "base_errors": {},
+ "variants": {
+  "shuffle": {
+   "unchanged": 500,
+   "changed": 0,
+   "errors": 0,
+   "error_samples": {},
+   "changed_samples": {},
+   "changed_by_top_key": {},
+   "metric_field_diffs": {},
+   "unchanged_order_insensitive": 500,
+   "order_insensitive_changed_by_key": {},
+   "alloc_changed_cases": []
+  },
+  "perm": {
+   "unchanged": 260,
+   "changed": 240,
+   "errors": 0,
+   "error_samples": {},
+   "changed_samples": {
+    "case_36": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_43": [
+     "/max_total_spend/allocations"
+    ],
+    "case_44": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_47": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_54": [
+     "/min_blended_cost/allocations[0]/ad_id",
+     "/min_blended_cost/allocations[0]/allocation_usd",
+     "/min_blended_cost/allocations[1]/ad_id",
+     "/min_blended_cost/allocations[1]/allocation_usd",
+     "/max_projected_outcomes/allocations[0]/ad_id",
+     "/max_projected_outcomes/allocations[0]/allocation_usd"
+    ]
+   },
+   "changed_by_top_key": {
+    "max_total_spend": 240,
+    "max_projected_outcomes": 64,
+    "min_blended_cost": 64,
+    "priority": 19,
+    "metrics": 2
+   },
+   "metric_field_diffs": {
+    "delivery_ids": 2,
+    "primary": 2,
+    "qualifying_outcomes": 2,
+    "secondary": 2
+   },
+   "unchanged_order_insensitive": 286,
+   "order_insensitive_changed_by_key": {
+    "max_total_spend": 214,
+    "max_projected_outcomes": 19,
+    "min_blended_cost": 19
+   },
+   "alloc_changed_cases": [
+    "case_103",
+    "case_106",
+    "case_107",
+    "case_112",
+    "case_113",
+    "case_117",
+    "case_119",
+    "case_122",
+    "case_123",
+    "case_126",
+    "case_127",
+    "case_129",
+    "case_131",
+    "case_132",
+    "case_133",
+    "case_139",
+    "case_143",
+    "case_149",
+    "case_150",
+    "case_152",
+    "case_155",
+    "case_156",
+    "case_158",
+    "case_160",
+    "case_165",
+    "case_166",
+    "case_168",
+    "case_169",
+    "case_170",
+    "case_176",
+    "case_177",
+    "case_178",
+    "case_179",
+    "case_180",
+    "case_182",
+    "case_183",
+    "case_184",
+    "case_188",
+    "case_199",
+    "case_201"
+   ]
+  },
+  "perm_shuffle": {
+   "unchanged": 282,
+   "changed": 218,
+   "errors": 0,
+   "error_samples": {},
+   "changed_samples": {
+    "case_37": [
+     "/min_blended_cost/allocations[0]/scope_id",
+     "/min_blended_cost/allocations[0]/allocation_usd",
+     "/min_blended_cost/allocations[1]/scope_id",
+     "/min_blended_cost/allocations[1]/allocation_usd",
+     "/max_projected_outcomes/allocations[0]/scope_id",
+     "/max_projected_outcomes/allocations[0]/allocation_usd"
+    ],
+    "case_41": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_47": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_57": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ],
+    "case_58": [
+     "/max_total_spend/allocations[0]/ad_id"
+    ]
+   },
+   "changed_by_top_key": {
+    "max_projected_outcomes": 65,
+    "max_total_spend": 214,
+    "min_blended_cost": 65,
+    "priority": 13,
+    "metrics": 7
+   },
+   "metric_field_diffs": {
+    "delivery_ids": 7,
+    "primary": 7,
+    "qualifying_outcomes": 7,
+    "secondary": 7
+   },
+   "unchanged_order_insensitive": 315,
+   "order_insensitive_changed_by_key": {
+    "max_total_spend": 185,
+    "max_projected_outcomes": 13,
+    "min_blended_cost": 13
+   },
+   "alloc_changed_cases": [
+    "case_100",
+    "case_102",
+    "case_103",
+    "case_107",
+    "case_114",
+    "case_115",
+    "case_116",
+    "case_119",
+    "case_121",
+    "case_123",
+    "case_124",
+    "case_127",
+    "case_133",
+    "case_140",
+    "case_145",
+    "case_149",
+    "case_150",
+    "case_155",
+    "case_158",
+    "case_162",
+    "case_164",
+    "case_165",
+    "case_166",
+    "case_168",
+    "case_172",
+    "case_182",
+    "case_192",
+    "case_197",
+    "case_198",
+    "case_207",
+    "case_208",
+    "case_210",
+    "case_212",
+    "case_214",
+    "case_215",
+    "case_216",
+    "case_217",
+    "case_218",
+    "case_227",
+    "case_234"
+   ]
+  },
+  "opaque_briefs_loaded": "0 of 30",
+  "opaque": {
+   "unchanged": 0,
+   "changed": 500,
+   "errors": 0,
+   "error_samples": {},
+   "changed_samples": {
+    "case_36": [
+     "/max_total_spend/allocations[0]/ad_id",
+     "/brief_budget"
+    ],
+    "case_37": [
+     "/brief_budget"
+    ],
+    "case_38": [
+     "/brief_budget"
+    ],
+    "case_41": [
+     "/max_total_spend/allocations[0]/ad_id",
+     "/brief_budget"
+    ],
+    "case_43": [
+     "/max_total_spend/allocations",
+     "/brief_budget"
+    ]
+   },
+   "changed_by_top_key": {
+    "brief_budget": 500,
+    "max_total_spend": 196,
+    "max_projected_outcomes": 54,
+    "min_blended_cost": 54,
+    "priority": 9,
+    "metrics": 4
+   },
+   "metric_field_diffs": {
+    "delivery_ids": 4,
+    "primary": 4,
+    "qualifying_outcomes": 4,
+    "secondary": 4
+   },
+   "unchanged_order_insensitive": 0,
+   "order_insensitive_changed_by_key": {
+    "brief_budget": 500,
+    "max_total_spend": 165,
+    "max_projected_outcomes": 9,
+    "min_blended_cost": 9
+   },
+   "alloc_changed_cases": [
+    "case_106",
+    "case_112",
+    "case_115",
+    "case_116",
+    "case_117",
+    "case_122",
+    "case_124",
+    "case_127",
+    "case_129",
+    "case_131",
+    "case_132",
+    "case_134",
+    "case_139",
+    "case_140",
+    "case_150",
+    "case_155",
+    "case_156",
+    "case_158",
+    "case_160",
+    "case_165",
+    "case_166",
+    "case_170",
+    "case_175",
+    "case_176",
+    "case_179",
+    "case_182",
+    "case_184",
+    "case_195",
+    "case_201",
+    "case_202",
+    "case_207",
+    "case_212",
+    "case_214",
+    "case_221",
+    "case_227",
+    "case_229",
+    "case_233",
+    "case_234",
+    "case_237",
+    "case_241"
+   ]
+  }
+ }
+}

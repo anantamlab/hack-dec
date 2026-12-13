@@ -1,0 +1,111 @@
+{
+ "run": "runs/p5f-2-d/output.csv (build 67a2841)",
+ "eval": "analysis/redteam_p5/integration/_eval/p5f_d2_v2.json",
+ "recompute": "recompute.py / recompute.json",
+ "rows": [
+  {
+   "case_id": "case_36",
+   "archetype": "NET_VALUE_PRODUCT_BLOCK",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "unit values $22/$25 per ad in question text; 280*22-1340.64=4819.36, 224*25-1340.64=4259.36 match",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_158",
+   "archetype": "NET_VALUE_PRODUCT_BLOCK",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "question $22/$25; 3843.07, 3403.07 match",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_296",
+   "archetype": "NET_VALUE_PRODUCT_BLOCK",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "question $25/$18; 3709.92, 3229.92 match",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_569",
+   "archetype": "NET_VALUE_PRODUCT_BLOCK",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "question $25/$18; 4278.95, 3758.95 match",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_245",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x3",
+   "classification": "evaluator limitation (rows 0-1); evidence deficiency (row 2)",
+   "evidence": "signed ad-limit_743 $10.50 / ad-limit_745 $7.40, incentive 0.75: 216.25, 70.25 match; scope_450 has no signed terms, reported unavailable",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_282",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "signed ad-limit_748 $9.40 / ad-limit_746 $6.00, inc 0.65: 443.38, 144.48 match",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_291",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x3",
+   "classification": "evaluator limitation (rows 0-1); evidence deficiency (row 2)",
+   "evidence": "signed ad-limit_763 $7.55 / ad-limit_761 $5.20: 610.28, 341.88 match; scope_476 no signed terms, unavailable",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_343",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x3",
+   "classification": "evaluator limitation (rows 0-1); evidence deficiency (row 2)",
+   "evidence": "signed ad-limit_757 $9.40 / ad-limit_755 $6.10: 417.76, 249.76 match; scope_501 no signed terms, unavailable",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_470",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x2",
+   "classification": "evaluator limitation",
+   "evidence": "signed ad-limit_740 $5.85 / ad-limit_742 $7.10, inc 0.60: -232.47, -286.47 match; nothing funded (correct)",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_518",
+   "archetype": "NET_VALUE_RESERVATION_ALTERNATIVES",
+   "code": "METRIC_UNVERIFIED x3",
+   "classification": "evaluator limitation (rows 0-1); evidence deficiency (row 2)",
+   "evidence": "signed ad-limit_764 $8.15 / ad-limit_766 $6.10: 308.56, 201.46 match; scope_595 no signed terms, unavailable",
+   "resolved_by_later_fix": "no"
+  },
+  {
+   "case_id": "case_323",
+   "archetype": "(dashboard-export conflict)",
+   "code": "CITATION_SUPERSEDED x2",
+   "classification": "evaluator limitation",
+   "evidence": "cites signed outcome-report_2200 (13); harness-v2 treats newer dashboard export 5211 (27) as current; v2.1 drops these warnings",
+   "resolved_by_later_fix": "yes (harness-v2.1, 2.1 eval shows no CITATION_SUPERSEDED)"
+  },
+  {
+   "case_id": "case_323",
+   "archetype": "(dashboard-export conflict)",
+   "code": "METRIC_SOURCE_DASHBOARD",
+   "classification": "genuine defect",
+   "evidence": "decision_metrics ad_01 reports 27 outcomes / 4.14 from dashboard 5211; settled 13 / 8.6023; allocation correct, regret 0; v2.1 turns it into METRIC_VALUE fail",
+   "resolved_by_later_fix": "yes (agent df8fb61 _snapshot_roles, after run build 67a2841; 3/3 live runs pass v2.1)"
+  },
+  {
+   "case_id": "case_482",
+   "archetype": "(superseded pending snapshot)",
+   "code": "CITATION_SUPERSEDED x1",
+   "classification": "false positive",
+   "evidence": "cites outcome-report_2483 with detail 'Superseded pending snapshot ... superseded by outcome-report_2484'; decision uses 2484 (0)",
+   "resolved_by_later_fix": "no (harmless advisory)"
+  }
+ ]
+}

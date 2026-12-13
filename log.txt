@@ -2634,3 +2634,281 @@ tool=Claude Code (Agent tool, general-purpose sub-agent, read-only)
 model=claude-fable-5-2
 Parent Agent: Phase 5.5 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
 Holdout not evaluated. Exposure as stated in the reviewer disclosure.
+
+## [2026-12-13T15:48:00+05:30] Phase 5.6: generalization and overfitting analysis (parent agent)
+
+User Prompt:
+# Phase 5.6: Generalization and Overfitting Analysis
+
+We have 90 minutes remaining for the entire competition workflow. Complete this phase within 15 minutes, preserving the remaining time for independent review, architecture freeze, final execution and submission.
+
+Spawn three independent subagents in parallel.
+
+## Agent 1: Generalization Testing
+- Construct independent synthetic cases with verified expected outcomes.
+- Test paraphrased requests, unseen constraint combinations, counterfactual budgets, secondary limits and conflicting evidence.
+- Prioritize defect classes indirectly influenced by holdout findings.
+- Verify that decisions adapt correctly to meaningful changes.
+
+## Agent 2: Overfitting Analysis
+- Inspect prompts, tools, solver, gateway, verifier and evaluator for dataset-specific assumptions, hardcoding and brittle wording dependencies.
+- Test identifier randomization, evidence ordering and semantic variations.
+- Distinguish legitimate domain logic from overfitting.
+- Identify evaluator blind spots and potential false positives.
+
+## Agent 3: Warning Analysis
+- Investigate the 12 warnings from the latest full development regression.
+- Classify genuine defects, evidence deficiencies, evaluator limitations and false positives.
+- Verify whether subsequent integrated fixes resolve any findings.
+
+## Execution Constraints
+- Use existing traces, offline tests and targeted concurrent live tests.
+- Preserve protected holdout records and frozen evaluators.
+- Do not rerun the full development dataset.
+- Do not modify the architecture, prompts or production implementation.
+- Prioritize material findings over exhaustive investigation.
+- Maintain genuine experiment records.
+
+## Deliverables
+Return one consolidated report with:
+- Actual test results and generalization metrics.
+- Evidence of overfitting, if any.
+- Classification of all 12 warnings.
+- Reproducible defects with severity and supporting evidence.
+- Recommended corrections and remaining limitations.
+
+Complete the analysis within 15 minutes and return the findings for independent review. Do not initiate subsequent phases without approval.
+
+Agent Response Summary:
+Ran three parallel sub-agents (generalization, overfitting, warnings). Consolidated report given to the owner: 33/33 synthetic solver cases pass; row shuffle 500/500 identical; opaque ids break brief loading; 12 warnings classified (10 evaluator limitation, 1 genuine defect fixed by df8fb61, 1 false positive).
+
+Actions:
+- Read-only in code/. Records in analysis/generalization_p56/agent1_generalization, agent2_overfitting, agent3_warnings.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5
+
+## [2026-12-13T15:49:00+05:30] Phase 5.6 Agent 1: generalization testing (sub-agent)
+
+User Prompt:
+You are Agent 1 (Generalization Testing) of Phase 5.6 in the repository C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup). HARD TIME LIMIT: finish and report within 10 minutes of wall time. Prioritize material findings over coverage.
+
+Context: a marketing-request decision agent. Production code is in code/orchestrate (gateway, solver, calc, verify, tools, llm, assemble, pipeline.py, cli.py). Evaluator in code/evaluation (v2.py, oracle_v2, harness.py). Tests in code/tests (pytest, run from code/ with `python -m pytest -q`). Problem in problem_statement.md; dataset in dataset/. Earlier red-team work and fixtures: analysis/redteam_p5 (FINDINGS.md, RESOLUTION.md, fixtures.py, boundary.py, solver_replay.py, live.py). Holdout exposure notes: analysis/HOLDOUT_EXPOSURE.md — read it to learn which defect classes were indirectly influenced by holdout findings (e.g. SECONDARY_PROOF_UNVERIFIED, superseded citations, dashboard vs settled counts, net value without unit value).
+
+Task:
+- Build independent synthetic cases with expected outcomes you verify by hand from the problem rules (not from the system's own output).
+- Cover: paraphrased requests, unseen constraint combinations, counterfactual budgets (e.g. raise/lower budget across a decision boundary), secondary limits, conflicting evidence (superseded snapshots, dashboard vs settled), identifier changes.
+- Priority: the defect classes that holdout findings influenced.
+- Check that decisions change when a meaningful input changes, and do not change when an irrelevant input changes.
+- Prefer offline/deterministic paths (solver, calc, gateway, verify called directly, existing fixtures in analysis/redteam_p5/fixtures.py and code/tests/_d_fixtures.py). Use at most a few small targeted live model calls only if a path cannot be tested offline; use the cheapest configured model, run them concurrently.
+
+Constraints (strict):
+- Do NOT modify anything in code/ (no production, prompt, architecture, evaluator changes). Do NOT read or use sealed holdout labels (~/.hack-dec/sealed, AUDIT_SEALED_DIR). Do NOT rerun the full dev dataset.
+- Write all scripts and results only under analysis/generalization_p56/agent1_generalization/ (create it). Keep a genuine record: a script that reproduces the tests, a results JSON with actual outputs, and a short RESULTS.md. Do not git commit.
+
+Report back (concise, under 400 words): number of synthetic cases, pass/fail counts per category, generalization metrics (e.g. boundary-flip correctness rate, invariance rate), each reproducible defect with severity (high/medium/low), exact repro command, and evidence (expected vs actual). State clearly what you could not test.
+
+Agent Response Summary:
+33 synthetic offline solver cases, 33 pass. 12/12 boundary flips correct, 8/8 invariance. One low defect: reason code net_value_not_positive when net value is unknown (case D3). Gateway/LLM paraphrase not tested.
+
+Actions:
+- Wrote analysis/generalization_p56/agent1_generalization/ (gen_tests.py, results.json, RESULTS.md). No model calls.
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent)
+model=claude-opus-5-5
+Parent Agent: Phase 5.6 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+
+## [2026-12-13T15:49:00+05:30] Phase 5.6 Agent 2: overfitting analysis (sub-agent)
+
+User Prompt:
+You are Agent 2 (Overfitting Analysis) of Phase 5.6 in the repository C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup). HARD TIME LIMIT: finish and report within 10 minutes of wall time. Prioritize material findings.
+
+Context: a marketing-request decision agent. Production code in code/orchestrate (gateway, solver, calc, verify, tools, llm, assemble, contracts, pipeline.py). Prompts are inside code/orchestrate (grep for prompt files/strings). Evaluator in code/evaluation (v2.py, oracle_v2, harness.py, codes.py). Problem in problem_statement.md; dataset in dataset/ (marketing_requests.csv etc.). Request archetypes: analysis/request_taxonomy.md. Prior red-team: analysis/redteam_p5.
+
+Task:
+- Inspect prompts, tools, solver, gateway, verifier and evaluator for dataset-specific assumptions: hardcoded case_ids, campaign/creative/entity identifiers, literal dollar amounts or dates copied from data, regexes that depend on exact dataset wording, archetype keyword lists that only match the dataset's phrasing, ordering assumptions about evidence rows.
+- Run small offline tests: randomize identifiers (rename ids consistently), shuffle evidence row order, apply semantic rewording to requests, and check whether parsing/solver output is unchanged. Use direct calls into gateway/solver/calc and existing fixtures (analysis/redteam_p5/fixtures.py, code/tests/_d_fixtures.py). Small live model calls only if essential (cheapest model, concurrent, few).
+- Separate legitimate domain logic (rules stated in problem_statement.md) from overfitting.
+- Find evaluator blind spots and possible false positives/negatives (checks the evaluator cannot see, or checks that pass wrong answers).
+
+Constraints (strict):
+- Do NOT modify anything in code/. Do NOT read sealed holdout labels (~/.hack-dec/sealed, AUDIT_SEALED_DIR). Do NOT rerun the full dev dataset.
+- Write scripts and results only under analysis/generalization_p56/agent2_overfitting/ (create it): reproducible script(s), results JSON, short RESULTS.md. Do not git commit.
+
+Report back (concise, under 400 words): list of overfitting suspects with file:line, verdict (overfit / legitimate domain logic / unclear), evidence; invariance test results (counts of unchanged vs changed outputs under id randomization, ordering shuffle, rewording); evaluator blind spots and false-positive risks; each reproducible defect with severity and repro command.
+
+Agent Response Summary:
+Shuffle 500/500 identical; renumbered ids change only ties (equal objective); opaque ids: 0 of 30 briefs load (gateway/__init__.py:244). Id-pattern dependencies in obligations/verify. Evaluator blind spots: unparsed request text, English keyword lists, same-date report_id pick.
+
+Actions:
+- Wrote analysis/generalization_p56/agent2_overfitting/. No model calls. Ran on the request inputs of all 500 cases, holdout included (recorded as A12 in analysis/HOLDOUT_EXPOSURE.md).
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent)
+model=claude-opus-5-5
+Parent Agent: Phase 5.6 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+
+## [2026-12-13T15:49:00+05:30] Phase 5.6 Agent 3: warning analysis (sub-agent)
+
+User Prompt:
+You are Agent 3 (Warning Analysis) of Phase 5.6 in the repository C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup). HARD TIME LIMIT: finish and report within 10 minutes of wall time.
+
+Context: the latest full development regression (300 dev cases) gives 288 pass, 12 pass_with_warnings, 0 fail. Report: analysis/redteam_p5/integration/_eval/p5f_d2_v2.md (output runs/p5f-2-d/output.csv, per-case traces in runs/p5f-2-d/). Sibling run p5f-1-d and render_full_d have the same 12 count. Warning codes: METRIC_UNVERIFIED x10 (value not recomputable, e.g. net value without a unit value; 4 are NET_VALUE_PRODUCT_BLOCK), CITATION_SUPERSEDED x2 (cited outcome/secondary row superseded by later snapshot), METRIC_SOURCE_DASHBOARD x1 (dashboard count used while settled count exists). Evaluator: code/evaluation (v2.py, codes.py, oracle_v2, main.py). Find the eval JSON next to the .md (or rerun the evaluator offline only on the existing output.csv — that is cheap and allowed). Problem rules: problem_statement.md; data: dataset/. Prior notes: analysis/redteam_p5/FINDINGS.md, RESOLUTION.md, FREEZE_READINESS.md, analysis/HOLDOUT_EXPOSURE.md. Check git log -n 10 for fixes integrated after that run.
+
+Task:
+- Identify the 12 warning cases (case_id, codes).
+- For each, read the output row, the trace, and the relevant dataset rows. Recompute by hand.
+- Classify each: genuine defect / evidence deficiency (data does not allow verification) / evaluator limitation / false positive.
+- Check whether fixes committed after the run resolve any of them (e.g. re-run the evaluator on the existing output with the current evaluator, or replay solver offline for that case if a replay tool exists, e.g. analysis/redteam_p5/solver_replay.py). No live model calls unless one case truly needs it (cheapest model, max 2 cases).
+
+Constraints (strict):
+- Do NOT modify anything in code/. Do NOT read sealed holdout labels (~/.hack-dec/sealed, AUDIT_SEALED_DIR); dev cases only. Do NOT rerun the full dev dataset through the agent.
+- Write notes/scripts only under analysis/generalization_p56/agent3_warnings/ (create it): a table WARNINGS.md and a JSON with per-case classification and evidence. Do not git commit.
+
+Report back (concise, under 400 words): a table of all 12 cases (case_id, archetype, code, classification, one-line evidence, resolved-by-later-fix yes/no), counts per class, any genuine defect with severity and repro command, and recommended correction.
+
+Agent Response Summary:
+12 warning cases of p5f-2-d: 10 evaluator limitation (METRIC_UNVERIFIED; unit_economics in harness.py:159 reads only outcome_value_usd), case_323 genuine defect (dashboard metric) fixed by df8fb61, case_482 false positive.
+
+Actions:
+- Wrote analysis/generalization_p56/agent3_warnings/. Offline recomputation only. No model calls.
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent)
+model=claude-opus-5-5
+Parent Agent: Phase 5.6 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+
+## [2026-12-13T16:00:00+05:30] Phase 5.6 follow-up Agent 1: identifier overfitting (sub-agent)
+
+User Prompt:
+You are Agent 1 (Overfitting Investigation) of the Phase 5.6 follow-up, repository C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup). HARD LIMIT: report within 8 minutes of wall time.
+
+Background (from the previous agent; verify, do not trust): analysis/generalization_p56/agent2_overfitting/ has invariance.py, debug_one.py, invariance_results.json, RESULTS.md. It ran gateway+calc+solver offline on dataset requests with 4 variants. Opaque ids (e.g. `ad-Qx123` instead of `ad_12`) changed results in 500/500 cases; it reported 0 of 30 campaign briefs loaded because code/orchestrate/gateway/__init__.py:244 requires `Campaign ID**` + `campaign_\d+`, and :257 needs exact `**Total budget**`/`**Testing allowance**` labels. Other id-pattern dependencies: code/orchestrate/obligations/__init__.py:44, code/orchestrate/verify/__init__.py:49, code/orchestrate/verify/_index.py:11 (DATASET_ID_RE). Renumbered ids (prefix_N kept) changed 214 cases, claimed to be all ties with equal objective (tie-break by id text, solver/__init__.py:347,538).
+
+Task:
+1. Find why opaque ids changed all 500 cases. Split the differences by cause: brief parse failure (budget None), missing evidence/grounding, tie-breaking, eligibility change, wrong allocation. A good method: rerun the opaque variant but keep campaign ids in the `campaign_\d+` form (or patch the brief loader only inside your test script via monkeypatch, never in code/), and see how many differences remain and why.
+2. For the renumbered variant, verify objective equivalence, legality (budget/limits respected) and evidence integrity for the differing cases (use the solver output and the evaluator's oracle in code/evaluation/oracle_v2 if usable offline).
+3. Judge whether the brief labels and `prefix_\d+` id patterns are a legitimate input contract (read problem_statement.md and dataset/ schemas: are ids and brief format fixed by the provided data the final run uses?) or an unnecessary dependency. Quantify real impact on correctness and submission risk for the actual final dataset.
+4. Propose corrections only if materially justified, with regression risk. Recommending to keep the current implementation is acceptable if evidence supports it.
+
+Holdout rule: analysis/audit_b0/split.json lists dev (300) and holdout (200) case_ids. Use ONLY dev case_ids and the 37 samples (dataset/sample_marketing_requests.csv) this time. Never read sealed labels (~/.hack-dec/sealed, AUDIT_SEALED_DIR). Note: the previous run used all 500 request inputs (holdout inputs included) — state that in your RESULTS so it can be recorded; do not repeat it.
+
+Constraints: Do NOT modify code/. Offline only, no model calls. Write scripts and actual outputs only under analysis/generalization_p56/followup_agent1_ids/ (create it): script(s), results JSON, RESULTS.md. Do not commit. Use code/.venv/Scripts/python.exe if system python lacks packages.
+
+Report (under 350 words): difference breakdown table by cause for opaque and renumbered variants, legality/objective verification counts, verdict per dependency (contract vs unnecessary), actual submission risk, recommended correction (or keep), repro commands.
+
+Agent Response Summary:
+Opaque ids change all 337 dev+sample cases only because briefs do not load. With the brief regex patched in the test, results equal renumbered ids: 182 same, 134 tie, 18 list order, 3 metric change. 162/162 changed allocations legal with equal objective. Brief labels and id forms are the input contract (problem_statement.md:71). Recommendation: keep; optional warning for an unmatched brief. Metric changes in case_107/412/457/565 not traced.
+
+Actions:
+- Wrote analysis/generalization_p56/followup_agent1_ids/. Dev and sample cases only. No model calls.
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent)
+model=claude-opus-5-5
+Parent Agent: Phase 5.6 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+
+## [2026-12-13T16:00:00+05:30] Phase 5.6 follow-up Agent 2: end-to-end generalization (sub-agent)
+
+User Prompt:
+You are Agent 2 (End-to-End Generalization) of the Phase 5.6 follow-up, repository C:\Users\arsat\OneDrive\Desktop\hack-dec\hackerrank-orchestrate-december26 (branch phase55/cleanup). HARD LIMIT: report within 9 minutes of wall time. The owner explicitly approved live LLM calls for this task.
+
+Goal: build 10–15 independent synthetic test cases with expected outcomes written down BEFORE you run the agent, then run the complete LLM-driven pipeline on them concurrently with the current production configuration, and measure the results.
+
+How to run (find and verify; read, don't guess): the CLI is code/main.py / code/orchestrate/cli.py; production config is described in SUBMISSION.md, code/README.md, analysis/redteam_p5/FREEZE_READINESS.md and code/configs/*.toml. Prior live harness: analysis/redteam_p5/live.py (it builds sandbox dataset copies under C:/Users/arsat/.hack-dec/redteam_p5 and runs arms), and fixture builders in analysis/redteam_p5/fixtures.py and analysis/redteam_p5/fixes/. Previous offline synthetic solver cases: analysis/generalization_p56/agent1_generalization/gen_tests.py. Reuse these builders: copy dataset/ into a sandbox outside the repo (e.g. C:/Users/arsat/.hack-dec/p56_e2e/), add/modify rows and request text there, and point the CLI at the sandbox. Use code/.venv/Scripts/python.exe. Run cases concurrently (parallel processes or the CLI's concurrency option).
+
+Cover: semantically equivalent paraphrases of the same request (2–3 variants of one base case), counterfactual budget and secondary-limit changes that must flip the decision, an unseen combination of constraints, conflicting/missing/superseded evidence (dashboard export vs settled count; superseded snapshot), creative-placement and A/B test requirements.
+
+Measure per case: decision correctness and objective regret vs your expected outcome (the offline oracle in code/evaluation/oracle_v2 or `python -m evaluation.main ... --harness-version 2.1` on the sandbox output can help; use the frozen evaluator as-is), allocation legality, evidence grounding (cited ids exist and are current), obligation fulfillment, output-format correctness, consistency across paraphrases, correct flips under counterfactuals.
+
+Holdout rule: never use holdout case_ids (analysis/audit_b0/split.json "holdout") as bases; base synthetic cases on dev or sample cases only. Never read ~/.hack-dec/sealed or set AUDIT_SEALED_DIR.
+
+Constraints: Do NOT modify code/ or prompts. Do not run the full dataset. Keep genuine records: under analysis/generalization_p56/followup_agent2_e2e/ (create it) write CASES.md (expected outcomes, written before the run — record the file timestamp), the build/run script, the actual raw outputs (output.csv and per-case trace JSON copies or paths), results.json and RESULTS.md. Do not commit. If live runs fail for an infrastructure reason (key, network), report the exact error and stop; do not fake results.
+
+Report (under 400 words): table of cases (id, category, expected, actual, regret, legal, grounded, pass/fail), metrics (decision accuracy, mean regret, paraphrase consistency, counterfactual flip rate), every failure with root cause and repro command, model/config used, number of model calls / cost if visible.
+
+Agent Response Summary:
+10 synthetic cases (bases case_01, case_02 samples) through the full pipeline with muse-ember config; 10/10 pass harness 2.1; paraphrase consistency 5/5; counterfactual flips 4/4; one pre-registered expectation was wrong (c02_cf_limit). Superseded, dashboard, missing-evidence and creative cases not covered.
+
+Actions:
+- Wrote analysis/generalization_p56/followup_agent2_e2e/ (CASES.md written before the run, run_e2e.py, score.py, raw/). 42 model calls, reported cost $0.0454 (prices not checked).
+
+Context:
+tool=Claude Code (Agent tool, general-purpose sub-agent)
+model=claude-opus-5-5
+Parent Agent: Phase 5.6 parent (this session). Entry added by the parent agent from the brief and the report. The brief above is the exact text.
+
+## [2026-12-13T16:05:00+05:30] Phase 5.6 follow-up: identifier overfitting and end-to-end generalization (parent agent)
+
+User Prompt:
+# Phase 5.6: Generalization and Overfitting Follow-up
+
+The initial results demonstrate strong deterministic robustness. However, identifier-format overfitting and end-to-end LLM generalization remain insufficiently investigated.
+
+Complete this follow-up within 10 minutes using two parallel subagents.
+
+## Agent 1: Overfitting Investigation
+
+- Investigate why opaque identifier substitution changed results across all 500 cases.
+- Determine whether differences arise from parsing failures, missing evidence, tie-breaking, eligibility changes or incorrect allocations.
+- Verify objective equivalence, legality and evidence integrity using development cases and independent synthetic fixtures.
+- Investigate whether exact brief labels and identifier patterns are legitimate input-contract assumptions or unnecessary implementation dependencies.
+- Quantify the actual impact on correctness and submission risk.
+- Propose targeted corrections only where materially justified.
+
+## Agent 2: End-to-End Generalization
+
+Construct 10–15 independent test cases with verified expected outcomes before executing the agent.
+
+Cover:
+
+- Semantically equivalent request paraphrases.
+- Counterfactual budgets and secondary limits.
+- Unseen combinations of constraints.
+- Conflicting, missing and superseded evidence.
+- Creative-placement and test requirements.
+
+Execute the complete LLM-driven pipeline concurrently using the current production configuration.
+
+Measure:
+
+- Decision correctness and objective regret.
+- Allocation legality and evidence grounding.
+- Obligation fulfillment and output correctness.
+- Consistency across semantically equivalent requests.
+- Correct decision changes under meaningful counterfactuals.
+
+## Additional Requirements
+
+- Reconcile the warning counts, distinguishing affected cases from individual warning occurrences.
+- Document the additional offline holdout-input exposure.
+- Preserve protected holdout records, frozen evaluators and baseline artifacts.
+- Do not introduce another evaluator version merely to eliminate benign warnings.
+- Do not modify production code or prompts without approval.
+- Preserve genuine experiment records and actual tool outputs.
+
+## Final Report
+
+Provide:
+
+- Deterministic and end-to-end generalization results separately.
+- Confirmed overfitting findings, severity and actual impact.
+- Root causes and reproducible failure cases.
+- Recommended corrections with regression risks.
+- Explicit assessment of architecture freeze readiness.
+
+Exercise independent engineering judgment. Challenge assumptions, including mine, and recommend retaining the existing implementation wherever evidence supports it.
+
+Respect the 10-minute budget. Commit the investigation records and prepare the findings for independent review. Do not initiate architecture freeze or final scored execution.
+
+Agent Response Summary:
+Ran two parallel sub-agents. Reconciled warnings: 12 cases / 28 occurrences (harness 2), 12 cases / 26 occurrences (harness 2.1, case_323 fail). Added A12 to analysis/HOLDOUT_EXPOSURE.md. Wrote analysis/generalization_p56/REPORT.md. Freeze readiness: ready with conditions (F4 metric tie trace, case_323 confirmation on HEAD).
+
+Actions:
+- No change to code/, prompts or evaluators. Committed the records on phase55/cleanup. Not pushed.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5

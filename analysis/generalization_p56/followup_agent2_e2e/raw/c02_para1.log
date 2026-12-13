@@ -1,0 +1,10 @@
+{
+ "run_id": "e2e-c02_para1",
+ "accepted": 1,
+ "skipped": 0,
+ "failed": {},
+ "wall_s": 27.953,
+ "output": "C:\\Users\\arsat\\.hack-dec\\p56_e2e\\runs\\e2e-c02_para1\\output.csv",
+ "csv_problems": [],
+ "missing": null
+}

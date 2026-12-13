@@ -1875,3 +1875,110 @@ tool=Claude Code (T3 Code harness)
 model=claude-opus-5-5
 Branch: phase45/integration; Worktree: main checkout; Parent Agent: none
 Open questions: P5-02 prompt line and final dev regression run; P5-11/19/21/22 hardening; PR #21 merge; final full run must start before the hour-18 cut line (about 14:25 IST).
+
+## [2026-12-13T10:33:25+05:30] Phase 5 P5-19 and P5-13 corrections (media-resume)
+
+User Prompt:
+Phase 5 parent brief: fix P5-19 (overview and played-window sheets must include the opening displayed frame of the window, same image budget) and P5-13 (resume must invalidate accepted rows after a build, configuration, evidence or media change); failing tests first, offline replay with Phase 4.5 shot labels, one small live smoke with resume after an interrupt.
+
+Agent Response Summary:
+P5-19: the sampler now takes the frame displayed at the window start, then the midpoints of slices 2..n (same count). Replay of 494 recorded calls: overview opening coverage 248/285 -> 285/285, played-window 197/209 -> 209/209, later shots 1238 -> 1226 of 2091. P5-13: resume compares a stored identity (build file hash, config digest, sandbox digest, media content hashes); case files record rerun_reason and previous_identity. Live smoke p5-media-resume-1 (5 sample video cases): kill -> resume reran only 2 unfinished cases; changed image bytes -> only the 1 case that sees it reran; evaluate 5/5 pass; cost $0.0097. Full suite 785 passed.
+
+Actions:
+- Edited code/orchestrate/media/__init__.py (SAMPLER_VERSION 2, _sample_offsets, content_sha256), code/orchestrate/pipeline.py (build_digest, media_identity, case identity), code/orchestrate/runner/__init__.py (case_identity, rerun_reason).
+- Added tests code/tests/test_p5_resume_identity.py and test_c_media.py::test_sample_includes_opening_displayed_frame_same_budget (both failed on 578bc91).
+- Added analysis/redteam_p5/fixes/media-resume/{EXPERIMENTS.md,replay_sampler.py,replay_sampler.json}.
+- Commit 378ccc8 on phase5/media-resume; not pushed.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Worktree: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/.claude/worktrees/agent-a2b7130166a07fa29
+Branch: phase5/media-resume
+Parent Agent: Phase 5 parent session
+
+## [2026-12-13T10:38:00+05:30] Phase 5 P5-02 prompt correction (binding vs opinion vs hypothetical)
+
+User Prompt:
+Phase 5 correction P5-02 (slug p502-prompt): make a general prompt correction so reviewer opinions and hypothetical what-ifs do not override the request operator or binding rows; bump PROMPT_VERSION to p5.0; verify with prevalence counts, semantic fixtures, a live A/B, a 37-sample regression run and the full test suite.
+
+Agent Response Summary:
+Traces show one cause: the model registered a CellExclusion from the reviewer-opinion sentence ("overrides >= pass"). The hypothetical was never the cause. Added one policy line to SYSTEM_PROMPT (binding / context / hypothetical) and bumped to p5.0. Live A/B: opinion fixtures on six dev cases 1/12 (p4.1) -> 12/12 (p5.0); binding controls 24/24 in both arms; what-if 12/12 in both arms; case_25 1/3 -> 5/5; case_08 3/3 in both arms. Samples: harness-v2 36 pass + 1 pass_with_warnings (case_04, known variance). A deterministic guard was rejected because it cannot tell an opinion from a binding control with the same effect.
+
+Actions:
+- Edited code/orchestrate/agent/prompts.py (one line, PROMPT_VERSION p5.0) and code/tests/test_track_c_safety.py (new prompt test).
+- Added analysis/redteam_p5/fixes/p502-prompt/ (EXPERIMENTS.md, prevalence.py/json, fixtures.py, expected.json, ab.py, score.py, ab_results.json).
+- Ran 24 live runs (146 case-runs, $0.47); run folders are outside the repo under C:/Users/arsat/.hack-dec/p5/p502-prompt/runs.
+- Full suite: 782 passed, 13 skipped, 1 xfailed.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Worktree: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/.claude/worktrees/agent-acd9de5a4f810538a
+Branch: phase5/p502-prompt (commit dae077f, base 578bc91)
+Parent Agent: Phase 5 parent session
+Open question: dev has 0 opinion/hypothetical requests, so the 300-dev effect of the extra prompt tokens is not measured live.
+
+## [2026-12-13T10:38:39+05:30] Phase 5 verify-evidence (P5-11, P5-21, P5-22)
+
+User Prompt:
+Phase 5 parent brief: fix P5-11 (placement judgment with a nonexistent observation id), P5-21 (inspect_media accepts another ad's delivery and samples gaps between segments), P5-22 (timestamp citations not parsed; case_268 wrong-ad attribution). Replay every recorded accepted plan offline for false positives; add regression tests; no push.
+
+Agent Response Summary:
+Added ledger-id checks to record_judgments, an M-observation evidence rule for compliant placement judgments, a delivery/ad match and segment-union sampling in inspect_media, and a timestamp parser with a hard past-the-video-end check. A first all-hard version rejected 10 of 883 recorded accepted plans; 9 were legitimate, so clock times and segment ends were excluded, shared media files accepted, and the played-window and other-ad checks made advisory. Final replay: 883 of 883 accepted, 0 new rejections. Full suite: 792 passed, 13 skipped, 1 xfailed.
+
+Actions:
+- Edited code/orchestrate/tools/__init__.py, code/orchestrate/verify/__init__.py, code/CONTRACTS.md.
+- Added code/tests/test_p5_verify_evidence.py (11 tests; 9 failed before the fix).
+- Added analysis/redteam_p5/fixes/verify-evidence/ (EXPERIMENTS.md, replay.py, replay_summary.json, before.txt).
+- Committed cc0f901 on phase5/verify-evidence. No push, no PR, no live runs.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Worktree: C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/.claude/worktrees/agent-a2a9eada699f98f65
+Branch: phase5/verify-evidence
+Parent Agent: Phase 5 parent session
+
+## [2026-12-13T10:40:04+05:30] Phase 5 P5-16 archive privacy and code.zip stager (slug: archive)
+
+User Prompt:
+Phase 5 correction P5-16 and freeze-readiness consistency (slug: archive): make code.zip files record relative paths for new runs; add a deterministic stage + verify script for code.zip; dry-run it on runs/p45-int-s with a fresh venv; audit evaluator, dependencies, config and output contract; tests must pass. (Summary of the parent brief.)
+
+Agent Response Summary:
+Found three writers of the local profile path: invocation.json (cmd_run), run.json requests_csv (pipeline), and evaluation.md (cmd_evaluate passed absolute paths to the frozen evaluator). All now record repo- or cwd-relative paths; resume reads new and legacy manifests. Added code/scripts/stage_submission.py (stage, deterministic ZIP, verification of the ZIP) and 15 tests. Dry run: p45-int-s as recorded fails with 7 expected path violations; a scratch new-format copy passes; fresh uv venv from the extracted ZIP passes 796 tests, main.py --help, inspect-case and the evaluator (37 identical verdicts). load_settings now raises on a missing --config file. Existing run outputs and transcripts not edited.
+
+Actions:
+- Edited code/orchestrate/{config,commands,pipeline,cli}.py, code/README.md; added code/scripts/stage_submission.py, code/tests/test_submission_archive.py, analysis/redteam_p5/fixes/archive/EXPERIMENTS.md.
+- Worktree suite: 796 passed, 13 skipped, 1 xfailed. Scanner false positives: 0 on 284 staged files and 637 recorded dev/sample traces.
+- Archive (37-case dry run): 284 files, 791,266 bytes; venv 392 MB, install about 12 s with the uv cache. Nothing uploaded; no live model call.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Worktree: .claude/worktrees/agent-a8cb3b41ec4758b7f
+Branch: phase5/archive
+Parent Agent: Phase 5 parent session
+Open: re-run "python main.py evaluate --run-id <final>" with the merged code before staging; README results table still shows B0 numbers.
+
+## [2026-12-13T11:51:36+05:30] Phase 5: red-team corrections and freeze readiness (parent agent)
+
+User Prompt:
+Phase 5: Final Red-Team Corrections and Freeze Readiness. Approve P5-01 and merge PR #21 after final diff verification. Correct P5-02 (sort binding requirements, opinions, hypotheticals and evidence; check that the wording fixes the cause), P5-11/21/22 (deterministic checks of judgment evidence ids, asset attribution, played-window bounds, cited timestamps), P5-19 (overviews include the opening displayed frame of the authorized window), P5-13 (checkpoint invalidation by build, configuration, evidence and media identities, keeping resumability) and P5-16 (archive contents, credential exclusion, path privacy, reproducibility, without modifying genuine development transcripts). Review all remaining findings and justify open ones. Plan, implement, run, debug, correct, review; reproduce each defect with regression tests and semantic variations; run the 37 samples and 300 dev cases; compare with earlier builds; review regressions independently; preserve the holdout. Report freeze readiness (five investigations, every finding, consistency of evaluator, implementation, dependencies, configuration and output contracts), challenge the proposed corrections where evidence supports a simpler fix, recommend a freeze only when the acceptance criteria hold, and surface trade-offs for owner approval. Final ablations, holdout evaluation and submission verification follow the approved freeze. (Two later turns were background-task notifications: red-team and independent-review results.)
+
+Agent Response Summary:
+Merged PR #21 (P4.5 + P5-01) after diff verification. Ran four correction agents in isolated worktrees (p502-prompt, verify-evidence, media-resume, archive) and merged them on phase5/integration (prompt p5.0). Measured p5.0 on 300 dev + 37 samples twice: 287/12/1 and 288/12/0, 299 and 300 equal to B0, repeat agreement 99.67%, cost and p95 below B0. Investigated the case_52 regression (signed clearance of the top 76% render; agent judged the uncropped image): render-line A/B showed no gain beyond noise. An independent Codex review found two blockers. Fixed blocker 2 (timestamp bound used the recipient ad, not the cited source video; the deliverable accepted unparseable timestamps), with tests and a 1557-plan replay (0 differences). Ran the render line on the full dev set: case_52 funded, but case_451 failed ORACLE_ILLEGAL; kept the REJECT. Recommended a freeze of p5.0 + the blocker-2 fix after owner approval of the listed trade-offs. Did not start ablations, the holdout evaluation or submission.
+
+Actions:
+- PR #21 merged (578bc91). Branch phase5/integration: merges dae077f, cc0f901, 378ccc8, b4361da (a5b372d resolves a pipeline.py conflict); 93e7a54 run script; c67b934 blocker-2 verifier fix; 0bb1f97 analysis records.
+- Runs (dev and sample ids only): p5-int-{1,2}-{d,s}, p5-render-c1/c2/r1/r2/r3/cmp, p5-render-full-{d,s}.
+- Tests: 814 passed, 13 skipped, 1 xfailed. Replay: analysis/redteam_p5/fixes/verify-evidence/replay.py, 1557/1557 accepted before and after.
+- Records: analysis/redteam_p5/FREEZE_READINESS.md, integration/metrics.json, render_ab/EXPERIMENTS.md + metrics_full.json, review_p5/REVIEW.md.
+- Correction: the first render-arm compare script clashed with the module name "compare"; fixed with importlib.
+
+Context:
+tool=Claude Code (T3 Code harness)
+model=claude-opus-5-5
+Branch: phase5/integration (main checkout). Worktree: main. Children: Claude worktree agents (entries above) and Codex read-only reviewers via delegate_task.
+Holdout (200 cases) not run, not read, not used. Secrets referenced only through ORCH_ENV_FILE; no values in this log.
+Open for the owner: freeze approval; placement-judgment variance (about 1 fail per 300-600 case-runs); render line left out; ScaleDown disable; harness-v2.1; unverified prices.

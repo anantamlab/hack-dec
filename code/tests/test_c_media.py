@@ -192,3 +192,16 @@ def test_thread_safe_parallel_decodes(tmp_path):
         assert not errors and len(results) == len(jobs)
         for (path, t), fr in results.items():
             assert fr["pts_ms"] <= t < fr["next_pts_ms"]
+
+
+def test_sample_includes_opening_displayed_frame_same_budget(media):
+    """P5-19: an overview or played-window sheet shows the frame displayed at the window start."""
+    for path in VIDEOS:
+        whole = media.sample(path, None, 8, long_edge=64)
+        assert whole[0]["frame_index"] == 0 and whole[0]["pts_ms"] <= 0 < whole[0]["next_pts_ms"]
+        assert 1 <= len(whole) <= 8
+    path = next(v for v in VIDEOS if "jbl" in v)
+    played = media.sample(path, [(2417, 6000)], 8, long_edge=64)
+    first = played[0]
+    assert first["t_ms"] == 2417 and first["pts_ms"] <= 2417 < first["next_pts_ms"]
+    assert 1 <= len(played) <= 8

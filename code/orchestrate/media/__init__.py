@@ -31,6 +31,20 @@ __all__ = ["MediaError", "MediaService", "format_ts"]
 
 _JPEG_QUALITY = 85
 _VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
+# Version of the `sample` time-placement rule. Bump it when the rule changes. The pixel cache holds
+# single frames keyed by exact pts (never a sampled set or a sheet), so a new rule cannot reuse a
+# stale selection; run checkpoints see the change through the build digest (pipeline.build_digest).
+SAMPLER_VERSION = 2
+
+
+def _sample_offsets(total: Fraction, n: int) -> list[Fraction]:
+    """Offsets (ms from the start of the window union) of the n sample times.
+
+    v2: offset 0 (the frame displayed at the window start) and the midpoints of slices 2..n of n
+    equal slices. v1 used the midpoints of all n slices, so a short opening shot (shorter than
+    half a slice) was never shown (P5-19). The count, and so the image budget, is unchanged.
+    """
+    return [Fraction(0)] + [total * (2 * k + 1) / (2 * n) for k in range(1, n)]
 
 
 class MediaError(Exception):
@@ -135,6 +149,13 @@ class MediaService:
         with self._lock:
             self._sha[key] = digest
         return digest
+
+    def content_sha256(self, path: str) -> str | None:
+        """sha256 of the file bytes (cached per path, size and mtime); None when missing or outside."""
+        try:
+            return self._sha256(self._resolve(path))
+        except (MediaError, OSError):
+            return None
 
     @staticmethod
     def _is_video(p: Path) -> bool:
@@ -369,7 +390,8 @@ class MediaService:
         return list({d["frame_index"]: d for d in out}.values())
 
     def sample(self, path: str, windows: list[tuple[int, int]] | None, n: int, long_edge: int = 768) -> list[dict]:
-        """Up to n displayed frames at evenly spaced times inside the union of windows (half-open, ms).
+        """Up to n displayed frames inside the union of windows (half-open, ms): the frame displayed at
+        the union start, then evenly spaced times (see `_sample_offsets`).
 
         Each requested time t lies inside a window and inside the frame's displayed interval, so the
         frame's interval intersects the window. Duplicate frames are dropped; order is by time.
@@ -383,8 +405,7 @@ class MediaService:
         union = self._union(idx, windows, path)
         total = sum(b - a for a, b in union)
         picks: dict[int, tuple[Fraction, tuple[Fraction, Fraction]]] = {}
-        for k in range(n):
-            off = total * (2 * k + 1) / (2 * n)  # midpoints of n equal slices
+        for off in _sample_offsets(total, n):
             for a, b in union:
                 if off < b - a:
                     t = a + off

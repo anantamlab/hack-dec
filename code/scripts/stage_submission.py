@@ -116,8 +116,20 @@ def stage(code_dir: Path, run_dir: Path, case_ids: list[str], stage_dir: Path) -
             shutil.copyfile(src, stage_dir / "evaluation" / "traces" / src.name)
         else:
             problems.append(f"{run_dir.name}/traces/{cid}.jsonl: missing scored trace")
+    problems += usage_problems(run_dir)
     (stage_dir / STAGE_MARKER).write_text("made by scripts/stage_submission.py\n", encoding="utf-8")
     return problems
+
+
+def usage_problems(run_dir: Path) -> list[str]:
+    """The persisted usage must match the usage rebuilt from the traces (an interrupted session loses its
+    in-memory usage; a resume then skips the accepted cases). On a mismatch, submit a fresh complete run."""
+    sys.path.insert(0, str(CODE_DIR))
+    from orchestrate.llm.usage import reconcile
+
+    r = reconcile(run_dir)
+    return [f"{run_dir.name}/usage: {p} (check with `python -m orchestrate.llm.usage <run dir>`; "
+            f"use a fresh complete run)" for p in r["problems"]]
 
 
 def build_zip(stage_dir: Path, zip_path: Path) -> None:

@@ -490,13 +490,17 @@ class CaseTools:
 
         Same precedence as the solver (solver._unit_value): request fields first, else the latest
         effective clause covering the cell. cell_metrics subtracts only the request incentive, so the
-        clause incentive is netted into the unit value it receives."""
+        clause incentive is netted into the unit value it receives.
+
+        Runs after every register change. When a clause is withdrawn or replaced, the cells it fed are
+        recomputed; a cell no longer covered by any clause returns to its base (no unit value) metrics,
+        so a stale net value never stays in the metrics the solver and the verifier read."""
         from ..calc import metrics as M
         from ..solver import _unit_value
         sb = self.st.sb
         rq = sb.request
-        if rq.outcome_value_usd is not None or not any(r.body.type == "UnitEconomics" for r in self.st.register.binding()):
-            return
+        if rq.outcome_value_usd is not None:
+            return  # the request value wins over every clause; the base metrics already carry it
         binding = self.st.register.binding()
         rq_inc = _frac(rq.incentive_cost_usd) if rq.incentive_cost_usd is not None else Fraction(0)
         for c in list(self.st.metrics):

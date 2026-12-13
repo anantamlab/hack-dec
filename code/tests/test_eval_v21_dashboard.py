@@ -218,8 +218,12 @@ def test_v1_v2_match_tag_snapshot(version, dev_csv, monkeypatch):
     dev_req, dev_out = dev_csv
     got = {r.case_id: r for r in evaluate_rows(DS, dev_req, dev_out, view=view,
                                                harness_version=version) if r.case_id in SNAP["dev_cases"]}
+    # the snapshot saw CRLF sample_output.csv; checkouts differ (autocrlf), so use a fixed CRLF copy
+    raw = (DS / "sample_output.csv").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    sample_out = dev_out.parent / "sample_output_crlf.csv"
+    sample_out.write_bytes(raw)
     got.update({r.case_id: r for r in evaluate_rows(DS, DS / "sample_marketing_requests.csv",
-                                                    DS / "sample_output.csv", view=view, harness_version=version)})
+                                                    sample_out, view=view, harness_version=version)})
     exp = SNAP["versions"][str(version)]
     assert set(got) == set(exp)
     for cid, e in exp.items():

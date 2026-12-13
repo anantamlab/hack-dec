@@ -195,6 +195,32 @@ def test_timestamp_attributed_to_a_shorter_named_video_is_checked_against_it():
     assert v.accepted and any(x.code == "CITATION_UNKNOWN" for x in v.advisories)
 
 
+def test_timestamp_attribution_review_variants():
+    """Independent review (analysis/redteam_p5/review_freeze_prep): sentence ends, nearest ad, ranges, new ideas."""
+    c = Case("case_01")
+    c.reg.add([Deliverable(kind="timestamp_citation", description="Cite the video timing", spans=SPAN)])
+    seg = SegmentRow(segment_report_id="video-segment_99001", delivery_id="delivery_02", start_ms=10000, end_ms=18000,
+                     playbacks_at_start=10, playbacks_at_end=5, cta_clicks=0, reported_on=c.sb.request.as_of)
+    c.sb = c.sb.model_copy(update={"segments": [*c.sb.segments, seg]})
+    dur = {"ad_13": 10005.0, "ad_12": 18000.0}
+    src = ["video-segment_99001"]
+    for end in (".", "!", "?"):  # a sentence end separates the time from the next sentence's ad
+        ref = f"Use the scene from ad_12 after the intro at 00:14{end} Cut ad_13 first."
+        assert verify_with(c, _rec(c, reference=ref, source_ids=src), dur).accepted, ref
+    for ref in ("ad_13 at 00:14, then use ad_12 at 00:03",   # nearest ad wins
+                "ad_13 at 00:08-00:14",                       # both range ends belong to ad_13
+                "ad_13 at 00:08 to 00:14",
+                "00:08–00:14 in ad_13"):
+        v = verify_with(c, _rec(c, reference=ref, source_ids=src), dur)
+        assert "CITATION_UNKNOWN" in {x.code for x in v.violations}, ref
+    assert verify_with(c, _rec(c, reference="ad_12 at 00:08-00:14", source_ids=src), dur).accepted
+    # a new idea (no recipient ad) still gets the length check of a named source video
+    v = verify_with(c, _rec(c, reference="00:14 in ad_13 shows the presenter", ad_variant_id=None, source_ids=[]), dur)
+    assert "CITATION_UNKNOWN" in {x.code for x in v.violations}
+    v = verify_with(c, _rec(c, reference="00:09 in ad_13 shows the presenter", ad_variant_id=None, source_ids=[]), dur)
+    assert "CITATION_UNKNOWN" not in {x.code for x in v.violations}
+
+
 def test_timestamp_deliverable_needs_a_parseable_timestamp():
     """Review P5: '00:61' and '10:01 AM' are not video timestamps and do not satisfy timestamp_citation."""
     c = Case("case_01")

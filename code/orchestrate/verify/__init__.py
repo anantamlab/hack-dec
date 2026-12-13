@@ -47,18 +47,40 @@ _TS_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
 _TS_PARSE_RE = re.compile(r"(?<![\d:.,])(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?(?![\d:])(?!\s*[AaPp]\.?[Mm]\b)")
 _LEDGER_ID_RE = re.compile(r"^[MDJ]\d+$")
 _AD_ID_RE = re.compile(r"\bad_\d+\b")
-_CLAUSE_END_RE = re.compile(r"[;\n]|\.\s")
+_CLAUSE_END_RE = re.compile(r"[;\n]|[.!?](?:\s|$)")
+_RANGE_SEP_RE = re.compile(r"\s*(?:-|\u2013|\u2014|to|until|through)\s*")
 _WORD_RE = re.compile(r"[A-Za-z0-9_']+")
 
 
-def _binds(text: str, stamps, mention: tuple[int, int], stamp: tuple[int, int]) -> bool:
-    """An ad id mention binds a timestamp: at most three words between them, the same clause, and no other
-    timestamp between them."""
-    lo, hi = (mention[1], stamp[0]) if mention[1] <= stamp[0] else (stamp[1], mention[0])
-    gap = text[lo:hi]
-    if _CLAUSE_END_RE.search(gap) or any(lo <= s[3] < hi for s in stamps):
-        return False
-    return len(_WORD_RE.findall(gap)) <= 3
+def _bindings(text: str, stamps, mentions) -> list[set[str]]:
+    """Ad ids each timestamp is bound to (empty: unbound).
+
+    A mention can bind a timestamp when they are in the same clause, at most three words apart (ad ids and
+    timestamps in between do not count as words) and no other timestamp lies between them. The nearest such
+    mentions bind the timestamp (a tie binds all of them: "ad_13/ad_12 at 00:14"). The two ends of a range
+    ("00:08-00:14") share their bindings."""
+    group = list(range(len(stamps)))
+    for i in range(1, len(stamps)):
+        if _RANGE_SEP_RE.fullmatch(text[stamps[i - 1][4]:stamps[i][3]]):
+            group[i] = group[i - 1]
+    own: list[set[str]] = []
+    for i, st in enumerate(stamps):
+        best, ads = 4, set()
+        for ad, m0, m1 in mentions:
+            lo, hi = (m1, st[3]) if m1 <= st[3] else (st[4], m0)
+            gap = text[lo:hi]
+            if _CLAUSE_END_RE.search(gap) or any(lo <= o[3] < hi and group[j] != group[i] for j, o in enumerate(stamps)):
+                continue
+            words = len(_WORD_RE.findall(_AD_ID_RE.sub(" ", _TS_PARSE_RE.sub(" ", gap))))
+            if words < best:
+                best, ads = words, {ad}
+            elif words == best:
+                ads.add(ad)
+        own.append(ads)
+    shared: dict[int, set[str]] = defaultdict(set)
+    for i, ads in enumerate(own):
+        shared[group[i]] |= ads
+    return [shared[group[i]] for i in range(len(stamps))]
 _DELIVERABLE_KINDS = {"completed_test_report", "proposed_test", "test_cost_and_timing", "creative_brief",
                       "timestamp_citation", "reference_disposition", "bounds", "other"}
 
@@ -600,8 +622,8 @@ class _Verifier:
         fb_bound = self._video_bound(fallback) if fallback and all(a in self.durations for a in fallback) else None
         mentions = [(m.group(0), m.start(), m.end()) for m in _AD_ID_RE.finditer(text)]
         hard, soft = [], []
-        for txt, t, slack, a, b in stamps:
-            bound_ads = sorted({ad for ad, s0, s1 in mentions if _binds(text, stamps, (s0, s1), (a, b))})
+        for (txt, t, slack, _, _), bound in zip(stamps, _bindings(text, stamps, mentions)):
+            bound_ads = sorted(bound)
             if bound_ads:
                 if any(x not in self.durations for x in bound_ads):
                     continue
@@ -643,7 +665,7 @@ class _Verifier:
         ix = self.ix
         for i, rec in enumerate(self.d.creative_recommendations):
             stamps = _stamps(rec.reference)
-            if not stamps or not rec.ad_variant_id:
+            if not stamps:
                 continue
             p = f"creative_recommendations[{i}].reference"
             hard, soft = self._late_stamps(rec)
@@ -655,6 +677,8 @@ class _Verifier:
                 self.v("CITATION_UNKNOWN", p, f"{txt} lies after the end of {', '.join(ads)}, which the reference names "
                        f"next to it; check which video the time is in.", expected="a time inside the named video",
                        observed=txt, evidence=ads, severity="advisory")
+            if not rec.ad_variant_id:  # a new idea: only the video-length check applies
+                continue
             segs = [ix.segments[s] for s in rec.source_ids if s in ix.segments]
             if not segs:
                 continue

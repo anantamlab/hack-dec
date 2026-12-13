@@ -97,3 +97,14 @@ def test_wilson_matches_scipy(k, n):
     assert lo == pytest.approx(ci.low, abs=1e-12) and hi == pytest.approx(ci.high, abs=1e-12)
     with pytest.raises(ValueError):
         wilson_interval(1, 0)
+
+
+@pytest.mark.parametrize("k,n,low,high", [(81, 263, 0.2553, 0.3662), (15, 148, 0.0624, 0.1605),
+                                          (0, 20, 0.0, 0.1611), (1, 29, 0.0061, 0.1718)])
+def test_wilson_default_z_matches_newcombe_1998_table(k, n, low, high):
+    """Published values (Newcombe 1998, Stat Med 17:857, Table I, score method), library-independent.
+
+    The calc tool calls wilson_interval(k, n) with the default z=1.96, which the SciPy test above does not cover.
+    """
+    lo, hi = wilson_interval(k, n)
+    assert round(lo, 4) == low and round(hi, 4) == high

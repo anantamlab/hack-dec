@@ -1,0 +1,863 @@
+{
+ "model": "large-v3-turbo",
+ "compute_type": "int8",
+ "cpu_threads": 4,
+ "load": {
+  "cpu_s": 22.98,
+  "wall_s": 12.67
+ },
+ "videos": {
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+   "language": "en",
+   "language_probability": 0.998,
+   "duration_ms": 6081,
+   "cpu_s": 163.06,
+   "wall_s": 47.9,
+   "segments": [
+    {
+     "start_ms": 920,
+     "end_ms": 4080,
+     "text": "Send a free gift secretly to someone special.",
+     "avg_logprob": -0.328,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       920,
+       1680,
+       "Send",
+       0.648
+      ],
+      [
+       1680,
+       1860,
+       "a",
+       0.997
+      ],
+      [
+       1860,
+       2060,
+       "free",
+       0.995
+      ],
+      [
+       2060,
+       2440,
+       "gift",
+       0.999
+      ],
+      [
+       2440,
+       2980,
+       "secretly",
+       0.816
+      ],
+      [
+       2980,
+       3420,
+       "to",
+       0.99
+      ],
+      [
+       3420,
+       3660,
+       "someone",
+       0.997
+      ],
+      [
+       3660,
+       4080,
+       "special.",
+       0.999
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+   "language": "en",
+   "language_probability": 0.327,
+   "duration_ms": 10007,
+   "cpu_s": 163.98,
+   "wall_s": 50.0,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 8840,
+     "text": "Thank you.",
+     "avg_logprob": -0.274,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       0,
+       280,
+       "Thank",
+       0.109
+      ],
+      [
+       280,
+       8840,
+       "you.",
+       0.998
+      ]
+     ]
+    }
+   ]
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+   "language": "en",
+   "language_probability": 0.999,
+   "duration_ms": 15041,
+   "cpu_s": 156.22,
+   "wall_s": 41.77,
+   "segments": [
+    {
+     "start_ms": 1680,
+     "end_ms": 4680,
+     "text": "Send a free gift secretly to someone special.",
+     "avg_logprob": -0.288,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       1680,
+       2240,
+       "Send",
+       0.872
+      ],
+      [
+       2240,
+       2380,
+       "a",
+       0.993
+      ],
+      [
+       2380,
+       2620,
+       "free",
+       0.986
+      ],
+      [
+       2620,
+       3000,
+       "gift",
+       0.997
+      ],
+      [
+       3000,
+       3540,
+       "secretly",
+       0.645
+      ],
+      [
+       3540,
+       3980,
+       "to",
+       0.959
+      ],
+      [
+       3980,
+       4220,
+       "someone",
+       0.993
+      ],
+      [
+       4220,
+       4680,
+       "special.",
+       0.997
+      ]
+     ]
+    },
+    {
+     "start_ms": 8460,
+     "end_ms": 10280,
+     "text": "Look out for posters where you live.",
+     "avg_logprob": -0.288,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       8460,
+       9020,
+       "Look",
+       0.971
+      ],
+      [
+       9020,
+       9160,
+       "out",
+       0.986
+      ],
+      [
+       9160,
+       9280,
+       "for",
+       0.998
+      ],
+      [
+       9280,
+       9680,
+       "posters",
+       0.99
+      ],
+      [
+       9680,
+       9860,
+       "where",
+       0.993
+      ],
+      [
+       9860,
+       10000,
+       "you",
+       0.99
+      ],
+      [
+       10000,
+       10280,
+       "live.",
+       0.998
+      ]
+     ]
+    }
+   ]
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+   "language": "en",
+   "language_probability": 0.967,
+   "duration_ms": 6039,
+   "cpu_s": 148.77,
+   "wall_s": 39.27,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 980,
+     "text": "Bring it on in.",
+     "avg_logprob": -0.35,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       0,
+       300,
+       "Bring",
+       0.722
+      ],
+      [
+       300,
+       480,
+       "it",
+       0.961
+      ],
+      [
+       480,
+       680,
+       "on",
+       0.999
+      ],
+      [
+       680,
+       980,
+       "in.",
+       0.933
+      ]
+     ]
+    },
+    {
+     "start_ms": 1180,
+     "end_ms": 2180,
+     "text": "It's Christmas time.",
+     "avg_logprob": -0.35,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       1180,
+       1660,
+       "It's",
+       0.953
+      ],
+      [
+       1660,
+       1660,
+       "Christmas",
+       0.824
+      ],
+      [
+       1660,
+       2180,
+       "time.",
+       0.991
+      ]
+     ]
+    },
+    {
+     "start_ms": 2340,
+     "end_ms": 3980,
+     "text": "It's Christmastime again.",
+     "avg_logprob": -0.35,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       2340,
+       2820,
+       "It's",
+       0.993
+      ],
+      [
+       2820,
+       3640,
+       "Christmastime",
+       0.745
+      ],
+      [
+       3640,
+       3980,
+       "again.",
+       0.894
+      ]
+     ]
+    }
+   ]
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+   "language": "en",
+   "language_probability": 0.977,
+   "duration_ms": 6081,
+   "cpu_s": 150.3,
+   "wall_s": 39.53,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 2480,
+     "text": "New Hershey's Salted Caramel and Affogato Creme Bars",
+     "avg_logprob": -0.279,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       0,
+       140,
+       "New",
+       0.676
+      ],
+      [
+       140,
+       600,
+       "Hershey's",
+       0.966
+      ],
+      [
+       600,
+       920,
+       "Salted",
+       0.624
+      ],
+      [
+       920,
+       1280,
+       "Caramel",
+       0.99
+      ],
+      [
+       1280,
+       1440,
+       "and",
+       0.848
+      ],
+      [
+       1440,
+       1920,
+       "Affogato",
+       0.941
+      ],
+      [
+       1920,
+       2160,
+       "Creme",
+       0.91
+      ],
+      [
+       2160,
+       2480,
+       "Bars",
+       0.826
+      ]
+     ]
+    },
+    {
+     "start_ms": 2480,
+     "end_ms": 5420,
+     "text": "I love you, you love me, it's Hershey'S Oui Oui",
+     "avg_logprob": -0.279,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       2480,
+       2740,
+       "I",
+       0.315
+      ],
+      [
+       2740,
+       3060,
+       "love",
+       0.891
+      ],
+      [
+       3060,
+       3280,
+       "you,",
+       0.989
+      ],
+      [
+       3380,
+       3520,
+       "you",
+       0.982
+      ],
+      [
+       3520,
+       3820,
+       "love",
+       0.999
+      ],
+      [
+       3820,
+       4060,
+       "me,",
+       1.0
+      ],
+      [
+       4200,
+       4400,
+       "it's",
+       0.926
+      ],
+      [
+       4400,
+       4900,
+       "Hershey'S",
+       0.658
+      ],
+      [
+       4900,
+       5080,
+       "Oui",
+       0.4
+      ],
+      [
+       5080,
+       5420,
+       "Oui",
+       0.913
+      ]
+     ]
+    }
+   ]
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+   "language": "en",
+   "language_probability": 0.997,
+   "duration_ms": 15041,
+   "cpu_s": 232.69,
+   "wall_s": 61.63,
+   "segments": [
+    {
+     "start_ms": 0,
+     "end_ms": 1440,
+     "text": "You're afraid of switching your phone?",
+     "avg_logprob": -0.19,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       0,
+       200,
+       "You're",
+       0.779
+      ],
+      [
+       200,
+       480,
+       "afraid",
+       0.997
+      ],
+      [
+       480,
+       620,
+       "of",
+       0.998
+      ],
+      [
+       620,
+       920,
+       "switching",
+       0.997
+      ],
+      [
+       920,
+       1120,
+       "your",
+       0.993
+      ],
+      [
+       1120,
+       1440,
+       "phone?",
+       0.998
+      ]
+     ]
+    },
+    {
+     "start_ms": 2100,
+     "end_ms": 2940,
+     "text": "It's hot in here.",
+     "avg_logprob": -0.19,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       2100,
+       2480,
+       "It's",
+       0.935
+      ],
+      [
+       2480,
+       2640,
+       "hot",
+       0.998
+      ],
+      [
+       2640,
+       2780,
+       "in",
+       0.967
+      ],
+      [
+       2780,
+       2940,
+       "here.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 3160,
+     "end_ms": 4000,
+     "text": "What's the deal?",
+     "avg_logprob": -0.19,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       3160,
+       3540,
+       "What's",
+       0.992
+      ],
+      [
+       3540,
+       3720,
+       "the",
+       0.999
+      ],
+      [
+       3720,
+       4000,
+       "deal?",
+       1.0
+      ]
+     ]
+    },
+    {
+     "start_ms": 4140,
+     "end_ms": 6260,
+     "text": "I just want to be free to airdrop my friends.",
+     "avg_logprob": -0.19,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       4140,
+       4320,
+       "I",
+       0.997
+      ],
+      [
+       4320,
+       4420,
+       "just",
+       0.923
+      ],
+      [
+       4420,
+       4560,
+       "want",
+       0.925
+      ],
+      [
+       4560,
+       4620,
+       "to",
+       0.999
+      ],
+      [
+       4620,
+       4700,
+       "be",
+       1.0
+      ],
+      [
+       4700,
+       5020,
+       "free",
+       0.999
+      ],
+      [
+       5020,
+       5220,
+       "to",
+       0.999
+      ],
+      [
+       5220,
+       5720,
+       "airdrop",
+       0.912
+      ],
+      [
+       5720,
+       5920,
+       "my",
+       0.994
+      ],
+      [
+       5920,
+       6260,
+       "friends.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 6380,
+     "end_ms": 7660,
+     "text": "I want to share my photos.",
+     "avg_logprob": -0.19,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       6380,
+       6420,
+       "I",
+       0.999
+      ],
+      [
+       6420,
+       6500,
+       "want",
+       0.983
+      ],
+      [
+       6500,
+       6540,
+       "to",
+       0.996
+      ],
+      [
+       6540,
+       6680,
+       "share",
+       0.001
+      ],
+      [
+       6680,
+       7220,
+       "my",
+       0.99
+      ],
+      [
+       7220,
+       7660,
+       "photos.",
+       0.973
+      ]
+     ]
+    },
+    {
+     "start_ms": 7660,
+     "end_ms": 11180,
+     "text": "But this has Quick Share, which is now compatible with AirDrop.",
+     "avg_logprob": -0.306,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       7660,
+       8040,
+       "But",
+       0.511
+      ],
+      [
+       8040,
+       8200,
+       "this",
+       0.987
+      ],
+      [
+       8200,
+       8400,
+       "has",
+       0.943
+      ],
+      [
+       8400,
+       8640,
+       "Quick",
+       0.612
+      ],
+      [
+       8640,
+       8960,
+       "Share,",
+       0.652
+      ],
+      [
+       9160,
+       9380,
+       "which",
+       0.995
+      ],
+      [
+       9380,
+       9540,
+       "is",
+       0.996
+      ],
+      [
+       9540,
+       9840,
+       "now",
+       0.993
+      ],
+      [
+       9840,
+       10400,
+       "compatible",
+       0.989
+      ],
+      [
+       10400,
+       10720,
+       "with",
+       0.999
+      ],
+      [
+       10720,
+       11180,
+       "AirDrop.",
+       0.886
+      ]
+     ]
+    },
+    {
+     "start_ms": 11520,
+     "end_ms": 12300,
+     "text": "Okay, I'm ready.",
+     "avg_logprob": -0.306,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       11520,
+       11960,
+       "Okay,",
+       0.483
+      ],
+      [
+       12060,
+       12120,
+       "I'm",
+       0.998
+      ],
+      [
+       12120,
+       12300,
+       "ready.",
+       0.999
+      ]
+     ]
+    },
+    {
+     "start_ms": 12600,
+     "end_ms": 13720,
+     "text": "Quick Share with anyone.",
+     "avg_logprob": -0.306,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       12600,
+       12920,
+       "Quick",
+       0.973
+      ],
+      [
+       12920,
+       13140,
+       "Share",
+       0.974
+      ],
+      [
+       13140,
+       13380,
+       "with",
+       0.979
+      ],
+      [
+       13380,
+       13720,
+       "anyone.",
+       0.987
+      ]
+     ]
+    },
+    {
+     "start_ms": 13840,
+     "end_ms": 14880,
+     "text": "I just needed my shirt off.",
+     "avg_logprob": -0.306,
+     "no_speech_prob": 0.0,
+     "words": [
+      [
+       13840,
+       13900,
+       "I",
+       0.985
+      ],
+      [
+       13900,
+       14020,
+       "just",
+       0.999
+      ],
+      [
+       14020,
+       14200,
+       "needed",
+       0.965
+      ],
+      [
+       14200,
+       14380,
+       "my",
+       0.999
+      ],
+      [
+       14380,
+       14600,
+       "shirt",
+       0.999
+      ],
+      [
+       14600,
+       14880,
+       "off.",
+       1.0
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

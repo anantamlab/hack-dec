@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-13",
+ "base": "main@2e8384a (p4.1)",
+ "decision": "REJECT",
+ "runtime": {
+  "rapidocr": "3.10.1",
+  "onnxruntime": "1.32.0",
+  "models": "PP-OCRv6 small det/rec + PP-OCRv4 cls (bundled)",
+  "ort_threads": 4
+ },
+ "traces": {
+  "observations": 405,
+  "case_runs": 155,
+  "assets": 35,
+  "text_cases": 12,
+  "text_case_runs": 60,
+  "frames_ocr": 174,
+  "frames_with_text": 141
+ },
+ "decisions_text_cases": {
+  "case_runs": 55,
+  "equal_majority_oracle": 54,
+  "miss": "case_456 cmp-p41-2"
+ },
+ "abstentions_ocr_addressable": "0/2 (case_456 interpretation, label ~4 px unreadable by OCR; case_581 visual)",
+ "model_quotes": {
+  "occurrences": 179,
+  "ocr_agrees": 142,
+  "non_media_text": 32,
+  "unverified": 5,
+  "unique_media_quotes": 65,
+  "misreads": 0
+ },
+ "required_phrases": {
+  "checks": 70,
+  "ocr_found_model_named": 61,
+  "ocr_missed_model_named": 9,
+  "ocr_found_model_missed": 0
+ },
+ "model_omission": {
+  "case": "case_595",
+  "text": "WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136",
+  "runs_mentioning": "0/5",
+  "allocation_equal_oracle": "5/5"
+ },
+ "real_fixtures": {
+  "native": {
+   "recall_main": 0.904,
+   "recall_fine": 0.538,
+   "precision": 0.818,
+   "n_main_tokens": 156,
+   "n_fine_tokens": 91
+  },
+  "thumb256": {
+   "recall_main": 0.705,
+   "recall_fine": 0.209,
+   "precision": 0.926,
+   "n_main_tokens": 156,
+   "n_fine_tokens": 91
+  }
+ },
+ "synthetic_recall": {
+  "latin": {
+   "native": 0.885,
+   "thumb256": 0.492,
+   "tokens": 366
+  },
+  "devanagari": {
+   "native": 0.275,
+   "thumb256": 0.138,
+   "tokens": 80
+  },
+  "telugu": {
+   "native": 0.688,
+   "thumb256": 0.297,
+   "tokens": 64
+  }
+ },
+ "cpu_s_per_frame": {
+  "p50": 2.54,
+  "p95": 4.45,
+  "mean": 3.16,
+  "default_ort_threads_one_image": "37-57"
+ },
+ "frames_per_compliance_case_run": {
+  "mean": 12.7,
+  "p50": 16,
+  "p90": 24
+ },
+ "install_mb": {
+  "rapidocr_added": 224,
+  "paddleocr_venv_total": 720
+ },
+ "live_runs": 0,
+ "api_cost_usd": 0
+}

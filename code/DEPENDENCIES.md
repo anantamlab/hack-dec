@@ -10,11 +10,12 @@ Every package below is imported by the solution, the evaluator or the tests (che
 | diskcache | 5.6.3 | media frame cache, optional response cache | Process-safe disk cache keyed by content hash + transform | Cache folder under `runs/` grows with media use |
 | ortools (CP-SAT) | 9.15.6755 | `orchestrate/solver` | Exact integer optimisation for caps, blocks, at-most-k and linear clauses; one worker and a fixed seed give repeatable results | Large wheel (about 30 MB); integer dollars, so cents use a scaled unit |
 | numpy | 2.4.6 | media frames | Frame arrays from PyAV | none relevant |
-| scipy | 1.17.1 | `calc/stats.py`, evaluator statistics | Reference statistics (checked against `wilson_interval`) | Large wheel for a few functions |
+| scipy | 1.17.1 | evaluator MILP oracle (`evaluation/harness.py`, `evaluation/oracle_v2/solver.py`); test oracle for `wilson_interval` (`tests/test_a_recipes.py`) | HiGHS MILP and reference statistics; `calc/stats.py` itself is pure Python | Large wheel; statsmodels was assessed and rejected (analysis/autoresearch/phase45/statsmodels/REPORT.md) |
 | pillow | 13.0.0 | images, crops, contact sheets | Standard decode/encode, JPEG output for the model | none relevant |
 | av (PyAV) | 18.1.1 | `orchestrate/media` | Exact presentation timestamps, so a cited frame time is the frame really shown (`pts <= t < next_pts`) | Binary wheel with FFmpeg; slower than a sampler that skips decode |
 | pytest | 9.2.0 | tests | standard | none |
 | hypothesis | 6.173.2 | property tests (solver vs brute force, calculator) | Finds edge cases in exact arithmetic | Slower tests |
+| z3-solver (test only, MIT) | 5.5.0.0 | `tests/z3_oracle.py`, `tests/test_z3_oracle.py` | Independent exact-rational encoding of the allocation model; checks CP-SAT feasibility, optimum and constraint satisfaction, and names conflicting clauses with an unsat core (Phase 4.5, `analysis/autoresearch/phase45/z3/REPORT.md`) | Wheel 17.7 MB (win_amd64) / 40.3 MB (manylinux), 22 MB installed; not imported at run time; CP-SAT stays the authority |
 
 ## Removed in Phase 3
 

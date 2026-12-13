@@ -1,0 +1,38 @@
+{
+ "p5fix-1": {
+  "verdicts": {
+   "pass_with_warnings": 7
+  },
+  "codes": {
+   "CASE_ORDER": 7
+  },
+  "usage": {
+   "cases": 7,
+   "cost_per_case": 0.0058574,
+   "calls_per_case": 9.571428571428571,
+   "input_tokens_per_case": 113301.14285714286,
+   "cached_input_per_case": 104314.28571428571,
+   "output_tokens_per_case": 7831.142857142857,
+   "wall_p50_s": 50.906,
+   "wall_p95_s": 55.703
+  }
+ },
+ "p5fix-2": {
+  "verdicts": {
+   "pass_with_warnings": 7
+  },
+  "codes": {
+   "CASE_ORDER": 7
+  },
+  "usage": {
+   "cases": 7,
+   "cost_per_case": 0.005163697142857143,
+   "calls_per_case": 9.142857142857142,
+   "input_tokens_per_case": 104439,
+   "cached_input_per_case": 96712.57142857143,
+   "output_tokens_per_case": 6847.857142857143,
+   "wall_p50_s": 46.0,
+   "wall_p95_s": 55.437
+  }
+ }
+}

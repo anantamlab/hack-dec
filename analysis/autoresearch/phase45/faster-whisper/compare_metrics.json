@@ -1,0 +1,874 @@
+{
+ "per_model": {
+  "tiny": {
+   "videos": 28,
+   "load_cpu_s": 2.05,
+   "load_wall_s": 4.41,
+   "cpu_s_total": 345.8,
+   "cpu_s_per_video": 12.35,
+   "cpu_s_per_audio_s": 0.612,
+   "wall_s_per_video": 7.44,
+   "word_ts_errors": 0,
+   "files_stock_hallucination_only": [
+    "automate-release-notes-1123269653856922.",
+    "coastal-quietcomfort-headphones-45304010",
+    "get-paid-without-code-956203527035969.mp",
+    "one-patch-every-repo-1029248403561261.mp",
+    "payment-and-rewards-1154833236943632.mp4",
+    "scheduled-pickup-1094349916323568.mp4",
+    "stack-leatherette-camera-control-1737526",
+    "tools-that-fit-15s-2671352843267916.mp4"
+   ],
+   "files_no_segments": 2,
+   "languages": [
+    "en",
+    "km",
+    "nn"
+   ]
+  },
+  "base": {
+   "videos": 28,
+   "load_cpu_s": 3.22,
+   "load_wall_s": 3.75,
+   "cpu_s_total": 678.3,
+   "cpu_s_per_video": 24.22,
+   "cpu_s_per_audio_s": 1.201,
+   "wall_s_per_video": 11.24,
+   "word_ts_errors": 0,
+   "files_stock_hallucination_only": [
+    "coastal-quietcomfort-headphones-45304010",
+    "get-paid-without-code-956203527035969.mp",
+    "one-patch-every-repo-1029248403561261.mp",
+    "payment-and-rewards-1154833236943632.mp4"
+   ],
+   "files_no_segments": 2,
+   "languages": [
+    "cy",
+    "en",
+    "km"
+   ]
+  },
+  "small": {
+   "videos": 28,
+   "load_cpu_s": 7.73,
+   "load_wall_s": 6.17,
+   "cpu_s_total": 1747.8,
+   "cpu_s_per_video": 62.42,
+   "cpu_s_per_audio_s": 3.096,
+   "wall_s_per_video": 29.16,
+   "word_ts_errors": 0,
+   "files_stock_hallucination_only": [
+    "automate-release-notes-1123269653856922.",
+    "coastal-quietcomfort-headphones-45304010",
+    "get-paid-without-code-956203527035969.mp",
+    "one-patch-every-repo-1029248403561261.mp",
+    "payment-and-rewards-1154833236943632.mp4",
+    "scheduled-pickup-1094349916323568.mp4",
+    "stack-leatherette-camera-control-1737526",
+    "tools-that-fit-15s-2671352843267916.mp4"
+   ],
+   "files_no_segments": 1,
+   "languages": [
+    "en",
+    "nn"
+   ]
+  },
+  "large-v3-turbo": {
+   "videos": 6,
+   "load_cpu_s": 22.98,
+   "load_wall_s": 12.67,
+   "cpu_s_total": 1015.0,
+   "cpu_s_per_video": 169.17,
+   "cpu_s_per_audio_s": 17.413,
+   "wall_s_per_video": 46.68,
+   "word_ts_errors": 0,
+   "files_stock_hallucination_only": [
+    "secret-santa-shushing-santa-10s-44896869"
+   ],
+   "files_no_segments": 0,
+   "languages": [
+    "en"
+   ]
+  }
+ },
+ "per_video": {
+  "media/amazon/grocery-feeding-a-household-1075967455322605.mp4": {
+   "ad_ids": [
+    "ad_170",
+    "ad_221",
+    "ad_81",
+    "ad_83"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -19.2,
+   "vad_speech_ms": 15041,
+   "tiny": {
+    "text": "When Amazon grocery, you can finally spend less on all those vultures who eat your food. Like your kids, and a bunch of other people's kids. No cup of cola? Uh, no. So spend less on your groceries wit",
+    "stock_only": false,
+    "max_no_speech_prob": 0.017
+   },
+   "base": {
+    "text": "With Amazon Grocery, you can finally spend less on all those vultures who eat your food. Like you're a kid and a bunch of other people's kids. No Capacola? Uh, no. So spend less on your groceries with",
+    "stock_only": false,
+    "max_no_speech_prob": 0.082
+   },
+   "small": {
+    "text": "With Amazon Grocery, you can finally spend less on all those vultures who eat your food, like your kids and a bunch of other people's kids. No Capicola? No. So spend less on your groceries with Amazon",
+    "stock_only": false,
+    "max_no_speech_prob": 0.081
+   }
+  },
+  "media/amazon/grocery-fiber-staples-1651592216504856.mp4": {
+   "ad_ids": [
+    "ad_220",
+    "ad_82",
+    "ad_84"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -19.3,
+   "vad_speech_ms": 15041,
+   "tiny": {
+    "text": "With Amazon grocery, you can finally spend less on all the people you love. Like your husband and his latest healthcare. Hey babe, this call is not going to cleanse itself. That's disgusting. So spend",
+    "stock_only": false,
+    "max_no_speech_prob": 0.009
+   },
+   "base": {
+    "text": "With Amazon Grocery, you can finally spend less on all the people you love, like your husband and his latest health kit. Hey babe, this cold is not going to cleanse itself. Ha ha, that's disgusting. S",
+    "stock_only": false,
+    "max_no_speech_prob": 0.23
+   },
+   "small": {
+    "text": "With Amazon Grocery, you can finally spend less on all the people you love, like your husband and his latest health kit. Hey, babe, this colon's not gonna cleanse itself. That's disgusting. So spend l",
+    "stock_only": false,
+    "max_no_speech_prob": 0.087
+   }
+  },
+  "media/att/bring-your-phone-video-1001434886017838.mp4": {
+   "ad_ids": [
+    "ad_196",
+    "ad_197",
+    "ad_29",
+    "ad_30"
+   ],
+   "duration_ms": 12006,
+   "rms_dbfs": -17.3,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "",
+    "stock_only": false,
+    "max_no_speech_prob": null
+   },
+   "base": {
+    "text": "1 tbc 1 tcdc 1 tndc 1 tkdc",
+    "stock_only": false,
+    "max_no_speech_prob": 0.643
+   },
+   "small": {
+    "text": "",
+    "stock_only": false,
+    "max_no_speech_prob": null
+   }
+  },
+  "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4": {
+   "ad_ids": [
+    "ad_51",
+    "ad_53"
+   ],
+   "duration_ms": 30017,
+   "rms_dbfs": -23.1,
+   "vad_speech_ms": 28561,
+   "tiny": {
+    "text": "Calico Craters! Come and see! It's holiday time! Everyone is full of joy waiting for the party to begin! Families and friends are arriving! Singing and dancing, happy moments and love! It's a magical ",
+    "stock_only": false,
+    "max_no_speech_prob": 0.492
+   },
+   "base": {
+    "text": "Calligua craters! Come and see! It's holiday time! Everyone is full of joy, waiting for the party to begin! Families and friends are arriving! Singing and dancing, happy moments and love! It's a magic",
+    "stock_only": false,
+    "max_no_speech_prob": 0.795
+   },
+   "small": {
+    "text": "Calico Creators! Come and see! It's holiday time! Everyone is full of joy! Waiting for the party to begin! Families and friends are arriving! Singing and dancing! Happy moments and love! It's a magica",
+    "stock_only": false,
+    "max_no_speech_prob": 0.675
+   }
+  },
+  "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4": {
+   "ad_ids": [
+    "ad_159",
+    "ad_50",
+    "ad_52"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -24.5,
+   "vad_speech_ms": 13345,
+   "tiny": {
+    "text": "Calico critters! Hi, I'm Freya! Red Group Cozycotted is a lovely two-story doll house, so many fun things to do at the house. Enjoy playing with Freya and with your friends! Gallagher Critters, Red Gr",
+    "stock_only": false,
+    "max_no_speech_prob": 0.371
+   },
+   "base": {
+    "text": "Caligol Critters! Hi, I'm Freya! Red roof cozy cottage is a lovely two-story dollhouse. So many fun things to do at the house! Enjoy playing with Freya and with your friends! Gallagher Critters, Red R",
+    "stock_only": false,
+    "max_no_speech_prob": 0.861
+   },
+   "small": {
+    "text": "Calico Critters! Hi, I'm Freya! Red Roof Cozy Cottage is a lovely two-story dollhouse. So many fun things to do at the house. Enjoy playing with Freya and with your friends! Calico Critters, Red Roof ",
+    "stock_only": false,
+    "max_no_speech_prob": 0.717
+   }
+  },
+  "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4": {
+   "ad_ids": [
+    "ad_124",
+    "ad_126"
+   ],
+   "duration_ms": 13164,
+   "rms_dbfs": -19.4,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "[\u266a music playing in background music playing playing in the background music plays in background playing in a background music play in background plays in the sound of the sound in the sounds of the s",
+    "stock_only": true,
+    "max_no_speech_prob": 0.399
+   },
+   "base": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.342
+   },
+   "small": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.396
+   }
+  },
+  "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4": {
+   "ad_ids": [
+    "ad_22"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -16.1,
+   "vad_speech_ms": 6496,
+   "tiny": {
+    "text": "Send a free gift secretly to someone special. Look out for posters where you live.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.03
+   },
+   "base": {
+    "text": "Send a free gift secretly to someone special. Look out for posters where you live.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.06
+   },
+   "small": {
+    "text": "Send a free gift secretly to someone special. Look out for posters where you live.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.057
+   },
+   "large-v3-turbo": {
+    "text": "Send a free gift secretly to someone special. Look out for posters where you live.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.0
+   }
+  },
+  "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {
+   "ad_ids": [
+    "ad_147",
+    "ad_148",
+    "ad_18",
+    "ad_19",
+    "ad_21"
+   ],
+   "duration_ms": 6081,
+   "rms_dbfs": -15.3,
+   "vad_speech_ms": 5009,
+   "tiny": {
+    "text": "Send a free gift secretly to someone special.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.028,
+    "onscreen_hit": "4/4"
+   },
+   "base": {
+    "text": "Send a free gift secretly to someone special.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.111,
+    "onscreen_hit": "4/4"
+   },
+   "small": {
+    "text": "Send a free gift secretly to someone special.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.041,
+    "onscreen_hit": "4/4"
+   },
+   "large-v3-turbo": {
+    "text": "Send a free gift secretly to someone special.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.0,
+    "onscreen_hit": "4/4"
+   }
+  },
+  "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {
+   "ad_ids": [
+    "ad_23"
+   ],
+   "duration_ms": 10007,
+   "rms_dbfs": -240.0,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "",
+    "stock_only": false,
+    "max_no_speech_prob": null
+   },
+   "base": {
+    "text": "",
+    "stock_only": false,
+    "max_no_speech_prob": null
+   },
+   "small": {
+    "text": "\u10da\u10da \u10dc\u10dc \u10d8\u10d8 \u10e0\u10e0 \u10e1\u10e1 \u10db\u10db \u10d5\u10d5 \u10d4\u10d4 \u10d7\u10e6\u10d7 \u10e6",
+    "stock_only": false,
+    "max_no_speech_prob": 0.815
+   },
+   "large-v3-turbo": {
+    "text": "Thank you.",
+    "stock_only": true,
+    "max_no_speech_prob": 0.0
+   }
+  },
+  "media/cursor/demo-first-review-1533986461599660.mp4": {
+   "ad_ids": [
+    "ad_136",
+    "ad_137",
+    "ad_207"
+   ],
+   "duration_ms": 26391,
+   "rms_dbfs": -24.9,
+   "vad_speech_ms": 23728,
+   "tiny": {
+    "text": "One of the really cool things that we've found and used a lot internally, having multiple agents run on a single prompt, where before, if you have a bunch of agents go work on a single prompt they'd c",
+    "stock_only": false,
+    "max_no_speech_prob": 0.009
+   },
+   "base": {
+    "text": "One of the really cool things that we found and used a lot internally, having multiple agents run on a single prompt. Where before, if you have a bunch of agents go work on a single prompt, they'd com",
+    "stock_only": false,
+    "max_no_speech_prob": 0.032
+   },
+   "small": {
+    "text": "One of the really cool things that we found and used a lot internally, having multiple agents run on a single prompt. Where before, if you have a bunch of agents go work on a single prompt, they'd com",
+    "stock_only": false,
+    "max_no_speech_prob": 0.017
+   }
+  },
+  "media/cursor/review-agent-work-faster-1594766782215046.mp4": {
+   "ad_ids": [
+    "ad_135",
+    "ad_138",
+    "ad_185",
+    "ad_186",
+    "ad_206"
+   ],
+   "duration_ms": 27884,
+   "rms_dbfs": -22.5,
+   "vad_speech_ms": 24912,
+   "tiny": {
+    "text": "So, agents can now use a computer, what changes? You do a lot of firing tasks off. So, instead of planning the work that you're going to do in sort of smaller chunks, you can just do more, and you can",
+    "stock_only": false,
+    "max_no_speech_prob": 0.067
+   },
+   "base": {
+    "text": "So agents can now use a computer, what changes? You do a lot of firing tasks off. So instead of planning the work that you're going to do in smaller chunks, you can just do more, and you can fire thes",
+    "stock_only": false,
+    "max_no_speech_prob": 0.079
+   },
+   "small": {
+    "text": "So agents can now use a computer. What changes? You do a lot of firing tasks off. So instead of planning the work that you're going to do in sort of smaller chunks, you can just do more. And you can f",
+    "stock_only": false,
+    "max_no_speech_prob": 0.008
+   }
+  },
+  "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4": {
+   "ad_ids": [
+    "ad_32",
+    "ad_35"
+   ],
+   "duration_ms": 49622,
+   "rms_dbfs": -16.7,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.566
+   },
+   "base": {
+    "text": "",
+    "stock_only": false,
+    "max_no_speech_prob": null
+   },
+   "small": {
+    "text": "Thanks for watching and I'll see you in the next video.",
+    "stock_only": true,
+    "max_no_speech_prob": 0.726
+   }
+  },
+  "media/github/automate-release-notes-1123269653856922.mp4": {
+   "ad_ids": [
+    "ad_139",
+    "ad_142",
+    "ad_187",
+    "ad_202",
+    "ad_203"
+   ],
+   "duration_ms": 11969,
+   "rms_dbfs": -11.1,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.476
+   },
+   "base": {
+    "text": "[\u266a OUTRO MUSIC PLAYS",
+    "stock_only": false,
+    "max_no_speech_prob": 0.466
+   },
+   "small": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.353
+   }
+  },
+  "media/github/one-patch-every-repo-1029248403561261.mp4": {
+   "ad_ids": [
+    "ad_140",
+    "ad_141"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -11.4,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.371
+   },
+   "base": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.424
+   },
+   "small": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.456
+   }
+  },
+  "media/hersheys/creme-bars-15s-1419606686685883.mp4": {
+   "ad_ids": [
+    "ad_127",
+    "ad_130",
+    "ad_183",
+    "ad_208"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -25.5,
+   "vad_speech_ms": 4305,
+   "tiny": {
+    "text": "I bet it goes like this. You heard she's Salted Caramel and Afagado Crem bars.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.112
+   },
+   "base": {
+    "text": "I bet it goes like this. It's candy. Yeah. Yeah. Yeah. Yeah. New Hershey Salted Caramel and Afogado Crem bars.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.372
+   },
+   "small": {
+    "text": "I bet it goes like this. New Hershey's Salted Caramel and Affogato Creme Bars.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.34
+   }
+  },
+  "media/hersheys/creme-bars-6s-1071196952278470.mp4": {
+   "ad_ids": [
+    "ad_128",
+    "ad_129",
+    "ad_209"
+   ],
+   "duration_ms": 6081,
+   "rms_dbfs": -26.2,
+   "vad_speech_ms": 6081,
+   "tiny": {
+    "text": "New Hershey's Salted Caramel and Aphagado Crembars. I love you. You love me. It's Hershey. We will eat.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.018,
+    "onscreen_hit": "1/1"
+   },
+   "base": {
+    "text": "New Hershey Salted Caramel and Ophogato Crem bars. I love you, you love me, it's Hershey's We We",
+    "stock_only": false,
+    "max_no_speech_prob": 0.127,
+    "onscreen_hit": "1/1"
+   },
+   "small": {
+    "text": "New Hershey's Salted Caramel and Affogato Creme Bars. I love you, you love me, it's Hershey, we, we.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.387,
+    "onscreen_hit": "1/1"
+   },
+   "large-v3-turbo": {
+    "text": "New Hershey's Salted Caramel and Affogato Creme Bars I love you, you love me, it's Hershey'S Oui Oui",
+    "stock_only": false,
+    "max_no_speech_prob": 0.0,
+    "onscreen_hit": "1/1"
+   }
+  },
+  "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4": {
+   "ad_ids": [
+    "ad_117",
+    "ad_121",
+    "ad_181"
+   ],
+   "duration_ms": 43074,
+   "rms_dbfs": -22.3,
+   "vad_speech_ms": 43074,
+   "tiny": {
+    "text": "Being a long-distance sister is not for the week. It should actually be illegal. So I will ask her to do the most random things with me and you already know I'm bringing my JBL sound gear clips becaus",
+    "stock_only": false,
+    "max_no_speech_prob": 0.027
+   },
+   "base": {
+    "text": "Being a long distance sister is not for the week. It should actually be illegal. So I will ask her to do the most random things with me and you already know I'm bringing my JBL sound gear clips becaus",
+    "stock_only": false,
+    "max_no_speech_prob": 0.499
+   },
+   "small": {
+    "text": "Being a long-distance sister is not for the week. It should actually be illegal. So I will ask her to do the most random things with me and you already know I'm bringing my JBL sound gear clips becaus",
+    "stock_only": false,
+    "max_no_speech_prob": 0.269
+   }
+  },
+  "media/jbl/soundgear-sisters-training-1022795287549995.mp4": {
+   "ad_ids": [
+    "ad_118",
+    "ad_120",
+    "ad_200",
+    "ad_201"
+   ],
+   "duration_ms": 53941,
+   "rms_dbfs": -23.9,
+   "vad_speech_ms": 52661,
+   "tiny": {
+    "text": "Give me some light energy going like this, tag your core, shoulders back, keep your arms close to you, that y'all said! We're in Salt Lake City, we're about to do a five-tai I brought my sister. She's",
+    "stock_only": false,
+    "max_no_speech_prob": 0.208
+   },
+   "base": {
+    "text": "Get away some light energy going like this, tighten your core, shoulders back, keep your arms close to you. That y'all said, we're in Salt Lake City, we are about to do a 5k. I brought my sister. She'",
+    "stock_only": false,
+    "max_no_speech_prob": 0.223
+   },
+   "small": {
+    "text": "You're wasting a lot of energy going like this. Tighten your core, shoulders back. Keep your arms closer to you. Is that y'all sad? We're in Salt Lake City, we're about to do a 5K. I brought my sister",
+    "stock_only": false,
+    "max_no_speech_prob": 0.164
+   }
+  },
+  "media/lovable/tools-that-fit-15s-2671352843267916.mp4": {
+   "ad_ids": [
+    "ad_113",
+    "ad_114",
+    "ad_116",
+    "ad_179",
+    "ad_180",
+    "ad_198",
+    "ad_199"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -18.8,
+   "vad_speech_ms": 896,
+   "tiny": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.258
+   },
+   "base": {
+    "text": "[\u266a OUTRO MUSIC PLAYS",
+    "stock_only": false,
+    "max_no_speech_prob": 0.262
+   },
+   "small": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.307
+   }
+  },
+  "media/lovable/tools-that-fit-35s-1553684446562893.mp4": {
+   "ad_ids": [
+    "ad_115"
+   ],
+   "duration_ms": 34622,
+   "rms_dbfs": -24.4,
+   "vad_speech_ms": 34622,
+   "tiny": {
+    "text": "If you run a salon, half of your clients are trying to work appointments after you've closed. And by morning, they've already booked somewhere else. So I do this on loveable. I asked that to build a b",
+    "stock_only": false,
+    "max_no_speech_prob": 0.027
+   },
+   "base": {
+    "text": "If you run a salon half of your clients are trying to book appointments after you've closed, and by morning they've already booked somewhere out, so I do this unlovable. I asked it to build a booking ",
+    "stock_only": false,
+    "max_no_speech_prob": 0.204
+   },
+   "small": {
+    "text": "If you run a salon half of your clients are trying to book appointments after you've closed and by morning they've already booked somewhere else. So I built this on loveable. I asked it a baleage and ",
+    "stock_only": false,
+    "max_no_speech_prob": 0.05
+   }
+  },
+  "media/red-bull/festive-plans-1-1141689365129194.mp4": {
+   "ad_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_69"
+   ],
+   "duration_ms": 6039,
+   "rms_dbfs": -19.1,
+   "vad_speech_ms": 6038,
+   "tiny": {
+    "text": "Bring it on here, push it, push, push down, push and it's down!",
+    "stock_only": false,
+    "max_no_speech_prob": 0.237,
+    "onscreen_hit": "0/4"
+   },
+   "base": {
+    "text": "Bring it on, yeah, this Christmas time is a Christmas time!",
+    "stock_only": false,
+    "max_no_speech_prob": 0.302,
+    "onscreen_hit": "0/4"
+   },
+   "small": {
+    "text": "Bring it on, it's Christmas time, it is Christmas time",
+    "stock_only": false,
+    "max_no_speech_prob": 0.148,
+    "onscreen_hit": "0/4"
+   },
+   "large-v3-turbo": {
+    "text": "Bring it on in. It's Christmas time. It's Christmastime again.",
+    "stock_only": false,
+    "max_no_speech_prob": 0.0,
+    "onscreen_hit": "0/4"
+   }
+  },
+  "media/red-bull/festive-plans-2-4732549503647523.mp4": {
+   "ad_ids": [
+    "ad_68",
+    "ad_70"
+   ],
+   "duration_ms": 6039,
+   "rms_dbfs": -19.1,
+   "vad_speech_ms": 6038,
+   "tiny": {
+    "text": "Bring it on here, push it, push, push down, push and it's down!",
+    "stock_only": false,
+    "max_no_speech_prob": 0.237
+   },
+   "base": {
+    "text": "Bring it on, yeah, this Christmas time is a Christmas time!",
+    "stock_only": false,
+    "max_no_speech_prob": 0.302
+   },
+   "small": {
+    "text": "Bring it on, it's Christmas time, it is Christmas time",
+    "stock_only": false,
+    "max_no_speech_prob": 0.148
+   }
+  },
+  "media/samsung/fold8-keep-group-chats-1127073049896464.mp4": {
+   "ad_ids": [
+    "ad_156",
+    "ad_41",
+    "ad_43"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -27.2,
+   "vad_speech_ms": 15041,
+   "tiny": {
+    "text": "What's holding you back? He's worried about being the green bubble guy. No, no need to shame the green bubbles anymore. Photos and videos, they're clear. in Moji reactions, the three little dots at th",
+    "stock_only": false,
+    "max_no_speech_prob": 0.018
+   },
+   "base": {
+    "text": "What's holding you back? He's worried about being the green bubble guy. No need to shame the green bubbles anymore. Photos and videos, they're clear. Emoji reactions? The three little dots at the bott",
+    "stock_only": false,
+    "max_no_speech_prob": 0.394
+   },
+   "small": {
+    "text": "What's holding you back? He's worried about being the green bubble guy. No need to shame the green bubbles anymore. Photos and videos, they're clear. Emoji reactions? The three little dots at the bott",
+    "stock_only": false,
+    "max_no_speech_prob": 0.381
+   }
+  },
+  "media/samsung/fold8-quick-share-2640137879781161.mp4": {
+   "ad_ids": [
+    "ad_194",
+    "ad_195",
+    "ad_42",
+    "ad_45"
+   ],
+   "duration_ms": 15041,
+   "rms_dbfs": -28.0,
+   "vad_speech_ms": 15041,
+   "tiny": {
+    "text": "You're afraid of switching your phone? It's hot. What's the deal? I just want to be free to air drop my friends. I want to free to share my photos. But this has quick share, which is now compatible wi",
+    "stock_only": false,
+    "max_no_speech_prob": 0.026,
+    "onscreen_hit": "2/2"
+   },
+   "base": {
+    "text": "You're afraid of switching your phone? You've taught me. What's the deal? I just want to be free to air drop my friends. I want to free to share my photos. But this has QuickShare, which is now compat",
+    "stock_only": false,
+    "max_no_speech_prob": 0.162,
+    "onscreen_hit": "1/2"
+   },
+   "small": {
+    "text": "You're afraid of switching your phone? It's hot in here. What's the deal? I just want to be free to airdrop my friends. I want to free to share my photos. But this has QuickShare, which is now compati",
+    "stock_only": false,
+    "max_no_speech_prob": 0.117,
+    "onscreen_hit": "1/2"
+   },
+   "large-v3-turbo": {
+    "text": "You're afraid of switching your phone? It's hot in here. What's the deal? I just want to be free to airdrop my friends. I want to share my photos. But this has Quick Share, which is now compatible wit",
+    "stock_only": false,
+    "max_no_speech_prob": 0.0,
+    "onscreen_hit": "2/2"
+   }
+  },
+  "media/starbucks/payment-and-rewards-1154833236943632.mp4": {
+   "ad_ids": [
+    "ad_14",
+    "ad_16"
+   ],
+   "duration_ms": 10007,
+   "rms_dbfs": -9.7,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thank you.",
+    "stock_only": true,
+    "max_no_speech_prob": 0.463
+   },
+   "base": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.4
+   },
+   "small": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.246
+   }
+  },
+  "media/starbucks/scheduled-pickup-1094349916323568.mp4": {
+   "ad_ids": [
+    "ad_13",
+    "ad_146",
+    "ad_15",
+    "ad_192",
+    "ad_193"
+   ],
+   "duration_ms": 10007,
+   "rms_dbfs": -11.0,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thank you for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.529
+   },
+   "base": {
+    "text": "[\u266a OUTRO MUSIC PLAYS",
+    "stock_only": false,
+    "max_no_speech_prob": 0.392
+   },
+   "small": {
+    "text": "Thank you so much for watching!",
+    "stock_only": true,
+    "max_no_speech_prob": 0.359
+   }
+  },
+  "media/stripe/get-paid-without-code-956203527035969.mp4": {
+   "ad_ids": [
+    "ad_108",
+    "ad_112",
+    "ad_204"
+   ],
+   "duration_ms": 25921,
+   "rms_dbfs": -16.1,
+   "vad_speech_ms": 0,
+   "tiny": {
+    "text": "Thanks for watching, and don't forget to like, share, and subscribe to our channel.",
+    "stock_only": true,
+    "max_no_speech_prob": 0.412
+   },
+   "base": {
+    "text": "[\u266a Music playing in background music playing in the background music plays in the end of background music in the beginning of the video. Music plays in background. Music playing. Music play in the mid",
+    "stock_only": true,
+    "max_no_speech_prob": 0.374
+   },
+   "small": {
+    "text": "Music",
+    "stock_only": true,
+    "max_no_speech_prob": 0.389
+   }
+  },
+  "media/stripe/share-a-payment-link-1683921193299585.mp4": {
+   "ad_ids": [
+    "ad_107",
+    "ad_111",
+    "ad_177",
+    "ad_178",
+    "ad_191",
+    "ad_205"
+   ],
+   "duration_ms": 46316,
+   "rms_dbfs": -22.0,
+   "vad_speech_ms": 46315,
+   "tiny": {
+    "text": "I was testing countless payment systems for my consulting business, and I finally found something that actually changed how I work. I used Striped Payment Links, and it literally takes like 30 seconds",
+    "stock_only": false,
+    "max_no_speech_prob": 0.014
+   },
+   "base": {
+    "text": "I was testing countless payment systems for my consulting business and I finally found something that actually changed how I work. I use Stripes payment links and it literally takes like 30 seconds. S",
+    "stock_only": false,
+    "max_no_speech_prob": 0.121
+   },
+   "small": {
+    "text": "I was testing countless payment systems for my consulting business, and I finally found something that actually changed how I work. I use Stripe's payment links, and it literally takes like 30 seconds",
+    "stock_only": false,
+    "max_no_speech_prob": 0.114
+   }
+  }
+ },
+ "agreement_vs_small_all28": {
+  "tiny": {
+   "corpus_wer": 0.392,
+   "ref_words": 1140
+  },
+  "base": {
+   "corpus_wer": 0.389,
+   "ref_words": 1140
+  }
+ },
+ "agreement_vs_turbo_subset": {
+  "tiny": {
+   "corpus_wer": 0.236,
+   "ref_words": 106
+  },
+  "base": {
+   "corpus_wer": 0.236,
+   "ref_words": 106
+  },
+  "small": {
+   "corpus_wer": 0.151,
+   "ref_words": 106
+  }
+ }
+}

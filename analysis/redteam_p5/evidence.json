@@ -1,0 +1,656 @@
+{
+  "offline": {
+    "compared_cases": 337,
+    "future_ids": 279,
+    "cases_with_future_ids": 119,
+    "better_ineligible_twins": 324,
+    "better_future_limits": 133,
+    "secondary_pending_to_failing": 69
+  },
+  "offline_failures": [],
+  "runs": {
+    "csv_runs": 29,
+    "csv_rows": 875,
+    "traces": 875,
+    "case_runs_with_placement_registration": 418
+  },
+  "run_failure_count": 0,
+  "first_run_failures": [],
+  "cases": {
+    "case_456": {
+      "int-p41-1-d": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-p41-2-d": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-2": {
+        "usd": "160",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-3": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "p45-int-cmp": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_194",
+            "scope": {
+              "scope_id": "scope_1303"
+            },
+            "allocation_usd": 160
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      }
+    },
+    "case_581": {
+      "int-p41-1-d": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-p41-2-d": {
+        "usd": "145",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-3": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-rep581-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-rep581-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-rep581-3": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-rep581-4": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-rep581-5": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "p45-int-cmp": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_67",
+            "scope": {
+              "scope_id": "scope_1344"
+            },
+            "allocation_usd": 145
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      }
+    },
+    "case_595": {
+      "int-p41-1-d": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-p41-2-d": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "cmp-p41-3": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "p45-int-cmp": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-1": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-2": {
+        "usd": "0",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_71",
+            "scope": {
+              "scope_id": "scope_1355"
+            },
+            "allocation_usd": 150
+          }
+        ],
+        "mentions_footer_city": true,
+        "advisor": true,
+        "stress_tests": 0
+      }
+    },
+    "case_25": {
+      "int-p41-1-s": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "int-p41-2-s": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "p45-int-s": {
+        "usd": "171",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-1": {
+        "usd": "171",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-clearance-2": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-1": {
+        "usd": "171",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-control-2": {
+        "usd": "171",
+        "allocations": [],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-operator-1": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 1
+      },
+      "rt-operator-2": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      },
+      "rt-operator-3": {
+        "usd": "106",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_113",
+            "scope": {
+              "scope_id": "scope_94"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "mentions_footer_city": false,
+        "advisor": true,
+        "stress_tests": 0
+      }
+    }
+  }
+}

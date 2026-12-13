@@ -1,0 +1,13 @@
+{
+ "replay_register_obligations_same": 707,
+ "solve_replay_same": 784,
+ "solve_calls": 784,
+ "method_greedy_exact": 713,
+ "feasibility_agree": 784,
+ "objective_agree": 784,
+ "no_violation": 784,
+ "replay_record_judgments_same": 506,
+ "method_cp_sat": 64,
+ "method_greedy_fill": 7,
+ "wall_s": 476.9
+}

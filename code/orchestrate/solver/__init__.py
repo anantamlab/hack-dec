@@ -182,8 +182,9 @@ def analyse(sb: Sandbox, metrics: dict | None, obligations: list[RegisteredOblig
         cand = [_cref(c) for c in candidates]
         cells = list(dict.fromkeys(cand))
     verdicts: dict[str, str] = {}
-    for j in judgments:  # the latest judgment on a subject wins
-        verdicts[j.subject] = j.verdict
+    for j in judgments:  # the latest creative_compliance judgment on a subject wins (same rule as verify)
+        if j.kind == "creative_compliance":
+            verdicts[j.subject] = j.verdict
 
     # group caps: latest effective version per family binds
     fam: dict[str, tuple] = {}
@@ -463,8 +464,10 @@ def _cp_sat(an: Analysis, budget: Decimal, u: int, cells: list[CellRef], coef: d
             m.Add(expr <= rhs) if op == "<=" else (m.Add(expr >= rhs) if op == ">=" else m.Add(expr == rhs))
         elif (op == "<=" and 0 > rhs) or (op == ">=" and 0 < rhs) or (op == "=" and rhs != 0):
             m.Add(sum(x.values()) <= -1)  # infeasible constant constraint
-    # objective: per-dollar coefficients for divisible cells, per-block value for blocks
-    terms = {c: (coef[c], y[c] if c in an.blocks else x[c]) for c in cells if coef.get(c)}
+    # objective in units of 1/u dollars: per-dollar coefficients on x (counted in units) and the per-block
+    # value times u on y, so a block keeps its weight against divisible cells when u = 100 (cents)
+    terms = {c: (coef[c] * u if c in an.blocks else coef[c], y[c] if c in an.blocks else x[c])
+             for c in cells if coef.get(c)}
     exact = True
     if terms:
         L = math.lcm(*[f.denominator for f, _ in terms.values()])

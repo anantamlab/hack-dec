@@ -1,0 +1,50 @@
+{
+  "case_55": {
+    "original": {
+      "accepted": true,
+      "violations": []
+    },
+    "legal_alternative": {
+      "accepted": true,
+      "violations": []
+    },
+    "overflow": {
+      "accepted": false,
+      "violations": [
+        "S3_OVER_BUDGET",
+        "S4_SCOPE_CAP",
+        "S5_AD_LIMIT"
+      ]
+    },
+    "fabricated_number": {
+      "accepted": false,
+      "violations": [
+        "PROSE_NUMBER_UNBOUND"
+      ]
+    }
+  },
+  "case_83": {
+    "original": {
+      "accepted": true,
+      "violations": []
+    },
+    "legal_alternative": {
+      "accepted": true,
+      "violations": []
+    },
+    "overflow": {
+      "accepted": false,
+      "violations": [
+        "S3_OVER_BUDGET",
+        "S4_SCOPE_CAP",
+        "S5_AD_LIMIT"
+      ]
+    },
+    "fabricated_number": {
+      "accepted": false,
+      "violations": [
+        "PROSE_NUMBER_UNBOUND"
+      ]
+    }
+  }
+}

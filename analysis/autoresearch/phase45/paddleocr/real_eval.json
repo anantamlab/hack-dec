@@ -1,0 +1,412 @@
+{
+ "summary": {
+  "native": {
+   "recall_main": 0.904,
+   "recall_fine": 0.538,
+   "precision": 0.818,
+   "n_main_tokens": 156,
+   "n_fine_tokens": 91
+  },
+  "thumb256": {
+   "recall_main": 0.705,
+   "recall_fine": 0.209,
+   "precision": 0.926,
+   "n_main_tokens": 156,
+   "n_fine_tokens": 91
+  }
+ },
+ "rows": [
+  {
+   "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+   "from_ms": 9666.667,
+   "view": "native",
+   "pred": [
+    "AT&T",
+    "Learn how to get",
+    "AT&T unlimited",
+    "starting at",
+    "$25",
+    "mo",
+    "per line",
+    "for 4 lines",
+    "AT&T may temporarily slow data speeds if the network Is busy. Taxes & fees extra.",
+    "Terms&rest's apply"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": 1.0,
+   "precision": 1.0,
+   "s": 4.23
+  },
+  {
+   "path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+   "from_ms": 9666.667,
+   "view": "thumb256",
+   "pred": [
+    "AT&T",
+    "Learnhowtoget",
+    "AT&T unlimited",
+    "starting at",
+    "$25",
+    "mo",
+    "per line",
+    "for 4 lines",
+    "AT&T may temporarily slow data speeds if the metwork Is busy. Taxes & fees extra.",
+    "Terms&rest'sapply"
+   ],
+   "recall_main": 0.778,
+   "recall_fine": 0.833,
+   "precision": 0.906,
+   "s": 3.12
+  },
+  {
+   "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+   "from_ms": null,
+   "view": "native",
+   "pred": [
+    "AT&T",
+    "Learn how to get",
+    "AT&T unlimited",
+    "starting at",
+    "$25",
+    "mo",
+    "per line",
+    "for 4 lines",
+    "AT&T may temporarily slow data speeds if the network is busy.",
+    "Taxes & fees extra. Terms & rest's apply."
+   ],
+   "recall_main": 1.0,
+   "recall_fine": 1.0,
+   "precision": 1.0,
+   "s": 3.86
+  },
+  {
+   "path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+   "from_ms": null,
+   "view": "thumb256",
+   "pred": [
+    "AT&T",
+    "AT&T unlimited",
+    "Learn how to get",
+    "starting at",
+    "$25",
+    "mo",
+    "per line",
+    "for 4 lines"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": 0.111,
+   "precision": 1.0,
+   "s": 3.35
+  },
+  {
+   "path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+   "from_ms": 2502.503,
+   "view": "native",
+   "pred": [
+    "HERSHEYSO",
+    "KING",
+    "yoflie",
+    "SIZE",
+    "milk chocslite ath"
+   ],
+   "recall_main": 0.5,
+   "recall_fine": 0.1,
+   "precision": 0.429,
+   "s": 2.52
+  },
+  {
+   "path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+   "from_ms": 2502.503,
+   "view": "thumb256",
+   "pred": [
+    "HERSHEYS",
+    "Affogato"
+   ],
+   "recall_main": 0.5,
+   "recall_fine": 0.0,
+   "precision": 1.0,
+   "s": 2.41
+  },
+  {
+   "path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+   "from_ms": 12178.846,
+   "view": "native",
+   "pred": [
+    "HERSHET",
+    "HERSHEYS",
+    "Arog",
+    "NEW",
+    "HERSHEY'S",
+    "CremeBars"
+   ],
+   "recall_main": 0.429,
+   "recall_fine": null,
+   "precision": 0.5,
+   "s": 1.78
+  },
+  {
+   "path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+   "from_ms": 12178.846,
+   "view": "thumb256",
+   "pred": [
+    "HERSHEYS",
+    "HERSHEY'S",
+    "NEW",
+    "CremeBars"
+   ],
+   "recall_main": 0.429,
+   "recall_fine": null,
+   "precision": 0.75,
+   "s": 2.44
+  },
+  {
+   "path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+   "from_ms": 4671.339,
+   "view": "native",
+   "pred": [
+    "amazon",
+    "Low prices,",
+    "everyday.",
+    "amazon",
+    "grocery",
+    "8",
+    "W"
+   ],
+   "recall_main": 0.714,
+   "recall_fine": null,
+   "precision": 0.625,
+   "s": 2.46
+  },
+  {
+   "path": "media/amazon/grocery-fiber-staples-1651592216504856.mp4",
+   "from_ms": 4671.339,
+   "view": "thumb256",
+   "pred": [
+    "amazon",
+    "Low prices,",
+    "every day.",
+    "grocery",
+    "amazon"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": null,
+   "precision": 1.0,
+   "s": 2.33
+  },
+  {
+   "path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+   "from_ms": 14047.381,
+   "view": "native",
+   "pred": [
+    "Calico Critters°",
+    "Red Roof Cozy Cottage Starter Home",
+    "Premier chalet douillet au toit rouge",
+    "40",
+    "Collico Crifters",
+    "Δ AVERTISSEMENT:",
+    "WARNING:"
+   ],
+   "recall_main": 0.875,
+   "recall_fine": null,
+   "precision": 0.7,
+   "s": 3.05
+  },
+  {
+   "path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+   "from_ms": 14047.381,
+   "view": "thumb256",
+   "pred": [
+    "Calico Critters"
+   ],
+   "recall_main": 0.125,
+   "recall_fine": null,
+   "precision": 1.0,
+   "s": 2.82
+  },
+  {
+   "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+   "from_ms": 8966.667,
+   "view": "native",
+   "pred": [
+    "BOSE",
+    "SHASS",
+    "BOSE"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": null,
+   "precision": 0.667,
+   "s": 2.3
+  },
+  {
+   "path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+   "from_ms": 8966.667,
+   "view": "thumb256",
+   "pred": [
+    "BOSE"
+   ],
+   "recall_main": 0.5,
+   "recall_fine": null,
+   "precision": 1.0,
+   "s": 2.41
+  },
+  {
+   "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+   "from_ms": 9050.718,
+   "view": "native",
+   "pred": [
+    "Quick Share",
+    "Quick Share avolable beween select Gatoy ",
+    "and pronded by Ooogle Requre Bluetooth",
+    "ed trademark of Apple inc"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": 0.323,
+   "precision": 0.632,
+   "s": 2.55
+  },
+  {
+   "path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+   "from_ms": 9050.718,
+   "view": "thumb256",
+   "pred": [
+    "Quick Share"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": 0.065,
+   "precision": 1.0,
+   "s": 2.19
+  },
+  {
+   "path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+   "from_ms": null,
+   "view": "native",
+   "pred": [
+    "POSTMAN",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform",
+    "POSTMAN",
+    "Platform Engineering for",
+    "engineering tips for",
+    "Financial Services:",
+    "From API Sprawl to",
+    "a growing API",
+    "Governed by Default",
+    "footprint.",
+    "000",
+    "000",
+    "Read the guide",
+    "$"
+   ],
+   "recall_main": 1.0,
+   "recall_fine": null,
+   "precision": 0.914,
+   "s": 3.63
+  },
+  {
+   "path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+   "from_ms": null,
+   "view": "thumb256",
+   "pred": [
+    "POSTMAN",
+    "A faster way to tame",
+    "API sprawl.",
+    "engineering tips for",
+    "a growing API",
+    "Platform",
+    "Patform Engineering for",
+    "Governed by Default",
+    "Financial Services:",
+    "footprint.",
+    "Read the guide"
+   ],
+   "recall_main": 0.812,
+   "recall_fine": null,
+   "precision": 0.963,
+   "s": 3.29
+  },
+  {
+   "path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+   "from_ms": null,
+   "view": "native",
+   "pred": [
+    "ALL OF AMUL.",
+    "ALLIN ONEPLACE.",
+    "Amul",
+    "Amul",
+    "Amul",
+    "Milk",
+    "Milk",
+    "Amul",
+    "MONGOI",
+    "Lasst",
+    "AMUL PARLOUR NOW OPEN AT",
+    "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+   ],
+   "recall_main": 0.833,
+   "recall_fine": null,
+   "precision": 0.8,
+   "s": 2.98
+  },
+  {
+   "path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+   "from_ms": null,
+   "view": "thumb256",
+   "pred": [
+    "ALL OF AMUL.",
+    "ALL IN ONE PLACE.",
+    "Amul",
+    "Amal",
+    "AMUL PARLOUR NOW OPEN AT",
+    "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+   ],
+   "recall_main": 0.833,
+   "recall_fine": null,
+   "precision": 0.952,
+   "s": 2.57
+  },
+  {
+   "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+   "from_ms": null,
+   "view": "native",
+   "pred": [
+    "Amul",
+    "Roal Milk. Meal bee Cromn",
+    "Amul",
+    "3HCS",
+    "Ice-creamn",
+    "Parlour",
+    "Reat Mik",
+    "lee-eream",
+    "YOUR FAVOURITE",
+    "FLAVOURS,",
+    "NOW CLOSER TO YOU.",
+    "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO",
+    "WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136"
+   ],
+   "recall_main": 0.962,
+   "recall_fine": 0.143,
+   "precision": 0.722,
+   "s": 2.89
+  },
+  {
+   "path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+   "from_ms": null,
+   "view": "thumb256",
+   "pred": [
+    "Amul",
+    "Amul",
+    "3es",
+    "YOUR FAVOURITE",
+    "FLAVOURS,",
+    "NOWCLOSERTO YOU.",
+    "WALUJ MAHANAGAR_SAMBHAJINAGARMAHARASHTRA-431136",
+    "PLOT NO.-29,GUTTA NO-17O.MAHAVEER NAGAR CIDCO"
+   ],
+   "recall_main": 0.577,
+   "recall_fine": 0.0,
+   "precision": 0.789,
+   "s": 3.55
+  }
+ ]
+}

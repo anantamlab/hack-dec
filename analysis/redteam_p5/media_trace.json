@@ -1,0 +1,142 @@
+{
+  "stats": {
+    "traces": 867,
+    "overview_calls_with_shot_gt": 273,
+    "timestamp_recommendations": 385,
+    "timestamp_without_same_ad_segment": 212,
+    "played_calls": 193,
+    "played_wrong_ad": 0,
+    "overview_missed_opening": 37,
+    "timestamp_with_same_ad_segment": 173,
+    "cited_endpoints": 306,
+    "timestamp_endpoints_outside_cited_segments": 92,
+    "timestamp_endpoints_outside_cited_deliveries": 8,
+    "timestamp_endpoints_outside_all_same_ad_deliveries": 8
+  },
+  "examples": [
+    [
+      "cmp-p41-1",
+      "case_86",
+      "timestamp",
+      "ad_208",
+      12179,
+      [
+        [
+          0,
+          1000
+        ],
+        [
+          1000,
+          2219
+        ],
+        [
+          2219,
+          3100
+        ]
+      ]
+    ],
+    [
+      "cmp-p41-1",
+      "case_216",
+      "timestamp",
+      "ad_195",
+      9093,
+      [
+        [
+          0,
+          1667
+        ]
+      ]
+    ],
+    [
+      "cmp-p41-2",
+      "case_86",
+      "timestamp",
+      "ad_208",
+      12179,
+      [
+        [
+          0,
+          1000
+        ]
+      ]
+    ],
+    [
+      "cmp-p41-2",
+      "case_268",
+      "timestamp",
+      "ad_202",
+      10667,
+      [
+        [
+          2700,
+          3819
+        ],
+        [
+          3819,
+          5184
+        ]
+      ]
+    ],
+    [
+      "cmp-p41-3",
+      "case_391",
+      "timestamp",
+      "ad_221",
+      2795,
+      [
+        [
+          6700,
+          8895
+        ]
+      ]
+    ],
+    [
+      "p45-int-cmp",
+      "case_126",
+      "timestamp",
+      "ad_199",
+      9867,
+      [
+        [
+          0,
+          1663
+        ]
+      ]
+    ],
+    [
+      "p45-int-cmp",
+      "case_216",
+      "timestamp",
+      "ad_195",
+      9093,
+      [
+        [
+          0,
+          1667
+        ]
+      ]
+    ],
+    [
+      "p45-int-cmp",
+      "case_391",
+      "timestamp",
+      "ad_221",
+      2795,
+      [
+        [
+          4900,
+          6700
+        ],
+        [
+          6700,
+          8895
+        ],
+        [
+          8895,
+          10500
+        ]
+      ]
+    ]
+  ]
+}

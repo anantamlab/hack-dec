@@ -252,6 +252,18 @@ def test_placement_requirement_needs_compliant_judgment():
     assert not legal_cell_bounds(sb, {}, obs, j)  # the latest verdict wins
 
 
+def test_placement_judgment_not_replaced_by_other_kind():
+    # Red team P5-01: a later judgment of another kind on the same cell must not erase the
+    # creative_compliance verdict (verify reads creative_compliance only; the solver must agree).
+    sb = make_sb([("s1", "a1", 10, 5, 1, 20)], budget=10)
+    obs = reg(ob.PlacementRequirement(spans=SP, cells=[C("s1", "a1")], requirement="show the logo"))
+    j = [ob.Judgment(kind="creative_compliance", subject="s1|a1", verdict="compliant"),
+         ob.Judgment(kind="definition_compatibility", subject="s1|a1", verdict="compatible")]
+    assert C("s1", "a1") in legal_cell_bounds(sb, {}, obs, j)
+    j2 = [ob.Judgment(kind="other", subject="s1|a1", verdict="compliant")]
+    assert not legal_cell_bounds(sb, {}, obs, j2)  # only a creative_compliance judgment proves placement
+
+
 def test_bounded_audit_proves_pending_secondary():
     cells = [("s1", "a1", 10, 5, None, 100)]
     sb = make_sb(cells, budget=10, limit_pct=2)
@@ -301,6 +313,18 @@ def test_linear_constraint_and_max_total():
 def test_cents_unit_when_cap_has_cents():
     sb = make_sb([("s1", "a1", 10, 5, 1, 20)], budget=100, scope_caps={"s1": Decimal("30.50")})
     assert solve(sb, {}, [], "max_total_spend", Decimal(100))["total_usd"] == Decimal("30.50")
+
+
+@pytest.mark.parametrize("objective", ["max_total_spend", "max_projected_outcomes"])
+def test_block_keeps_its_weight_in_cents_units(objective):
+    """Phase 4.5 z3 finding: in cents units CP-SAT weighed a block 100 times too low against divisible cells."""
+    sb = make_sb([("s0", "a0", 10, 1, 0, 10), ("s1", "a1", 10, 10, 0, 10)], budget=Decimal("13.50"),
+                 scope_caps={"s0": Decimal("2.00")})
+    obs = reg(ob.IndivisibleBlock(spans=SP, cell=C("s1", "a1"), price_usd=Decimal("13.20")),
+              ob.AtMostK(spans=SP, members=[C("s0", "a0"), C("s1", "a1")], k=1))
+    res = solve(sb, {}, obs, objective, Decimal("13.50"))
+    assert res["method"] == "cp_sat" and res["proved_optimal"]
+    assert [(a["ad_id"], a["allocation_usd"]) for a in res["allocations"]] == [("a1", Decimal("13.20"))]
 
 
 # --------------------------------------------------------------------------- worked plans

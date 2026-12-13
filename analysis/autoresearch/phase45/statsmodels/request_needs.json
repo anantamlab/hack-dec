@@ -1,0 +1,143 @@
+{
+ "dev": {
+  "cases": 300,
+  "significance/p-value": {
+   "count": 0,
+   "ids": []
+  },
+  "confidence/uncertainty interval": {
+   "count": 0,
+   "ids": []
+  },
+  "power/MDE": {
+   "count": 0,
+   "ids": []
+  },
+  "sample size per arm": {
+   "count": 8,
+   "ids": [
+    "case_91",
+    "case_113",
+    "case_153",
+    "case_182",
+    "case_233",
+    "case_374",
+    "case_446",
+    "case_598"
+   ]
+  },
+  "multiple comparison": {
+   "count": 0,
+   "ids": []
+  },
+  "winner/which ad to fund": {
+   "count": 119,
+   "ids": [
+    "case_52",
+    "case_61",
+    "case_62",
+    "case_70",
+    "case_71",
+    "case_74",
+    "case_81",
+    "case_87"
+   ]
+  },
+  "test deadline": {
+   "count": 29,
+   "ids": [
+    "case_50",
+    "case_70",
+    "case_74",
+    "case_81",
+    "case_82",
+    "case_87",
+    "case_88",
+    "case_114"
+   ]
+  },
+  "cost per outcome": {
+   "count": 6,
+   "ids": [
+    "case_76",
+    "case_189",
+    "case_389",
+    "case_429",
+    "case_431",
+    "case_470"
+   ]
+  },
+  "test price": {
+   "count": 11,
+   "ids": [
+    "case_91",
+    "case_113",
+    "case_153",
+    "case_182",
+    "case_233",
+    "case_291",
+    "case_374",
+    "case_446"
+   ]
+  }
+ },
+ "sample": {
+  "cases": 37,
+  "significance/p-value": {
+   "count": 0,
+   "ids": []
+  },
+  "confidence/uncertainty interval": {
+   "count": 0,
+   "ids": []
+  },
+  "power/MDE": {
+   "count": 0,
+   "ids": []
+  },
+  "sample size per arm": {
+   "count": 2,
+   "ids": [
+    "case_636",
+    "case_637"
+   ]
+  },
+  "multiple comparison": {
+   "count": 0,
+   "ids": []
+  },
+  "winner/which ad to fund": {
+   "count": 10,
+   "ids": [
+    "case_06",
+    "case_08",
+    "case_12",
+    "case_15",
+    "case_18",
+    "case_21",
+    "case_23",
+    "case_27"
+   ]
+  },
+  "test deadline": {
+   "count": 1,
+   "ids": [
+    "case_13"
+   ]
+  },
+  "cost per outcome": {
+   "count": 5,
+   "ids": [
+    "case_04",
+    "case_06",
+    "case_09",
+    "case_31",
+    "case_35"
+   ]
+  },
+  "test price": {
+   "count": 0,
+   "ids": []
+  }
+ }
+}

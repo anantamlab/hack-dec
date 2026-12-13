@@ -1,0 +1,155 @@
+{
+ "p5f-1-d": {
+  "cases": 300,
+  "verdicts": {
+   "pass_with_unverified": 184,
+   "pass": 116
+  },
+  "claims": {
+   "verified": 9809,
+   "unverified": 422
+  },
+  "incorrect": [],
+  "warnings": [
+   [
+    "case_61",
+    "comparisons[0] experimental consistency",
+    "WARNING: the test arms name ['ad_64'] but the creative edit is recorded on ['ad_63']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_71",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_200'] but the creative edit is recorded on ['ad_201']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_93",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_214'] but the creative edit is recorded on ['ad_215']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_192",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_201'] but the creative edit is recorded on ['ad_200']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_216",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_195'] but the creative edit is recorded on ['ad_194']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_241",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_211'] but the creative edit is recorded on ['ad_210']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_249",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_192'] but the creative edit is recorded on ['ad_193']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_268",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_202'] but the creative edit is recorded on ['ad_203']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_376",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_205'] but the creative edit is recorded on ['ad_204']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_379",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_207'] but the creative edit is recorded on ['ad_206']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_388",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_216'] but the creative edit is recorded on ['ad_217']; the control and the treatment may start from different ads"
+   ]
+  ]
+ },
+ "p5f-2-d": {
+  "cases": 300,
+  "verdicts": {
+   "pass_with_unverified": 195,
+   "pass": 105
+  },
+  "claims": {
+   "verified": 9728,
+   "unverified": 445
+  },
+  "incorrect": [],
+  "warnings": [
+   [
+    "case_50",
+    "comparisons[0] experimental consistency",
+    "WARNING: the test arms name ['ad_01'] but the creative edit is recorded on ['ad_05']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_71",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_200'] but the creative edit is recorded on ['ad_201']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_78",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_219'] but the creative edit is recorded on ['ad_218']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_93",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_214'] but the creative edit is recorded on ['ad_215']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_126",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_199'] but the creative edit is recorded on ['ad_198']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_249",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_192'] but the creative edit is recorded on ['ad_193']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_376",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_205'] but the creative edit is recorded on ['ad_204']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_379",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_207'] but the creative edit is recorded on ['ad_206']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_388",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_216'] but the creative edit is recorded on ['ad_217']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_391",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_221'] but the creative edit is recorded on ['ad_220']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_455",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_217'] but the creative edit is recorded on ['ad_216']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_536",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_204'] but the creative edit is recorded on ['ad_205']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_595",
+    "comparisons[0] experimental consistency",
+    "WARNING: the test arms name ['ad_71'] but the creative edit is recorded on ['ad_72']; the control and the treatment may start from different ads"
+   ],
+   [
+    "case_612",
+    "comparisons[1] experimental consistency",
+    "WARNING: the test arms name ['ad_197'] but the creative edit is recorded on ['ad_196']; the control and the treatment may start from different ads"
+   ]
+  ]
+ }
+}

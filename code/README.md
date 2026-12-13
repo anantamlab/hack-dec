@@ -200,6 +200,26 @@ Layers, later wins: `config.example.toml` (the defaults), then an optional local
 - **Regression:** with the worked examples, the evaluator reports the allocation match with `sample_output.csv`.
 - Versions 1 and 2 stay available so that the earlier results can be reproduced.
 
+### Supplementary verification (Phase 5.7)
+
+`evaluation/supplementary.py` is a separate layer. It does not change the harness verdict. It reads the dataset with its own `sqlite3` loader and imports nothing from the harness or the agent. For each case it gives claims with the status `verified`, `incorrect` or `unverified`, a case-specific reason, and the trace steps (line number and tool of `traces/<case>.jsonl`) that retrieved the evidence.
+
+```bash
+python -m evaluation.supplementary --requests ../dataset/marketing_requests.csv --output-csv ../output.csv \
+    --run-dir ../runs/<id> --append-report evaluation/evaluation.md --json supplementary.json
+```
+
+| Checked (can be `incorrect`) | Rule |
+| --- | --- |
+| Trace | The trace file exists and has retrieval steps. Each cited record id was returned by a retrieval step (case packet or a tool result other than `submit_plan`). |
+| Decision metrics | `spend_usd`, `qualifying_outcomes` and the secondary `numerator`/`denominator` are reachable from the visible delivery, outcome and secondary rows of the cell (one snapshot per delivery, each delivery may be left out). `cost_per_outcome`, the secondary rate and `meets_limit` agree with these values (tolerance 0.011 for display rounding). |
+| Analyzed comparisons | Arm deliveries equal the recorded arm rows. Arm spend, outcomes and secondary counts are recomputed from them. For `cost_per_outcome`, the arm that the reported values favour is the arm that the records favour. |
+| Forecasts (`projected`) | A count above the count reachable at the largest request amount and the historical rate is `incorrect`; an exact match is `verified`. |
+| Proposed tests | If the question names a test and a per-arm price is in the question or a visible limit row, a proposed comparison exists. `fits_deadline` needs `result_date` and `delivery_days`. `result_date` is a calendar date on or after `as_of + delivery_days`. |
+| Copy references | A reference that presents text as copy (`copy: '...'`, or a fully quoted reference on a copy element) must be in the ad copy or CTA, or in a retrieval step. |
+
+`unverified`: prose of findings and rationale, image and video references, `net_value` and other value-term primaries, forecasts whose formula is not identified, and the MEDIUM-2 warning (test arms name one ad but the creative edit is on another ad). On the 300 development rows of `p5f-1-d` and of `p5f-2-d` the layer gives 0 `incorrect` claims; nine mutations of real rows that harness 2.1 passes all become `incorrect` (`../analysis/p57_corrections/agent2_evaluator/`).
+
 ## Development results
 
 Rows 1 and 2 are development measurements of the current line of builds; they hold no holdout case. Row 3 is the baseline B0 on all 500 scored cases (200 of them are now holdout cases). No final scored run is in this table.

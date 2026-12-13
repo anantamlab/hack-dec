@@ -1,0 +1,14 @@
+| Mutation | Case | Harness 2.1 (frozen) | Supplementary | Reason |
+| --- | --- | --- | --- | --- |
+| 0 unmutated | case_36 | pass_with_warnings | pass_with_unverified |  |
+| 0 unmutated | case_41 | pass | pass_with_unverified |  |
+| 0 unmutated | case_50 | pass | pass_with_unverified |  |
+| 1 reverse completed comparison conclusion | case_41 | pass | fail | comparisons[0] ab-test_41 arm_01 outcomes 175: 175 is not reachable from the visible confirmed_eligible_gift_claim counts [77]; comparisons[0] ab-test_41 arm_01 secondary 49/714: 49/714 is not reachable from the visible rejected_eligible_area_claim_rate report |
+| 2 invent ad copy reference | case_50 | pass | fail | creative[0] ad_01 reference: 'Order today and get free same-day delivery on every kit.' is quoted as copy of ad_01 but is not in its copy or CTA and no retrieval step returned it |
+| 3 arm outcome count 999,999 | case_41 | pass | fail | comparisons[0] ab-test_41 arm_01 outcomes 999999: 999999 is not reachable from the visible confirmed_eligible_gift_claim counts [77]; comparisons[0] ab-test_41 arm_01 cost_per_outcome 8.64: 665.35/999999 = 0.0007, reported 8.64 |
+| 4 forecast 99,999 | case_36 | pass_with_warnings | fail | metrics[0] ad_09@scope_1379 forecast[0] 'ad09 projected outcomes for $125': 99999 exceeds 281, the count reachable even at the largest amount $1340.64 and the historical rate 280/1340.64 |
+| 5 wrong secondary numerator | case_50 | pass | fail | metrics[0] ad_01@scope_287 secondary 11/48: 11/48 is not reachable from the visible kit_eligibility_rejection_rate reports; nearest [(4, 48)]; metrics[0] ad_01@scope_287 secondary value 8.33: 100*11/48 = 22.9167, reported 8.33 |
+| 6 remove requested proposed test | case_50 | pass | fail | requested test present: the question asks for a test and ['ad-limit_10'] prices it, but comparisons_json has no proposed test |
+| 7 remove required timing fields | case_50 | pass | fail | comparisons[0] proposed test timing fields: fits_deadline is given without ['result_date', 'delivery_days'] |
+| 8 impossible result date | case_50 | pass | fail | comparisons[0] proposed test result_date: result_date 2026-01-20 is before as_of 2026-01-27 + delivery_days 1 = 2026-01-28 |
+| 9 empty trace id set | case_50 | pass | fail | trace: trace holds no retrieval step (no case packet and no tool result with a record id) |

@@ -27,6 +27,8 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--requests")
     e.add_argument("--report", help="markdown path (default runs/<id>/evaluation.md; code/evaluation.md without --run-id)")
     e.add_argument("--semantic", action="store_true", help="also run the model-graded rubric")
+    e.add_argument("--harness-version", choices=["1", "2", "2.1"],
+                   help="evaluator version (default 2.1; env EVAL_HARNESS_VERSION)")
 
     u = sub.add_parser("report", help="write evaluation/usage_report.md for a run")
     u.add_argument("--run-id", required=True)

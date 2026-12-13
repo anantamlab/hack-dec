@@ -117,3 +117,16 @@ No other case changed. No `CITATION_MISSING_REQUIRED` change: every run cites th
 - The warning in both suite runs is an existing pytest collection warning (`TestTerms` class); it is not new.
 - The new snapshot test uses only the dev rows of `b0_v1_subset.json`. The existing tests (`test_eval_v2_repro.py`) also evaluate its one holdout row; this change does not add or change that.
 - The stored dev `evaluation.json` files hold 200 holdout entries with verdict `missing`. The comparison script loaded them but compared and printed only the evaluated dev ids.
+
+## Follow-up after the independent review (parent agent, 2026-12-13 ~13:00 IST)
+
+Review: `analysis/redteam_p5/review_freeze_prep/REVIEW.md` (Codex, read-only). It confirmed v1 and v2 parity with the `harness-v2` tag on 674 rows each, and found:
+
+| Finding | Change |
+| --- | --- |
+| Parity test loaded `b0_v1_subset.json` (it has a holdout record) and evaluated the full request CSV | New `code/tests/data/b0_dev_subset.json` (15 dev rows, `make_dev_fixture.py`); the parity test writes a dev-only request CSV. The v2.1 tests no longer load or evaluate a holdout record. |
+| `main.py evaluate --help` did not list the version flag | `--harness-version {1,2,2.1}` in `orchestrate/cli.py`; `cmd_evaluate` honours it when called directly. |
+| 2.1 with `--no-oracle` did not record the version in the case metrics | recorded for 2.1 only (1 and 2 keep their tagged output); new test. |
+| Mixed-stage groups (signed funnel row + dashboard outcome row) could count differently in gateway, harness and oracle | not changed: no dev or sample request has this pattern (337 digests). Limitation. |
+
+`make_dev_fixture.py` parses `b0_v1_subset.json` once to copy 15 dev rows; it drops holdout ids by id and does not evaluate or print any row. The older `test_eval_v2_repro.py` still evaluates one holdout B0 row from `b0_v1_subset.json` (since harness-v2; not changed here; listed for the cleanup phase).

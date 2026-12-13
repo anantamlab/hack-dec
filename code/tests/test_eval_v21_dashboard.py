@@ -138,7 +138,8 @@ def test_v1_keeps_newest_row(syn):
 # ------------------------------------------------------------------------------------------
 # dev case_323 (B0 row reported the dashboard count 27; the settled count is 13)
 # ------------------------------------------------------------------------------------------
-FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_v1_subset.json").read_text(encoding="utf-8"))
+# dev rows only: the tests never load or evaluate a holdout record (review P5 freeze-prep)
+FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_dev_subset.json").read_text(encoding="utf-8"))
 REQ = {r["case_id"]: r for r in csv.DictReader(open(DS / "marketing_requests.csv", encoding="utf-8", newline=""))}
 
 
@@ -194,21 +195,28 @@ def _key(r):
 
 @pytest.fixture(scope="module")
 def dev_csv(tmp_path_factory):
-    path = tmp_path_factory.mktemp("snap") / "dev.csv"
+    """(requests CSV, output CSV) of the snapshot dev cases only, so evaluate_rows sees no other request."""
+    d = tmp_path_factory.mktemp("snap")
+    path, req = d / "dev.csv", d / "dev_requests.csv"
+    ids = [cid for cid in REQ if cid in SNAP["dev_cases"]]
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
         w.writeheader()
-        for cid in REQ:
-            if cid in SNAP["dev_cases"]:
-                w.writerow(FIX["cases"][cid]["row"])
-    return path
+        for cid in ids:
+            w.writerow(FIX["cases"][cid]["row"])
+    with open(req, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(REQ[ids[0]]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(REQ[cid] for cid in ids)
+    return req, path
 
 
 @pytest.mark.parametrize("version", [1, 2])
 def test_v1_v2_match_tag_snapshot(version, dev_csv, monkeypatch):
     monkeypatch.delenv("AUDIT_SEALED_DIR", raising=False)
     view = DatasetView(DS)
-    got = {r.case_id: r for r in evaluate_rows(DS, DS / "marketing_requests.csv", dev_csv, view=view,
+    dev_req, dev_out = dev_csv
+    got = {r.case_id: r for r in evaluate_rows(DS, dev_req, dev_out, view=view,
                                                harness_version=version) if r.case_id in SNAP["dev_cases"]}
     got.update({r.case_id: r for r in evaluate_rows(DS, DS / "sample_marketing_requests.csv",
                                                     DS / "sample_output.csv", view=view, harness_version=version)})
@@ -253,3 +261,14 @@ def test_main_py_accepts_21(monkeypatch):
     assert os.environ["EVAL_HARNESS_VERSION"] == "2.1"
     with pytest.raises(SystemExit):
         mod._harness_version(["evaluate", "--harness-version", "2.0"])
+
+
+def test_v21_records_its_version_without_the_oracle():
+    """Review P5 freeze-prep: --no-oracle runs of 2.1 also record the version; 1 and 2 keep their tagged output."""
+    view = DatasetView(DS)
+    rows = evaluate_rows(DS, DS / "sample_marketing_requests.csv", DS / "sample_output.csv", view=view,
+                         harness_version="2.1", oracle=False)
+    assert rows and all(r.metrics.get("harness_version") == "2.1" for r in rows)
+    rows = evaluate_rows(DS, DS / "sample_marketing_requests.csv", DS / "sample_output.csv", view=view,
+                         harness_version=2, oracle=False)
+    assert all("harness_version" not in r.metrics for r in rows)

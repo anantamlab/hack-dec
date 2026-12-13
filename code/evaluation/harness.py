@@ -960,6 +960,8 @@ def evaluate_case(view: DatasetView, request: dict, row: dict | None, *, obligat
 
         metrics["harness_version"] = harness_version_label(hv)
         apply_v2(v2ctx, request, row, col, metrics)
+    elif hv == "2.1":  # without the oracle as well (versions 1 and 2 keep their tagged output)
+        metrics["harness_version"] = harness_version_label(hv)
     if reference_row is not None:
         try:
             ref_plan = {cell_key(a): to_frac(a["allocation_usd"])

@@ -1,4 +1,6 @@
-# Backup primary (owner-provided key, MUSE_API_KEY). Endpoint verified by GET /models (200).
+# Primary of every measured run (B0 and later), because subq-savant-1.4 returned HTTP 429. First added as the
+# backup primary (owner-provided key, MUSE_API_KEY). Endpoint verified by GET /models (200).
+# No prices are set here, so the default price table of config.example.toml applies.
 # Prices not verified: cost figures from this config are placeholders until measured.
 [primary]
 base_url = "https://api.meta.ai/v1"

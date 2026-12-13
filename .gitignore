@@ -23,6 +23,8 @@ output.partial.csv
 /code.zip
 /chat_transcript.zip
 /agent-trace.zip
+/submission-stage/
+/transcript-stage/
 
 # harness-v2.1 re-evaluation output (local only)
 analysis/harness_v21/_eval/

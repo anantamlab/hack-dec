@@ -1,6 +1,6 @@
 """harness-v2 mutation tests: seeded defects in B0 dev rows and worked (gold) rows must be caught;
-legal alternatives must not be flagged. Rows: tests/data/b0_v1_subset.json (B0 dev cases only, plus
-case_642 which is not mutated) and dataset/sample_output.csv."""
+legal alternatives must not be flagged. Rows: tests/data/b0_dev_subset.json (15 B0 development
+rows, no holdout record) and dataset/sample_output.csv."""
 from __future__ import annotations
 
 import copy
@@ -17,8 +17,8 @@ from evaluation.harness import Collector, evaluate_case
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset"
-FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_v1_subset.json").read_text(encoding="utf-8"))
-DEV_ROWS = {c: v["row"] for c, v in FIX["cases"].items() if c != "case_642"}
+FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_dev_subset.json").read_text(encoding="utf-8"))
+DEV_ROWS = {c: v["row"] for c, v in FIX["cases"].items()}
 
 
 def _csv(path):
@@ -135,7 +135,6 @@ def test_money_left_on_table_caught(env, kind, cid):
     al = J(row, "allocations_json")
     if not funded(row):
         pytest.skip("nothing funded")
-    req = REQ.get(cid) or SREQ[cid]
     cut = Fraction(0)
     for a in al:
         amt = Fraction(str(a["allocation_usd"]))

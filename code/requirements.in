@@ -3,9 +3,9 @@
 # rapidocr, onnxruntime, rapidfuzz, python-dateutil); see DEPENDENCIES.md.
 pydantic>=2.9          # frozen contracts, tool argument schemas, settings
 httpx>=0.27            # OpenAI-compatible model adapter and ScaleDown advisor (own retry/backoff)
-diskcache>=5.6         # media frame cache and optional response cache
+diskcache>=5.6         # media frame cache; ScaleDown advisor cache
 ortools>=9.11          # CP-SAT allocation solver
-numpy>=2               # media frames
-scipy>=1.14            # statistics recipes
+numpy>=2               # evaluator MILP oracle (arrays for scipy HiGHS)
+scipy>=1.14            # evaluator MILP oracle (HiGHS); reference statistics in tests
 pillow>=11             # image decode, crops, contact sheets
 av>=14                 # video decode with exact frame timestamps (PyAV)

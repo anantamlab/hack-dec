@@ -8,6 +8,8 @@ Run from the repository root:
 
 Set `PYTHONIOENCODING=utf-8` on Windows to avoid cp1252 print errors. Do not use `python -I`: it hides the user site, so PIL is not found.
 
+The `.txt` files in `analysis/raw/` are the redirected standard output of the scripts. `20_archetypes.py` also writes `archetype_labels.json`; the dev/holdout split and the evaluator report read it. These scripts are Phase 1 records (index of all records: [`../README.md`](../README.md)).
+
 | Script | Purpose | Raw output (`analysis/raw/`) |
 | --- | --- | --- |
 | `common.py`, `evidence.py` | shared loaders; `case_cells` builds visible (scope, ad) cells | – |

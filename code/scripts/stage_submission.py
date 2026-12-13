@@ -20,7 +20,6 @@ import argparse
 import csv
 import getpass
 import hashlib
-import io
 import os
 import re
 import shlex

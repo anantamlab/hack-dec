@@ -1,8 +1,10 @@
 """harness-v1 stays reproducible; harness-v2 removes its audited false positives.
 
-`tests/data/b0_v1_subset.json` holds 16 B0 rows (runs/b0-full-muse-01/output.csv) with their stored
-harness-v1 verdicts (evaluation.json): the only v1 fail (case_642), OBJECTIVE_GAP,
-UNALLOCATED_WITH_HEADROOM, METRIC_UNVERIFIED, CITATION_SUPERSEDED and clean passes.
+`tests/data/b0_dev_subset.json` holds 15 B0 development rows (runs/b0-full-muse-01/output.csv) with their
+stored harness-v1 verdicts (evaluation.json): OBJECTIVE_GAP, UNALLOCATED_WITH_HEADROOM, METRIC_UNVERIFIED,
+CITATION_SUPERSEDED and clean passes. The fixture has no holdout record, and the tests evaluate a
+request CSV that holds only these 15 development requests (Phase 5.5: before, this file loaded
+`b0_v1_subset.json`, which had the holdout row case_642, and evaluated the full request CSV).
 """
 from __future__ import annotations
 
@@ -17,26 +19,47 @@ from orchestrate.contracts.plan import OUTPUT_COLUMNS
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset"
-FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_v1_subset.json").read_text(encoding="utf-8"))
+FIX = json.loads((Path(__file__).resolve().parent / "data" / "b0_dev_subset.json").read_text(encoding="utf-8"))
 CASES = FIX["cases"]
+SPLIT = ROOT / "analysis" / "audit_b0" / "split.json"  # ids only; not in code.zip
 
 
 @pytest.fixture(scope="module")
-def out_csv(tmp_path_factory):
-    path = tmp_path_factory.mktemp("b0") / "output.csv"
-    order = [r["case_id"] for r in csv.DictReader(open(DS / "marketing_requests.csv", encoding="utf-8", newline=""))]
+def dev(tmp_path_factory):
+    """(requests CSV, output CSV) of the fixture cases only, so the evaluator sees no other request."""
+    d = tmp_path_factory.mktemp("b0")
+    req, path = d / "dev_requests.csv", d / "output.csv"
+    with open(DS / "marketing_requests.csv", encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["case_id"] in CASES]
+    assert {r["case_id"] for r in rows} == set(CASES)
+    with open(req, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
         w.writeheader()
-        for cid in order:
-            if cid in CASES:
-                w.writerow(CASES[cid]["row"])
-    return path
+        for r in rows:
+            w.writerow(CASES[r["case_id"]]["row"])
+    return req, path
 
 
-def _run(out_csv, version):
-    res = evaluate_rows(DS, DS / "marketing_requests.csv", out_csv, harness_version=version)
-    return {r.case_id: r for r in res if r.case_id in CASES}
+def _run(dev, version):
+    req, path = dev
+    res = evaluate_rows(DS, req, path, harness_version=version)
+    assert {r.case_id for r in res} == set(CASES)  # nothing outside the fixture is evaluated
+    return {r.case_id: r for r in res}
+
+
+def test_fixtures_are_development_only():
+    if not SPLIT.is_file():
+        assert not (ROOT / "analysis").is_dir(), "analysis/ is here, so analysis/audit_b0/split.json must be too"
+        pytest.skip("no analysis/ folder in this checkout (code.zip layout)")
+    split = json.loads(SPLIT.read_text(encoding="utf-8"))
+    snapshot = json.loads((Path(__file__).resolve().parent / "data" / "harness_v1_v2_snapshot.json").read_text(encoding="utf-8"))
+    ids = set(CASES) | set(snapshot["dev_cases"])
+    assert ids <= set(split["dev"])
+    assert not ids & set(split["holdout"])
 
 
 def _key(r):
@@ -44,33 +67,31 @@ def _key(r):
                   for v in r.mechanical_failures + r.mechanical_warnings)
 
 
-def test_v1_reproduces_stored_b0_verdicts(out_csv):
-    got = _run(out_csv, 1)
-    assert set(got) == set(CASES)
+def test_v1_reproduces_stored_b0_verdicts(dev):
+    got = _run(dev, 1)
     for cid, exp in CASES.items():
         assert got[cid].verdict == exp["verdict"], cid
         assert _key(got[cid]) == exp["violations"], cid
 
 
-def test_v2_drops_audited_false_positives(out_csv, monkeypatch):
+def test_v2_drops_audited_false_positives(dev, monkeypatch):
     monkeypatch.delenv("AUDIT_SEALED_DIR", raising=False)
-    got = _run(out_csv, 2)
+    dropped = {"OBJECTIVE_GAP", "UNALLOCATED_WITH_HEADROOM"}
+    stored_v1 = {v[0] for exp in CASES.values() for v in exp["violations"]}
+    assert dropped <= stored_v1  # the fixture has the v1 codes that v2 removes
+    got = _run(dev, 2)
     codes = {v.code for r in got.values() for v in r.mechanical_failures + r.mechanical_warnings}
-    assert not codes & {"OBJECTIVE_GAP", "UNALLOCATED_WITH_HEADROOM"}
+    assert not codes & dropped
     assert all(r.verdict != "fail" for r in got.values()), {c: [v.code for v in r.mechanical_failures]
                                                              for c, r in got.items() if r.verdict == "fail"}
-    # case_642: request text authorizes a worst-case check; without its sealed annotation v2 must not fail it
-    w642 = {v.code for v in got["case_642"].mechanical_warnings}
-    assert "SECONDARY_PROOF_UNVERIFIED" in w642 and "ORACLE_UNVERIFIED" in w642
     # dev cases are hand-reviewed: verified, zero regret
     for cid, r in got.items():
-        if cid != "case_642":
-            assert r.metrics["v2_parse_status"] == "full", cid
-            assert r.metrics["v2_regret"] == 0, cid
+        assert r.metrics["v2_parse_status"] == "full", cid
+        assert r.metrics["v2_regret"] == 0, cid
 
 
-def test_v2_known_text_defects(out_csv):
-    got = _run(out_csv, 2)
+def test_v2_known_text_defects(dev):
+    got = _run(dev, 2)
     codes = lambda c: {v.code for v in got[c].mechanical_warnings}  # noqa: E731
     assert "METRIC_SOURCE_DASHBOARD" in codes("case_323")
     assert "FORECAST_STATUS_CONFIRMED" in codes("case_518")
@@ -78,15 +99,29 @@ def test_v2_known_text_defects(out_csv):
     assert "INTERNAL_LABEL_IN_TEXT" in codes("case_36")
 
 
-def test_cli_flag(out_csv, tmp_path, monkeypatch):
+def test_cli_flag(dev, tmp_path, monkeypatch):
+    monkeypatch.delenv("AUDIT_SEALED_DIR", raising=False)
     from evaluation.harness import main
 
-    js = tmp_path / "e.json"
-    rc = main(["--requests", str(DS / "marketing_requests.csv"), "--output-csv", str(out_csv),
-               "--json", str(js), "--harness-version", "1"])
-    assert rc == 1  # case_642 fails under v1 (and absent rows are 'missing')
-    v1 = {r["case_id"]: r for r in json.loads(js.read_text(encoding="utf-8"))}
-    assert v1["case_642"]["verdict"] == "fail"
+    req, path = dev
+
+    def cli(version):
+        js = tmp_path / f"e{version}.json"
+        rc = main(["--requests", str(req), "--output-csv", str(path), "--dataset", str(DS),
+                   "--json", str(js), "--harness-version", version])
+        return rc, {r["case_id"]: r for r in json.loads(js.read_text(encoding="utf-8"))}
+
+    def has_gap(res, cid):
+        return "OBJECTIVE_GAP" in json.dumps(res[cid])
+
+    rc1, v1 = cli("1")
+    rc2, v2 = cli("2")
+    assert rc1 == 0 and rc2 == 0  # no fail and no missing row among the 15 development cases
+    assert set(v1) == set(v2) == set(CASES)
+    assert has_gap(v1, "case_103") and not has_gap(v2, "case_103")  # the flag selects the version
+    rc21, v21 = cli("2.1")  # the B0 row of case_323 reports a dashboard count: a fail under 2.1 only
+    assert rc21 == 1 and v21["case_323"]["verdict"] == "fail"
+    assert {c for c, r in v21.items() if r["verdict"] == "fail"} == {"case_323"}
     with pytest.raises(SystemExit):
         main(["--requests", "x", "--output-csv", "y", "--harness-version", "3"])
 

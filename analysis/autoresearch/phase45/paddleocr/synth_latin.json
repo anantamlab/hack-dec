@@ -1,0 +1,2249 @@
+{
+ "script": "latin",
+ "summary": {
+  "native|8": {
+   "recall": 0.738,
+   "precision": 0.578,
+   "image_all_found": 0.375,
+   "s_p50": 3.4080000000000004
+  },
+  "native|10": {
+   "recall": 0.937,
+   "precision": 0.527,
+   "image_all_found": 0.75,
+   "s_p50": 3.1639999999999997
+  },
+  "native|12": {
+   "recall": 0.882,
+   "precision": 0.566,
+   "image_all_found": 0.75,
+   "s_p50": 2.2515
+  },
+  "native|16": {
+   "recall": 0.945,
+   "precision": 0.585,
+   "image_all_found": 0.75,
+   "s_p50": 2.334
+  },
+  "native|22": {
+   "recall": 0.961,
+   "precision": 0.613,
+   "image_all_found": 0.75,
+   "s_p50": 2.1745
+  },
+  "native|30": {
+   "recall": 0.903,
+   "precision": 0.231,
+   "image_all_found": 0.75,
+   "s_p50": 2.047
+  },
+  "thumb256|8": {
+   "recall": 0.125,
+   "precision": 0.196,
+   "image_all_found": 0.0,
+   "s_p50": 2.8995
+  },
+  "thumb256|10": {
+   "recall": 0.19,
+   "precision": 0.152,
+   "image_all_found": 0.125,
+   "s_p50": 2.848
+  },
+  "thumb256|12": {
+   "recall": 0.5,
+   "precision": 0.4,
+   "image_all_found": 0.25,
+   "s_p50": 1.94
+  },
+  "thumb256|16": {
+   "recall": 0.781,
+   "precision": 0.594,
+   "image_all_found": 0.5,
+   "s_p50": 2.1155
+  },
+  "thumb256|22": {
+   "recall": 0.784,
+   "precision": 0.597,
+   "image_all_found": 0.5,
+   "s_p50": 1.8955000000000002
+  },
+  "thumb256|30": {
+   "recall": 0.871,
+   "precision": 0.36,
+   "image_all_found": 0.75,
+   "s_p50": 2.1189999999999998
+  }
+ },
+ "rows": [
+  {
+   "h": 8,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Get 50% off your first order",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Terms apply. Offer ends 12/31",
+    "Get 50% off your first order",
+    "Give the gift of whoa!",
+    "Orderaljead pickup at 8:15"
+   ],
+   "hit": 13,
+   "n_gt": 17,
+   "n_pred": 20,
+   "s": 4.055
+  },
+  {
+   "h": 8,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Get 50% off your first order",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Give the gift of whoa!"
+   ],
+   "hit": 0,
+   "n_gt": 17,
+   "n_pred": 5,
+   "s": 3.159
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Search Cadbury Secret Santa",
+    "Terms apply. Offer ends 12/31",
+    "Quick Share"
+   ],
+   "pred": [
+    "Search Cadbury Secret Santa",
+    "Terms apply. Offer ends 12/31",
+    "Quick Share"
+   ],
+   "hit": 11,
+   "n_gt": 11,
+   "n_pred": 11,
+   "s": 2.632
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Search Cadbury Secret Santa",
+    "Terms apply. Offer ends 12/31",
+    "Quick Share"
+   ],
+   "pred": [
+    "Cofbury Secret Sante",
+    "Temms apply. Offer ends 12/31",
+    "Quick Share"
+   ],
+   "hit": 7,
+   "n_gt": 11,
+   "n_pred": 10,
+   "s": 2.623
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Salted Caramel Creme"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8",
+    "Sa led Caramel Cremle"
+   ],
+   "hit": 6,
+   "n_gt": 8,
+   "n_pred": 9,
+   "s": 3.214
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Salted Caramel Creme"
+   ],
+   "pred": [
+    "Met"
+   ],
+   "hit": 0,
+   "n_gt": 8,
+   "n_pred": 1,
+   "s": 3.117
+  },
+  {
+   "h": 8,
+   "k": 3,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "CHAGEE",
+    "layered,",
+    "creamy,",
+    "indulyent",
+    "Silky cap &",
+    "cocoa dusting",
+    "CHAGEE",
+    "Da Hong Pao tea",
+    "tiramisu Base",
+    "tea'ramisu Da Hong Pao",
+    "Milk tea with Cap"
+   ],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 24,
+   "s": 3.505
+  },
+  {
+   "h": 8,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "CHAGEE",
+    "idelyet",
+    "lsypred,",
+    "Tereamy",
+    "evcoldustig",
+    "Lilby cag ",
+    "Da Hong Pao ter",
+    "tremian Base",
+    "tearamiou Da Hong Pao",
+    "Milk teawrth Cap"
+   ],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 20,
+   "s": 2.926
+  },
+  {
+   "h": 8,
+   "k": 4,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Get 50% off your first order"
+   ],
+   "hit": 12,
+   "n_gt": 12,
+   "n_pred": 12,
+   "s": 1.912
+  },
+  {
+   "h": 8,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "feut urder",
+    "Get So% off your foust orde"
+   ],
+   "hit": 3,
+   "n_gt": 12,
+   "n_pred": 8,
+   "s": 1.966
+  },
+  {
+   "h": 8,
+   "k": 5,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Payment Links",
+    "for Financial Services",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "PaymentLinks",
+    "for Financial Services",
+    "Order ahead pick up at8:15"
+   ],
+   "hit": 7,
+   "n_gt": 11,
+   "n_pred": 9,
+   "s": 3.365
+  },
+  {
+   "h": 8,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Payment Links",
+    "for Financial Services",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 11,
+   "n_pred": 0,
+   "s": 2.873
+  },
+  {
+   "h": 8,
+   "k": 6,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Quick Share",
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "Tenms appy.Oner cnds j2/31",
+    "Quick Share",
+    "Avallable on Galaxy Z Fold8"
+   ],
+   "hit": 6,
+   "n_gt": 12,
+   "n_pred": 11,
+   "s": 3.546
+  },
+  {
+   "h": 8,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Quick Share",
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "人"
+   ],
+   "hit": 0,
+   "n_gt": 12,
+   "n_pred": 1,
+   "s": 2.781
+  },
+  {
+   "h": 8,
+   "k": 7,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "Search Cadbury Secret Santa",
+    "The Anker"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 6,
+   "s": 3.451
+  },
+  {
+   "h": 8,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "ot clafbuy lemr Sets",
+    "The ArsS"
+   ],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 6,
+   "s": 3.341
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Shop now",
+    "Highlights"
+   ],
+   "pred": [
+    "Same phones",
+    "Shop now",
+    "Highlights"
+   ],
+   "hit": 5,
+   "n_gt": 5,
+   "n_pred": 5,
+   "s": 3.055
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Shop now",
+    "Highlights"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 0,
+   "s": 2.568
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Samsung presents",
+    "Starting at $25/mo per line with 4 lines",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "Square",
+    "Samsung presents",
+    "Switch to Se",
+    "nd",
+    "Starting at $25/mo per line with 4 lines",
+    "get paid faster.",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "hit": 15,
+   "n_gt": 15,
+   "n_pred": 23,
+   "s": 4.006
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Samsung presents",
+    "Starting at $25/mo per line with 4 lines",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "Square",
+    "Switch to Sd",
+    "get paid faster."
+   ],
+   "hit": 0,
+   "n_gt": 15,
+   "n_pred": 7,
+   "s": 3.562
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Quick Share",
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Quisk Share",
+    "Stack Leatherette",
+    "Starting at 525/mo per line with 4 lines",
+    "A Finer Way To Stack"
+   ],
+   "hit": 8,
+   "n_gt": 10,
+   "n_pred": 17,
+   "s": 3.914
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Quick Share",
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Gulsk Skars",
+    "Stack Leatherette",
+    "Strtiog al 2atites jer line alilh.",
+    "DA"
+   ],
+   "hit": 1,
+   "n_gt": 10,
+   "n_pred": 11,
+   "s": 3.732
+  },
+  {
+   "h": 10,
+   "k": 3,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "POSTMAN",
+    "Terms apply. Offer ends 12/31",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "From AP1 Sprawl to",
+    "API footprint.",
+    "Govemed by Default",
+    "Read the guide",
+    "C0000"
+   ],
+   "hit": 5,
+   "n_gt": 5,
+   "n_pred": 32,
+   "s": 3.221
+  },
+  {
+   "h": 10,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "POSTMAN",
+    "Terms apply. Offer ends 12/31",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "API footprint.",
+    "FromAPfpralto",
+    "GovemedibyDefault",
+    "Read the guide"
+   ],
+   "hit": 5,
+   "n_gt": 5,
+   "n_pred": 26,
+   "s": 3.63
+  },
+  {
+   "h": 10,
+   "k": 4,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Salted Caramel Creme"
+   ],
+   "pred": [
+    "Salted Garamel Greme"
+   ],
+   "hit": 1,
+   "n_gt": 3,
+   "n_pred": 3,
+   "s": 2.054
+  },
+  {
+   "h": 10,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Salted Caramel Creme"
+   ],
+   "pred": [
+    "X"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 1,
+   "s": 3.071
+  },
+  {
+   "h": 10,
+   "k": 5,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Clcose",
+    "Order ahead pick up at 8:15",
+    "D"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 8,
+   "s": 3.201
+  },
+  {
+   "h": 10,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Clearer .wnership.",
+    "Ode dhel yuk ip ol b ls"
+   ],
+   "hit": 0,
+   "n_gt": 6,
+   "n_pred": 9,
+   "s": 2.068
+  },
+  {
+   "h": 10,
+   "k": 6,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Shop now",
+    "Quick Share"
+   ],
+   "pred": [
+    "Shop now",
+    "Quick Share",
+    "You're glowing",
+    "10:01 AM"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 9,
+   "s": 2.124
+  },
+  {
+   "h": 10,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Shop now",
+    "Quick Share"
+   ],
+   "pred": [
+    "Shop now",
+    "You're glowing",
+    "10:01 AM"
+   ],
+   "hit": 2,
+   "n_gt": 4,
+   "n_pred": 7,
+   "s": 1.754
+  },
+  {
+   "h": 10,
+   "k": 7,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Starting at $25/mo per line with 4 lines",
+    "Same phones"
+   ],
+   "pred": [
+    "Terms apply. Offer ends 12/31",
+    "Starting at $25/mo per line with 4 lines",
+    "Same phones"
+   ],
+   "hit": 15,
+   "n_gt": 15,
+   "n_pred": 15,
+   "s": 3.127
+  },
+  {
+   "h": 10,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Starting at $25/mo per line with 4 lines",
+    "Same phones"
+   ],
+   "pred": [
+    "Teme aoply. Ofer ands 52:91",
+    "Dlurting al S2l/imo per lne wlth é lines",
+    "Gve the grt",
+    "Same phones"
+   ],
+   "hit": 4,
+   "n_gt": 15,
+   "n_pred": 18,
+   "s": 2.625
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "hit": 5,
+   "n_gt": 5,
+   "n_pred": 5,
+   "s": 1.757
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8"
+   ],
+   "hit": 5,
+   "n_gt": 5,
+   "n_pred": 5,
+   "s": 1.786
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Same phones",
+    "Salted Caramel Creme",
+    "Highlights"
+   ],
+   "pred": [
+    "Same phones",
+    "Salted Caramel Creme",
+    "Highlights"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 1.613
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Same phones",
+    "Salted Caramel Creme",
+    "Highlights"
+   ],
+   "pred": [
+    "Same phones",
+    "Salted Caramel Creme",
+    "Highlights"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 1.354
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Quick Share"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Quick Share",
+    "CLOCK IN,",
+    "FULLY CHÁRGED",
+    "Discover more today",
+    "ALL-ELECTRIC FORD",
+    "READY SETFord",
+    "E-TRANSITCUSTOM"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 22,
+   "s": 2.211
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Quick Share"
+   ],
+   "pred": [
+    "Get 50% off your ftirst onde",
+    "CLOCK IN,",
+    "FULLY CHÁRGED",
+    "Discover more today",
+    "ALL-ELECTRICFORD",
+    "E-TRANSIT°CUSTOM",
+    "READY SETFord"
+   ],
+   "hit": 4,
+   "n_gt": 8,
+   "n_pred": 20,
+   "s": 1.93
+  },
+  {
+   "h": 12,
+   "k": 3,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Terms apply. Offer ends 12/31",
+    "Flex a coolhue",
+    "BOSE",
+    "Sport Open Earbuds"
+   ],
+   "hit": 11,
+   "n_gt": 11,
+   "n_pred": 18,
+   "s": 2.731
+  },
+  {
+   "h": 12,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "50% off your fiest ond",
+    "ferms apply, Offer ends 12/",
+    "Flex acool hue",
+    "BOSE",
+    "Sport Open Earbuds"
+   ],
+   "hit": 6,
+   "n_gt": 11,
+   "n_pred": 17,
+   "s": 2.146
+  },
+  {
+   "h": 12,
+   "k": 4,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links",
+    "Salted Caramel Creme",
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "PaymentLinks",
+    "CHAGEE",
+    "ated .00. oded, omooth",
+    "velSalted Caramel Creme",
+    "Se e Sn ana",
+    "CHAGEE",
+    "tiramisuBase",
+    "Da Hong Pao tea",
+    "tearamisu Da Hong Pao",
+    "Milk tea"
+   ],
+   "hit": 2,
+   "n_gt": 9,
+   "n_pred": 25,
+   "s": 2.388
+  },
+  {
+   "h": 12,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links",
+    "Salted Caramel Creme",
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "CHAGEE",
+    "piBated",
+    "111. lodied, amooth",
+    "CHAGEE",
+    "tiremiauBase",
+    "Sa Hong Po tea.",
+    "tearamiou Da Hong Pao",
+    "milk tea"
+   ],
+   "hit": 0,
+   "n_gt": 9,
+   "n_pred": 17,
+   "s": 2.713
+  },
+  {
+   "h": 12,
+   "k": 5,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines",
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Starting at $25/mo per line with 4 lines",
+    "Starting at $25/mo per line with 4 lines",
+    "38"
+   ],
+   "hit": 16,
+   "n_gt": 16,
+   "n_pred": 17,
+   "s": 2.905
+  },
+  {
+   "h": 12,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines",
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Save-260",
+    "Starting at 125/mo per Ine with 4 lines",
+    "38"
+   ],
+   "hit": 6,
+   "n_gt": 16,
+   "n_pred": 11,
+   "s": 1.95
+  },
+  {
+   "h": 12,
+   "k": 6,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "for Financial Services"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "for Financial Services"
+   ],
+   "hit": 9,
+   "n_gt": 9,
+   "n_pred": 9,
+   "s": 1.844
+  },
+  {
+   "h": 12,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "for Financial Services"
+   ],
+   "pred": [
+    "Get 5o% oft your first order",
+    "for Financial Services"
+   ],
+   "hit": 7,
+   "n_gt": 9,
+   "n_pred": 9,
+   "s": 2.483
+  },
+  {
+   "h": 12,
+   "k": 7,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Free dlelivery over $35"
+   ],
+   "hit": 3,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 2.292
+  },
+  {
+   "h": 12,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Free delivery over $35"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 1.761
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Starting at $25/mo per line with 4 lines",
+    "Highlights"
+   ],
+   "pred": [
+    "C",
+    "①tea'ramiou mAvailable on Galaxy Z Fold8",
+    "ceortrtserecao",
+    "Starting at $25/mo per line with 4 lines",
+    "Highlights",
+    "Matcha tea base",
+    "(yereet creano innnoond"
+   ],
+   "hit": 13,
+   "n_gt": 14,
+   "n_pred": 24,
+   "s": 2.858
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Starting at $25/mo per line with 4 lines",
+    "Highlights"
+   ],
+   "pred": [
+    "HAG",
+    "①teaarsiac 7 Arailable on Galaxy Z Folds",
+    "Cramiau",
+    "Starting at $25s/mo per line with 4 lines",
+    "Highlights",
+    "matadateabase"
+   ],
+   "hit": 11,
+   "n_gt": 14,
+   "n_pred": 19,
+   "s": 2.769
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Highlights"
+   ],
+   "pred": [
+    "Save $250",
+    "Same phones",
+    "Highlights",
+    "18",
+    "FENIX",
+    "8081",
+    "01"
+   ],
+   "hit": 3,
+   "n_gt": 3,
+   "n_pred": 9,
+   "s": 2.533
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Highlights"
+   ],
+   "pred": [
+    "Save $250",
+    "Highiligliss",
+    "18"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 4,
+   "s": 1.813
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Free delivery over $35",
+    "Free delivery over $35",
+    "Delivered"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 9,
+   "s": 2.001
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Free delivery over $35",
+    "Free delivery over $35",
+    "Delive"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 9,
+   "s": 2.57
+  },
+  {
+   "h": 16,
+   "k": 3,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8",
+    "Simply Timeless",
+    "Free delivery over $35",
+    "A Refined Silhouette of Rich Leatherette"
+   ],
+   "hit": 9,
+   "n_gt": 9,
+   "n_pred": 17,
+   "s": 1.999
+  },
+  {
+   "h": 16,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Available on Galauty Z Folde",
+    "Simply Timeless",
+    "A lefrel Sihouette of lich",
+    "Free delivery over $35",
+    "00"
+   ],
+   "hit": 7,
+   "n_gt": 9,
+   "n_pred": 17,
+   "s": 2.054
+  },
+  {
+   "h": 16,
+   "k": 4,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Starting at $25/mo per line with 4 lines",
+    "AT&T",
+    "Learn how to get",
+    "AT&T unlimited",
+    "starting at",
+    "$25",
+    "mo",
+    "per line",
+    "for 4 lines"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 26,
+   "s": 3.024
+  },
+  {
+   "h": 16,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Starting at $25/mo per line with 4 lines",
+    "AT&T",
+    "AT&T unlimited",
+    "starting at",
+    "$25m"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 16,
+   "s": 3.141
+  },
+  {
+   "h": 16,
+   "k": 5,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "Same phones",
+    "Get 50% off your first order"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 8,
+   "s": 2.265
+  },
+  {
+   "h": 16,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Same phones",
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "Same phones",
+    "Get 50% off your first order"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 8,
+   "s": 2.067
+  },
+  {
+   "h": 16,
+   "k": 6,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Same phones"
+   ],
+   "pred": [
+    "StAVailable bn Galaxy Z FoldB",
+    "DÃ",
+    "Same phones"
+   ],
+   "hit": 4,
+   "n_gt": 7,
+   "n_pred": 8,
+   "s": 1.491
+  },
+  {
+   "h": 16,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Same phones"
+   ],
+   "pred": [
+    "StrtnbgonGalzy Z Folde",
+    "DÃ",
+    "Same phones"
+   ],
+   "hit": 3,
+   "n_gt": 7,
+   "n_pred": 6,
+   "s": 1.724
+  },
+  {
+   "h": 16,
+   "k": 7,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Starting at $25/mo per line with 4 lines",
+    "BENAHLTLEATRIO",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "hit": 16,
+   "n_gt": 16,
+   "n_pred": 17,
+   "s": 2.403
+  },
+  {
+   "h": 16,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "BENOHSTLEOTRO",
+    "Starting at $25/mo per line with 4 lines",
+    "Free delivery oyer 536",
+    "sFre denvery over $35"
+   ],
+   "hit": 12,
+   "n_gt": 16,
+   "n_pred": 17,
+   "s": 2.164
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Quick Share",
+    "Same phones"
+   ],
+   "pred": [
+    "Quick Share",
+    "Same phones"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.497
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Quick Share",
+    "Same phones"
+   ],
+   "pred": [
+    "Quick Share",
+    "Same phones"
+   ],
+   "hit": 4,
+   "n_gt": 4,
+   "n_pred": 4,
+   "s": 1.668
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Same phones",
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "Same phones",
+    "Search Cadbury Secret Santa"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 2.15
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Same phones",
+    "Search Cadbury Secret Santa"
+   ],
+   "pred": [
+    "Same phones",
+    "Search Cadbury Secret Santa"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 6,
+   "s": 2.388
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Free delivery over $35",
+    "Same phones",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Free delivery over $35",
+    "Same phones",
+    "Order ahead pick up at 8:15"
+   ],
+   "hit": 12,
+   "n_gt": 12,
+   "n_pred": 12,
+   "s": 2.296
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Free delivery over $35",
+    "Same phones",
+    "Order ahead pick up at 8:15"
+   ],
+   "pred": [
+    "Free delivery over $35",
+    "or way to",
+    "rawl.",
+    "Samsiphonies",
+    "Order ahead pick up at 8:15"
+   ],
+   "hit": 10,
+   "n_gt": 12,
+   "n_pred": 15,
+   "s": 2.038
+  },
+  {
+   "h": 22,
+   "k": 3,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "ALLOFAMUL.",
+    "Payment LinksE PLACE.",
+    "Amul",
+    "Y",
+    "AMUL PARLOUR NOW OPEN AT",
+    "VIDYA NAGAR, NANDIHEDA ROAD, PARBHANL MAHARASHTRA -431401"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 18,
+   "s": 2.199
+  },
+  {
+   "h": 22,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "ALLOFAMUL.",
+    "Payment LinksE PLACE.",
+    "Amul",
+    "AMUL PARLOUR NOW OPEN AT"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 10,
+   "s": 1.788
+  },
+  {
+   "h": 22,
+   "k": 4,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [],
+   "pred": [
+    "Square",
+    "Switch to Square and",
+    "get paid faster."
+   ],
+   "hit": 0,
+   "n_gt": 0,
+   "n_pred": 8,
+   "s": 1.327
+  },
+  {
+   "h": 22,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [],
+   "pred": [
+    "Square",
+    "Switch to Square and",
+    "get paid faster."
+   ],
+   "hit": 0,
+   "n_gt": 0,
+   "n_pred": 8,
+   "s": 1.683
+  },
+  {
+   "h": 22,
+   "k": 5,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Clear",
+    "OW"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 8,
+   "s": 2.104
+  },
+  {
+   "h": 22,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Get 50% off your first order"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Clearer ow"
+   ],
+   "hit": 6,
+   "n_gt": 6,
+   "n_pred": 8,
+   "s": 2.003
+  },
+  {
+   "h": 22,
+   "k": 6,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Starting at $25/mo per line with 4 lines",
+    "cutthe",
+    "bullspend.",
+    "L"
+   ],
+   "hit": 8,
+   "n_gt": 8,
+   "n_pred": 11,
+   "s": 2.481
+  },
+  {
+   "h": 22,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Starting at $25/mo per line with 4 lines"
+   ],
+   "pred": [
+    "Starting el S25/morpsnlinewtrhlines"
+   ],
+   "hit": 1,
+   "n_gt": 8,
+   "n_pred": 3,
+   "s": 1.425
+  },
+  {
+   "h": 22,
+   "k": 7,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Terms apply. 0ffer ends 12/31",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "hit": 12,
+   "n_gt": 13,
+   "n_pred": 13,
+   "s": 2.209
+  },
+  {
+   "h": 22,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Terms apply. Offer ends 12/31",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "pred": [
+    "Terms apply. Ofler ends 12/31",
+    "Free delivery over $35",
+    "Free delivery over $35"
+   ],
+   "hit": 12,
+   "n_gt": 13,
+   "n_pred": 13,
+   "s": 2.236
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Highlights"
+   ],
+   "pred": [
+    "Highlights",
+    "Simply Timeless",
+    "DÃ",
+    "A Refined Silhouette of Rid"
+   ],
+   "hit": 1,
+   "n_gt": 1,
+   "n_pred": 9,
+   "s": 1.808
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "Highlights"
+   ],
+   "pred": [
+    "Simply Timeless",
+    "Highlights",
+    "DÃ",
+    "A Refined Sihouette of R"
+   ],
+   "hit": 1,
+   "n_gt": 1,
+   "n_pred": 9,
+   "s": 1.676
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Learn more"
+   ],
+   "pred": [
+    "POSTMAN",
+    "Learn more",
+    "A faster way to tame",
+    "APIsprawl.",
+    "Platform engineering",
+    "POSTMAN",
+    "tips for a growing",
+    "APIPlatformEngineering",
+    "From API Sprawito",
+    "API footprint.",
+    "Govermed by Default",
+    "000",
+    "000",
+    "Read the guide",
+    "00"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 31,
+   "s": 2.638
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Learn more"
+   ],
+   "pred": [
+    "POSTMAN",
+    "Learn more",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "API footprint.",
+    "RonARSpaeto",
+    "OoveneclyOerfault",
+    "Ruad the guide"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 23,
+   "s": 2.25
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Learn more",
+    "Shop now"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8",
+    "Learn more",
+    "Shop now"
+   ],
+   "hit": 9,
+   "n_gt": 9,
+   "n_pred": 9,
+   "s": 2.286
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Available on Galaxy Z Fold8",
+    "Learn more",
+    "Shop now"
+   ],
+   "pred": [
+    "Available on Galaxy Z Fold8",
+    "R9",
+    "Learn more",
+    "Shop now"
+   ],
+   "hit": 9,
+   "n_gt": 9,
+   "n_pred": 10,
+   "s": 2.06
+  },
+  {
+   "h": 30,
+   "k": 3,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Quick Share",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Flex a cQrk share",
+    "Sport Open Earbuds",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "hit": 12,
+   "n_gt": 13,
+   "n_pred": 18,
+   "s": 1.746
+  },
+  {
+   "h": 30,
+   "k": 3,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "Get 50% off your first order",
+    "Quick Share",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "pred": [
+    "Get 50% off your first order",
+    "Flex a condkenere",
+    "port",
+    "Terms apply. Offer ends 12/31"
+   ],
+   "hit": 11,
+   "n_gt": 13,
+   "n_pred": 15,
+   "s": 2.136
+  },
+  {
+   "h": 30,
+   "k": 4,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "RENA",
+    "Payment Links",
+    "KANG",
+    "KANGOOVAN"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 5,
+   "s": 2.347
+  },
+  {
+   "h": 30,
+   "k": 4,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "KANG",
+    "RENA",
+    "Payment Links"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 4,
+   "s": 2.102
+  },
+  {
+   "h": 30,
+   "k": 5,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "Payment Links"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 2,
+   "s": 1.773
+  },
+  {
+   "h": 30,
+   "k": 5,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Payment Links"
+   ],
+   "pred": [
+    "Payment Links"
+   ],
+   "hit": 2,
+   "n_gt": 2,
+   "n_pred": 2,
+   "s": 2.208
+  },
+  {
+   "h": 30,
+   "k": 6,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 0,
+   "n_pred": 0,
+   "s": 1.391
+  },
+  {
+   "h": 30,
+   "k": 6,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 0,
+   "n_pred": 0,
+   "s": 1.736
+  },
+  {
+   "h": 30,
+   "k": 7,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Shop now"
+   ],
+   "pred": [
+    "New",
+    "Shopnow",
+    "Thet aie",
+    "heart rate sensing",
+    "in a wearable.",
+    "62",
+    "WATCH SERIES12",
+    "Apple Watch Series 12 repures iPhone 11 or later wth iS 27 or iatec Apple -conducted mtudy of",
+    "heart rate acouracy Juy-Aug 2020, using wwratlen commerdialy avaltable as of June 2026.",
+    "Veilt htpollapplecomHRAoouracy"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 47,
+   "s": 3.174
+  },
+  {
+   "h": 30,
+   "k": 7,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "Shop now"
+   ],
+   "pred": [
+    "New",
+    "The moshoprnow",
+    "heart rate sensing",
+    "in a wearable.",
+    "WATCH SERIES 12"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 12,
+   "s": 2.155
+  }
+ ]
+}

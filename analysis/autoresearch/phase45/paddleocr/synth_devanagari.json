@@ -1,0 +1,824 @@
+{
+ "script": "devanagari",
+ "summary": {
+  "native|8": {
+   "recall": 0.118,
+   "precision": 0.4,
+   "image_all_found": 0.0,
+   "s_p50": 2.885
+  },
+  "native|10": {
+   "recall": 0.455,
+   "precision": 0.714,
+   "image_all_found": 0.0,
+   "s_p50": 2.059
+  },
+  "native|12": {
+   "recall": 0.214,
+   "precision": 0.6,
+   "image_all_found": 0.0,
+   "s_p50": 1.969
+  },
+  "native|16": {
+   "recall": 0.5,
+   "precision": 0.121,
+   "image_all_found": 0.333,
+   "s_p50": 2.579
+  },
+  "native|22": {
+   "recall": 0.294,
+   "precision": 0.109,
+   "image_all_found": 0.0,
+   "s_p50": 1.882
+  },
+  "native|30": {
+   "recall": 0.231,
+   "precision": 1.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.597
+  },
+  "thumb256|8": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 2.832
+  },
+  "thumb256|10": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.952
+  },
+  "thumb256|12": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.931
+  },
+  "thumb256|16": {
+   "recall": 0.375,
+   "precision": 0.158,
+   "image_all_found": 0.0,
+   "s_p50": 2.125
+  },
+  "thumb256|22": {
+   "recall": 0.471,
+   "precision": 0.17,
+   "image_all_found": 0.0,
+   "s_p50": 2.114
+  },
+  "thumb256|30": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "image_all_found": 0.0,
+   "s_p50": 1.891
+  }
+ },
+ "rows": [
+  {
+   "h": 8,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "जल सरल",
+    "कमल सरल",
+    "महान जल"
+   ],
+   "pred": [
+    "Give the gifturwhoa!"
+   ],
+   "hit": 0,
+   "n_gt": 7,
+   "n_pred": 3,
+   "s": 4.154
+  },
+  {
+   "h": 8,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "जल सरल",
+    "कमल सरल",
+    "महान जल"
+   ],
+   "pred": [
+    "Give the gift'Ui whoa!"
+   ],
+   "hit": 0,
+   "n_gt": 7,
+   "n_pred": 4,
+   "s": 2.751
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "दस नगर",
+    "भारत नगर"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 0,
+   "s": 2.463
+  },
+  {
+   "h": 8,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "दस नगर",
+    "भारत नगर"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 0,
+   "s": 2.928
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "महान सरल",
+    "दस समय"
+   ],
+   "pred": [
+    "दस समय"
+   ],
+   "hit": 2,
+   "n_gt": 5,
+   "n_pred": 2,
+   "s": 2.885
+  },
+  {
+   "h": 8,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "महान सरल",
+    "दस समय"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 0,
+   "s": 2.832
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "दस कमल",
+    "दस भारत"
+   ],
+   "pred": [
+    "Save $250",
+    "दस भारत"
+   ],
+   "hit": 3,
+   "n_gt": 5,
+   "n_pred": 5,
+   "s": 2.107
+  },
+  {
+   "h": 10,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "दस कमल",
+    "दस भारत"
+   ],
+   "pred": [
+    "Save $250"
+   ],
+   "hit": 0,
+   "n_gt": 5,
+   "n_pred": 2,
+   "s": 1.874
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "जल समय",
+    "सरल नगर"
+   ],
+   "pred": [
+    "सरल नगर"
+   ],
+   "hit": 2,
+   "n_gt": 4,
+   "n_pred": 2,
+   "s": 2.059
+  },
+  {
+   "h": 10,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "जल समय",
+    "सरल नगर"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 1.952
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "दस जल"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 0,
+   "s": 1.885
+  },
+  {
+   "h": 10,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "दस जल"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 0,
+   "s": 2.146
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "सरल जल",
+    "सरल भारत",
+    "महान जल"
+   ],
+   "pred": [
+    "सरल भारत"
+   ],
+   "hit": 3,
+   "n_gt": 8,
+   "n_pred": 3,
+   "s": 1.946
+  },
+  {
+   "h": 12,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "सरल जल",
+    "सरल भारत",
+    "महान जल"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 8,
+   "n_pred": 0,
+   "s": 1.922
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "समय सरल"
+   ],
+   "pred": [
+    "The Anker"
+   ],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 2,
+   "s": 1.969
+  },
+  {
+   "h": 12,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "समय सरल"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 2,
+   "n_pred": 0,
+   "s": 1.931
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "दस समय",
+    "सरल समय"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 2.134
+  },
+  {
+   "h": 12,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "दस समय",
+    "सरल समय"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 2.039
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "सरल नगर"
+   ],
+   "pred": [
+    "Away In Cसरतु नगर",
+    "$D\\",
+    "Intutie Camera Cotrol For Eforties Ineraction",
+    "Printed Cirout Board",
+    "Slcone Costng"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 16,
+   "s": 2.579
+  },
+  {
+   "h": 16,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "सरल नगर"
+   ],
+   "pred": [
+    "Alntys सरतत नगर",
+    "mte CesCresily",
+    "D\\"
+   ],
+   "hit": 1,
+   "n_gt": 2,
+   "n_pred": 6,
+   "s": 2.125
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "महान सरल"
+   ],
+   "pred": [
+    "RENAULTKANGOC",
+    "E-TECHELECTRIC"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 3,
+   "s": 1.445
+  },
+  {
+   "h": 16,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "महान सरल"
+   ],
+   "pred": [
+    "महान सरत",
+    "RENAULTKANGOO",
+    "ETECHELECTRIC"
+   ],
+   "hit": 2,
+   "n_gt": 3,
+   "n_pred": 5,
+   "s": 1.88
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "भारत सरल"
+   ],
+   "pred": [
+    "Amu1l",
+    "भारत सरल",
+    "3मल",
+    "4",
+    "YOURFAVOURITE",
+    "FLAVOURS,",
+    "NOWCLOSER TOYOU.",
+    "WALUS MAHANAGAR .SAMBHAJINAGARMAHARASHTRA-4SL1S6"
+   ],
+   "hit": 3,
+   "n_gt": 3,
+   "n_pred": 14,
+   "s": 3.167
+  },
+  {
+   "h": 16,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "भारत सरल"
+   ],
+   "pred": [
+    "Am",
+    "Aभरत सरत",
+    "उमल",
+    "NOWCLOSER TOYOU.",
+    "YOURFAVOURITE",
+    "FLAVOURS,"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 8,
+   "s": 2.697
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "जल महान"
+   ],
+   "pred": [
+    "POSTMAN",
+    "A faster way to tame",
+    "API sprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "FromAPtSprawlto",
+    "APl footprint.",
+    "Govermed by Detaut",
+    "Read the guide"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 23,
+   "s": 1.882
+  },
+  {
+   "h": 22,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "जल महान"
+   ],
+   "pred": [
+    "POSTMAN",
+    "A faster way to tame",
+    "APIsprawl.",
+    "Platform engineering",
+    "tips for a growing",
+    "API footprint.",
+    "FromAP tpraslto",
+    "overedby",
+    "Defsut",
+    "Read the gulde"
+   ],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 22,
+   "s": 2.114
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "महान दस",
+    "कमल दस"
+   ],
+   "pred": [
+    "Anchoring furniture",
+    "keeps homes safer",
+    "कमल दस"
+   ],
+   "hit": 2,
+   "n_gt": 5,
+   "n_pred": 7,
+   "s": 2.618
+  },
+  {
+   "h": 22,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    640
+   ],
+   "gt": [
+    "महान दस",
+    "कमल दस"
+   ],
+   "pred": [
+    "Anchoring furniture",
+    "keeps homes safer",
+    "कमल दस"
+   ],
+   "hit": 2,
+   "n_gt": 5,
+   "n_pred": 7,
+   "s": 2.057
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "नगर महान",
+    "महान सरल",
+    "महान दस"
+   ],
+   "pred": [
+    "नगर महान",
+    "AT&T",
+    "Learnhowtoget",
+    "AT&t unlimited",
+    "2e 6prrans",
+    "$25",
+    "mo",
+    "per line",
+    "for4lines"
+   ],
+   "hit": 3,
+   "n_gt": 9,
+   "n_pred": 16,
+   "s": 1.792
+  },
+  {
+   "h": 22,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "नगर महान",
+    "महान सरल",
+    "महान दस"
+   ],
+   "pred": [
+    "नगर महान",
+    "AT&T",
+    "At&T unlimited",
+    "ze 6pnraas",
+    "$25!",
+    "mo",
+    "per line",
+    "for4lines",
+    "महान दस"
+   ],
+   "hit": 6,
+   "n_gt": 9,
+   "n_pred": 18,
+   "s": 2.193
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "कमल दस",
+    "जल सरल",
+    "समय जल"
+   ],
+   "pred": [
+    "जल सरल"
+   ],
+   "hit": 2,
+   "n_gt": 6,
+   "n_pred": 2,
+   "s": 1.389
+  },
+  {
+   "h": 30,
+   "k": 0,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "कमल दस",
+    "जल सरल",
+    "समय जल"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 6,
+   "n_pred": 0,
+   "s": 1.741
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "native",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "महान दस"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 0,
+   "s": 1.597
+  },
+  {
+   "h": 30,
+   "k": 1,
+   "view": "thumb256",
+   "size": [
+    360,
+    450
+   ],
+   "gt": [
+    "महान दस"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 3,
+   "n_pred": 0,
+   "s": 1.965
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "native",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "जल नगर",
+    "जल दस"
+   ],
+   "pred": [
+    "नगर"
+   ],
+   "hit": 1,
+   "n_gt": 4,
+   "n_pred": 1,
+   "s": 2.409
+  },
+  {
+   "h": 30,
+   "k": 2,
+   "view": "thumb256",
+   "size": [
+    640,
+    360
+   ],
+   "gt": [
+    "जल नगर",
+    "जल दस"
+   ],
+   "pred": [],
+   "hit": 0,
+   "n_gt": 4,
+   "n_pred": 0,
+   "s": 1.891
+  }
+ ]
+}

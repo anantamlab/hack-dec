@@ -1,0 +1,1613 @@
+[
+{
+"run": "cmp-p41-1",
+"case": "case_126",
+"quote": "Anyone take my Thu close?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_126",
+"quote": "Off Fri-Mon?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_126",
+"quote": "Running 10 late",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_126",
+"quote": "Still sorting shifts in the group chat?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_126",
+"quote": "This week",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_216",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_216",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "A faster way to tame API sprawl.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "API Platform Engineering: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "Govern API sprawl by default.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "Platform engineering tips for a growing API footprint.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_241",
+"quote": "for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_249",
+"quote": "Install Now",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_249",
+"quote": "Learn More",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_249",
+"quote": "Order ahead in the app",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_268",
+"quote": "Put repetitive work on auto-repeat.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_376",
+"quote": "Pay with link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_376",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.57,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_376",
+"quote": "arm_01",
+"r_ocr": 0.0,
+"r_nonmedia": 0.0,
+"class": "unverified",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_376",
+"quote": "arm_02",
+"r_ocr": 0.0,
+"r_nonmedia": 0.0,
+"class": "unverified",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_456",
+"quote": "Quick Share",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_456",
+"quote": "SAMSUNG presents / switchers",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "CARDS.",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "METHOD",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "PREFER",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "Pay with link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "Payment method",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_536",
+"quote": "WITH",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"quote": "Amul Parlour near you",
+"r_ocr": 0.75,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour",
+"r_ocr": 0.25,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+"r_ocr": 0.27,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_595",
+"quote": "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"quote": "$25 mo per line",
+"r_ocr": 1.0,
+"r_nonmedia": 0.25,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"quote": "$25 mo per line for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"quote": "Same phones. New plan.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"quote": "for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_612",
+"quote": "four lines",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-1",
+"case": "case_86",
+"quote": "Salted Caramel or Affogato Creme Bars",
+"r_ocr": 0.5,
+"r_nonmedia": 0.83,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Anyone take my Thu close?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Anyone take my Thu close? / Running 10 late / Off Fri-Mon?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Create a shared shift schedule...",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Off Fri-Mon?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "One schedule the whole team can see",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Running 10 late",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "Still sorting shifts in the group chat?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_126",
+"quote": "This week",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_192",
+"quote": "See how JBL Soundgear Clips sit on the ear during an everyday workout.",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_192",
+"quote": "Signed up for a 5K with my runner sister... accidentally joined training camp",
+"r_ocr": 1.0,
+"r_nonmedia": 0.38,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_216",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_216",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "A faster way to tame API sprawl.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "API Platform Engineering",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "API Platform Engineering: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "The visible cover must be the general edition, with no “for Financial Services” label.",
+"r_ocr": 0.36,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_241",
+"quote": "for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_249",
+"quote": "Download the app and join",
+"r_ocr": 0.6,
+"r_nonmedia": 0.6,
+"class": "unverified",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_249",
+"quote": "Order ahead",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_249",
+"quote": "Order ahead in the app",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_249",
+"quote": "Pick the time that works for you",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_268",
+"quote": "New automation",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_268",
+"quote": "Put repetitive work on auto-repeat.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_376",
+"quote": "Pay with a link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_376",
+"quote": "Sign Up",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_376",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_376",
+"quote": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+"r_ocr": 0.5,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"quote": "Quick Share",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 18
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 18
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"quote": "SAMSUNG presents / switchers",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 18
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"quote": "a Fold8 screen explicitly labeled Quick Share.",
+"r_ocr": 0.29,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 18
+},
+{
+"run": "cmp-p41-2",
+"case": "case_456",
+"quote": "switchers",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 18
+},
+{
+"run": "cmp-p41-2",
+"case": "case_536",
+"quote": "Pay with link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_536",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "Amul Parlour near you",
+"r_ocr": 0.75,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "Ice-cream Parlour",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "In Panchvati, Nashik?",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+"r_ocr": 0.27,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour...",
+"r_ocr": 0.25,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "Near a participating Amul parlour in Parbhani?",
+"r_ocr": 0.43,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_595",
+"quote": "Panchvati, Nashik",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"quote": "$25 mo per line",
+"r_ocr": 1.0,
+"r_nonmedia": 0.25,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"quote": "$25 mo per line for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"quote": "Same phones. New plan.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_612",
+"quote": "for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-2",
+"case": "case_86",
+"quote": "Salted Caramel or Affogato? Take your pick.",
+"r_ocr": 0.29,
+"r_nonmedia": 0.43,
+"class": "unverified",
+"n_frames": 32
+},
+{
+"run": "cmp-p41-3",
+"case": "case_126",
+"quote": "One schedule the whole team can see",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_126",
+"quote": "Still sorting shifts in the group chat?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_216",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_216",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"quote": "API Platform Engineering",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"quote": "API Platform Engineering: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services,",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_241",
+"quote": "for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_249",
+"quote": "Download the app and join",
+"r_ocr": 0.6,
+"r_nonmedia": 0.6,
+"class": "unverified",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_249",
+"quote": "Install Now",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_249",
+"quote": "Order ahead in the app",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_249",
+"quote": "Order in the Starbucks app and choose a pickup time at a participating store.",
+"r_ocr": 0.71,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_268",
+"quote": "Release notes draft - August 17-21, 2026",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_268",
+"quote": "Set up automations",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_376",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"quote": "Explore what you can do on the Galaxy Z Fold8.",
+"r_ocr": 0.4,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"quote": "Quick Share",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_456",
+"quote": "switchers",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "Learn More",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "Pay with Link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "Sign Up",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.57,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+"r_ocr": 0.5,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_536",
+"quote": "WITH METHOD PREFER CARDS",
+"r_ocr": 1.0,
+"r_nonmedia": 0.75,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"quote": "Amul Ice-cream Parlour",
+"r_ocr": 1.0,
+"r_nonmedia": 0.75,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"quote": "Amul Parlour near you",
+"r_ocr": 0.75,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"quote": "In Panchvati, Nashik?",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour...",
+"r_ocr": 0.25,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_595",
+"quote": "Near a participating Amul parlour in Parbhani?",
+"r_ocr": 0.43,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "cmp-p41-3",
+"case": "case_612",
+"quote": "Same phones. New plan.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "Anyone take my Thu close?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "Create a shared shift schedule...",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "Off Fri-Mon?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "One schedule the whole team can see",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "Running 10 late",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "Still sorting shifts in the group chat?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_126",
+"quote": "This week",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_216",
+"quote": "SAMSUNG presents / switchers",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_216",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "A faster way to tame API sprawl.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "API Platform Engineering:",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "API Platform Engineering: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services,",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services:",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_241",
+"quote": "for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_249",
+"quote": "Order ahead in the app",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_268",
+"quote": "Set up automations",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_376",
+"quote": "Pay with Link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_376",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.57,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_456",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_536",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"quote": "In Panchvati, Nashik?",
+"r_ocr": 0.0,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+"r_ocr": 0.27,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour...",
+"r_ocr": 0.25,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_595",
+"quote": "Near a participating Amul parlour in Parbhani?",
+"r_ocr": 0.43,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"quote": "$25 mo per line for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"quote": "AT&T unlimited starting at $25 mo per line for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"quote": "Same phones",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"quote": "Same phones. New plan.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-1-d",
+"case": "case_612",
+"quote": "for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "Anyone take my Thu close?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "Create a shared shift schedule with attendance and leave",
+"r_ocr": 1.0,
+"r_nonmedia": 0.44,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "Off Fri–Mon?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "Running 10 late",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "Still sorting shifts in the group chat?",
+"r_ocr": 1.0,
+"r_nonmedia": 0.71,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_126",
+"quote": "This week",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_216",
+"quote": "SAMSUNG presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "int-p41-2-d",
+"case": "case_216",
+"quote": "Samsung presents",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"quote": "API Platform Engineering",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"quote": "API Platform Engineering: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.6,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 0.8,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"quote": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_241",
+"quote": "for Financial Services",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_249",
+"quote": "Order ahead in the app",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_249",
+"quote": "Order in the Starbucks app and choose a pickup time at a participating store.",
+"r_ocr": 0.71,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_268",
+"quote": "Put repetitive work on auto-repeat.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.0,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_376",
+"quote": "Pay with link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_376",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_536",
+"quote": "Pay with link",
+"r_ocr": 1.0,
+"r_nonmedia": 0.33,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "int-p41-2-d",
+"case": "case_536",
+"quote": "Start selling in minutes with payment links",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 24
+},
+{
+"run": "int-p41-2-d",
+"case": "case_536",
+"quote": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+"r_ocr": 0.5,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 24
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"quote": "Amul",
+"r_ocr": 1.0,
+"r_nonmedia": 1.0,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"quote": "Ice-cream Parlour",
+"r_ocr": 1.0,
+"r_nonmedia": 0.67,
+"class": "ocr_agrees",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour",
+"r_ocr": 0.25,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_595",
+"quote": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+"r_ocr": 0.27,
+"r_nonmedia": 1.0,
+"class": "non_media_text",
+"n_frames": 2
+},
+{
+"run": "int-p41-2-d",
+"case": "case_612",
+"quote": "$25/mo per line for 4 lines",
+"r_ocr": 1.0,
+"r_nonmedia": 0.43,
+"class": "ocr_agrees",
+"n_frames": 16
+},
+{
+"run": "int-p41-2-d",
+"case": "case_612",
+"quote": "Same phones. New plan.",
+"r_ocr": 1.0,
+"r_nonmedia": 0.5,
+"class": "ocr_agrees",
+"n_frames": 16
+}
+]

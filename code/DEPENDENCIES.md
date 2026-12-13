@@ -15,6 +15,7 @@ Every package below is imported by the solution, the evaluator or the tests (che
 | av (PyAV) | 18.1.1 | `orchestrate/media` | Exact presentation timestamps, so a cited frame time is the frame really shown (`pts <= t < next_pts`) | Binary wheel with FFmpeg; slower than a sampler that skips decode |
 | pytest | 9.2.0 | tests | standard | none |
 | hypothesis | 6.173.2 | property tests (solver vs brute force, calculator) | Finds edge cases in exact arithmetic | Slower tests |
+| z3-solver (test only, MIT) | 5.5.0.0 | `tests/z3_oracle.py`, `tests/test_z3_oracle.py` | Independent exact-rational encoding of the allocation model; checks CP-SAT feasibility, optimum and constraint satisfaction, and names conflicting clauses with an unsat core (Phase 4.5, `analysis/autoresearch/phase45/z3/REPORT.md`) | Wheel 17.7 MB (win_amd64) / 40.3 MB (manylinux), 22 MB installed; not imported at run time; CP-SAT stays the authority |
 
 ## Removed in Phase 3
 

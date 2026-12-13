@@ -1,0 +1,493 @@
+{
+ "random": {
+  "mixed": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 1.47,
+   "z3_s": 16.97,
+   "agree": 250,
+   "method_cp_sat": 132,
+   "method_greedy_exact": 18,
+   "fill_not_downward_closed": 29,
+   "fill_differs_from_lex_max": 5,
+   "cents_gain_positive": 4
+  },
+  "tight": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 12.33,
+   "z3_s": 95.19,
+   "agree": 250,
+   "method_cp_sat": 129,
+   "fill_not_downward_closed": 20,
+   "method_greedy_exact": 21
+  },
+  "cents": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 4.8,
+   "z3_s": 18.85,
+   "agree": 250,
+   "method_cp_sat": 141,
+   "fill_not_downward_closed": 30,
+   "method_greedy_exact": 9
+  },
+  "blocks": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 1.47,
+   "z3_s": 17.35,
+   "agree": 250,
+   "method_cp_sat": 150,
+   "fill_not_downward_closed": 22,
+   "fill_differs_from_lex_max": 3,
+   "cents_gain_positive": 4
+  },
+  "atmostk": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 1.23,
+   "z3_s": 20.84,
+   "agree": 250,
+   "method_cp_sat": 150,
+   "fill_not_downward_closed": 26
+  },
+  "linear": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 1.6,
+   "z3_s": 31.46,
+   "agree": 242,
+   "method_cp_sat": 150,
+   "both_infeasible": 73,
+   "z3_unsat": 73,
+   "solver_infeasible": 81,
+   "cents_gain_positive": 4,
+   "fill_not_downward_closed": 46,
+   "fill_differs_from_lex_max": 9,
+   "DISAGREE": 8
+  },
+  "ties": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 1.26,
+   "z3_s": 16.97,
+   "agree": 250,
+   "method_cp_sat": 138,
+   "fill_not_downward_closed": 30,
+   "method_greedy_exact": 12,
+   "fill_differs_from_lex_max": 3,
+   "cents_gain_positive": 3
+  },
+  "empty": {
+   "calls": 250,
+   "method_greedy_fill": 100,
+   "solver_s": 0.95,
+   "z3_s": 6.8,
+   "agree": 250,
+   "method_cp_sat": 138,
+   "method_greedy_exact": 12
+  }
+ },
+ "adversarial": [
+  {
+   "name": "fill_vs_lower_bound",
+   "objective": "priority_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a0": "5"
+   },
+   "z3_status": "sat",
+   "feasibility_agree": false,
+   "violations": [
+    "O1"
+   ],
+   "objective_agree": null
+  },
+  {
+   "name": "fill_vs_lower_bound",
+   "objective": "min_blended_cost",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a0": "5"
+   },
+   "z3_status": "sat",
+   "feasibility_agree": false,
+   "violations": [
+    "O1"
+   ],
+   "objective_agree": null
+  },
+  {
+   "name": "fill_vs_lower_bound",
+   "objective": "max_projected_outcomes",
+   "solver_status": "optimal",
+   "allocations": {
+    "s0|a1": "5"
+   },
+   "z3_status": "sat",
+   "feasibility_agree": true,
+   "violations": [],
+   "objective_agree": true
+  },
+  {
+   "name": "fill_vs_lower_bound",
+   "objective": "max_net_value",
+   "solver_status": "infeasible",
+   "allocations": {},
+   "z3_status": "unsat",
+   "feasibility_agree": true,
+   "violations": [
+    "O1"
+   ],
+   "objective_agree": null
+  },
+  {
+   "name": "fill_vs_lower_bound",
+   "objective": "max_total_spend",
+   "solver_status": "optimal",
+   "allocations": {
+    "s0|a1": "5"
+   },
+   "z3_status": "sat",
+   "feasibility_agree": true,
+   "violations": [],
+   "objective_agree": true
+  },
+  {
+   "name": "dollars_vs_cents_linear",
+   "unit": 1,
+   "solver": "(9, 5)",
+   "z3_objective": "9/5",
+   "cents_objective": "21/10",
+   "cents_gain": "3/10",
+   "objective_agree": true
+  }
+ ],
+ "contradictions": [
+  {
+   "name": "linear_ge_over_ad_limits",
+   "expected": [
+    "O1",
+    "ad_limit:ad-limit_0",
+    "ad_limit:ad-limit_1"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O1",
+    "ad_limit:ad-limit_0",
+    "ad_limit:ad-limit_1"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.0093
+  },
+  {
+   "name": "linear_ge_over_budget",
+   "expected": [
+    "O1",
+    "budget"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O1",
+    "budget"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.0165
+  },
+  {
+   "name": "linear_eq_vs_block",
+   "expected": [
+    "O1",
+    "O2"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O1",
+    "O2"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.0133
+  },
+  {
+   "name": "linear_ge_vs_group_cap",
+   "expected": [
+    "O1",
+    "O2"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O1",
+    "O2"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.024
+  },
+  {
+   "name": "two_lower_bounds_vs_at_most_1",
+   "expected": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.0223
+  },
+  {
+   "name": "lower_bound_vs_scope_cap_with_irrelevant_clauses",
+   "expected": [
+    "O3",
+    "scope_cap:s0"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {},
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O3",
+    "scope_cap:s0"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.0123
+  },
+  {
+   "name": "lower_bound_on_excluded_cell",
+   "expected": [
+    "O2"
+   ],
+   "solver_status": "infeasible",
+   "solver_names": [],
+   "solver_excluded": {
+    "s0|a0": "cell_exclusion:O1"
+   },
+   "solver_names_expected": [],
+   "z3_status": "unsat",
+   "z3_core": [
+    "O2"
+   ],
+   "core_equals_expected": true,
+   "core_s": 0.019
+  }
+ ],
+ "disagreements": [
+  {
+   "tag": "linear#7",
+   "objective": "priority_fill",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a0": "23"
+   },
+   "unit": 1,
+   "cells": 6,
+   "z3_status": "sat",
+   "violations": [
+    "O3"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#11",
+   "objective": "min_blended_cost",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s2|a2": "11"
+   },
+   "unit": 1,
+   "cells": 4,
+   "z3_status": "sat",
+   "violations": [
+    "O5"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#26",
+   "objective": "priority_fill",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a0": "13",
+    "s1|a1": "14",
+    "s1|a4": "13"
+   },
+   "unit": 1,
+   "cells": 6,
+   "z3_status": "sat",
+   "violations": [
+    "O2"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#26",
+   "objective": "min_blended_cost",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s1|a1": "1",
+    "s1|a4": "19",
+    "s2|a2": "20"
+   },
+   "unit": 1,
+   "cells": 6,
+   "z3_status": "sat",
+   "violations": [
+    "O2"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#30",
+   "objective": "priority_fill",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s1|a1": "28"
+   },
+   "unit": 1,
+   "cells": 4,
+   "z3_status": "sat",
+   "violations": [
+    "O3"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#34",
+   "objective": "priority_fill",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s1|a1": "1"
+   },
+   "unit": 1,
+   "cells": 4,
+   "z3_status": "sat",
+   "violations": [
+    "O3"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#45",
+   "objective": "priority_fill",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a0": "10",
+    "s0|a3": "12",
+    "s2|a2": "16"
+   },
+   "unit": 1,
+   "cells": 5,
+   "z3_status": "sat",
+   "violations": [
+    "O1"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  },
+  {
+   "tag": "linear#45",
+   "objective": "min_blended_cost",
+   "method": "greedy_fill",
+   "solver_status": "infeasible",
+   "allocations": {
+    "s0|a3": "22",
+    "s1|a1": "16"
+   },
+   "unit": 1,
+   "cells": 5,
+   "z3_status": "sat",
+   "violations": [
+    "O1"
+   ],
+   "feasibility_agree": false,
+   "vector_equal": false,
+   "objective_agree": null,
+   "downward_closed": false,
+   "core": [
+    "sat",
+    []
+   ]
+  }
+ ],
+ "n_disagreements": 8
+}

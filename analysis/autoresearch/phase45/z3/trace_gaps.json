@@ -1,0 +1,961 @@
+{
+ "runs": {
+  "int-p41-1-d": {
+   "cases": 300,
+   "register_status": {
+    "AtMostK|binding": 14,
+    "CellExclusion|binding": 3,
+    "Deliverable|binding": 344,
+    "Deliverable|withdrawn": 1,
+    "GroupCap|binding": 15,
+    "GroupCap|rejected": 26,
+    "GroupCap|superseded": 12,
+    "GroupCap|withdrawn": 2,
+    "IndivisibleBlock|binding": 30,
+    "IndivisibleBlock|withdrawn": 2,
+    "LinearAllocationConstraint|binding": 1,
+    "MinConfirmedOutcomes|binding": 24,
+    "PlacementRequirement|binding": 53,
+    "PositiveNetValueRequired|binding": 37,
+    "PositiveNetValueRequired|rejected": 1,
+    "RolloutTarget|binding": 37,
+    "RolloutTarget|withdrawn": 1,
+    "TestTerms|binding": 11,
+    "UnitEconomics|binding": 47,
+    "UnitEconomics|rejected": 33
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_114",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_80 is the in-force ad limit of scope_372|ad_82 (max 80.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_119",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_82 is the in-force ad limit of scope_377|ad_55 (max 65.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_124",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_83 is the in-force ad limit of scope_381|ad_114 (max 72.0); solve_allocation and submit_pla"
+     ],
+     [
+      "case_158",
+      "UnitEconomics",
+      "AMBIGUOUS_PAIRING: span 'The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit"
+     ],
+     [
+      "case_158",
+      "UnitEconomics",
+      "AMBIGUOUS_PAIRING: span 'The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit"
+     ],
+     [
+      "case_158",
+      "UnitEconomics",
+      "date effective_on=2026-06-16 does not appear in any span (ISO or month-name form; a date without a year is read in the y"
+     ],
+     [
+      "case_158",
+      "UnitEconomics",
+      "date effective_on=2026-06-16 does not appear in any span (ISO or month-name form; a date without a year is read in the y"
+     ],
+     [
+      "case_177",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_89 is the in-force ad limit of scope_408|ad_51 (max 62.0); solve_allocation and submit_plan"
+     ]
+    ],
+    "superseded": [
+     [
+      "case_143",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_ad113_ad114"
+     ],
+     [
+      "case_207",
+      "GroupCap",
+      "superseded by O2 in family shared_cap"
+     ],
+     [
+      "case_264",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_ad24_ad25"
+     ],
+     [
+      "case_386",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_ad107_ad108"
+     ],
+     [
+      "case_392",
+      "GroupCap",
+      "superseded by O2 in family shared_cap"
+     ],
+     [
+      "case_401",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_401"
+     ],
+     [
+      "case_416",
+      "GroupCap",
+      "superseded by O2 in family shared_cap"
+     ],
+     [
+      "case_416",
+      "GroupCap",
+      "superseded by O5 in family shared_cap2"
+     ]
+    ],
+    "withdrawn": [
+     [
+      "case_256",
+      "RolloutTarget",
+      "Re-register with only supported cells"
+     ],
+     [
+      "case_416",
+      "GroupCap",
+      "withdrawn by the agent"
+     ],
+     [
+      "case_416",
+      "GroupCap",
+      "withdrawn by the agent"
+     ],
+     [
+      "case_442",
+      "IndivisibleBlock",
+      "Re-register options as package-level constraints; per-cell duplicate blocks conflict in solver"
+     ],
+     [
+      "case_442",
+      "IndivisibleBlock",
+      "Re-register options as package-level constraints; per-cell duplicate blocks conflict in solver"
+     ],
+     [
+      "case_93",
+      "Deliverable",
+      "Static images have no mm:ss timestamp; citation satisfied via image detail in creative_brief O4, timestamp_citation not "
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 60,
+    "superseded": 12,
+    "withdrawn": 6
+   },
+   "solve_status": {
+    "optimal": 302,
+    "feasible": 4
+   },
+   "solve_method": {
+    "greedy_exact": 273,
+    "cp_sat": 29,
+    "greedy_fill": 4
+   },
+   "proved": {
+    "greedy_exact|True": 273,
+    "cp_sat|True": 29,
+    "greedy_fill|False": 4
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 267,
+    "placement_not_compliant": 47,
+    "secondary_fails_limit": 42,
+    "scope_cap_zero": 27,
+    "no_objective_support": 13,
+    "min_confirmed_outcomes": 10,
+    "ad_limit_zero": 10,
+    "secondary_pending": 5,
+    "block_not_fundable": 4
+   },
+   "tool_errors": {
+    "calc|MISSING_OPERAND": 1,
+    "get_evidence|MISSING_FILTER": 1,
+    "register_obligations|INVALID_ARGUMENTS": 1
+   },
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 44,
+    "COMPARISON_ARMS_WRONG": 19,
+    "DELIVERABLE_MISSING": 16,
+    "PROSE_INTERNAL_LABEL": 11,
+    "OUTPUT_CONTRACT": 10,
+    "CITATION_NOT_VISIBLE": 6,
+    "CITATION_UNKNOWN": 4,
+    "INVENTORY_MISSING": 3,
+    "COMPARISON_STATUS_KEYS": 1,
+    "UNREPRESENTED_NOT_SATISFIED": 1
+   }
+  },
+  "int-p41-2-d": {
+   "cases": 300,
+   "register_status": {
+    "AtMostK|binding": 13,
+    "CellExclusion|binding": 5,
+    "Deliverable|binding": 357,
+    "Deliverable|withdrawn": 1,
+    "GroupCap|binding": 14,
+    "GroupCap|rejected": 22,
+    "GroupCap|superseded": 12,
+    "GroupCap|withdrawn": 2,
+    "IndivisibleBlock|binding": 31,
+    "IndivisibleBlock|withdrawn": 2,
+    "LinearAllocationConstraint|binding": 1,
+    "LinearAllocationConstraint|rejected": 4,
+    "MinConfirmedOutcomes|binding": 24,
+    "PlacementRequirement|binding": 57,
+    "PositiveNetValueRequired|binding": 37,
+    "PositiveNetValueRequired|rejected": 1,
+    "RolloutTarget|binding": 35,
+    "TestTerms|binding": 12,
+    "TestTerms|withdrawn": 1,
+    "UnitEconomics|binding": 47,
+    "UnitEconomics|rejected": 27
+   },
+   "non_binding_examples": {
+    "withdrawn": [
+     [
+      "case_113",
+      "TestTerms",
+      "withdrawn by the agent"
+     ],
+     [
+      "case_143",
+      "Deliverable",
+      "Request gives no test price, arms, days or start date to register TestTerms; proposed_test deliverable O3 covers the lat"
+     ],
+     [
+      "case_207",
+      "GroupCap",
+      "Correcting member scope_1395 for ad_132 in shared cap"
+     ],
+     [
+      "case_207",
+      "GroupCap",
+      "Correcting member scope_1395 for ad_132 in shared cap"
+     ],
+     [
+      "case_442",
+      "IndivisibleBlock",
+      "Standalone $60 options are rejected alternatives; bundle blocks O3/O4 are the booked indivisible options. Cannot registe"
+     ],
+     [
+      "case_442",
+      "IndivisibleBlock",
+      "Standalone $60 options are rejected alternatives; bundle blocks O3/O4 are the booked indivisible options. Cannot registe"
+     ]
+    ],
+    "rejected": [
+     [
+      "case_114",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_80 is the in-force ad limit of scope_372|ad_82 (max 80.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_119",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_82 is the in-force ad limit of scope_377|ad_55 (max 65.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_139",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_85 is the in-force ad limit of scope_386|ad_42 (max 80.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_172",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_88 is the in-force ad limit of scope_406|ad_76 (max 77.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_199",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ],
+     [
+      "case_243",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=42 does not appear in any span; quote the text that states 42 or correct value_per_outco"
+     ],
+     [
+      "case_245",
+      "UnitEconomics",
+      "parameter incentive_per_outcome_usd=0.75 does not appear in any span; quote the text that states 0.75 or correct incenti"
+     ],
+     [
+      "case_245",
+      "UnitEconomics",
+      "parameter incentive_per_outcome_usd=0.75 does not appear in any span; quote the text that states 0.75 or correct incenti"
+     ]
+    ],
+    "superseded": [
+     [
+      "case_143",
+      "GroupCap",
+      "superseded by O1 in family shared_cap_113_114"
+     ],
+     [
+      "case_207",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_case207"
+     ],
+     [
+      "case_207",
+      "GroupCap",
+      "superseded by O6 in family shared_cap_case207"
+     ],
+     [
+      "case_264",
+      "GroupCap",
+      "superseded by O2 in family shared-cap-ad24-ad25"
+     ],
+     [
+      "case_386",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_rollout"
+     ],
+     [
+      "case_392",
+      "GroupCap",
+      "superseded by O2 in family shared_cap"
+     ],
+     [
+      "case_401",
+      "GroupCap",
+      "superseded by O2 in family shared_cap_ad46_ad47"
+     ],
+     [
+      "case_416",
+      "GroupCap",
+      "superseded by O2 in family shared_cap"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "withdrawn": 6,
+    "rejected": 54,
+    "superseded": 12
+   },
+   "solve_status": {
+    "optimal": 299,
+    "feasible": 1
+   },
+   "solve_method": {
+    "greedy_exact": 271,
+    "cp_sat": 28,
+    "greedy_fill": 1
+   },
+   "proved": {
+    "greedy_exact|True": 271,
+    "cp_sat|True": 28,
+    "greedy_fill|False": 1
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 269,
+    "secondary_fails_limit": 41,
+    "placement_not_compliant": 39,
+    "scope_cap_zero": 27,
+    "no_objective_support": 13,
+    "min_confirmed_outcomes": 10,
+    "ad_limit_zero": 10,
+    "secondary_pending": 5,
+    "net_value_not_positive": 4,
+    "block_not_fundable": 2
+   },
+   "tool_errors": {
+    "inspect_media|MEDIA_UNAVAILABLE": 3,
+    "get_evidence|UNKNOWN_ID": 2,
+    "calc|MISSING_OPERAND": 1
+   },
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 50,
+    "PROSE_INTERNAL_LABEL": 28,
+    "COMPARISON_ARMS_WRONG": 20,
+    "DELIVERABLE_MISSING": 15,
+    "CITATION_UNKNOWN": 10,
+    "OUTPUT_CONTRACT": 9,
+    "OBL_BLOCK": 2,
+    "UNREPRESENTED_NOT_SATISFIED": 1
+   }
+  },
+  "int-p41-1-s": {
+   "cases": 37,
+   "register_status": {
+    "CellExclusion|binding": 3,
+    "Deliverable|binding": 54,
+    "GroupCap|binding": 1,
+    "GroupCap|rejected": 4,
+    "PlacementRequirement|binding": 1,
+    "PositiveNetValueRequired|binding": 1,
+    "RolloutTarget|binding": 10,
+    "TestTerms|binding": 2,
+    "UnitEconomics|binding": 2
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_16",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_05 is the in-force ad limit of scope_93|ad_69 (max 30.0); solve_allocation and submit_plan "
+     ],
+     [
+      "case_26",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_06 is the in-force ad limit of scope_70|ad_120 (max 25.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_35",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_08 is the in-force ad limit of scope_126|ad_76 (max 50.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_637",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_70 is the in-force ad limit of scope_328|ad_139 (max 120.0); solve_allocation and submit_pl"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 4
+   },
+   "solve_status": {
+    "optimal": 36
+   },
+   "solve_method": {
+    "greedy_exact": 36
+   },
+   "proved": {
+    "greedy_exact|True": 36
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 246,
+    "secondary_fails_limit": 78,
+    "secondary_pending": 55,
+    "scope_cap_zero": 34,
+    "ad_limit_zero": 4
+   },
+   "tool_errors": {},
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 2,
+    "PROSE_INTERNAL_LABEL": 1,
+    "OUTPUT_CONTRACT": 1
+   }
+  },
+  "int-p41-2-s": {
+   "cases": 37,
+   "register_status": {
+    "AtMostK|binding": 1,
+    "CellExclusion|binding": 4,
+    "Deliverable|binding": 53,
+    "GroupCap|binding": 1,
+    "GroupCap|rejected": 5,
+    "LinearAllocationConstraint|binding": 1,
+    "PlacementRequirement|binding": 1,
+    "PositiveNetValueRequired|binding": 2,
+    "PositiveNetValueRequired|rejected": 1,
+    "RolloutTarget|binding": 11,
+    "RolloutTarget|withdrawn": 1,
+    "TestTerms|binding": 2,
+    "UnitEconomics|binding": 2,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "withdrawn": [
+     [
+      "case_07",
+      "RolloutTarget",
+      "Correct booked cells to the two funded cells; ad_30 shares scope_92 cap with cheaper ad_31 and is not booked"
+     ]
+    ],
+    "rejected": [
+     [
+      "case_12",
+      "UnitEconomics",
+      "spans[1]: span source 'case_12' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible a"
+     ],
+     [
+      "case_12",
+      "PositiveNetValueRequired",
+      "spans[1]: span source 'case_12' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible a"
+     ],
+     [
+      "case_16",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_05 is the in-force ad limit of scope_93|ad_69 (max 30.0); solve_allocation and submit_plan "
+     ],
+     [
+      "case_26",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_06 is the in-force ad limit of scope_70|ad_120 (max 25.0); solve_allocation and submit_plan"
+     ],
+     [
+      "case_34",
+      "GroupCap",
+      "parameter cap_usd=0 does not appear in any span; quote the text that states 0 or correct cap_usd"
+     ],
+     [
+      "case_35",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_07 is the in-force ad limit of scope_126|ad_75 (max 0.0); solve_allocation and submit_plan "
+     ],
+     [
+      "case_35",
+      "GroupCap",
+      "REDUNDANT_AD_LIMIT: ad-limit_08 is the in-force ad limit of scope_126|ad_76 (max 50.0); solve_allocation and submit_plan"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "withdrawn": 1,
+    "rejected": 7
+   },
+   "solve_status": {
+    "optimal": 37
+   },
+   "solve_method": {
+    "cp_sat": 2,
+    "greedy_exact": 35
+   },
+   "proved": {
+    "cp_sat|True": 2,
+    "greedy_exact|True": 35
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 256,
+    "secondary_fails_limit": 78,
+    "secondary_pending": 55,
+    "scope_cap_zero": 37,
+    "ad_limit_zero": 4
+   },
+   "tool_errors": {
+    "inspect_media|MEDIA_UNAVAILABLE": 1
+   },
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 5,
+    "DELIVERABLE_MISSING": 2,
+    "CITATION_UNKNOWN": 1,
+    "COMPARISON_ARMS_WRONG": 1,
+    "PROSE_INTERNAL_LABEL": 1,
+    "OUTPUT_CONTRACT": 1
+   }
+  },
+  "cmp-p41-1": {
+   "cases": 30,
+   "register_status": {
+    "AtMostK|binding": 2,
+    "CellExclusion|binding": 3,
+    "Deliverable|binding": 93,
+    "PlacementRequirement|binding": 37,
+    "PositiveNetValueRequired|binding": 3,
+    "PositiveNetValueRequired|rejected": 1,
+    "UnitEconomics|binding": 3,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "spans[0]: span source 'case_451' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ],
+     [
+      "case_451",
+      "PositiveNetValueRequired",
+      "spans[0]: span source 'case_451' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 2
+   },
+   "solve_status": {
+    "optimal": 29,
+    "feasible": 1
+   },
+   "solve_method": {
+    "cp_sat": 2,
+    "greedy_exact": 27,
+    "greedy_fill": 1
+   },
+   "proved": {
+    "cp_sat|True": 2,
+    "greedy_exact|True": 27,
+    "greedy_fill|False": 1
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "placement_not_compliant": 27,
+    "scope_ineligible": 26
+   },
+   "tool_errors": {
+    "register_obligations|INVALID_ARGUMENTS": 1
+   },
+   "submit_violations": {
+    "COMPARISON_ARMS_WRONG": 11,
+    "PROSE_NUMBER_UNBOUND": 11,
+    "PROSE_INTERNAL_LABEL": 6,
+    "DELIVERABLE_MISSING": 1
+   }
+  },
+  "cmp-p41-2": {
+   "cases": 30,
+   "register_status": {
+    "AtMostK|binding": 2,
+    "CellExclusion|binding": 4,
+    "Deliverable|binding": 97,
+    "PlacementRequirement|binding": 37,
+    "PositiveNetValueRequired|binding": 3,
+    "RolloutTarget|binding": 1,
+    "UnitEconomics|binding": 3,
+    "UnitEconomics|rejected": 3
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_407",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ],
+     [
+      "case_451",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ],
+     [
+      "case_610",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=42 does not appear in any span; quote the text that states 42 or correct value_per_outco"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 3
+   },
+   "solve_status": {
+    "optimal": 31
+   },
+   "solve_method": {
+    "cp_sat": 2,
+    "greedy_exact": 29
+   },
+   "proved": {
+    "cp_sat|True": 2,
+    "greedy_exact|True": 29
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "placement_not_compliant": 31,
+    "scope_ineligible": 31
+   },
+   "tool_errors": {
+    "inspect_media|IMAGE_BUDGET": 1
+   },
+   "submit_violations": {
+    "PROSE_INTERNAL_LABEL": 13,
+    "COMPARISON_ARMS_WRONG": 8,
+    "PROSE_NUMBER_UNBOUND": 7,
+    "COVERAGE_INCOMPLETE": 1
+   }
+  },
+  "cmp-p41-3": {
+   "cases": 30,
+   "register_status": {
+    "AtMostK|binding": 1,
+    "CellExclusion|binding": 1,
+    "Deliverable|binding": 97,
+    "PlacementRequirement|binding": 37,
+    "PlacementRequirement|withdrawn": 1,
+    "PositiveNetValueRequired|binding": 3,
+    "PositiveNetValueRequired|rejected": 1,
+    "UnitEconomics|binding": 3,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_407",
+      "UnitEconomics",
+      "spans[0]: span source 'case_407' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ],
+     [
+      "case_407",
+      "PositiveNetValueRequired",
+      "spans[0]: span source 'case_407' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ]
+    ],
+    "withdrawn": [
+     [
+      "case_536",
+      "PlacementRequirement",
+      "withdrawn by the agent"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 2,
+    "withdrawn": 1
+   },
+   "solve_status": {
+    "optimal": 33,
+    "feasible": 1
+   },
+   "solve_method": {
+    "cp_sat": 1,
+    "greedy_exact": 32,
+    "greedy_fill": 1
+   },
+   "proved": {
+    "cp_sat|True": 1,
+    "greedy_exact|True": 32,
+    "greedy_fill|False": 1
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "placement_not_compliant": 36,
+    "scope_ineligible": 36
+   },
+   "tool_errors": {},
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 10,
+    "COMPARISON_ARMS_WRONG": 7,
+    "PROSE_INTERNAL_LABEL": 3
+   }
+  },
+  "int-rep581-1": {
+   "cases": 2,
+   "register_status": {
+    "Deliverable|binding": 6,
+    "PlacementRequirement|binding": 2,
+    "PositiveNetValueRequired|binding": 1,
+    "UnitEconomics|binding": 1,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 1
+   },
+   "solve_status": {
+    "optimal": 2
+   },
+   "solve_method": {
+    "greedy_exact": 2
+   },
+   "proved": {
+    "greedy_exact|True": 2
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "placement_not_compliant": 2,
+    "scope_ineligible": 2
+   },
+   "tool_errors": {},
+   "submit_violations": {}
+  },
+  "int-rep581-2": {
+   "cases": 2,
+   "register_status": {
+    "Deliverable|binding": 5,
+    "PlacementRequirement|binding": 2,
+    "PositiveNetValueRequired|binding": 1,
+    "UnitEconomics|binding": 1,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 1
+   },
+   "solve_status": {
+    "optimal": 2
+   },
+   "solve_method": {
+    "greedy_exact": 2
+   },
+   "proved": {
+    "greedy_exact|True": 2
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 2,
+    "placement_not_compliant": 1
+   },
+   "tool_errors": {},
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 2
+   }
+  },
+  "int-rep581-3": {
+   "cases": 2,
+   "register_status": {
+    "Deliverable|binding": 4,
+    "PlacementRequirement|binding": 2,
+    "UnitEconomics|binding": 1,
+    "UnitEconomics|rejected": 3
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ],
+     [
+      "case_451",
+      "UnitEconomics",
+      "spans[1]: span source 'case_451' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ],
+     [
+      "case_451",
+      "UnitEconomics",
+      "spans[0]: text 'outcome_value_usd $26' does not equal the value of request.outcome_value_usd"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 3
+   },
+   "solve_status": {
+    "optimal": 2
+   },
+   "solve_method": {
+    "greedy_exact": 2
+   },
+   "proved": {
+    "greedy_exact|True": 2
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "placement_not_compliant": 1,
+    "scope_ineligible": 1
+   },
+   "tool_errors": {},
+   "submit_violations": {
+    "PROSE_INTERNAL_LABEL": 1
+   }
+  },
+  "int-rep581-4": {
+   "cases": 2,
+   "register_status": {
+    "Deliverable|binding": 7,
+    "PlacementRequirement|binding": 2,
+    "PositiveNetValueRequired|binding": 1,
+    "PositiveNetValueRequired|rejected": 1,
+    "UnitEconomics|binding": 1,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "spans[0]: span source 'case_451' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ],
+     [
+      "case_451",
+      "PositiveNetValueRequired",
+      "spans[0]: span source 'case_451' is not 'request.question', 'brief', 'request.<field>', a visible limit id or a visible "
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 2
+   },
+   "solve_status": {
+    "optimal": 2
+   },
+   "solve_method": {
+    "greedy_exact": 2
+   },
+   "proved": {
+    "greedy_exact|True": 2
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 1
+   },
+   "tool_errors": {
+    "inspect_media|IMAGE_BUDGET": 2
+   },
+   "submit_violations": {
+    "PROSE_INTERNAL_LABEL": 3
+   }
+  },
+  "int-rep581-5": {
+   "cases": 2,
+   "register_status": {
+    "Deliverable|binding": 4,
+    "PlacementRequirement|binding": 2,
+    "PositiveNetValueRequired|binding": 1,
+    "UnitEconomics|binding": 1,
+    "UnitEconomics|rejected": 1
+   },
+   "non_binding_examples": {
+    "rejected": [
+     [
+      "case_451",
+      "UnitEconomics",
+      "parameter value_per_outcome_usd=26 does not appear in any span; quote the text that states 26 or correct value_per_outco"
+     ]
+    ]
+   },
+   "non_binding_counts": {
+    "rejected": 1
+   },
+   "solve_status": {
+    "optimal": 2
+   },
+   "solve_method": {
+    "greedy_exact": 2
+   },
+   "proved": {
+    "greedy_exact|True": 2
+   },
+   "infeasible_cases": [],
+   "cp_sat_unproved_cases": [],
+   "excluded_reasons": {
+    "scope_ineligible": 2,
+    "placement_not_compliant": 1
+   },
+   "tool_errors": {
+    "inspect_media|IMAGE_BUDGET": 1
+   },
+   "submit_violations": {
+    "PROSE_NUMBER_UNBOUND": 1,
+    "PROSE_INTERNAL_LABEL": 1
+   }
+  }
+ },
+ "holdout_skipped": 0
+}

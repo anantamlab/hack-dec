@@ -131,6 +131,10 @@ async def probe(settings: Settings, image_path: str | None = None, transport=Non
                                           f"output={tot['output_tokens']} reasoning={tot['reasoning_tokens']} "
                                           f"image={tot['image_tokens']} cost_usd={tot['cost_usd']:.6f}"}
 
+    if not settings.advisor.enabled:  # off by default: nothing to probe
+        return {"ok": all(v["ok"] for v in caps.values()), "provider": settings.primary.provider,
+                "model": settings.primary.model, "capabilities": caps, "advisor": "disabled",
+                "usage": meter.to_json()}
     from orchestrate.advisor.scaledown import Advisor  # local import: advisor is optional
     adv = Advisor(settings.advisor, meter, transport=transport)
     try:

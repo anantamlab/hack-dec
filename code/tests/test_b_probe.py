@@ -50,11 +50,15 @@ def test_probe_offline_all_pass(tmp_path, monkeypatch):
     monkeypatch.setenv("SCALEDOWN_API_KEY", "y")
     img = tmp_path / "i.jpg"
     img.write_bytes(b"\xff\xd8fake")
-    r = asyncio.run(probe(Settings(), image_path=str(img), transport=httpx.MockTransport(handler)))
+    on = Settings().model_copy(update={"advisor": Settings().advisor.model_copy(update={"enabled": True})})
+    r = asyncio.run(probe(on, image_path=str(img), transport=httpx.MockTransport(handler)))
     assert r["ok"], {k: v["detail"] for k, v in r["capabilities"].items() if not v["ok"]}
     assert set(r["capabilities"]) == {"text", "image_input", "parallel_tool_calls", "tool_error_round_trip",
                                       "strict_schema", "truncation", "usage_accounting",
                                       "scaledown_decisions", "scaledown_toolcall"}
+    reset_breakers()
+    off = asyncio.run(probe(Settings(), image_path=str(img), transport=httpx.MockTransport(handler)))
+    assert off["ok"] and off["advisor"] == "disabled" and not any(k.startswith("scaledown") for k in off["capabilities"])
     text = json.dumps(r)
     assert '"x"' not in text and "Bearer" not in text
 

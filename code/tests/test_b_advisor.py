@@ -31,7 +31,7 @@ def toolcall_reply(name="get_brief", args='{"campaign_id":"campaign_03"}'):
 
 
 def make(handler, cache=None, timeout=1.0, meter=None, **kw):
-    s = AdvisorSettings(timeout_s=timeout, **kw)
+    s = AdvisorSettings(enabled=True, timeout_s=timeout, **kw)
     return Advisor(s, meter or UsageMeter(), cache, api_key="k", transport=httpx.MockTransport(handler))
 
 
@@ -73,7 +73,7 @@ def test_timeout_fails_open():
             return await slow(request)
 
     meter = UsageMeter()
-    adv = Advisor(AdvisorSettings(timeout_s=0.2), meter, api_key="k", transport=SlowTransport())
+    adv = Advisor(AdvisorSettings(enabled=True, timeout_s=0.2), meter, api_key="k", transport=SlowTransport())
     out = asyncio.run(adv.advise("c", TEXT, TOOLS))
     assert out["facets"] == {} and out["suggested_tool"] is None and "timeout" in out["error"]
     assert meter.totals()["errors"] == 4  # 3 decision batches + toolcall
@@ -126,7 +126,7 @@ def test_disabled_and_missing_key():
     s = AdvisorSettings(enabled=False)
     out = asyncio.run(Advisor(s, UsageMeter(), api_key="k").advise("c", TEXT, TOOLS))
     assert out["facets"] == {} and out["error"] == "advisor disabled"
-    out = asyncio.run(Advisor(AdvisorSettings(api_key_env="NO_SUCH_ENV_X"), UsageMeter()).advise("c", TEXT, TOOLS))
+    out = asyncio.run(Advisor(AdvisorSettings(enabled=True, api_key_env="NO_SUCH_ENV_X"), UsageMeter()).advise("c", TEXT, TOOLS))
     assert "key missing" in out["error"]
 
 
@@ -151,7 +151,7 @@ def test_deadline_keeps_batches_that_answered():
             return httpx.Response(200, json=decisions_reply())
 
     meter = UsageMeter()
-    adv = Advisor(AdvisorSettings(timeout_s=5, deadline_s=0.3), meter, api_key="k", transport=Transport())
+    adv = Advisor(AdvisorSettings(enabled=True, timeout_s=5, deadline_s=0.3), meter, api_key="k", transport=Transport())
     out = asyncio.run(adv.advise("c", TEXT, []))
     assert set(out["facets"]) == set(FACETS) - {"net_value"} and "deadline" in out["error"]
     assert out["latency_s"] < 0.9 and meter.totals()["errors"] == 1
@@ -189,3 +189,13 @@ def test_enabled_switch_builds_or_skips_advisor(tmp_path, enabled):
     assert (advisor is not None) is enabled
     if enabled:
         assert advisor.cache is not None and (tmp_path / "advisor_cache").is_dir()
+
+
+def test_advisor_is_off_by_default_and_in_the_example_config():
+    """Owner decision (Phase 5): ScaleDown is off by default; `[advisor] enabled = true` turns it on."""
+    import tomllib
+    from orchestrate.config import CODE_DIR, Settings
+    assert Settings().advisor.enabled is False
+    example = tomllib.loads((CODE_DIR / "config.example.toml").read_text(encoding="utf-8"))
+    assert example["advisor"]["enabled"] is False
+    assert AdvisorSettings(enabled=True).enabled is True

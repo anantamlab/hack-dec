@@ -27,19 +27,38 @@ from orchestrate.contracts.verdict import CaseEvaluation, Violation
 
 from . import codes
 from .data import ID_PATTERN, CellView, DatasetView, frac, id_num, read_requests
+from .oracle_v2.evidence import is_dashboard_export
 
 JSON_COLUMNS = [
     "allocations_json", "decision_metrics_json", "creative_recommendations_json",
     "comparisons_json", "evidence_refs_json",
 ]
 STATUSES = {"confirmed", "pending", "unavailable", "partial_window", "projected"}
-DEFAULT_HARNESS_VERSION = 2
+# Harness versions are strings ("2.1" is not an int; a float would print 2 as 2.0). "1" = tag harness-v1,
+# "2" = tag harness-v2, "2.1" = v2 + settled outcome counts (an operational dashboard export row is not
+# the current count when a visible settled row exists; rule shared with oracle_v2.evidence).
+HARNESS_VERSIONS = ("1", "2", "2.1")
+DEFAULT_HARNESS_VERSION = "2.1"
 VALUE_TOL = Fraction(1, 200) + Fraction(1, 10**9)  # any correct half-up/half-even 2-dp display
 
 
 # --------------------------------------------------------------------------------------------
 # small helpers
 # --------------------------------------------------------------------------------------------
+def harness_version_str(version: Any) -> str:
+    """Canonical version string; accepts 1, 2, "1", "2", "2.1" (and 2.1). Raises ValueError otherwise."""
+    v = str(version)
+    if v not in HARNESS_VERSIONS:
+        raise ValueError(f"harness_version must be one of {', '.join(HARNESS_VERSIONS)}, not {version!r}")
+    return v
+
+
+def harness_version_label(version: Any) -> int | str:
+    """Value written to metrics/meta: 1 and 2 stay ints (as in the harness-v1/v2 tags), 2.1 is "2.1"."""
+    v = harness_version_str(version)
+    return int(v) if v in ("1", "2") else v
+
+
 class Collector:
     def __init__(self) -> None:
         self.failures: list[Violation] = []
@@ -180,8 +199,10 @@ def projection_floor(price: Fraction, hist_spend: Fraction, hist_outcomes: int) 
 class CaseFacts:
     """Everything about one case that checks, the oracle and probes need."""
 
-    def __init__(self, view: DatasetView, request: dict, obligations: list[dict] | None = None):
+    def __init__(self, view: DatasetView, request: dict, obligations: list[dict] | None = None,
+                 settled: bool = False):
         self.view = view
+        self.settled = settled  # harness-v2.1: current outcome count skips dashboard exports (data.settled_first)
         self.request = request
         self.obligations = list(obligations or [])
         self.case_id = request["case_id"]
@@ -197,7 +218,7 @@ class CaseFacts:
     def cell(self, scope_id: str, ad_id: str) -> CellView:
         key = (scope_id, ad_id)
         if key not in self._cell_cache:
-            self._cell_cache[key] = self.view.cell(self.request, scope_id, ad_id)
+            self._cell_cache[key] = self.view.cell(self.request, scope_id, ad_id, settled=self.settled)
         return self._cell_cache[key]
 
     def obligations_of(self, kind: str) -> list[dict]:
@@ -795,8 +816,14 @@ def _citation_checks(facts: CaseFacts, plan: dict, parsed: dict, col: Collector,
         if sid in view.outcomes or sid in view.secondaries:
             row = view.outcomes.get(sid) or view.secondaries.get(sid)
             if sid in view.outcomes:
-                cur, _ = view.current_outcome(row["delivery_id"], row["event"], as_of) if row["stage"] == "outcome" \
-                    else view.current([r for r in view.outcomes_of[row["delivery_id"]] if r["event"] == row["event"]], as_of)
+                # an outcome-stage row competes with outcome-stage rows; a funnel row with every stage
+                same = [r for r in view.outcomes_of[row["delivery_id"]] if r["event"] == row["event"]
+                        and (row["stage"] != "outcome" or r["stage"] == "outcome")]
+                if facts.settled:
+                    # harness-v2.1: a dashboard export and a settled count do not supersede each other
+                    # (a cited dashboard count is METRIC_SOURCE_DASHBOARD / METRIC_VALUE, not this check)
+                    same = [r for r in same if is_dashboard_export(r) == is_dashboard_export(row)]
+                cur, _ = view.current(same, as_of)
             else:
                 cur, _ = view.current_secondary(row["delivery_id"], row["metric"], as_of)
             if cur is not None and cur["report_id"] != sid:
@@ -904,13 +931,14 @@ def _oracle_checks(facts: CaseFacts, plan: dict, col: Collector, metrics: dict) 
 def evaluate_case(view: DatasetView, request: dict, row: dict | None, *, obligations: list[dict] | None = None,
                   trace_ids: set[str] | None = None, run_dir_given: bool = False,
                   requests_by_id: dict | None = None, reference_row: dict | None = None,
-                  oracle: bool = True, harness_version: int = 1, v2ctx: Any = None) -> CaseEvaluation:
+                  oracle: bool = True, harness_version: int | str = 1, v2ctx: Any = None) -> CaseEvaluation:
     cid = request["case_id"]
+    hv = harness_version_str(harness_version)
     if row is None:
         return CaseEvaluation(case_id=cid, verdict="missing", mechanical_failures=[
             Violation(code="CASE_MISSING", severity="hard", message=f"no output row for {cid}")])
     col = Collector()
-    facts = CaseFacts(view, request, obligations)
+    facts = CaseFacts(view, request, obligations, settled=hv == "2.1")
     parsed = _check_contract(row, col)
     plan = _allocations(facts, row, parsed, col)
     _obligation_checks(facts, plan, parsed, col)
@@ -924,14 +952,16 @@ def evaluate_case(view: DatasetView, request: dict, row: dict | None, *, obligat
             col.fail("LEAK_TRACE", f"trace holds {len(leaked)} ids of rows after as_of", "trace", evidence=leaked[:20])
     elif run_dir_given:
         col.warn("TRACE_MISSING", "no trace file for this case", "trace")
-    if harness_version == 1:
+    if hv == "1":
         if oracle and parsed.get("allocations_json") is not None:
             _oracle_checks(facts, plan, col, metrics)
     elif oracle:
         from .v2 import apply_v2
 
-        metrics["harness_version"] = 2
+        metrics["harness_version"] = harness_version_label(hv)
         apply_v2(v2ctx, request, row, col, metrics)
+    elif hv == "2.1":  # without the oracle as well (versions 1 and 2 keep their tagged output)
+        metrics["harness_version"] = harness_version_label(hv)
     if reference_row is not None:
         try:
             ref_plan = {cell_key(a): to_frac(a["allocation_usd"])
@@ -957,16 +987,16 @@ def read_output(path: Path) -> tuple[list[str], list[dict], bool]:
 def evaluate_rows(dataset_root: Path, requests_csv: Path, output_csv: Path, run_dir: Path | None = None, *,
                   obligations: dict[str, list[dict]] | None = None, reference_csv: Path | None = None,
                   oracle: bool = True, view: DatasetView | None = None,
-                  harness_version: int = DEFAULT_HARNESS_VERSION) -> list[CaseEvaluation]:
+                  harness_version: int | str = DEFAULT_HARNESS_VERSION) -> list[CaseEvaluation]:
     """One CaseEvaluation per request row (in request order), plus one per unknown output row.
 
     harness_version 1 reproduces the tag `harness-v1` verdicts; 2 adds the request-aware checks of
-    evaluation/v2.py (holdout annotations only from env AUDIT_SEALED_DIR)."""
-    if harness_version not in (1, 2):
-        raise ValueError(f"harness_version must be 1 or 2, not {harness_version}")
+    evaluation/v2.py (holdout annotations only from env AUDIT_SEALED_DIR) and reproduces `harness-v2`;
+    "2.1" is 2 with settled outcome counts (data.DatasetView.settled_first)."""
+    harness_version = harness_version_str(harness_version)
     view = view or DatasetView(Path(dataset_root))
     v2ctx = None
-    if harness_version == 2 and oracle:
+    if harness_version != "1" and oracle:
         from .v2 import V2Context
 
         v2ctx = V2Context(Path(dataset_root))
@@ -1055,9 +1085,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--usage-report", type=Path, default=None, help="write usage_report.md here (needs --run-dir)")
     ap.add_argument("--json", type=Path, default=None, help="write the CaseEvaluation list as JSON here")
     ap.add_argument("--no-oracle", action="store_true")
-    ap.add_argument("--harness-version", type=int, choices=(1, 2),
-                    default=int(os.environ.get("EVAL_HARNESS_VERSION") or DEFAULT_HARNESS_VERSION),
-                    help="1 = tag harness-v1 (structural); 2 = request-aware (default)")
+    ap.add_argument("--harness-version", choices=HARNESS_VERSIONS,
+                    default=os.environ.get("EVAL_HARNESS_VERSION") or DEFAULT_HARNESS_VERSION,
+                    help="1 = tag harness-v1 (structural); 2 = tag harness-v2 (request-aware); "
+                         "2.1 = v2 with settled outcome counts (default)")
     ap.add_argument("--semantic", default=None,
                     help="run the model-graded rubric: 'all' or comma-separated case ids (needs SUBQ_API_KEY "
                          "or ORCH_ENV_FILE)")
@@ -1080,7 +1111,7 @@ def main(argv: list[str] | None = None) -> int:
                                    semantic.SemanticClient(key=key), ids)
     if a.json:
         a.json.write_text(json.dumps([r.model_dump(mode="json") for r in results], indent=1), encoding="utf-8")
-    meta = {"harness_version": a.harness_version, "requests": str(a.requests), "output_csv": str(a.output_csv), "dataset": str(dataset),
+    meta = {"harness_version": harness_version_label(a.harness_version), "requests": str(a.requests), "output_csv": str(a.output_csv), "dataset": str(dataset),
             "run_dir": str(a.run_dir) if a.run_dir else None}
     if a.report:
         write_evaluation_md(results, a.report, meta)

@@ -32,6 +32,6 @@ Removing them makes the install smaller and the manifest true. A later track can
 | Service | Use | Key (environment variable name only) |
 | --- | --- | --- |
 | Primary LLM (OpenAI-compatible) | owns every decision | `SUBQ_API_KEY` (SubQ), `MUSE_API_KEY` (Meta Muse Ember), `TOKENROUTER_API_KEY` (TokenRouter) |
-| ScaleDown | advisory facets and one tool suggestion per case; fails open | `SCALEDOWN_API_KEY` |
+| ScaleDown | advisory facets per case; off by default (`[advisor] enabled = true` turns it on); fails open | `SCALEDOWN_API_KEY` |
 
 Keys are read from the environment or from a KEY=VALUE file named by `ORCH_ENV_FILE`. They are never written to configs, traces, caches or outputs.

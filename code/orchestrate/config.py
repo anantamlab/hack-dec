@@ -41,7 +41,9 @@ class Primary(_S):
 
 
 class Advisor(_S):
-    enabled: bool = True
+    # Off by default (owner decision, Phase 5): two ablations showed no effect above noise. The integration
+    # stays configurable: `[advisor] enabled = true` turns it on.
+    enabled: bool = False
     base_url: str = "https://api.scaledown.ai"
     api_key_env: str = "SCALEDOWN_API_KEY"
     timeout_s: float = 20

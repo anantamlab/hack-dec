@@ -1,0 +1,1363 @@
+{
+ "dev_cases": [
+  "case_103",
+  "case_158",
+  "case_169",
+  "case_323",
+  "case_36",
+  "case_41",
+  "case_46",
+  "case_47",
+  "case_50",
+  "case_518",
+  "case_54",
+  "case_71",
+  "case_82",
+  "case_88",
+  "case_91"
+ ],
+ "versions": {
+  "1": {
+   "case_01": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_02": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_03": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_04": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_05": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_06": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_07": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_08": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_09": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_10": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_103": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "OBJECTIVE_GAP",
+      "allocations",
+      "structural oracle finds a better legal plan (text clauses may lower it)",
+      "9.8859",
+      "8.2129"
+     ],
+     [
+      "UNALLOCATED_WITH_HEADROOM",
+      "unallocated_budget_usd",
+      "the oracle spends more under structural rules",
+      "130",
+      "108"
+     ]
+    ]
+   },
+   "case_11": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_12": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_13": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_14": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_15": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_158": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_16": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_169": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_17": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_18": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_19": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_20": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_21": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_22": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_23": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_24": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_25": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_26": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_27": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_28": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_29": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_30": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_31": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_32": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_323": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CITATION_SUPERSEDED",
+      "evidence_refs[3]",
+      "outcome-report_2200 is superseded by outcome-report_5211",
+      null,
+      null
+     ],
+     [
+      "CITATION_SUPERSEDED",
+      "evidence_refs[5]",
+      "outcome-report_2197 is superseded by outcome-report_5211",
+      null,
+      null
+     ],
+     [
+      "OBJECTIVE_GAP",
+      "allocations",
+      "structural oracle finds a better legal plan (text clauses may lower it)",
+      "28.9725",
+      "18.242"
+     ]
+    ]
+   },
+   "case_33": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_34": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_35": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_36": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_41": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_46": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_47": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_50": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_518": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[2]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_54": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "OBJECTIVE_GAP",
+      "allocations",
+      "structural oracle finds a better legal plan (text clauses may lower it)",
+      "14.2373",
+      "11.1487"
+     ],
+     [
+      "UNALLOCATED_WITH_HEADROOM",
+      "unallocated_budget_usd",
+      "the oracle spends more under structural rules",
+      "160",
+      "150"
+     ]
+    ]
+   },
+   "case_636": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_637": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_71": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "OBJECTIVE_GAP",
+      "allocations",
+      "structural oracle finds a better legal plan (text clauses may lower it)",
+      "15.0938",
+      "11.1563"
+     ]
+    ]
+   },
+   "case_82": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "OBJECTIVE_GAP",
+      "allocations",
+      "structural oracle finds a better legal plan (text clauses may lower it)",
+      "20.6406",
+      "18.7999"
+     ],
+     [
+      "UNALLOCATED_WITH_HEADROOM",
+      "unallocated_budget_usd",
+      "the oracle spends more under structural rules",
+      "125",
+      "110"
+     ]
+    ]
+   },
+   "case_88": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_91": {
+    "verdict": "pass",
+    "violations": []
+   }
+  },
+  "2": {
+   "case_01": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_02": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_03": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_04": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_05": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_06": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_07": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_08": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_09": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_10": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_103": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "5 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_11": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_12": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_13": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_14": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_15": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_158": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "FORECAST_STATUS_CONFIRMED",
+      "decision_metrics_json",
+      "2 projected value(s) labelled confirmed",
+      null,
+      null
+     ],
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "4 internal value label(s) in client text",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_16": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_169": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "BREAKDOWN_NO_DIMENSION",
+      "rationale",
+      "breakdown answer names no delivery dimension that differs between scopes",
+      "region/device/os",
+      null
+     ],
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "6 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_17": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_18": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_19": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_20": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_21": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_22": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_23": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_24": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_25": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_26": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_27": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_28": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_29": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_30": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_31": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_32": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_323": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CITATION_SUPERSEDED",
+      "evidence_refs[3]",
+      "outcome-report_2200 is superseded by outcome-report_5211",
+      null,
+      null
+     ],
+     [
+      "CITATION_SUPERSEDED",
+      "evidence_refs[5]",
+      "outcome-report_2197 is superseded by outcome-report_5211",
+      null,
+      null
+     ],
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "6 internal value label(s) in client text",
+      null,
+      null
+     ],
+     [
+      "METRIC_SOURCE_DASHBOARD",
+      "decision_metrics_json",
+      "qualifying_outcomes taken from an operational dashboard export; a settled count exists",
+      "13",
+      "27"
+     ]
+    ]
+   },
+   "case_33": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_34": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_35": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_36": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "FORECAST_STATUS_CONFIRMED",
+      "decision_metrics_json",
+      "2 projected value(s) labelled confirmed",
+      null,
+      null
+     ],
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "8 internal value label(s) in client text",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_41": {
+    "verdict": "pass",
+    "violations": []
+   },
+   "case_46": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "8 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_47": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "13 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_50": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "8 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_518": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "FORECAST_STATUS_CONFIRMED",
+      "decision_metrics_json",
+      "2 projected value(s) labelled confirmed",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[0]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[1]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ],
+     [
+      "METRIC_UNVERIFIED",
+      "decision_metrics[2]",
+      "primary value not recomputable (no unit value)",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_54": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "1 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_636": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_637": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "CSV_LINE_ENDINGS",
+      "file",
+      "CRLF line endings",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_71": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "3 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_82": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "1 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_88": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "7 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   },
+   "case_91": {
+    "verdict": "pass_with_warnings",
+    "violations": [
+     [
+      "INTERNAL_LABEL_IN_TEXT",
+      "rationale",
+      "6 internal value label(s) in client text",
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -18,7 +18,7 @@ price_cached_input_per_m = 0.01
 price_output_per_m = 0.50
 
 [advisor]                  # ScaleDown: intent facets, hints only, fails open
-enabled = true
+enabled = false            # off by default (no measured effect); set true to use it
 base_url = "https://api.scaledown.ai"
 api_key_env = "SCALEDOWN_API_KEY"
 timeout_s = 20

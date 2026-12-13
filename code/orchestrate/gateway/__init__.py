@@ -121,14 +121,30 @@ def canonical_digest(payload: Any) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+DASHBOARD_PREFIX = "Operational dashboard export"  # same rule as code/evaluation/oracle_v2/evidence.py
+
+
+def _is_dashboard(r: dict) -> bool:
+    return (r.get("measurement_definition") or "").startswith(DASHBOARD_PREFIX)
+
+
 def _snapshot_roles(rows: list[dict], key_fields: tuple[str, ...], value_fields: tuple[str, ...]) -> dict[str, str]:
     """Role per report_id: latest `reported_on` per key is current; earlier is superseded; several rows
-    on the latest date with different values are all contested. Never ordered by report_id."""
+    on the latest date with different values are all contested. Never ordered by report_id.
+
+    An "Operational dashboard export" row (rolling count with duplicates and pending checks) is not a settled
+    count: when the key also has a settled row, the dashboard rows are superseded and the roles come from the
+    settled rows only (the oracle and harness-v2.1 use the same rule). A key with dashboard rows only keeps
+    the plain rule."""
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
         groups[tuple(r[k] for k in key_fields)].append(r)
     roles: dict[str, str] = {}
     for grp in groups.values():
+        settled = [r for r in grp if not _is_dashboard(r)]
+        if settled and len(settled) < len(grp):
+            roles.update({r["report_id"]: "superseded" for r in grp if _is_dashboard(r)})
+            grp = settled
         last = max(r["reported_on"] for r in grp)
         latest = [r for r in grp if r["reported_on"] == last]
         distinct = {tuple(r[v] for v in value_fields) for r in latest}

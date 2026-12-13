@@ -15,6 +15,8 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from .oracle_v2.evidence import is_dashboard_export
+
 TABLES = {
     "ab_tests": "ab_tests",
     "ad_limits": "ad_limits",
@@ -243,9 +245,19 @@ class DatasetView:
         vals = {tuple((k, r[k]) for k in ("count", "numerator", "denominator") if k in r) for r in same}
         return same[-1], len(vals) > 1
 
-    def current_outcome(self, delivery_id: str, event: str, as_of: str) -> tuple[dict | None, bool]:
+    @staticmethod
+    def settled_first(rows: list[dict], as_of: str) -> list[dict]:
+        """harness-v2.1 rule (same predicate as the oracle, oracle_v2.evidence): an operational
+        dashboard export row is not the current count when a visible settled row is in `rows`."""
+        if any(r["reported_on"] <= as_of and not is_dashboard_export(r) for r in rows):
+            return [r for r in rows if not is_dashboard_export(r)]
+        return rows
+
+    def current_outcome(self, delivery_id: str, event: str, as_of: str,
+                        settled: bool = False) -> tuple[dict | None, bool]:
+        """settled=False: newest visible row (harness v1/v2); True: harness-v2.1 settled_first rule."""
         rows = [r for r in self.outcomes_of.get(delivery_id, []) if r["event"] == event and r["stage"] == "outcome"]
-        return self.current(rows, as_of)
+        return self.current(self.settled_first(rows, as_of) if settled else rows, as_of)
 
     def current_secondary(self, delivery_id: str, metric: str, as_of: str, window_days: int | None = None):
         rows = [r for r in self.secondaries_of.get(delivery_id, []) if r["metric"] == metric]
@@ -297,6 +309,7 @@ class DatasetView:
         operator: str | None = None,
         limit: Fraction | None = None,
         window_days: int | None = None,
+        settled: bool = False,
     ) -> CellView:
         as_of = request["as_of"]
         metric = metric or request["secondary_metric"]
@@ -305,7 +318,7 @@ class DatasetView:
         spend = sum((frac(self.deliveries[d]["spend_usd"]) for d in delivery_ids), Fraction(0))
         outs, secs, contested, settles = [], [], [], []
         for d in delivery_ids:
-            o, c1 = self.current_outcome(d, request["success_event"], as_of)
+            o, c1 = self.current_outcome(d, request["success_event"], as_of, settled)
             s, c2 = self.current_secondary(d, metric, as_of, window_days)
             outs.append(o)
             secs.append(s)

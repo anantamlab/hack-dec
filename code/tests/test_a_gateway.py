@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from orchestrate.contracts.sandbox import Delivery
-from orchestrate.gateway import Dataset, _snapshot_roles, limit_classes, split_sentences
+from orchestrate.gateway import DASHBOARD_PREFIX, Dataset, _snapshot_roles, limit_classes, split_sentences
 
 DS = Path(__file__).resolve().parents[2] / "dataset"
 
@@ -70,6 +70,11 @@ def test_snapshot_roles_follow_reported_on_not_report_id(ds, all_requests):
             for r in rows:
                 groups[key(r)].append(r)
             for grp in groups.values():
+                # a dashboard export never replaces a settled count (harness-v2.1 / oracle rule)
+                dash = [r for r in grp if (getattr(r, "measurement_definition", None) or "").startswith(DASHBOARD_PREFIX)]
+                if dash and len(dash) < len(grp):
+                    assert all(r.snapshot == "superseded" for r in dash)
+                    grp = [r for r in grp if r not in dash]
                 last = max(r.reported_on for r in grp)
                 assert [r for r in grp if r.snapshot == "current"] == [r for r in grp if r.reported_on == last]
                 assert all(r.snapshot == "superseded" for r in grp if r.reported_on != last)
@@ -100,6 +105,26 @@ def test_snapshot_role_function_contested_and_unordered_ids():
     roles = _snapshot_roles(rows, ("delivery_id", "event"), ("count",))
     assert roles == {"r9": "superseded", "r1": "current", "r5": "contested", "r6": "contested", "r7": "current"}
 
+
+
+def test_dashboard_export_is_not_the_current_count_when_a_settled_row_exists(ds, all_requests):
+    """harness-v2.1 / oracle rule: an "Operational dashboard export" row never replaces a settled count."""
+    dash = "Operational dashboard export: rolling count, includes duplicates"
+    rows = [
+        {"report_id": "s1", "delivery_id": "d", "event": "e", "count": 13, "reported_on": date(2026, 1, 5),
+         "measurement_definition": "Signed settled count"},
+        {"report_id": "x1", "delivery_id": "d", "event": "e", "count": 27, "reported_on": date(2026, 1, 9),
+         "measurement_definition": dash},
+        {"report_id": "x2", "delivery_id": "o", "event": "e", "count": 5, "reported_on": date(2026, 1, 9),
+         "measurement_definition": dash},  # dashboard rows only: the plain rule
+    ]
+    roles = _snapshot_roles(rows, ("delivery_id", "event"), ("count", "measurement_definition"))
+    assert roles == {"s1": "current", "x1": "superseded", "x2": "current"}
+    # dev case_323: the signed 13 (outcome-report_2200) is current, the dashboard 27 (5211) is not
+    q = next(r for r in all_requests if r.case_id == "case_323")
+    by_id = {o.report_id: o for o in ds.sandbox(q).outcomes}
+    assert by_id["outcome-report_2200"].snapshot == "current" and by_id["outcome-report_2200"].count == 13
+    assert by_id["outcome-report_5211"].snapshot == "superseded"
 
 def test_limit_classes_dated_family():
     """Provisional 125 (eff 10-01), current 0 (eff 10-06), next 125 (eff 10-11, reported 10-07); as_of 10-07."""

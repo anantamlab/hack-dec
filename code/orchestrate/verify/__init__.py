@@ -46,6 +46,41 @@ _TS_RE = re.compile(r"\b\d{1,2}:\d{2}\b")
 # mm:ss, mm:ss.mmm or h:mm:ss on the original-video timeline (ms from the video start)
 _TS_PARSE_RE = re.compile(r"(?<![\d:.,])(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?(?![\d:])(?!\s*[AaPp]\.?[Mm]\b)")
 _LEDGER_ID_RE = re.compile(r"^[MDJ]\d+$")
+_AD_ID_RE = re.compile(r"\bad_\d+\b")
+_CLAUSE_END_RE = re.compile(r"[;\n]|[.!?](?:\s|$)")
+_RANGE_SEP_RE = re.compile(r"\s*(?:-|\u2013|\u2014|to|until|through)\s*")
+_WORD_RE = re.compile(r"[A-Za-z0-9_']+")
+
+
+def _bindings(text: str, stamps, mentions) -> list[set[str]]:
+    """Ad ids each timestamp is bound to (empty: unbound).
+
+    A mention can bind a timestamp when they are in the same clause, at most three words apart (ad ids and
+    timestamps in between do not count as words) and no other timestamp lies between them. The nearest such
+    mentions bind the timestamp (a tie binds all of them: "ad_13/ad_12 at 00:14"). The two ends of a range
+    ("00:08-00:14") share their bindings."""
+    group = list(range(len(stamps)))
+    for i in range(1, len(stamps)):
+        if _RANGE_SEP_RE.fullmatch(text[stamps[i - 1][4]:stamps[i][3]]):
+            group[i] = group[i - 1]
+    own: list[set[str]] = []
+    for i, st in enumerate(stamps):
+        best, ads = 4, set()
+        for ad, m0, m1 in mentions:
+            lo, hi = (m1, st[3]) if m1 <= st[3] else (st[4], m0)
+            gap = text[lo:hi]
+            if _CLAUSE_END_RE.search(gap) or any(lo <= o[3] < hi and group[j] != group[i] for j, o in enumerate(stamps)):
+                continue
+            words = len(_WORD_RE.findall(_AD_ID_RE.sub(" ", _TS_PARSE_RE.sub(" ", gap))))
+            if words < best:
+                best, ads = words, {ad}
+            elif words == best:
+                ads.add(ad)
+        own.append(ads)
+    shared: dict[int, set[str]] = defaultdict(set)
+    for i, ads in enumerate(own):
+        shared[group[i]] |= ads
+    return [shared[group[i]] for i in range(len(stamps))]
 _DELIVERABLE_KINDS = {"completed_test_report", "proposed_test", "test_cost_and_timing", "creative_brief",
                       "timestamp_citation", "reference_disposition", "bounds", "other"}
 
@@ -64,6 +99,11 @@ def parse_timestamps(text: str | None) -> list[tuple[int, int]]:
 
 
 def _stamps(text: str | None) -> list[tuple[str, int, int]]:
+    return [(txt, ms, slack) for txt, ms, slack, _, _ in _stamp_spans(text)]
+
+
+def _stamp_spans(text: str | None) -> list[tuple[str, int, int, int, int]]:
+    """(text, ms, slack, start, end) of each valid timestamp in `text`."""
     out = []
     for m in _TS_PARSE_RE.finditer(text or ""):
         h, mm, sec, frac = m.groups()
@@ -71,7 +111,7 @@ def _stamps(text: str | None) -> list[tuple[str, int, int]]:
         if int(sec) >= 60 or (h and int(mm) >= 60):
             continue
         ms = ((int(h or 0) * 60 + int(mm)) * 60 + int(sec)) * 1000 + (int(frac.ljust(3, "0")) if frac else 0)
-        out.append((m.group(0), ms, 10 ** (3 - len(frac)) if frac else 1000))
+        out.append((m.group(0), ms, 10 ** (3 - len(frac)) if frac else 1000, m.start(), m.end()))
     return out
 
 
@@ -563,10 +603,41 @@ class _Verifier:
 
     # ---------- creative timestamps ----------
     def _beyond_video(self, rec) -> list[str]:
-        """Timestamps of the reference past the end of every video the recommendation can refer to: the
-        recommendation ad and each ad it cites (segment, delivery or ad ids in source_ids, ad ids named in the
-        reference). A borrowed scene from a longer source video is legitimate (review P5, blocker 2), so the
-        bound is the longest of these videos. Known durations only; an unknown duration disables the check."""
+        """Timestamps of the reference that lie past the end of the video they belong to (hard)."""
+        return [txt for txt, _, _ in self._late_stamps(rec)[0]]
+
+    def _late_stamps(self, rec) -> tuple[list[tuple[str, list[str], int]], list[tuple[str, list[str]]]]:
+        """(hard, advisory) out-of-video timestamps of a recommendation reference.
+
+        A timestamp bound to named ads (an ad id within three words in the same clause, no other timestamp
+        between: "ad_13 at 00:14", "00:14 in ad_13", "ad_13's 00:14") belongs to those ads: past the longest
+        of them is hard; past only some of them is an advisory. An unbound timestamp may belong to any video
+        the recommendation can refer to (review P5 blocker 2: a scene borrowed from a longer cited video), so
+        only a time past all of them is hard. Known durations only; an unknown duration disables the check."""
+        text = rec.reference or ""
+        stamps = _stamp_spans(text)
+        if not stamps:
+            return [], []
+        fallback = self._candidate_ads(rec)
+        fb_bound = self._video_bound(fallback) if fallback and all(a in self.durations for a in fallback) else None
+        mentions = [(m.group(0), m.start(), m.end()) for m in _AD_ID_RE.finditer(text)]
+        hard, soft = [], []
+        for (txt, t, slack, _, _), bound in zip(stamps, _bindings(text, stamps, mentions)):
+            bound_ads = sorted(bound)
+            if bound_ads:
+                if any(x not in self.durations for x in bound_ads):
+                    continue
+                lens = {x: self._video_bound({x}) for x in bound_ads}
+                if t > max(lens.values()) + slack - 1:
+                    hard.append((txt, bound_ads, max(lens.values())))
+                elif any(t > n + slack - 1 for n in lens.values()):
+                    soft.append((txt, [x for x, n in lens.items() if t > n + slack - 1]))
+            elif fb_bound is not None and t > fb_bound + slack - 1:
+                hard.append((txt, sorted(fallback), fb_bound))
+        return hard, soft
+
+    def _candidate_ads(self, rec) -> set[str]:
+        """The recommendation ad, the ads of its cited segments and deliveries, cited and named ad ids."""
         ix = self.ix
         ads = {rec.ad_variant_id} if rec.ad_variant_id else set()
         for s in rec.source_ids or []:
@@ -576,11 +647,8 @@ class _Verifier:
                 ads.add(ix.deliveries[s].ad_id)
             elif s.startswith("ad_"):
                 ads.add(s)
-        ads |= set(re.findall(r"\bad_\d+\b", rec.reference or ""))
-        if not ads or any(a not in self.durations for a in ads):
-            return []
-        dur = self._video_bound(ads)
-        return [txt for txt, t, slack in _stamps(rec.reference) if t > dur + slack - 1]
+        ads |= set(_AD_ID_RE.findall(rec.reference or ""))
+        return ads
 
     def _video_bound(self, ads: set[str]) -> int:
         """Longest known length (ms) among the videos of these ads, including segment rows that end later."""
@@ -589,22 +657,28 @@ class _Verifier:
                    + [g.end_ms for g in self.sb.segments if g.delivery_id in dids])
 
     def creative_timestamps(self):
-        """Cited times use the original-video timeline. A time past the end of the recommendation ad's video is
-        a hard violation. A time outside the played windows of the cited segments, or segments of another ad
+        """Cited times use the original-video timeline. A time past the end of the video it belongs to is a hard
+        violation (`_late_stamps`: the named ad when the text binds one, else every video the recommendation can
+        refer to). A time outside the played windows of the cited segments, or segments of another ad
         only, are advisories: recorded plans use both legitimately (proposed edits on the whole master video,
         an element borrowed from another ad's video), so they must not cost a correction round."""
         ix = self.ix
         for i, rec in enumerate(self.d.creative_recommendations):
             stamps = _stamps(rec.reference)
-            if not stamps or not rec.ad_variant_id:
+            if not stamps:
                 continue
             p = f"creative_recommendations[{i}].reference"
-            late = self._beyond_video(rec)
-            if late:
-                self.v("CITATION_UNKNOWN", p, f"{late} lie after the end of the {rec.ad_variant_id} video and of "
-                       f"every video it cites; timestamps are mm:ss from the start of the original video.",
-                       expected=f"<= {self.durations[rec.ad_variant_id]} ms for {rec.ad_variant_id}",
-                       observed=",".join(late), evidence=[rec.ad_variant_id])
+            hard, soft = self._late_stamps(rec)
+            for txt, ads, bound in hard:
+                self.v("CITATION_UNKNOWN", p, f"{txt} lies after the end of the video it belongs to ({', '.join(ads)}: "
+                       f"{bound} ms); timestamps are mm:ss from the start of the original video. Name the ad whose "
+                       f"video the time is in.", expected=f"<= {bound} ms", observed=txt, evidence=ads)
+            for txt, ads in soft:
+                self.v("CITATION_UNKNOWN", p, f"{txt} lies after the end of {', '.join(ads)}, which the reference names "
+                       f"next to it; check which video the time is in.", expected="a time inside the named video",
+                       observed=txt, evidence=ads, severity="advisory")
+            if not rec.ad_variant_id:  # a new idea: only the video-length check applies
+                continue
             segs = [ix.segments[s] for s in rec.source_ids if s in ix.segments]
             if not segs:
                 continue

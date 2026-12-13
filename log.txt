@@ -3248,8 +3248,8 @@ Actions:
 - Reported no repository edits, live model calls or protected holdout-label access. Replay reused recorded model decisions and media observations.
 
 Context:
-model=Astra (version and effort not recorded)
+tool=T3 Code
+model=Astra 6.3 (high effort)
 Branch: main
 Worktree: main checkout
 Reviewed commit: `888261c0c1465568da86ba75e6e9b5b9682a1c00`
-Entry added retrospectively from the owner-supplied prompt, response and prompt time. This review preceded the Phase 5.7 corrections prompt.

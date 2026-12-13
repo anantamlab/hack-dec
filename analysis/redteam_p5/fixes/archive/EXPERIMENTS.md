@@ -37,14 +37,14 @@ evaluation/run/run.json:46: absolute-local-path            (+ local user name)
 | Check | Result |
 | --- | --- |
 | New-format run simulated from `p45-int-s` (scratch copy; `run.json`/`invocation.json` rewritten with `repo_relative`, evaluator rerun with the fixed `cmd_evaluate`) | `evaluation.md` body below `## Run` byte-identical to the original; stage + verify **OK**, 0 violations |
-| Archive | 284 files, 791,070 bytes ZIP (4.71 MB uncompressed); no `.venv`, caches, `runs/`, dataset, `.env`, `config.toml`, nested archive |
+| Archive | 284 files, 791,266 bytes ZIP (4.71 MB uncompressed); no `.venv`, caches, `runs/`, dataset, `.env`, `config.toml`, nested archive |
 | Secret scan | 4 configured key values from `secrets.env` + patterns: 0 hits in the staged code, traces and reports |
 | Dataset copy | 0 exact copies (evaluator fixtures are small synthetic extracts, not copies; the `.sqlite` suffix alone is not a violation) |
 | Fresh env | extract into `<tmp>/code/` beside a dataset copy; `uv venv` + `uv pip install -r requirements.txt` ~12 s (uv cache), venv 392 MB; `python main.py --help` OK; `inspect-case case_01` with `configs/muse-ember.toml` OK (offline); evaluator on the `p45-int-s` CSV: exit 0, 37 per-case verdict rows identical to the run's report |
-| Fresh-env test suite (dev requirements) | 781 passed, 11 skipped, 1 xfailed (before the new test file was added) |
+| Fresh-env test suite (extracted committed archive, `uv pip install -r requirements-dev.txt`) | 796 passed, 11 skipped, 2 deselected (live), 1 xfailed |
 | Worktree suite | 796 passed, 13 skipped, 1 xfailed |
 
-False-positive replay: not applicable (no verifier rule in the planning path changed). The archive scanner's own false-positive check is the staged tree: 0 hits on 284 files, including traces.
+False-positive replay: no verifier rule in the planning path changed. Scanner false positives: 0 hits on the 284 staged files and 0 hits on 637 recorded dev/sample traces (`wt-audit/runs/int-p41-1-d`, `int-p41-2-d`, `int-p41-1-s`) plus their usage report. The dataset holds no email address.
 
 ## Consistency audit
 

@@ -2956,3 +2956,240 @@ Actions:
 Context:
 tool=Claude Code
 model=claude-opus-5-5
+
+## [2026-12-13T16:42:00+05:30] Phase 5.7 Agent 1: creative citations, HIGH-1 (sub-agent)
+
+User Prompt:
+Phase 5.7, Agent 1 of 3: Evidence and Output Correctness (finding HIGH-1). Timebox: finish, push and open the PR within 40 minutes. The competition deadline is near.
+
+## Repository
+- Your worktree is a checkout of `anantamlab/hack-dec` `main` at `888261c`. The project is in the subfolder `hackerrank-orchestrate-december26/` (if your worktree root is that folder, ignore the prefix).
+- Python: use `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/code/.venv/Scripts/python.exe` (the worktree has no venv). Run tests from the `code/` folder of YOUR worktree, e.g. `<python> -m pytest -q tests/test_c_assemble.py`.
+- Recorded runs are git-ignored, so they are only in the main checkout. Read them (read-only) from `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/runs/p5f-1-d` and `.../runs/p5f-2-d` (output.csv + traces/<case>.jsonl). Never write into that folder.
+- The dev/holdout split is in `analysis/audit_b0/split.json`. Use dev cases only. Never open sealed holdout labels. No live model calls (no API calls of any kind).
+- Two other agents work in parallel: Agent 2 changes `code/evaluation/` (supplementary evaluator) and may touch `code/orchestrate/verify/`; Agent 3 changes `code/orchestrate/tools/__init__.py` (unit-economics refresh) and `code/orchestrate/llm/usage.py`/runner. Keep your diff inside `code/orchestrate/assemble/`, at most a small, clearly separate block in `code/orchestrate/verify/__init__.py` if needed, plus tests. Do not edit prompts (`code/orchestrate/agent/prompts.py`), solver, model config or frozen harness files.
+- Do not edit `log.txt`. The parent agent records the transcript.
+
+## Finding HIGH-1 (confirmed by an independent review of 888261c)
+The output contract (`dataset/output_json.md` line 48) says: when a timestamp, image detail or line of copy matters, put it in `reference` and cite the source in `evidence_refs_json`. The plan contract lets the model give several `source_ids` per creative recommendation (`code/orchestrate/contracts/plan.py` ~line 39). The verifier checks the full draft citation list (`code/orchestrate/verify/__init__.py` ~line 568). But the assembler keeps only the first id (`code/orchestrate/assemble/__init__.py` ~line 211). Measured loss: in p5f-2-d, 66 cases lose at least one structured source id; 109 lost case-source pairs; in 20 cases 35 ids disappear from the whole CSV row. Example: `case_71` (draft at `runs/p5f-2-d/traces/case_71.jsonl` line 15) loses video segments 556, 557, 559, 560. Also 69 p5f-2-d cases have a creative `reference` but no `ad_`, `delivery_` or `video-segment_` id in `evidence_refs_json`.
+The accepted draft is the last non-dry-run `submit_plan` call in a trace: kind=='assistant' records, tool_calls with name 'submit_plan' and not arguments.dry_run; the plan is arguments.plan.
+
+## Tasks
+1. Fix assembly so every valid model-supplied creative source id survives serialization. Keep the exact output contract (column names, JSON shapes, `source_id` in creative rows stays a single value as the contract requires; put the extra ids into `evidence_refs_json` with a short detail derived from the model-authored text of that recommendation, e.g. its `reference`/`element`). Do not invent text. Deduplicate against refs that already exist. Keep deterministic order.
+2. Add a post-serialization check (in assemble or as a verifier step on the assembled row) that every draft creative source id appears in the row's `evidence_refs_json`. It must fail loudly in tests, not silently pass.
+3. Investigate the 69 cases: classify each as (a) fixed by task 1, (b) grounded by another valid citation (explain which kind), or (c) not grounded. Report counts. For references that are objectively checkable (a quoted copy line that must appear verbatim in the cited ad's copy text, a timestamp outside the cited media window), measure how many are fabricated. Only add a rejection rule to production if it is deterministic, has zero false positives on all 300 dev drafts of both runs, and is low risk; otherwise report the numbers and do not add the rule. (Note: the verifier already has CITATION_UNKNOWN / CITATION_NOT_VISIBLE advisory checks near lines 659-704; reuse them, do not duplicate.)
+4. Tests: add independent regression tests (multi-source creative recommendation keeps every id; dedupe; post-serialization check catches a dropped id). Run the narrow tests first, then the full suite `<python> -m pytest -q` from `code/`.
+5. Replay: re-assemble all 300 accepted drafts of p5f-1-d and p5f-2-d offline with the new code (find how the runner calls the assembler; reuse it). Compare with the recorded output.csv: allocations, totals and every column other than `evidence_refs_json` must be byte-identical (report any difference and its cause); count ids restored. Put the replay script and a short RESULTS.md under `analysis/p57_corrections/agent1_citations/`.
+
+## Git
+- Branch `phase57/creative-citations`. Commit with a clear message ending with the line `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- The remote `origin` is the organisers' public repository: never push there. Push only to `anantamlab`.
+- Mandatory local CI gate before push: `lci run --json` (fix until ok is true; read result.warnings and result.skipped), then push with `lci push --json -- anantamlab HEAD:refs/heads/phase57/creative-citations`. Do not use plain `git push`.
+- Open the PR with `gh pr create -R anantamlab/hack-dec --base main --head phase57/creative-citations`. PR body ends with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Do NOT merge; the parent reviews and merges.
+
+## Report back (short)
+PR URL, head SHA, lci result, files changed, test counts, replay numbers (ids restored, rows changed, non-evidence column differences), the 69-case classification and fabrication measurement, any rule added or rejected with reasons, and residual risks.
+
+Agent Response Summary:
+Assembler now writes every creative source id into evidence_refs_json (detail = the model's own element: reference text); a post-serialization check raises CREATIVE_CITATION_DROPPED. Replay of 600 dev drafts: 600 accepted; 92 (p5f-1-d) and 109 (p5f-2-d) dropped pairs restored; ids absent from the whole row 31/35 -> 0; only other column difference is case_323 decision_metrics_json from df8fb61. 69-case class: 48 fixed, 21 grounded by same-ad report rows, 0 not grounded. 205 quoted lines: 0 checkable fabrications; no new rejection rule.
+
+Actions:
+- PR #26 phase57/creative-citations, head d2c17f6; lci ok; full suite 863 passed, 13 skipped, 1 xfailed.
+- Files: code/orchestrate/assemble/__init__.py, code/tests/test_p57_creative_citations.py, analysis/p57_corrections/agent1_citations/.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5
+Worktree: .claude/worktrees/agent-a31f0967e5f9d11c0
+Parent Agent: Phase 5.7 parent (Claude Code, main checkout)
+
+
+## [2026-12-13T16:42:00+05:30] Phase 5.7 Agent 2: supplementary evaluator, HIGH-2 and MEDIUM-2 (sub-agent)
+
+User Prompt:
+Phase 5.7, Agent 2 of 3: Evaluation and Reasoning Verification (findings HIGH-2 and MEDIUM-2). Timebox: finish, push and open the PR within 45 minutes. The competition deadline is near. Prefer a smaller, correct layer over a broad one.
+
+## Repository
+- Your worktree is a checkout of `anantamlab/hack-dec` `main` at `888261c`. The project is in the subfolder `hackerrank-orchestrate-december26/` (if your worktree root is that folder, ignore the prefix).
+- Python: use `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/code/.venv/Scripts/python.exe` (the worktree has no venv). Run tests from the `code/` folder of YOUR worktree.
+- Recorded runs are git-ignored, so they are only in the main checkout. Read them (read-only) from `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/runs/p5f-1-d` and `.../runs/p5f-2-d` (output.csv + traces/<case>.jsonl). Never write into that folder.
+- Dev/holdout split: `analysis/audit_b0/split.json`. Use dev cases only. Never open sealed holdout labels (pass `sealed_dir=''` to V2Context). No live model calls of any kind (the optional semantic evaluator calls a model: do not run it).
+- Two other agents work in parallel: Agent 1 changes `code/orchestrate/assemble/` (creative citation preservation into evidence_refs_json); Agent 3 changes `code/orchestrate/tools/__init__.py` unit-economics refresh and usage accounting. Keep your diff in a NEW module under `code/evaluation/` (e.g. `code/evaluation/supplementary.py`), its CLI hook / report integration, tests, and at most small, low-risk additions to `code/orchestrate/verify/__init__.py`. Do not edit prompts, solver, model config or the assembler.
+- FROZEN, do not change behaviour: harness v1, v2 and v2.1 (`code/evaluation/harness.py`, `code/evaluation/v2.py`, oracle_v2, and their tags `harness-v1`/`harness-v2`). Existing tests of them must stay green. Do not alter recorded verdict artifacts.
+- Do not edit `log.txt`. The parent agent records the transcript.
+
+## Finding HIGH-2 (confirmed by an independent review of 888261c)
+Harness 2.1 (`h.evaluate_case(view, req_row, out_row, requests_by_id=..., trace_ids=h._trace_ids(run_dir, case), run_dir_given=True, harness_version='2.1', v2ctx=V2Context(Path('dataset'), sealed_dir=''))`, with `view=h.DatasetView(Path('dataset'))`, `from evaluation import harness as h; from evaluation.v2 import V2Context`, sys.path includes `code`) returned PASS on in-memory mutations of real dev rows from runs/p5f-2-d:
+1. reverse a completed comparison's conclusion;
+2. invent an ad copy reference (a quoted line not in the ad's copy);
+3. replace an arm outcome count with 999,999;
+4. replace a forecast with 99,999;
+5. give a wrong secondary numerator;
+6. remove a requested proposed test;
+7. remove required timing fields of a test;
+8. give an impossible result date;
+9. give an empty trace id set.
+(Rollout budget overflow and a wrong arm id already FAIL.) Root causes: the trace check only scans ids for temporal leakage (harness.py ~898); comparison checks validate ids and arm membership but do not recompute arm values (harness.py ~845); test feasibility (v2.py ~392) misses fields/dates; the report gives passing cases no case-specific reasons or steps (report.py ~214). The challenge (`problem_statement.md` lines 90-98, `SUBMISSION.md` line 13) asks that evaluation covers evidence retrieval, reasoning and decisions, with reasons and relevant steps.
+MEDIUM-2: `case_50` (p5f-2-d) proposes a test of current `ad_01` copy vs "model-check-first" copy, but `ad_01` copy already says to check the model first, and it also edits `ad_05`, so the control is ambiguous. The verifier checks comparison structure only (verify ~792).
+
+## Tasks
+1. Write a mutation script that reproduces all nine mutations on real dev rows and shows harness 2.1 PASS for each (baseline, before your change). Keep it under `analysis/p57_corrections/agent2_evaluator/`.
+2. Build a supplementary final verification layer, independent from production code (recompute from the dataset files, do not import `orchestrate.calc`/`orchestrate.verify` for the values you check). Per case it emits a list of claims with status `verified`, `incorrect` or `unverified` (semantic, not checkable deterministically), each with a case-specific reason and the relevant trace steps (trace line numbers / tool calls that retrieved the cited evidence). Checks: comparison arm values and conclusion direction recomputed from the dataset; secondary numerators/denominators; forecasts recomputed where the inputs are dataset values (tolerance: display rounding, 2 decimals; note LOW-1: agent sometimes uses rounded intermediate inputs, so a 0.01 difference must not be `incorrect`); quoted copy references vs the cited ad's copy text; trace presence and that cited ids were retrieved in the trace; requested proposed test present when the request asks for one; required timing fields; result date >= start + duration and not impossible. MEDIUM-2: a deterministic experimental-consistency check only where objective (e.g. treatment text already present in the control's copy, control ad also edited in creative recommendations) reported as a flag/`unverified` warning, not a hard fail, unless clearly objective. No brittle semantic keyword rules. Read `dataset/output_json.md` and `problem_statement.md` for the exact field names.
+3. Calibrate: run the layer on all 300 dev rows of p5f-1-d and p5f-2-d. Every `incorrect` on unmutated real rows must be inspected by you: either it is a true defect (report it with evidence) or your check is wrong (fix the check). Do not tune to make numbers look good; report the true counts. Then confirm all nine mutations become `incorrect` (or fail), with the reason text.
+4. Integrate with the report as a separate supplementary section/verdict alongside the frozen harness verdict (do not change the frozen verdict). Expose it through the existing evaluation CLI with an opt-in flag or a separate command. Document in `code/evaluation/README` or the existing evaluation docs what is verified vs unverified.
+5. Production verifier: only if a check is objective, deterministic, has zero false positives on all 600 recorded dev drafts and is low risk (for example impossible result date, missing required timing fields), add it to `code/orchestrate/verify/__init__.py` as a hard check; otherwise leave production unchanged and explain why. Measure on recorded drafts (last non-dry-run `submit_plan` arguments.plan in each trace).
+6. Tests: unit tests for each check and the nine mutations; run narrow first, then the full suite `<python> -m pytest -q` from `code/`.
+
+## Git
+- Branch `phase57/supplementary-eval`. Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- The remote `origin` is the organisers' public repository: never push there. Push only to `anantamlab`.
+- Mandatory local CI gate: `lci run --json` (fix until ok; read result.warnings and result.skipped), then `lci push --json -- anantamlab HEAD:refs/heads/phase57/supplementary-eval`. No plain `git push`.
+- PR: `gh pr create -R anantamlab/hack-dec --base main --head phase57/supplementary-eval`; body ends with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Do NOT merge.
+
+## Report back (short)
+PR URL, head SHA, lci result, files changed, tests; mutation table before/after; counts of verified/incorrect/unverified claims on 300+300 dev rows; every true defect found on real rows with evidence; production checks added or rejected with false-positive numbers; residual blind spots stated honestly.
+
+Agent Response Summary:
+New independent layer code/evaluation/supplementary.py (own sqlite3 reads, no orchestrate imports). Harness 2.1 still passes all nine mutations; the new layer fails all nine with case-specific reasons and trace steps. Real dev rows: p5f-1-d 9809 verified / 0 incorrect / 422 unverified; p5f-2-d 9728 / 0 / 445. First calibration gave 20 then 4 incorrect claims; all were check errors, fixed as general rules. MEDIUM-2: case_50 gets a warning (test arm ad_01, creative edit on ad_05). No production verifier change: the timing fields are added by the assembler, so a draft check cannot fire.
+
+Actions:
+- PR #28 phase57/supplementary-eval, head 9e33343; lci ok; full suite 888 passed, 13 skipped, 1 xfailed.
+- Files: code/evaluation/supplementary.py, code/tests/test_eval_supplementary.py, code/tests/data/p57_supplementary_rows.json, code/README.md, analysis/p57_corrections/agent2_evaluator/.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5
+Worktree: .claude/worktrees/agent-acb2dd3babe00e135
+Parent Agent: Phase 5.7 parent (Claude Code, main checkout)
+
+
+## [2026-12-13T16:42:00+05:30] Phase 5.7 Agent 3: unit economics and usage reconciliation, MEDIUM-1 and MEDIUM-3 (sub-agent)
+
+User Prompt:
+Phase 5.7, Agent 3 of 3: Financial State and Recovery (findings MEDIUM-1 and MEDIUM-3). Timebox: finish, push and open the PR within 40 minutes. The competition deadline is near. Keep the diff small.
+
+## Repository
+- Your worktree is a checkout of `anantamlab/hack-dec` `main` at `888261c`. The project is in the subfolder `hackerrank-orchestrate-december26/` (if your worktree root is that folder, ignore the prefix).
+- Python: use `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/code/.venv/Scripts/python.exe` (the worktree has no venv). Run tests from the `code/` folder of YOUR worktree.
+- Recorded runs are git-ignored, so they are only in the main checkout. Read them (read-only) from `C:/Users/arsat/OneDrive/Desktop/hack-dec/hackerrank-orchestrate-december26/runs/p5f-1-d` and `.../runs/p5f-2-d`. Never write into that folder.
+- Use dev cases only (`analysis/audit_b0/split.json`). Never open sealed holdout labels. No live model calls of any kind; tests must use fakes.
+- Two other agents work in parallel: Agent 1 changes `code/orchestrate/assemble/`; Agent 2 adds a new module in `code/evaluation/` and may add small checks to `code/orchestrate/verify/__init__.py`. Keep your diff to `code/orchestrate/tools/__init__.py` (the unit-value refresh), `code/orchestrate/obligations/` only if needed, `code/orchestrate/llm/usage.py`, `code/orchestrate/runner/`, a packaging/staging check (`code/scripts/stage_submission.py`) and tests. Do not edit prompts, solver, model config or evaluator files.
+- Do not edit `log.txt`. The parent agent records the transcript.
+
+## MEDIUM-1 (confirmed)
+The unit-value refresh in `code/orchestrate/tools/__init__.py` (~line 488) returns at once when no binding `UnitEconomics` obligation remains. Previously computed primary metrics stay in memory. Reproduced with the real `case_36` registration arguments (from `runs/p5f-2-d/traces/case_36.jsonl`): before registration ad 09 and ad 11 net values are unavailable; after registration $4,819.36 and $4,259.36; after withdrawing both obligations they stay $4,819.36 / $4,259.36; correct is unavailable. The verifier can then use the stale confirmed values (`verify/__init__.py` ~439). Withdrawal processing: `code/orchestrate/obligations/__init__.py` ~324.
+Tasks:
+1. Fix: whenever the set of applicable unit-economics obligations changes (register, partial withdrawal, complete withdrawal, replacement), recompute affected cells from the base metrics; when none remain, restore the base (pre-unit-economics) metrics. Smallest correct change; no new architecture.
+2. Regression tests built from the case_36 arguments: registration, partial withdrawal (one of two), complete withdrawal (values return to unavailable/base), replacement (new terms give new values, not old), and an affected funding decision: after complete withdrawal the solver/verifier no longer treats the stale value as confirmed (e.g. a plan relying on it is not accepted, or the solver objective changes accordingly). Run narrow tests, then full suite `<python> -m pytest -q` from `code/`.
+3. Replay check: for all dev traces in p5f-1-d and p5f-2-d that call register_obligations with UnitEconomics (or withdraw), confirm offline whether the final metrics differ under the fix (expected: none, per the review). Report the number.
+
+## MEDIUM-3 (confirmed gap, no observed loss)
+Accepted cases have atomic checkpoints, but model usage stays in memory until the runner ends (`code/orchestrate/llm/usage.py` ~56, resume decision `code/orchestrate/runner/__init__.py` ~166, usage persistence ~303). An abrupt kill keeps accepted cases but loses their usage; resume then skips them. The review recommends final reconciliation, not a new persistence mechanism.
+Tasks:
+4. Add a reconciliation step (function + CLI or staging hook) that recomputes usage from what is on disk: per-case traces (assistant calls, recorded token usage if present, recorded errors) and compares with the persisted usage totals. It reports match / mismatch with per-case gaps and fails packaging (stage_submission) on mismatch. If traces carry per-call token counts, reconciliation can rebuild totals; if not, state that clearly. Verify on p5f-1-d (1,415 successful responses + 1 failed call) and p5f-2-d (1,423 responses, 20,887,409 input tokens, 1,441,185 output tokens): both must reconcile.
+5. Test interrupted/resumed accounting with a fake model: run a few cases, simulate an abrupt stop after checkpoints but before usage persists, resume, and show reconciliation detects the gap (and, if you choose a cheap fix such as flushing per-case usage at checkpoint time, show it then matches). Only add per-case persistence if it is a few lines and low risk; otherwise detection + "use a fresh complete run" is the accepted answer.
+6. Wherever reports print money, make sure cost is labelled an estimate (the price table is not independently confirmed). Do not change token counts.
+
+## Git
+- Branch `phase57/financial-state`. Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- The remote `origin` is the organisers' public repository: never push there. Push only to `anantamlab`.
+- Mandatory local CI gate: `lci run --json` (fix until ok; read result.warnings and result.skipped), then `lci push --json -- anantamlab HEAD:refs/heads/phase57/financial-state`. No plain `git push`.
+- PR: `gh pr create -R anantamlab/hack-dec --base main --head phase57/financial-state`; body ends with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Do NOT merge.
+
+## Report back (short)
+PR URL, head SHA, lci result, files changed, test counts, MEDIUM-1 before/after table, replay count, reconciliation result for both runs, interrupted-run test result, residual risks.
+
+Agent Response Summary:
+_refresh_unit_values no longer returns early; it runs after every register change and restores base metrics when no clause covers a cell (only cells whose unit value changes are rebuilt). case_36: complete withdrawal now gives unavailable, not stale 4,819.36/4,259.36. Replay: 80 dev traces with UnitEconomics, 0 final metric differences. usage.reconcile() rebuilds usage from traces; p5f-1-d and p5f-2-d both match; stage_submission fails on mismatch. Interrupted-run fake test detects the 2-case gap. No per-case persistence added.
+
+Actions:
+- PR #27 phase57/financial-state, head b8af7b6; lci ok; full suite 866 passed, 13 skipped, 1 xfailed.
+- Files: code/orchestrate/tools/__init__.py, code/orchestrate/llm/usage.py, code/scripts/stage_submission.py, code/tests/test_p57_unit_value_refresh.py, code/tests/test_p57_usage_reconcile.py.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5
+Worktree: .claude/worktrees/agent-ad951debbaf72d932
+Parent Agent: Phase 5.7 parent (Claude Code, main checkout)
+
+
+## [2026-12-13T17:20:00+05:30] Phase 5.7: final independent review corrections (parent agent)
+
+User Prompt:
+# Phase 5.7: Final Independent Review Corrections
+
+Independent engineering review of main commit `888261c` is accepted as the basis for final corrections.
+
+Freeze the architectural design. Do not freeze the implementation until the following findings are resolved.
+
+Use three parallel subagents in isolated Git worktrees. Prioritize localized, evidence-backed corrections.
+
+## Agent 1: Evidence and Output Correctness
+
+- Resolve HIGH-1 by preserving every valid model-supplied creative citation during output assembly.
+- Preserve the associated model-authored explanations and exact output contract.
+- Verify citation completeness after serialization.
+- Investigate the 69 cases with potentially insufficient creative source identifiers.
+- Reject objectively fabricated references where deterministically verifiable.
+- Add independent regression tests and replay affected recorded plans.
+- Verify that allocations and unrelated output fields remain unchanged.
+
+## Agent 2: Evaluation and Reasoning Verification
+
+- Resolve HIGH-2 through an independent supplementary final verification layer.
+- Preserve frozen harness-v1, v2 and v2.1.
+- Reproduce all nine incorrect-output mutations that previously passed.
+- Independently verify comparison values, secondary numerators, forecasts, source references, trace presence, requested tests, timing fields and result dates.
+- Strengthen production verification for objectively verifiable correctness defects where regression risk is low.
+- Include case-specific evaluation reasons and relevant investigation steps.
+- Address MEDIUM-2 through experimental-design consistency checks.
+- Explicitly distinguish verified, incorrect and semantically unverified claims.
+- Do not artificially improve reported pass rates or introduce brittle semantic rules.
+
+## Agent 3: Financial State and Recovery
+
+- Resolve MEDIUM-1 by recalculating affected metrics whenever applicable unit-economics obligations are withdrawn or replaced.
+- Verify registration, partial withdrawal, complete withdrawal and replacement behavior.
+- Add independent regression tests for stale financial values and affected funding decisions.
+- Address MEDIUM-3 through final usage reconciliation against actual model calls and recorded errors.
+- Verify accounting across interrupted and resumed runs.
+- Report API costs as estimates unless pricing is independently confirmed.
+
+## Integration and Verification
+
+- Defer LOW-1 and correct unsupported optimality claims in documentation for LOW-2.
+- Preserve the current primary model, solver, architecture and prompt structure.
+- Challenge proposed corrections that introduce unnecessary complexity or regression risk.
+- Run focused regression tests, recorded-plan replays and the complete automated test suite.
+- Verify allocation preservation, evidence completeness and output-contract compliance.
+- Protect holdout labels and preserve all frozen evaluation artifacts.
+- Maintain genuine experiment records, tool outputs and development transcripts.
+
+## Git and Final Approval
+
+- Commit and push each verified correction.
+- Raise PRs against main, independently review diffs and verify CI.
+- Merge verified PRs after resolving regressions.
+- Verify the combined implementation and report exact commit SHAs.
+- Document resolved findings, deferred limitations and actual verification results.
+
+Return a consolidated freeze-readiness report for owner approval.
+
+Do not reopen AutoResearch, model selection, solver design or generalization experiments. Do not initiate final scored execution before implementation freeze is approved.
+
+Agent Response Summary:
+T3 delegate worktrees failed to provision (PermissionDenied on a symlink to track-c-runs), so the same three briefs ran as Claude Code worktree sub-agents in parallel. I reviewed each diff, merged the three branches locally (no conflicts), ran the full suite (901 passed, 13 skipped, 1 xfailed) and the 600-plan replay on the combined code (600 accepted, allocations unchanged, 0 ids missing). Merged PRs #26, #27, #28 into main (a7c75ef). LOW-2: README ties optimality to proved_optimal; prompt wording kept (owner asked to keep prompt structure; build digest unchanged). LOW-1 deferred and recorded. Freeze-readiness report returned for owner approval; no scored run started.
+
+Actions:
+- Three delegate_task attempts failed at worktree provisioning; reran as native worktree Agent calls with the identical briefs above.
+- Reviewed diffs: tools/__init__.py refresh rebuilds only cells whose unit value changes; assembler appends ids only after the verifier rejects unknown or invisible ids.
+- Local integration branch p57-integration-check: pytest 901 passed; replay.py on combined code matches per-agent numbers.
+- gh pr merge 26, 27, 28 with --match-head-commit after lci and hosted checks passed; main = a7c75ef.
+- PR #29 phase57/docs-optimality (code/README.md only), lci ok.
+
+Context:
+tool=Claude Code
+model=claude-opus-5-5
+Branch: main, phase57/docs-optimality
+Worktree: main checkout
+

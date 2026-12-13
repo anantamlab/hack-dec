@@ -26,7 +26,7 @@ from orchestrate.contracts.sandbox import Sandbox
 from orchestrate.ledger import Ledger, LedgerError
 
 __all__ = ["AssemblyError", "build_row", "write_csv", "validate_csv", "validate_row", "render_money",
-           "render_unallocated", "dumps", "STATUSES"]
+           "render_unallocated", "dumps", "STATUSES", "creative_citation_gaps"]
 
 STATUSES = {"confirmed", "pending", "unavailable", "partial_window", "projected"}
 _CENT = Decimal("0.01")
@@ -220,8 +220,9 @@ def build_row(sb: Sandbox, draft: PlanDraft, metrics: dict[tuple[str, str], Cell
 
     comparisons = [_comparison(c, test_results, obligations) for c in draft.comparisons]
     refs = [{"source_id": e.source_id, "detail": e.detail} for e in draft.evidence_refs]
+    refs += _creative_refs(draft, {e.source_id for e in draft.evidence_refs})
 
-    return OutputRow(
+    row = OutputRow(
         case_id=sb.request.case_id,
         allocations_json=dumps(allocations),
         unallocated_budget_usd=render_unallocated(unallocated),
@@ -231,6 +232,58 @@ def build_row(sb: Sandbox, draft: PlanDraft, metrics: dict[tuple[str, str], Cell
         evidence_refs_json=dumps(refs),
         rationale=draft.rationale,
     )
+    gaps = creative_citation_gaps(draft, row)
+    if gaps:
+        raise AssemblyError("CREATIVE_CITATION_DROPPED", "; ".join(gaps))
+    return row
+
+
+# ---- creative citations (review HIGH-1) --------------------------------------------
+
+def _creative_detail(r: Any) -> str:
+    """Detail of a creative source id: the model's own words for that recommendation (element, reference)."""
+    parts = [s.strip() for s in (r.element, r.reference) if isinstance(s, str) and s.strip()]
+    return ": ".join(parts) or r.proposed_change.strip()
+
+
+def _creative_refs(draft: PlanDraft, have: set[str]) -> list[dict]:
+    """Evidence refs for creative source ids the draft did not already cite in evidence_refs.
+
+    The contract keeps one `source_id` per creative row and asks for the source of a reference in
+    `evidence_refs_json`, so every id of `source_ids` (the first one too) is cited there. Order: draft
+    order of recommendations, then of their ids; an id already present is not repeated."""
+    seen = set(have)
+    out = []
+    for r in draft.creative_recommendations:
+        for sid in r.source_ids:
+            if sid and sid not in seen:
+                seen.add(sid)
+                out.append({"source_id": sid, "detail": _creative_detail(r)})
+    return out
+
+
+def creative_citation_gaps(draft: PlanDraft, row: OutputRow | Mapping) -> list[str]:
+    """Post-serialization check: every creative source id of the draft is in the row's evidence_refs_json,
+    and each creative row keeps the first id as its `source_id`. Empty = nothing was dropped."""
+    r = row.model_dump() if isinstance(row, OutputRow) else row
+    try:
+        refs = json.loads(r.get("evidence_refs_json") or "[]")
+        creative = json.loads(r.get("creative_recommendations_json") or "[]")
+    except ValueError as e:
+        return [f"row JSON unreadable: {e}"]
+    have = {x.get("source_id") for x in refs if isinstance(x, dict)}
+    gaps = []
+    for i, rec in enumerate(draft.creative_recommendations):
+        missing = [s for s in rec.source_ids if s and s not in have]
+        if missing:
+            gaps.append(f"creative_recommendations[{i}] source ids {missing} are not in evidence_refs_json")
+        got = creative[i].get("source_id") if i < len(creative) and isinstance(creative[i], dict) else None
+        if rec.source_ids and got != rec.source_ids[0]:
+            gaps.append(f"creative_recommendations_json[{i}].source_id is {got!r}, expected {rec.source_ids[0]!r}")
+    if len(creative) != len(draft.creative_recommendations):
+        gaps.append(f"creative_recommendations_json has {len(creative)} items, draft has "
+                    f"{len(draft.creative_recommendations)}")
+    return gaps
 
 
 # ---- CSV -------------------------------------------------------------------------

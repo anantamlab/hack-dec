@@ -1,0 +1,65 @@
+{
+  "case_id": "case_487",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "ad-limit_114 $60 for ad_05",
+      "ad_01 pending (outcome-report_2491, settles 01-31 after deadline 01-30) < 9 confirmed"
+    ],
+    "feasible_space": "cells: ad_05/scope_576 <= 60 (no scope cap)",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_05",
+        "scope_id": "scope_576",
+        "amount_usd": 60
+      }
+    ],
+    "optimal_value": 7.387,
+    "optimality": "proved",
+    "expected_unallocated_usd": 60,
+    "required_deliverables": [
+      "answer: only $60 can be committed today"
+    ],
+    "key_evidence": [
+      "delivery_1190",
+      "delivery_1191",
+      "outcome-report_2490",
+      "outcome-report_2491",
+      "outcome-report_2492 (invisible)",
+      "secondary-report_1260",
+      "ad-limit_114"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_05",
+        "scope_id": "scope_576",
+        "amount_usd": 60
+      }
+    ],
+    "unallocated_usd": 60,
+    "objective_value": 7.387
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "nits": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

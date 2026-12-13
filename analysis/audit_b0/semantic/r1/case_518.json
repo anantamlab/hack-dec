@@ -1,0 +1,78 @@
+{
+  "case_id": "case_518",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "net = floor(160 * outcomes/spend) * (contribution - 0.70) - 160; pick at most one of two full-budget reservations; fund none if both <= 0",
+    "binding_constraints": [
+      "one reservation only (mutually exclusive, $160 each)",
+      "signed contribution ad-limit_764 $8.15 (ad_127), ad-limit_766 $6.10 (ad_128); ad-limit_765 $10.40 future/not approved",
+      "latest visible outcome for delivery_1218 is signed review outcome-report_2551 = 126"
+    ],
+    "feasible_space": "binary choice {none, ad_127/scope_594 160, ad_128/scope_594 160}; scope_595 ineligible",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_127",
+        "scope_id": "scope_594",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 70.95,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "ranking of both placements with projected whole outcomes (31 vs 39) and net values (70.95 vs 50.60)",
+      "substitution check (7.69%, 7.46%)"
+    ],
+    "key_evidence": [
+      "delivery_1218",
+      "delivery_1219",
+      "outcome-report_2551",
+      "outcome-report_2550",
+      "secondary-report_1287",
+      "secondary-report_1288",
+      "ad-limit_764",
+      "ad-limit_766"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_127",
+        "scope_id": "scope_594",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 70.95
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "Projected net values (ad_127 70.95, ad_128 50.60) are correct but carry status 'confirmed'; the contract reserves 'projected' for forecast values. Projected outcome counts 31 and 39 are correctly 'projected'.",
+      "evidence": [
+        "outcome-report_2551",
+        "ad-limit_764"
+      ]
+    }
+  ],
+  "nits": [],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Forecast entries computed by the agent inherit the status of their historical inputs; general mechanism: status field not set from the derivation type (projection vs observed)."
+}

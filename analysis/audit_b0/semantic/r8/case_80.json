@@ -1,0 +1,74 @@
+{
+  "case_id": "case_80",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize expected qualifying outcomes = sum_i x_i / CPO_i (equivalently minimize blended CPO for a fixed spend) over eligible cells whose secondary meets the limit; budget 140",
+    "binding_constraints": [
+      "scope_221 cap 140",
+      "misrouting <=2%"
+    ],
+    "feasible_space": "scope_221 (cap 140) with ad_107 or ad_178; scope_222 ineligible.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_178",
+        "scope_id": "scope_221",
+        "amount_usd": 140
+      }
+    ],
+    "optimal_value": 31.79,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "claim: ab-test_80 changed opening line AND CTA -> no single-edit credit",
+      "where to repeat (Eastern only)",
+      "isolation test"
+    ],
+    "key_evidence": [
+      "ab-test_80",
+      "outcome-report_1388",
+      "outcome-report_1390",
+      "secondary-report_761",
+      "secondary-report_762",
+      "scope_222"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_178",
+        "scope_id": "scope_221",
+        "amount_usd": 140
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 31.79
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (D1-D6, D10-D15) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_80 rationale, comparisons_json"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "case_470",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "net = floor(135 * hist_outcomes/hist_spend) * (contribution - 0.60) - 135; at most one reservation; fund only if net > 0",
+    "binding_constraints": [
+      "budget 135 (full block)",
+      "contribution ad-limit_740 5.85 (ad_101), ad-limit_742 7.10 (ad_102); ad-limit_741 future",
+      "latest visible ad_102 count = outcome-report_2452 (108, signed review) superseding outcome-report_2449 (198)"
+    ],
+    "feasible_space": "{none, ad_101: 19 x 5.25 - 135 = -35.25, ad_102: 14 x 6.50 - 135 = -44.00} -> none",
+    "optimal_allocations": [],
+    "optimal_value": 0,
+    "optimality": "proved",
+    "expected_unallocated_usd": 135,
+    "required_deliverables": [
+      "net value for both reservations",
+      "decision whether either is worth reserving (neither)"
+    ],
+    "key_evidence": [
+      "outcome-report_2449",
+      "outcome-report_2451",
+      "outcome-report_2452",
+      "secondary-report_1241",
+      "secondary-report_1242",
+      "ad-limit_740",
+      "ad-limit_742"
+    ]
+  },
+  "submitted": {
+    "allocations": [],
+    "unallocated_usd": 135,
+    "objective_value": 0
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "The projected net values (-35.25, -44.00) are labelled status 'confirmed' instead of 'projected'. The rationale does not state the numbers; it uses internal ids ('projects whole outcomes D10 for a negative net value D12'). A client cannot read them without the decision_metrics forecasts. Values and decision are correct, including use of the signed 108 review.",
+      "evidence": [
+        "outcome-report_2452",
+        "ad-limit_740",
+        "ad-limit_742"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Same calc status-provenance gap (net_value results default to 'confirmed'). The prose-number binding check (PROSE_NUMBER_UNBOUND) also pushes the model to replace numbers in the rationale with ledger ids, which leaks internal D-ids into client-facing text."
+}

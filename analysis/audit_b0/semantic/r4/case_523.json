@@ -1,0 +1,90 @@
+{
+  "case_id": "case_523",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "fund the most supported legal dollars, cheapest CPO first: maximize sum x_i*n_i/s_i subject to caps",
+    "binding_constraints": [
+      "shared cap $105 (effective 2026-11-16) over ad_85+ad_86",
+      "ad-limit_602 ad_85 $70 (ad-limit_604 effective 2026-11-21 not in force)",
+      "ad-limit_603 ad_86 $50",
+      "first_order_delivery_failure_rate <= 10%"
+    ],
+    "feasible_space": "x85 <= 70, x86 <= 50, x85 + x86 <= 105",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_85",
+        "scope_id": "scope_1439",
+        "amount_usd": 70
+      },
+      {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1440",
+        "amount_usd": 35
+      }
+    ],
+    "optimal_value": 44.39,
+    "optimality": "proved",
+    "expected_unallocated_usd": 15,
+    "required_deliverables": [
+      "dollars for next week",
+      "current rollout allocation",
+      "proposed PIN-code eligibility comparison on ad_86, awaiting approval"
+    ],
+    "key_evidence": [
+      "ad-limit_602",
+      "ad-limit_603",
+      "ad-limit_604",
+      "outcome-report_5130",
+      "outcome-report_5132",
+      "secondary-report_2458",
+      "secondary-report_2459"
+    ],
+    "optimal_value_note": "44.39 expected orders, blended CPO $2.366"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_85",
+        "scope_id": "scope_1439",
+        "amount_usd": 70
+      },
+      {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1440",
+        "amount_usd": 35
+      }
+    ],
+    "unallocated_usd": 15,
+    "objective_value": 44.39,
+    "objective_value_note": "44.39 expected orders"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "justified",
+      "dimension": "objective",
+      "detail": "Same template as case_332: ad_86 $35 is funded under the binding $105 shared cap because the question asks how many dollars can go to supported orders and ad_86 passes (7.79%). Strict minimum-CPO reading would fund ad_85 $70 only.",
+      "evidence": [
+        "ad-limit_602",
+        "ad-limit_603"
+      ]
+    }
+  ],
+  "overall": "correct",
+  "confidence": "medium",
+  "root_cause": ""
+}

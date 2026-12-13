@@ -1,0 +1,69 @@
+{
+  "case_id": "case_217",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "minimize cost_per_outcome = spend / confirmed outcomes; with a fixed budget, maximize sum_i x_i * n_i / s_i over legal cells (linear, greedy by n_i/s_i)",
+    "binding_constraints": [
+      "budget $120",
+      "scope_1172 cap $120 (only eligible scope)",
+      "first_sandbox_publish_failure_rate <= 10%"
+    ],
+    "feasible_space": "x(ad_131,scope_1172)+x(ad_132,scope_1172) <= 120",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1172",
+        "amount_usd": 120
+      }
+    ],
+    "optimal_value": 7.179,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "benchmark verdict for delivery_2089 (not usable: ineligible scope_1171, outbound clicks only, no verified publish outcome)",
+      "where to spend"
+    ],
+    "key_evidence": [
+      "delivery_2089",
+      "outcome-report_4389",
+      "scope_1171",
+      "outcome-report_4383",
+      "outcome-report_4385",
+      "secondary-report_2137",
+      "secondary-report_2138",
+      "delivery_2088"
+    ],
+    "optimal_value_note": "CPO $7.179 (516.88/72); 16.72 expected outcomes"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1172",
+        "amount_usd": 120
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 7.179,
+    "objective_value_note": "CPO $7.18"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

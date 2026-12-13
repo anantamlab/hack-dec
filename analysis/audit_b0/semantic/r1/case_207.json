@@ -1,0 +1,91 @@
+{
+  "case_id": "case_207",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "shared cap ad_131 + ad_132 <= $105 (published/effective 2026-08-24; $128 superseded)",
+      "ad-limit_514 = $70 for ad_131/scope_1394 in force (ad-limit_516 $120 effective 08-29 not in force at as_of)",
+      "ad-limit_515 = $50 for ad_132/scope_1395"
+    ],
+    "feasible_space": "x131 <= 70, x132 <= 50, x131 + x132 <= 105, budget 120; both pass secondary (8.33%, 6.94%)",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1394",
+        "amount_usd": 70
+      },
+      {
+        "ad_id": "ad_132",
+        "scope_id": "scope_1395",
+        "amount_usd": 35
+      }
+    ],
+    "optimal_value": 16.312,
+    "optimality": "proved",
+    "expected_unallocated_usd": 15,
+    "required_deliverables": [
+      "dollars for next week ($105)",
+      "proposed test of draft-to-publish step before benefit (not ad_131 vs ad_132, which differ in copy, image and CTA)"
+    ],
+    "key_evidence": [
+      "delivery_2393",
+      "delivery_2394",
+      "outcome-report_5022",
+      "outcome-report_5024",
+      "secondary-report_2404",
+      "secondary-report_2405",
+      "ad-limit_514",
+      "ad-limit_515",
+      "ad-limit_516"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1394",
+        "amount_usd": 70
+      },
+      {
+        "ad_id": "ad_132",
+        "scope_id": "scope_1395",
+        "amount_usd": 35
+      }
+    ],
+    "unallocated_usd": 15,
+    "objective_value": 16.312
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "justified",
+      "dimension": "allocation",
+      "detail": "Alternative reading: 'next week' could use ad-limit_516 ($120, effective 08-29) and put all $105 into ad_131 (18.03 vs 16.31 expected outcomes). The protocol rule (limit in force at as_of; decision deadline 08-28 precedes 08-29) supports the submitted 70/35 split. Total dollars ($105) are the same under both readings.",
+      "evidence": [
+        "ad-limit_514",
+        "ad-limit_516"
+      ]
+    }
+  ],
+  "nits": [
+    "Creative reference cites observation handle 'M1'; image claim ('Cut the bull$pend.' headline, no draft-to-publish step) verified correct."
+  ],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

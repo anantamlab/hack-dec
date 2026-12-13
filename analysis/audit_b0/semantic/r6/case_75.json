@@ -1,0 +1,62 @@
+{
+  "case_id": "case_75",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "scope_1103 ineligible",
+      "sign-off ad-limit_638/641 (eff 2026-01-14): team/project/key ownership artwork, keep Learn More"
+    ],
+    "feasible_space": "ad_54/scope_1102 in [0,130]; ad_55 fails artwork and CTA",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_54",
+        "scope_id": "scope_1102",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 10.33,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "which unit (ad_54)",
+      "cue to survive refresh: 'See spend by team, project or key' ownership line + Learn More"
+    ],
+    "key_evidence": [
+      "ad-limit_638",
+      "ad-limit_641",
+      "outcome-report_4180",
+      "secondary-report_2053"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_54",
+        "scope_id": "scope_1102",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 10.33
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

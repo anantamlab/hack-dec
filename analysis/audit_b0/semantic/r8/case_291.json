@@ -1,0 +1,74 @@
+{
+  "case_id": "case_291",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize net = floor(160*hist_outcomes/hist_spend)*(contribution-0.65) - 160 over at most one reservation; 0 if none positive",
+    "binding_constraints": [
+      "at most one reservation",
+      "signed contributions ad-limit_761 ($5.20) / ad-limit_763 ($7.55); ad-limit_762 invisible",
+      "outcome-report_2146 (2026-05-08) invisible"
+    ],
+    "feasible_space": "Two full $160 reservations at scope_475 (or none): ad_127 46 orders x $4.55 -> $49.30; ad_128 36 x $6.90 -> $88.40.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_128",
+        "scope_id": "scope_475",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 88.4,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "projected outcomes and net value per reservation",
+      "substitution check"
+    ],
+    "key_evidence": [
+      "ad-limit_761",
+      "ad-limit_763",
+      "outcome-report_2143",
+      "outcome-report_2145",
+      "secondary-report_1106",
+      "secondary-report_1107"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_128",
+        "scope_id": "scope_475",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 88.4
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "Forecast entries 'ad128 net value at $160 projected 36' (88.4) and 'ad127 ... projected 46' (49.3) carry status 'confirmed'. They derive from projected counts and should be 'projected'. The numbers are right.",
+      "evidence": [
+        "output.csv case_291 decision_metrics_json"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Calculation layer does not propagate 'projected' status through derived formulas: net_value computed from a projected outcome count (ledger D17/D18-type values) is stored and emitted with status 'confirmed'."
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "case_36",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize net = (125*hist_units/hist_spend)*contribution - 125 for one product block",
+    "binding_constraints": [
+      "one block",
+      "late fulfillment <=6% (3.61%, 3.85%)"
+    ],
+    "feasible_space": "One $125 block at scope_1379: ad_09 ($22/unit) or ad_11 ($25/unit).",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1379",
+        "amount_usd": 125
+      }
+    ],
+    "optimal_value": 449.4,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "lead product with value calculation"
+    ],
+    "key_evidence": [
+      "outcome-report_4980",
+      "outcome-report_4982",
+      "secondary-report_2383",
+      "secondary-report_2384"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1379",
+        "amount_usd": 125
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 447.0
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "Projected block net values 447.0 and 375.0 carry status 'confirmed'; they should be 'projected'. Flooring to 26/20 units is not asked by the request (unfloored 449.4/397.2) but does not change the lead.",
+      "evidence": [
+        "output.csv case_36 decision_metrics_json"
+      ]
+    },
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (D13, D14, D17, D18) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_36 rationale"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Calculation layer does not propagate 'projected' status through derived formulas: net_value computed from a projected outcome count (ledger D17/D18-type values) is stored and emitted with status 'confirmed'. Also: Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}

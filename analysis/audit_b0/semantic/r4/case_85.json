@@ -1,0 +1,77 @@
+{
+  "case_id": "case_85",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "minimize cost_per_outcome = spend / confirmed outcomes; with a fixed budget, maximize sum_i x_i * n_i / s_i over legal cells (linear, greedy by n_i/s_i)",
+    "binding_constraints": [
+      "budget $130",
+      "scope_213 cap $130",
+      "scope_214 ineligible",
+      "seven_day_uninstall_rate <= 10%: ad_174 pending (secondary-report_749 settles 2026-10-22, after deadline 2026-10-21); secondary-report_750 (2026-10-24) after as_of"
+    ],
+    "feasible_space": "only ad_97 has a confirmed passing secondary; x(ad_97) <= 130",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_97",
+        "scope_id": "scope_213",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 5.677,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "answer: edit cannot be applied before the next flight",
+      "both arms with both metrics (treatment secondary pending)"
+    ],
+    "key_evidence": [
+      "ab-test_85",
+      "outcome-report_1364",
+      "outcome-report_1366",
+      "secondary-report_748",
+      "secondary-report_749",
+      "secondary-report_750"
+    ],
+    "optimal_value_note": "CPO $5.677; 22.90 expected orders"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_97",
+        "scope_id": "scope_213",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 5.677,
+    "objective_value_note": "CPO $5.68"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "comparison_validity",
+      "detail": "The comparison finding states the per-arm cost per outcome only as ledger tokens ('cost per outcome (D12)', '(D15)', '(D17)'); the values 5.68 and 3.24 appear only in arm_results and the rationale.",
+      "evidence": [
+        "ab-test_85"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "The model writes ledger value IDs (D-n) into client-facing prose instead of numbers, and the submit/render step neither substitutes the values nor rejects unresolved tokens."
+}

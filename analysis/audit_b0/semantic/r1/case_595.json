@@ -1,0 +1,89 @@
+{
+  "case_id": "case_595",
+  "reviewer": "r1",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_cells x_c * outcomes_c / spend_c (equivalently fund cells in ascending cost_per_outcome) s.t. secondary pass, caps, budget",
+    "binding_constraints": [
+      "placement approval: Panchvati, Nashik parlour wording and storefront creative",
+      "scope_1355 cap 150; scope_1357 ineligible"
+    ],
+    "feasible_space": "cells: ad_71/scope_1355 <= 150 if its creative passes the placement rule; ad_72/scope_1356 excluded (Parbhani wording); ad_73 ineligible scope",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_71",
+        "scope_id": "scope_1355",
+        "amount_usd": 150
+      }
+    ],
+    "optimal_value": 28.874,
+    "optimality": "ambiguous",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "which ad can be funded",
+      "what exactly to keep visible, citing image detail / copy line",
+      "answer/test on showing the correct parlour name first to cut location errors"
+    ],
+    "key_evidence": [
+      "delivery_2339",
+      "delivery_2340",
+      "outcome-report_4912",
+      "outcome-report_4914",
+      "secondary-report_2353",
+      "secondary-report_2354",
+      "ad_71",
+      "ad_72",
+      "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_71",
+        "scope_id": "scope_1355",
+        "amount_usd": 150
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 28.874
+  },
+  "checks": {
+    "allocation_legality": "ambiguous",
+    "objective": {
+      "status": "ambiguous",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "fail",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "fail"
+  },
+  "findings": [
+    {
+      "class": "decision_error",
+      "dimension": "creative_interpretation / deliverables",
+      "detail": "ad_71's image (nashik-scooping-parlour jpg) shows the storefront but its address overlay reads 'PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136' - a different city from the copy's 'In Panchvati, Nashik?'. The row says keep 'the glass storefront with the Amul sign' visible and holds 'storefront image' fixed in the correct-name-first test, so it endorses shipping a wrong-location address unchanged and never names the most likely source of location errors. This is the creative detail the question turns on.",
+      "evidence": [
+        "ad_71",
+        "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "secondary-report_2353"
+      ]
+    },
+    {
+      "class": "ambiguous",
+      "dimension": "allocation",
+      "detail": "Reading A (copy wording + a storefront photo satisfy the rule): fund ad_71/scope_1355 $150, as submitted (regret 0). Reading B (a storefront labelled with a Sambhajinagar address is not Panchvati, Nashik storefront creative): no existing ad qualifies, leave $150 unallocated and brief an edited asset; the submitted $150 would then be an unsupported allocation.",
+      "evidence": [
+        "ad_71",
+        "ad_72"
+      ]
+    }
+  ],
+  "nits": [],
+  "overall": "decision_error",
+  "confidence": "medium",
+  "root_cause": "Visual compliance check was confirmatory: the agent asked inspect_media 'what text/parlour name is visible?', read the Parbhani address on ad_72 (to reject it) but, for ad_71, recorded only 'glass storefront with Amul sign' once the copy already satisfied the wording rule (record_judgments J1). General mechanism: asymmetric scrutiny - on-image text is read to disqualify, not cross-checked against the required location for the candidate being approved."
+}

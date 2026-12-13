@@ -1,0 +1,76 @@
+{
+  "case_id": "case_469",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "minimise blended CPO = sum(a_i) / sum(a_i * o_i / s_i) over funded cells i (o_i = latest visible confirmed success_event count, s_i = historical delivery spend), subject to fundable cells only, and spend every legal supported dollar cheapest-first",
+    "binding_constraints": [
+      "only scope_1309 eligible (cap $155)",
+      "reference delivery_2278 is in ineligible scope_1308 and has only outbound_click 3340 (outcome-report_4785): no qualifying outcome, no secondary row, earlier window",
+      "invalid estimate <= 8%"
+    ],
+    "feasible_space": "ad_37 and ad_38 on scope_1309, sum <= 155",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_37",
+        "scope_id": "scope_1309",
+        "amount_usd": 155
+      }
+    ],
+    "optimal_value": 5.31,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "is delivery_2278 a usable benchmark (no: clicks only, ineligible scope)",
+      "where to spend (ad_37 in scope_1309)"
+    ],
+    "key_evidence": [
+      "delivery_2278",
+      "outcome-report_4785",
+      "outcome-report_4779",
+      "outcome-report_4781",
+      "secondary-report_2299",
+      "secondary-report_2300"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_37",
+        "scope_id": "scope_1309",
+        "amount_usd": 155
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 5.31
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "fail",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "evidence_attribution",
+      "detail": "The last rationale sentence says 'Evidence of confirmed completed eligible estimates in scope_1309 would be needed to change the benchmark conclusion'. The benchmark is delivery_2278 in scope_1308; scope_1309 already has confirmed estimates (outcome-report_4779). The scope ID is wrong. The benchmark verdict and the allocation are correct.",
+      "evidence": [
+        "delivery_2278",
+        "scope_1308",
+        "outcome-report_4779"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Free-text slip in a scope ID inside the rationale. The submit validator binds numbers in prose but does not check that the IDs named in a sentence play the stated role."
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "case_398",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "minimise blended CPO = sum(a_i) / sum(a_i * o_i / s_i) over funded cells i (o_i = latest visible confirmed success_event count, s_i = historical delivery spend), subject to fundable cells only, and spend every legal supported dollar cheapest-first",
+    "binding_constraints": [
+      "ad-limit_321: scope_900/ad_135 max $125 (eff 2026-10-06)",
+      "ad-limit_323: scope_901/ad_136 max $62; scope_901 cap $75",
+      "test failure <= 12%"
+    ],
+    "feasible_space": "ad_135/scope_900 in [0,125], ad_136/scope_901 in [0,62], sum <= 125",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_135",
+        "scope_id": "scope_900",
+        "amount_usd": 125
+      }
+    ],
+    "optimal_value": 4.063,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "usable additional spend ($125)"
+    ],
+    "key_evidence": [
+      "outcome-report_3565",
+      "secondary-report_1765",
+      "ad-limit_321",
+      "outcome-report_3567",
+      "secondary-report_1766",
+      "ad-limit_323"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_135",
+        "scope_id": "scope_900",
+        "amount_usd": 125
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 4.063
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

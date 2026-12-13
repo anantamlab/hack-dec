@@ -1,0 +1,80 @@
+{
+  "case_id": "case_575",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell",
+    "binding_constraints": [
+      "budget 150",
+      "scope_1029 cap 75 (shared by ad_33, ad_34), scope_1030 cap 35",
+      "ad-limit_450/451 75 each",
+      "return rate <= 10%",
+      "deck credit outcome-report_3951 is planning attribution"
+    ],
+    "feasible_space": "cells: ad_34@1029 CPO 3.259, ad_33@1029 CPO 4.655 (shared 75), ad_34@1030 CPO 6.295 [0,35]; greedy",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_1029",
+        "amount_usd": 75
+      },
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_1030",
+        "amount_usd": 35
+      }
+    ],
+    "optimal_value": 28.577,
+    "optimality": "proved",
+    "expected_unallocated_usd": 40,
+    "required_deliverables": [
+      "which version, where, how much",
+      "reject deck credit to ad_33 (160 belongs to ad_34 delivery_1877)"
+    ],
+    "key_evidence": [
+      "outcome-report_3946",
+      "outcome-report_3948",
+      "outcome-report_3950",
+      "outcome-report_3951",
+      "secondary-report_1946",
+      "secondary-report_1947",
+      "secondary-report_1948",
+      "ad-limit_450",
+      "ad-limit_451"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_1029",
+        "amount_usd": 75
+      },
+      {
+        "ad_id": "ad_34",
+        "scope_id": "scope_1030",
+        "amount_usd": 35
+      }
+    ],
+    "unallocated_usd": 40,
+    "objective_value": 28.577
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

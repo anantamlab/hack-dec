@@ -1,0 +1,71 @@
+{
+  "case_id": "case_247",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "maximize floor(block_price / historical_spend * historical_outcomes) over at most one signed block",
+    "binding_constraints": [
+      "at most one complete block, no partial",
+      "ad-limit_731 ad_131 $53 (supersedes ad-limit_732 $59)",
+      "ad-limit_733 ad_132 $107",
+      "outcome-report_2059 (2026-08-28) after as_of",
+      "first_sandbox_publish_failure_rate <= 10%"
+    ],
+    "feasible_space": "{none, ad_131 $53, ad_132 $107} in scope_451",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_132",
+        "scope_id": "scope_451",
+        "amount_usd": 107
+      }
+    ],
+    "optimal_value": 17,
+    "optimality": "proved",
+    "expected_unallocated_usd": 13,
+    "required_deliverables": [
+      "which signed block",
+      "floored projection"
+    ],
+    "key_evidence": [
+      "ad-limit_731",
+      "ad-limit_732",
+      "ad-limit_733",
+      "outcome-report_2056",
+      "outcome-report_2058",
+      "outcome-report_2059",
+      "secondary-report_1069",
+      "secondary-report_1070"
+    ],
+    "optimal_value_note": "17 projected outcomes (floor 17.77); ad_131 block 12"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_132",
+        "scope_id": "scope_451",
+        "amount_usd": 107
+      }
+    ],
+    "unallocated_usd": 13,
+    "objective_value": 17,
+    "objective_value_note": "17 projected outcomes"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

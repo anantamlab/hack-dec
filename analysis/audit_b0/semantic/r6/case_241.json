@@ -1,0 +1,67 @@
+{
+  "case_id": "case_241",
+  "reviewer": "r6",
+  "expected": {
+    "objective_formula": "maximize sum_i a_i / CPO_i (expected confirmed outcomes), CPO_i = spend_i / latest visible confirmed outcomes_i; equivalently minimum blended cost per outcome at fixed spend; only cells passing the secondary limit and all clauses",
+    "binding_constraints": [
+      "scope_1187 ineligible",
+      "handoff ad-limit_879/880 (eff 2026-02-19): general edition cover, no 'for Financial Services' label",
+      "latest visible outcomes 68/92 (outcome-report_5254/5255, final pilot) supersede 133/133"
+    ],
+    "feasible_space": "ad_211/scope_1186 in [0,140]; ad_210 (Financial Services cover) excluded",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_211",
+        "scope_id": "scope_1186",
+        "amount_usd": 140
+      }
+    ],
+    "optimal_value": 17.05,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what goes live (ad_211) with cover detail",
+      "both completed arms and what changed (edition + PDF + destination)",
+      "one follow-up audience-message A/B on ad_211 with fixed cue/audience/placement/offer/destination/CTA"
+    ],
+    "key_evidence": [
+      "ad-limit_879",
+      "ad-limit_880",
+      "outcome-report_5254",
+      "outcome-report_5255",
+      "secondary-report_2155",
+      "secondary-report_2156",
+      "ab-test_241"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_211",
+        "scope_id": "scope_1186",
+        "amount_usd": 140
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 17.05
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

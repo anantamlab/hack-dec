@@ -1,0 +1,25 @@
+{
+  "case_id": "case_376", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / first_completed_assigned_test_mode_checkout (latest snapshot at as_of), subject to live_mode_misrouting_rate <= 2%",
+    "binding_constraints": ["budget 140", "scope_1263 cap 140; scope_1264 ineligible", "signed handoff ad-limit_843/844 (effective 2026-10-22, in force at as_of 2026-10-23): played footage must show readable example checkout and visible payment-method list; ad-limit_839/841 superseded; ad-limit_840/842 effective 2026-10-24 invisible", "ad_204 played window 20.7-24.5s (video-segment_579..581) is the purple title card -> fails; ad_205 played window 21.0-25.8s (video-segment_582..584) shows checkout with Card/AU BECS/WeChat/Alipay list -> passes"],
+    "feasible_space": "one legal cell: ad_205 x scope_1263, 0..140 USD",
+    "optimal_allocations": [{"ad_id": "ad_205", "scope_id": "scope_1263", "amount_usd": 140}],
+    "optimal_value": 7.87, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["go-live decision with timestamp of the played footage", "both completed arms of ab-test_376 with CPO and misrouting", "what changed: asset/played footage AND CTA (Learn More vs Sign Up) -> no single-element credit", "one controlled follow-up on ad_205 with one change, approved cue/audience/placement/offer/destination/CTA fixed otherwise"],
+    "key_evidence": ["ad-limit_843", "ad-limit_844", "outcome-report_5242", "outcome-report_5243", "secondary-report_2242", "secondary-report_2243", "ab-test_376", "video-segment_579", "video-segment_582", "delivery_2212", "delivery_2213"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_205", "scope_id": "scope_1263", "amount_usd": 140}], "unallocated_usd": 0, "objective_value": 7.87},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "pass",
+    "comparison_validity": "pass", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [
+    {"class": "minor_defect", "dimension": "creative_interpretation", "detail": "Creative recommendation gives ad_205 played window as 00:23.065-00:25.484; the delivered playback window in the segment rows is 21.000-25.800 s, and the checkout with payment-method list is already visible from about 21.3 s. The cue itself and the decision are right.", "evidence": ["video-segment_582", "video-segment_583", "video-segment_584"]}
+  ],
+  "overall": "minor_defect", "confidence": "high",
+  "root_cause": "Not traced (minor wording defect only; window bounds taken from a frame sub-range instead of the segment rows)."
+}

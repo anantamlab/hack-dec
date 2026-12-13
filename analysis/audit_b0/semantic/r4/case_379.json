@@ -1,0 +1,73 @@
+{
+  "case_id": "case_379",
+  "reviewer": "r4",
+  "expected": {
+    "objective_formula": "minimize cost_per_outcome = spend / confirmed outcomes; with a fixed budget, maximize sum_i x_i * n_i / s_i over legal cells (linear, greedy by n_i/s_i)",
+    "binding_constraints": [
+      "budget $125",
+      "scope_1268 cap $125",
+      "ad-limit_861/862 (effective 2026-10-07): work-session slot needs presenter at open laptop in the played opening; discussion-only outside clearance",
+      "first_exercise_test_failure_rate <= 12%",
+      "final outcomes 5248/5249 replace 4664/4666"
+    ],
+    "feasible_space": "ad_206 blocked by clearance (played 0-2.9 s shows green-sweater discussion, no laptop); only ad_207 in scope_1268, <= $125",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_207",
+        "scope_id": "scope_1268",
+        "amount_usd": 125
+      }
+    ],
+    "optimal_value": 11.266,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "what can go live with timestamp",
+      "both completed arms and what changed (video + CTA, so no element credit)",
+      "one follow-up A/B on ad_207 with one change"
+    ],
+    "key_evidence": [
+      "ad-limit_861",
+      "ad-limit_862",
+      "video-segment_597",
+      "video-segment_600",
+      "outcome-report_5248",
+      "outcome-report_5249",
+      "secondary-report_2248",
+      "secondary-report_2249",
+      "ab-test_379"
+    ],
+    "optimal_value_note": "CPO $11.27 (473.16/42); 11.10 expected outcomes"
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_207",
+        "scope_id": "scope_1268",
+        "amount_usd": 125
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 11.266,
+    "objective_value_note": "CPO $11.27"
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": ""
+}

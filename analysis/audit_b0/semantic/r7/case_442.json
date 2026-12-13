@@ -1,0 +1,89 @@
+{
+  "case_id": "case_442",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize planned first fulfilled orders over fixed indivisible booking options: A Seattle $60 (12), B Boston $60 (8), C bundle $42 ad_13@293 + $58 ad_12@294 (17); C excludes A and B; each at most once",
+    "binding_constraints": [
+      "budget 120",
+      "combined projected uninstall rate <= 10%",
+      "per-market uninstall <= 12% (A: 3/20=15% fails)",
+      "ad-limit_19 ad_13@scope_293 <= 62 (ad-limit_20 future)",
+      "scope_293 cap 80, scope_294 cap 64",
+      "no proration"
+    ],
+    "feasible_space": "feasible sets: {B}=8 ($60, 5%), {C}=17 ($100, 2/30=6.67%); {A}, {A,B} infeasible (Seattle 15% > 12%); enumeration",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "amount_usd": 42
+      },
+      {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "amount_usd": 58
+      }
+    ],
+    "optimal_value": 17,
+    "optimality": "proved",
+    "expected_unallocated_usd": 20,
+    "required_deliverables": [
+      "planned counts (17 orders, 30 installs, 2 uninstalls, 6.67%)",
+      "which option to book (bundle)"
+    ],
+    "key_evidence": [
+      "ad-limit_19",
+      "ad-limit_20",
+      "scope_293",
+      "scope_294",
+      "secondary-report_828",
+      "secondary-report_829",
+      "outcome-report_1517",
+      "outcome-report_1519"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "amount_usd": 42
+      },
+      {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "amount_usd": 58
+      }
+    ],
+    "unallocated_usd": 20,
+    "objective_value": 17
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "The request's projected rates (bundle 1/12=8.33%, 1/18=5.56%, combined 2/30=6.67%, Boston standalone 5%) are put in decision_metrics forecasts with status 'confirmed', not 'projected'. The primary field shows historical outcomes (23, 18) instead of the planned 10 and 7. The rationale states the correct planned counts (17 orders, 10+7, 1 uninstall each), so the booking is unaffected.",
+      "evidence": [
+        "case_442"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Status provenance is lost in the calc tool: rate/net_value results computed from literal operands (request-text forecasts) or from projected value ids default to status 'confirmed'; submit_plan does not check forecast status."
+}

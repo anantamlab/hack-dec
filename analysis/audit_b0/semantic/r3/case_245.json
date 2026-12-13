@@ -1,0 +1,78 @@
+{
+  "case_id": "case_245",
+  "reviewer": "r3",
+  "expected": {
+    "objective_formula": "maximise net value = floor(150 * o / s) * (contribution - 0.75) - 150 for at most one full $150 block; fund none if both <= 0",
+    "binding_constraints": [
+      "at most one full-budget reservation",
+      "ad_33 latest outcome = signed review outcome-report_2052 (90) replacing 2049 (140)",
+      "contributions: ad-limit_743 $10.50 (ad_33), ad-limit_745 $7.40 (ad_34); ad-limit_744 $12.75 is future and not approved",
+      "return <= 10%",
+      "scope_450 Dubai ineligible"
+    ],
+    "feasible_space": "{none, ad_33 $150, ad_34 $150}: ad_33 floor(20.42)=20 -> 20*9.75-150 = +45.00; ad_34 floor(24.95)=24 -> 24*6.65-150 = +9.60",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_33",
+        "scope_id": "scope_449",
+        "amount_usd": 150
+      }
+    ],
+    "optimal_value": 45.0,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "projected whole outcomes and net value for each reservation",
+      "which placement pays for itself and contributes more"
+    ],
+    "key_evidence": [
+      "outcome-report_2052",
+      "outcome-report_2051",
+      "ad-limit_743",
+      "ad-limit_745",
+      "secondary-report_1066",
+      "secondary-report_1067"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_33",
+        "scope_id": "scope_449",
+        "amount_usd": 150
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 45.0
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "n/a",
+    "metric_accuracy": "fail",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "metric_accuracy",
+      "detail": "In decision_metrics[*].forecasts, 'ad33 net value at projection' (45.0) and 'ad34 net value at projection' (9.6) have status 'confirmed'. Both values are computed from projected outcome counts (20 and 24), so the status should be 'projected'. The rationale also gives the result only as internal labels ('Q7-Q8 projection (D10-D13)') and does not state the numbers. The values and the choice are correct.",
+      "evidence": [
+        "outcome-report_2052",
+        "ad-limit_743",
+        "ad-limit_745"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Status propagation gap in the calc tool: a derived value (net_value) defaults to 'confirmed' even when an operand is a 'projected' value. Also, the prose-number validator rejected the rationale's formatted numbers ('20', '$45.00', '$9.60', PROSE_NUMBER_UNBOUND), so the model replaced them with opaque ledger labels."
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "case_213",
+  "reviewer": "r7",
+  "expected": {
+    "objective_formula": "maximize expected confirmed outcomes = sum_i a_i * outcomes_i / spend_i (equivalent to minimizing blended cost per outcome at a fixed budget), subject to secondary <= limit per funded cell",
+    "binding_constraints": [
+      "budget 135",
+      "only scope_774 eligible (scope_775, scope_776 eligible=0)",
+      "scope_774 cap 135",
+      "two_channel_publication_failure_rate <= 12%"
+    ],
+    "feasible_space": "cells: ad_58@scope_774 CPO 3.667 (9.71%); ad_61@scope_774 CPO 6.334 (10.53%); shared scope cap 135; greedy",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_58",
+        "scope_id": "scope_774",
+        "amount_usd": 135
+      }
+    ],
+    "optimal_value": 36.816,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "where to spend",
+      "explain which breakdown matters (placement/scope: pooled ad totals reverse the ranking, ad_61 4.17 vs ad_58 6.38 USD pooled, but ad_58 wins inside the eligible onboarding_after_channel_connection placement)"
+    ],
+    "key_evidence": [
+      "scope_774",
+      "scope_775",
+      "scope_776",
+      "outcome-report_3154",
+      "outcome-report_3156",
+      "outcome-report_3160",
+      "secondary-report_1568",
+      "secondary-report_1569"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_58",
+        "scope_id": "scope_774",
+        "amount_usd": 135
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 36.816
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0.0,
+      "regret_pct": 0.0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "deliverables",
+      "detail": "The breakdown explanation is only implicit. The rationale contrasts the two ads inside scope_774 and says the cheaper-looking cells in scope_775/776 are ineligible. It never names the placement (channel) breakdown or shows that pooled ad-level totals reverse the ranking (ad_61 812.82/195=4.17 vs ad_58 975.39/153=6.38 USD). The trace judgment says 'Breakdown that matters is scope eligibility', but that sentence did not reach the output.",
+      "evidence": [
+        "scope_774",
+        "scope_775",
+        "scope_776",
+        "outcome-report_3154",
+        "outcome-report_3160"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "medium",
+  "root_cause": "Judgment notes recorded via record_judgments (Q2 'breakdown that matters is scope eligibility') are not carried into rationale or another output field; the question's explanatory sub-ask was never registered as a Deliverable obligation (no register_obligations call), so the output check could not force it."
+}

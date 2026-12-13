@@ -1,0 +1,82 @@
+{
+  "case_id": "case_537",
+  "reviewer": "r5",
+  "expected": {
+    "objective_formula": "min cost per attended qualified demo, filling room in each approved market where delivery-level results support it; no-show <= 20%",
+    "binding_constraints": [
+      "scope_996 cap $65 (ad-limit_414/415 $65 each)",
+      "scope_997 cap $35",
+      "deck credit 65 to ad_54 (outcome-report_3849) is planning attribution; delivery-level: ad_55@996 has 65, ad_54@996 has 35"
+    ],
+    "feasible_space": "x(ad_54,996)+x(ad_55,996)<=65; x(ad_55,997)<=35; total<=130",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_996",
+        "amount_usd": 65
+      },
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_997",
+        "amount_usd": 35
+      }
+    ],
+    "optimal_value": 9.83,
+    "optimality": "heuristic",
+    "expected_unallocated_usd": 30,
+    "required_deliverables": [
+      "reject deck credit to ad_54; fund ad_55",
+      "where: scope_996 and scope_997",
+      "how much: 65 + 35"
+    ],
+    "key_evidence": [
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831",
+      "outcome-report_3844",
+      "outcome-report_3846",
+      "outcome-report_3848",
+      "outcome-report_3849",
+      "secondary-report_1898",
+      "secondary-report_1899",
+      "secondary-report_1900"
+    ],
+    "computation_notes": "ad_55@996 480.15/65=$7.39 ns 21/135=15.6%; ad_54@996 $13.72 ns 46/256=18.0%; ad_55@997 510.15/20=$25.51 ns 51/288=17.7%. Blended (65+35)/(8.80+1.37)=$9.83. Reading B (pure CPA): only 996 $65 -> $7.39, unallocated 65; account note favours reading A."
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_996",
+        "amount_usd": 65
+      },
+      {
+        "ad_id": "ad_55",
+        "scope_id": "scope_997",
+        "amount_usd": 35
+      }
+    ],
+    "unallocated_usd": 30,
+    "objective_value": 9.83
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    }
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": "",
+  "review_notes": "Matches reading A (account note: fill each approved market). Image claims for ad_55/ad_54 headlines verified on media."
+}

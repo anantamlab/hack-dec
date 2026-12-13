@@ -1,0 +1,134 @@
+{
+ "method": "random.Random(7); for archetype in sorted(archetypes): rng.sample(sorted dev cases of archetype by number, 2)",
+ "source": "split.json dev",
+ "by_archetype": {
+  "ADDITIONAL_SPEND_BEFORE_CUTOFF": [
+   "case_385",
+   "case_488"
+  ],
+  "AUDITED_RATE_FLOOR": [
+   "case_76",
+   "case_389"
+  ],
+  "BESPOKE_LONG_TAIL": [
+   "case_58",
+   "case_449"
+  ],
+  "BREAKDOWN_ELIGIBLE_SPLIT": [
+   "case_173",
+   "case_342"
+  ],
+  "CONDITIONAL_FOLLOWUP_ZERO_COUNT": [
+   "case_55",
+   "case_366"
+  ],
+  "CREATIVE_CREDIT_CLAIM": [
+   "case_244",
+   "case_539"
+  ],
+  "CREATIVE_EARNS_NEXT_DOLLARS": [
+   "case_116",
+   "case_141"
+  ],
+  "GO_LIVE_COMPLETED_AB_PLUS_FOLLOWUP": [
+   "case_391",
+   "case_612"
+  ],
+  "INDIVISIBLE_BLOCK_PROJECTION": [
+   "case_54",
+   "case_197"
+  ],
+  "MIN_EVIDENCE_COMMIT_LAST": [
+   "case_81",
+   "case_422"
+  ],
+  "NET_VALUE_PRODUCT_BLOCK": [
+   "case_36",
+   "case_569"
+  ],
+  "NET_VALUE_RESERVATION_ALTERNATIVES": [
+   "case_245",
+   "case_470"
+  ],
+  "NEXT_DOLLARS_SIMPLE": [
+   "case_67",
+   "case_548"
+  ],
+  "PAST_REPORT_BENCHMARK": [
+   "case_573",
+   "case_587"
+  ],
+  "PEER_CREATIVE_IDEA": [
+   "case_68",
+   "case_384"
+  ],
+  "PLACEMENT_REVIEW_CREATIVE_REQUIREMENT": [
+   "case_451",
+   "case_581"
+  ],
+  "REVIEW_AB_REPORT": [
+   "case_85",
+   "case_200"
+  ],
+  "ROLLOUT_PLUS_COMPARISON_SPEND_EFFECT": [
+   "case_100",
+   "case_600"
+  ],
+  "ROOM_ALLOCATION_ACCOUNT_NOTE": [
+   "case_261",
+   "case_444"
+  ],
+  "SHARED_CAP_ROLLOUT": [
+   "case_207",
+   "case_401"
+  ],
+  "TEST_COST_AND_FIT": [
+   "case_113",
+   "case_233"
+  ]
+ },
+ "cases": [
+  "case_36",
+  "case_54",
+  "case_55",
+  "case_58",
+  "case_67",
+  "case_68",
+  "case_76",
+  "case_81",
+  "case_85",
+  "case_100",
+  "case_113",
+  "case_116",
+  "case_141",
+  "case_173",
+  "case_197",
+  "case_200",
+  "case_207",
+  "case_233",
+  "case_244",
+  "case_245",
+  "case_261",
+  "case_342",
+  "case_366",
+  "case_384",
+  "case_385",
+  "case_389",
+  "case_391",
+  "case_401",
+  "case_422",
+  "case_444",
+  "case_449",
+  "case_451",
+  "case_470",
+  "case_488",
+  "case_539",
+  "case_548",
+  "case_569",
+  "case_573",
+  "case_581",
+  "case_587",
+  "case_600",
+  "case_612"
+ ]
+}

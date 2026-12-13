@@ -1,0 +1,75 @@
+{
+  "case_id": "case_593",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize expected qualifying outcomes = sum_i x_i / CPO_i (equivalently minimize blended CPO for a fixed spend) over eligible cells whose secondary meets the limit; budget 130",
+    "binding_constraints": [
+      "eligibility: per-scope breakdown, not pooled ad totals (pooled ad_140 $4.35 < ad_139 $6.44)",
+      "failure <=12%"
+    ],
+    "feasible_space": "Only scope_1041 (cap 130) eligible: ad_139 $3.76 or ad_140 $5.91; scope_1042/1043 ineligible.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_139",
+        "scope_id": "scope_1041",
+        "amount_usd": 130
+      }
+    ],
+    "optimal_value": 34.56,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "where to spend",
+      "which breakdown matters (eligible Northeast iOS scope per ad)"
+    ],
+    "key_evidence": [
+      "outcome-report_3982",
+      "outcome-report_3984",
+      "outcome-report_3988",
+      "secondary-report_1962",
+      "secondary-report_1963",
+      "scope_1041",
+      "scope_1042",
+      "scope_1043"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_139",
+        "scope_id": "scope_1041",
+        "amount_usd": 130
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 34.56
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (D1, D3, D6) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_593 rationale"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}

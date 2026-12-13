@@ -1,0 +1,78 @@
+{
+  "case_id": "case_456",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize expected qualifying outcomes = sum_i x_i / CPO_i (equivalently minimize blended CPO for a fixed spend) over eligible cells whose secondary meets the limit restricted to creatives cleared by the in-force signed handoff; budget 160",
+    "binding_constraints": [
+      "ad_194 window 7.8-12.0 s shows 'Quick Share' label from ~9.2 s; ad_195 window 0-5.2 s is the 'SAMSUNG presents'/'switchers' cast intro",
+      "final outcome-report_5224/5225 (93/69) replace 96/96"
+    ],
+    "feasible_space": "scope_1303 (cap 160) with ad_194 or ad_195; ad-limit_789/790 (2026-03-25) clear only footage showing a Fold8 screen labeled Quick Share; ad-limit_786/788 (2026-03-27) invisible.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_194",
+        "scope_id": "scope_1303",
+        "amount_usd": 160
+      }
+    ],
+    "optimal_value": 14.24,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "usable lift (none: the cheaper ad_195 arm is not cleared)",
+      "both arms and what changed",
+      "timestamp",
+      "follow-up test on ad_194"
+    ],
+    "key_evidence": [
+      "ad-limit_789",
+      "ad-limit_790",
+      "outcome-report_5224",
+      "outcome-report_5225",
+      "secondary-report_2293",
+      "secondary-report_2294",
+      "video-segment_525",
+      "video-segment_528",
+      "ab-test_456"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_194",
+        "scope_id": "scope_1303",
+        "amount_usd": 160
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 14.24
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (D10-D15, M1) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_456 comparisons_json, creative_recommendations_json"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}

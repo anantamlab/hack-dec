@@ -1,0 +1,22 @@
+{
+  "case_id": "case_453", "reviewer": "r2",
+  "expected": {
+    "objective_formula": "min cost_per_outcome = spend / fulfilled_first_app_order_from_new_install over cells with seven_day_uninstall_rate <= 10%",
+    "binding_constraints": ["budget 130", "scope_559 ineligible", "ad_97/scope_558 uninstall 66/600 = 11.0% fails", "scope_558 no cap"],
+    "feasible_space": "one legal cell: ad_98/scope_558 0..130 (CPO 5.10, 46/575 = 8.0%)",
+    "optimal_allocations": [{"ad_id": "ad_98", "scope_id": "scope_558", "amount_usd": 130}],
+    "optimal_value": 5.10, "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": ["which creative earns the $130 (ad_98) and why ad_97 is excluded"],
+    "key_evidence": ["outcome-report_2431", "outcome-report_2433", "secondary-report_1232", "secondary-report_1233", "scope_558", "scope_559"]
+  },
+  "submitted": {"allocations": [{"ad_id": "ad_98", "scope_id": "scope_558", "amount_usd": 130}], "unallocated_usd": 0, "objective_value": 5.10},
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {"status": "optimal", "regret": 0, "regret_pct": 0, "justified": false},
+    "unallocated": "legitimate", "metric_accuracy": "pass", "creative_interpretation": "n/a",
+    "comparison_validity": "n/a", "evidence_attribution": "pass", "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct", "confidence": "high", "root_cause": null
+}

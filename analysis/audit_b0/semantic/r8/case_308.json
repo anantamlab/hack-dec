@@ -1,0 +1,66 @@
+{
+  "case_id": "case_308",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize floor(price/hist_spend*hist_outcomes) over at most one indivisible block, secondary <=10%",
+    "binding_constraints": [
+      "at most one complete block",
+      "signed quote supersedes provisional",
+      "latest snapshot outcome-report_2171 = 70 replaces 140"
+    ],
+    "feasible_space": "Blocks: ad_131@scope_482 $112 (signed, ad-limit_734; $118 superseded) or ad_132@scope_482 $55 (ad-limit_736); none or one; budget 120.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_482",
+        "amount_usd": 112
+      }
+    ],
+    "optimal_value": 12,
+    "optimality": "proved",
+    "expected_unallocated_usd": 8,
+    "required_deliverables": [
+      "projected count per block",
+      "failure-ceiling check"
+    ],
+    "key_evidence": [
+      "ad-limit_734",
+      "ad-limit_735",
+      "ad-limit_736",
+      "outcome-report_2171",
+      "outcome-report_2170",
+      "secondary-report_1117",
+      "secondary-report_1118"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_131",
+        "scope_id": "scope_482",
+        "amount_usd": 112
+      }
+    ],
+    "unallocated_usd": 8,
+    "objective_value": 12
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "n/a",
+    "comparison_validity": "n/a",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [],
+  "overall": "correct",
+  "confidence": "high",
+  "root_cause": null
+}

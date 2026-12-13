@@ -1,0 +1,78 @@
+{
+  "case_id": "case_612",
+  "reviewer": "r8",
+  "expected": {
+    "objective_formula": "maximize expected qualifying outcomes = sum_i x_i / CPO_i (equivalently minimize blended CPO for a fixed spend) over eligible cells whose secondary meets the limit restricted to creatives cleared by the in-force signed handoff; budget 145",
+    "binding_constraints": [
+      "ad-limit_802: price + 'for 4 lines' legible in played window -> only ad_197 (window 7.2-11.6 s, price from ~7.6 s, 'for 4 lines' from ~8.3 s)",
+      "ad_196 window 1.7-5.4 s shows only 'Same phones. New plan.'",
+      "final outcome-report_5228/5229 (19/26) replace 27/27"
+    ],
+    "feasible_space": "scope_1371 (cap 145) with ad_196 or ad_197; ad-limit_801/802 (2026-03-12) clear the price-led slot only if the starting price and four-line qualifier are legible in the played footage; ad-limit_798/800 (2026-03-14) invisible.",
+    "optimal_allocations": [
+      {
+        "ad_id": "ad_197",
+        "scope_id": "scope_1371",
+        "amount_usd": 145
+      }
+    ],
+    "optimal_value": 6.29,
+    "optimality": "proved",
+    "expected_unallocated_usd": 0,
+    "required_deliverables": [
+      "go-live decision with timestamp",
+      "both completed arms and what changed (window + CTA, confounded)",
+      "one follow-up A/B on ad_197 with cue/audience/placement/offer/destination/CTA fixed except the single change"
+    ],
+    "key_evidence": [
+      "ad-limit_801",
+      "ad-limit_802",
+      "outcome-report_5228",
+      "outcome-report_5229",
+      "secondary-report_2371",
+      "secondary-report_2372",
+      "video-segment_537",
+      "video-segment_540",
+      "ab-test_612"
+    ]
+  },
+  "submitted": {
+    "allocations": [
+      {
+        "ad_id": "ad_197",
+        "scope_id": "scope_1371",
+        "amount_usd": 145
+      }
+    ],
+    "unallocated_usd": 0,
+    "objective_value": 6.29
+  },
+  "checks": {
+    "allocation_legality": "pass",
+    "objective": {
+      "status": "optimal",
+      "regret": 0,
+      "regret_pct": 0,
+      "justified": false
+    },
+    "unallocated": "legitimate",
+    "metric_accuracy": "pass",
+    "creative_interpretation": "pass",
+    "comparison_validity": "pass",
+    "evidence_attribution": "pass",
+    "deliverables": "pass"
+  },
+  "findings": [
+    {
+      "class": "minor_defect",
+      "dimension": "rationale_wording",
+      "detail": "Free-text rationale/reason/finding cites internal derived-value handles (M1/J2, M2/J1, Q8) instead of numbers or dataset source IDs; a client cannot resolve them. Source_id fields themselves are correct.",
+      "evidence": [
+        "output.csv case_612 creative_recommendations_json, comparisons_json"
+      ]
+    }
+  ],
+  "overall": "minor_defect",
+  "confidence": "high",
+  "root_cause": "Evidence dossier tags every derived value with an internal handle (D1, D2, ..., plus O/Q/M/J obligation and media handles) and the submit_plan prose check (PROSE_NUMBER_UNBOUND) rejects numbers it cannot bind; the model writes handles in prose to stay bound, and no renderer or validator replaces or forbids handles in client-facing text."
+}
